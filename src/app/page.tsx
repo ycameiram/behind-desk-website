@@ -1,4 +1,6 @@
 import { AtAGlance } from "@/components/sections/home/at-a-glance";
+import { Faq } from "@/components/sections/home/faq";
+import { FinalCta } from "@/components/sections/home/final-cta";
 import { Hero } from "@/components/sections/home/hero";
 import { InsightsPreview } from "@/components/sections/home/insights-preview";
 import { PricingTeaser } from "@/components/sections/home/pricing-teaser";
@@ -23,6 +25,8 @@ export default function HomePage() {
       </div>
       <PricingTeaser />
       <InsightsPreview />
+      <Faq />
+      <FinalCta />
     </>
   );
 }

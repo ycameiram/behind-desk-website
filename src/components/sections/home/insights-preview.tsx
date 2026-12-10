@@ -14,6 +14,7 @@ import { getAllInsights } from "@/lib/insights";
  * articles the whole section is omitted (no empty state).
  */
 export async function InsightsPreview() {
+  "use cache";
   const posts = (await getAllInsights()).slice(0, 3);
   if (posts.length === 0) return null;
 
