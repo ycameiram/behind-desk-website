@@ -8,13 +8,13 @@ Update this file at the end of every phase. Newest entries at the top of each li
 | --- | --- | --- | --- |
 | 0 | Foundation (images, tokens, primitives, logo) | Done | [#3](https://github.com/ycameiram/behind-desk-website/pull/3) |
 | 1 | Header + utility bar, Footer | Done | [#4](https://github.com/ycameiram/behind-desk-website/pull/4) |
-| 2 | Hero, Trust bar | Done | full-build PR |
-| 3 | At a glance, Services | Done | full-build PR |
-| 4 | Expertise, Why | Done | full-build PR |
-| 5 | Roadmap | Done | full-build PR |
-| 6 | Pricing teaser, Insights | Done | full-build PR |
-| 7 | FAQ, Final CTA | Done | full-build PR |
-| 8 | Mobile, a11y, performance, QA | Done | full-build PR |
+| 2 | Hero, Trust bar | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 3 | At a glance, Services | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 4 | Expertise, Why | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 5 | Roadmap | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 6 | Pricing teaser, Insights | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 7 | FAQ, Final CTA | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 8 | Mobile, a11y, performance, QA | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
 
 Phases 2–8 were built in one pass on `feature/home-phase1-full` per the founders'
 "complete homepage" brief, which also overrides the SPEC in four places: full-page
