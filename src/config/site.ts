@@ -1,0 +1,41 @@
+/**
+ * Site-wide configuration. Public values only: never put secrets here.
+ */
+
+export const servedCountries = [
+  { code: "AU", name: "Australia" },
+  { code: "US", name: "United States" },
+  { code: "CA", name: "Canada" },
+  { code: "UK", name: "United Kingdom" },
+] as const;
+
+export type ServedCountryCode = (typeof servedCountries)[number]["code"];
+
+const DEFAULT_SITE_URL = "https://behinddeskglobal.com";
+const DEFAULT_CALENDLY_URL = "https://calendly.com/hello-behinddeskglobal/30min";
+
+export const siteConfig = {
+  name: "BehindDesk Global",
+  shortName: "BehindDesk",
+  description:
+    "Philippines-based Employer of Record and talent solutions for businesses in Australia, the United States, Canada and the United Kingdom.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, ""),
+  email: "hello@behinddeskglobal.com",
+  calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || DEFAULT_CALENDLY_URL,
+  servedCountries,
+  logo: "/brand/behinddesk-logo.svg",
+} as const;
+
+export const mainNav = [
+  { label: "Employer of Record", href: "/employer-of-record" },
+  { label: "Talent Solutions", href: "/talent-solutions" },
+  { label: "AI & Automation", href: "/ai-automation" },
+  { label: "About", href: "/about" },
+  { label: "Insights", href: "/insights" },
+] as const;
+
+export const legalNav = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Security", href: "/security" },
+  { label: "Terms", href: "/terms" },
+] as const;
