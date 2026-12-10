@@ -1,7 +1,8 @@
 "use client";
 
+import { m } from "motion/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -13,20 +14,16 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { mainNav, siteConfig } from "@/config/site";
+import { staggerVariants, revealVariants } from "@/lib/motion";
 
 /**
- * Mobile/tablet menu (SPEC Slice G1): 44px round trigger, Sheet with the same
- * items as the desktop nav plus the CTA. While open, `data-mobile-menu-open`
- * on <body> hides the fixed mobile CTA bar.
+ * Mobile/tablet menu (SPEC Slice G1, navigation CTA removed): 44px round
+ * trigger, Sheet from the right with the same items as the desktop nav.
+ * Radix handles focus trap, scroll lock and focus return to the trigger.
+ * The links stagger in each time the sheet opens (it mounts on open).
  */
 export function MobileNav() {
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (open) document.body.setAttribute("data-mobile-menu-open", "");
-    else document.body.removeAttribute("data-mobile-menu-open");
-    return () => document.body.removeAttribute("data-mobile-menu-open");
-  }, [open]);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -53,33 +50,34 @@ export function MobileNav() {
           </svg>
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-full max-w-sm">
+      <SheetContent
+        side="right"
+        className="w-full max-w-sm duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:duration-0"
+      >
         <SheetHeader className="p-6">
           <SheetTitle>{siteConfig.name}</SheetTitle>
           <SheetDescription className="sr-only">Site navigation</SheetDescription>
         </SheetHeader>
         <nav aria-label="Mobile" className="px-6">
-          <ul className="flex flex-col divide-y divide-line">
+          <m.ul
+            initial="hidden"
+            animate="visible"
+            variants={staggerVariants}
+            className="flex flex-col divide-y divide-line"
+          >
             {[...mainNav, { label: "Contact", href: "/contact" }].map((item) => (
-              <li key={item.href}>
+              <m.li key={item.href} variants={revealVariants}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-sm py-4 text-lg font-medium text-ink"
+                  className="flex min-h-11 items-center rounded-sm py-3.5 text-lg font-medium text-ink"
                 >
                   {item.label}
                 </Link>
-              </li>
+              </m.li>
             ))}
-          </ul>
+          </m.ul>
         </nav>
-        <div className="mt-auto p-6">
-          <Button asChild size="lg" className="w-full">
-            <a href={siteConfig.calendlyUrl} onClick={() => setOpen(false)}>
-              Book a discovery call
-            </a>
-          </Button>
-        </div>
       </SheetContent>
     </Sheet>
   );

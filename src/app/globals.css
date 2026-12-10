@@ -54,7 +54,6 @@
   /* Shadows */
   --shadow-card-hover: 0 18px 40px rgb(11 31 58 / 0.1);
   --shadow-float: 0 24px 50px rgb(7 20 39 / 0.16);
-  --shadow-cta-bar: 0 10px 30px rgb(7 20 39 / 0.35); /* mobile fixed CTA bar */
 
   /* Layout */
   --container-site: 1240px;
