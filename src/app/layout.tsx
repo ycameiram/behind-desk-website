@@ -5,6 +5,7 @@ import { Inter, Source_Serif_4 } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { HeaderScrollProvider } from "@/components/layout/header-scroll";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { siteConfig } from "@/config/site";
 
@@ -77,11 +78,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <MotionProvider>
-          <Header />
-          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-            {children}
-          </main>
-          <Footer />
+          <HeaderScrollProvider>
+            <Header />
+            <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+              {children}
+            </main>
+            <Footer />
+          </HeaderScrollProvider>
         </MotionProvider>
         {/* These scripts only exist on Vercel; skip them elsewhere so the
             console stays clean on other hosts and local production runs. */}
