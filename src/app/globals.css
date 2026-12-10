@@ -42,6 +42,8 @@
   --color-on-navy-muted: #b9c2d3; /* secondary text on navy */
   --color-on-navy-dim: #8d98ae; /* fine print on navy */
   --color-cream: #e9ddc4; /* seasonal message text */
+  --color-line-chip: #d9d4c8; /* mobile role chips + FAQ toggle border (reference) */
+  --color-line-cool: #c9ced8; /* roadmap Back button border (reference) */
   --color-on-navy-soft: #d8dee8; /* utility bar default line, inactive roadmap tabs */
 
   /* Radius: 8 buttons / 10 small panels / 12 icon tiles / 14 small cards / 16 cards */

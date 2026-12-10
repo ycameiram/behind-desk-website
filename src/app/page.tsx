@@ -1,6 +1,8 @@
 import { AtAGlance } from "@/components/sections/home/at-a-glance";
 import { Hero } from "@/components/sections/home/hero";
+import { Expertise } from "@/components/sections/home/expertise";
 import { Services } from "@/components/sections/home/services";
+import { Why } from "@/components/sections/home/why";
 import { TrustBar } from "@/components/sections/home/trust-bar";
 
 /** Homepage: composition only; sections live in components/sections/home. */
@@ -11,6 +13,8 @@ export default function HomePage() {
       <TrustBar />
       <AtAGlance />
       <Services />
+      <Expertise />
+      <Why />
     </>
   );
 }

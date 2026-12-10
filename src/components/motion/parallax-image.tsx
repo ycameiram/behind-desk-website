@@ -41,7 +41,7 @@ export function ParallaxImage({ children, className }: ParallaxImageProps) {
 
   return (
     <div ref={ref} className={cn("overflow-hidden", className)}>
-      <m.div className="size-full" style={active ? { y, scale: 1.04 } : undefined}>
+      <m.div className="relative size-full" style={active ? { y, scale: 1.04 } : undefined}>
         {children}
       </m.div>
     </div>
