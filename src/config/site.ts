@@ -24,6 +24,19 @@ export const siteConfig = {
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || DEFAULT_CALENDLY_URL,
   servedCountries,
   logo: "/brand/behinddesk-logo.svg",
+  /** Light variant for navy backgrounds (footer). */
+  logoLight: "/brand/behinddesk-logo-light.svg",
+
+  /**
+   * PLACEHOLDERS pending from the founders (docs/design/PLACEHOLDERS.md).
+   * Bracketed values render as-is until replaced; never fill these in
+   * without founder-provided details.
+   */
+  legal: {
+    entityName: "[Registered entity name]",
+    secRegNo: "[—]",
+  },
+  address: "[Office address, Philippines]",
 } as const;
 
 export const mainNav = [

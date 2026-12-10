@@ -27,9 +27,32 @@
   --color-paper: #f7f5f0;
   --color-white: #ffffff;
 
-  /* Radius */
+  /* Supporting colours (docs/design/homepage/SPEC.md "Design tokens to add") */
+  --color-gold-tint: #f4eee2; /* icon tiles on light backgrounds */
+  --color-gold-line: #e2d6bc; /* borders of icon circles */
+  --color-line-soft: #ece9e2; /* inner dividers inside cards */
+  --color-line-warm: #e2ded4; /* dividers on paper sections (FAQ, Why) */
+  --color-chip: #f4f1ea; /* role chips */
+  --color-navy-raised: #12284a; /* raised elements on navy */
+  --color-navy-panel: #0e2240; /* segmented control background */
+  --color-navy-line: #22385a; /* dividers / inactive track on navy */
+  --color-navy-border: #1e3354; /* borders on navy */
+  --color-navy-border-strong: #3a4e6e; /* outline buttons / inactive rings on navy */
+  --color-on-navy-body: #cdd4e1; /* body text on navy */
+  --color-on-navy-muted: #b9c2d3; /* secondary text on navy */
+  --color-on-navy-dim: #8d98ae; /* fine print on navy */
+  --color-cream: #e9ddc4; /* seasonal message text */
+
+  /* Radius: 8 buttons / 10 small panels / 12 icon tiles / 14 small cards / 16 cards */
   --radius-button: 8px;
+  --radius-panel: 10px;
+  --radius-tile: 12px;
+  --radius-card-sm: 14px;
   --radius-card: 16px;
+
+  /* Shadows */
+  --shadow-card-hover: 0 18px 40px rgb(11 31 58 / 0.1);
+  --shadow-float: 0 24px 50px rgb(7 20 39 / 0.16);
 
   /* Layout */
   --container-site: 1240px;
@@ -233,4 +256,28 @@
 /* Prices and figures: tabular, lining numerals so columns align. */
 @utility price {
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Card hover lift (SPEC "Shared UI patterns"): translateY(-3px), hover shadow,
+   border turns gold. Movement is disabled under prefers-reduced-motion (the
+   reference keeps the instant shadow/border change). */
+@utility card-lift {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-gold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
 }
