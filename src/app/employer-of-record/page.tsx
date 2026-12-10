@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
 import { EorHero } from "@/components/sections/eor/hero";
+import { EorIncluded } from "@/components/sections/eor/included";
+import { EorOverview } from "@/components/sections/eor/overview";
 import { EorSubNav } from "@/components/sections/eor/sub-nav";
+import { EorTwoPaths } from "@/components/sections/eor/two-paths";
 import { pricing } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
 import { eorFaqJsonLdItems, eorMeta } from "@/content/eor";
@@ -66,6 +69,9 @@ export default function EmployerOfRecordPage() {
       />
       <EorHero />
       <EorSubNav />
+      <EorOverview />
+      <EorIncluded />
+      <EorTwoPaths />
     </>
   );
 }
