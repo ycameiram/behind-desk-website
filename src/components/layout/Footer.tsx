@@ -1,73 +1,113 @@
+import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
-import { legalNav, mainNav, siteConfig } from "@/config/site";
+import { footerNav, legalNav, siteConfig } from "@/config/site";
 
+/**
+ * Site footer (SPEC Slice G2, reference Footer.dc.html): navy-deep, 72px top
+ * padding. Extra bottom padding below md keeps the fixed mobile CTA bar off
+ * the bottom-bar text.
+ */
 export function Footer() {
   return (
-    <footer className="bg-navy-deep text-white/80">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="space-y-4">
-          <Link href="/" className="inline-flex items-center gap-3 rounded-button text-white">
-            <Image
-              src={siteConfig.logo}
-              alt=""
-              width={48}
-              height={31}
-              className="rounded-sm bg-white p-1"
-            />
-            <span className="font-serif text-xl font-medium">{siteConfig.name}</span>
-          </Link>
-          <p className="max-w-sm text-sm leading-relaxed">{siteConfig.description}</p>
-          <p className="text-sm">
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="text-gold underline-offset-4 hover:underline"
-            >
-              {siteConfig.email}
-            </a>
-          </p>
+    <footer className="bg-navy-deep text-[15px] text-on-navy-muted">
+      <Container className="pt-[72px] pb-[104px] md:pb-9">
+        <div className="flex flex-wrap justify-between gap-12">
+          <div className="max-w-[380px] flex-[1_1_300px]">
+            <div className="flex items-center gap-3">
+              <Image
+                src={siteConfig.logoLight}
+                alt=""
+                width={68}
+                height={44}
+                className="h-11 w-auto"
+              />
+              <span className="font-serif text-[23px] font-semibold text-white">
+                {siteConfig.name}
+              </span>
+            </div>
+            <p className="mt-5 leading-[1.65]">
+              Philippine Employer of Record, specialist talent and business automation for
+              international businesses.
+            </p>
+            <p className="mt-3.5 font-serif text-[17px] text-cream italic">
+              Behind your business. Beyond expectations.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-14">
+            <nav aria-label="Services" className="flex flex-col gap-3">
+              <span className="eyebrow text-gold">SERVICES</span>
+              {footerNav.services.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="text-white no-underline hover:underline hover:underline-offset-4"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label="Company" className="flex flex-col gap-3">
+              <span className="eyebrow text-gold">COMPANY</span>
+              {footerNav.company.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="text-white no-underline hover:underline hover:underline-offset-4"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex flex-col gap-3">
+              <span className="eyebrow text-gold">GET IN TOUCH</span>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="text-white no-underline hover:underline hover:underline-offset-4"
+              >
+                {siteConfig.email}
+              </a>
+              <a
+                href={siteConfig.calendlyUrl}
+                className="text-white no-underline hover:underline hover:underline-offset-4"
+              >
+                Book a discovery call
+              </a>
+              <span>{siteConfig.address}</span>
+            </div>
+          </div>
         </div>
 
-        <nav aria-label="Footer">
-          <p className="eyebrow text-gold">Explore</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="hover:text-white">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/contact" className="hover:text-white">
-                Contact
+        <div className="mt-14 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-navy-border pt-6 text-[13px]">
+          <CopyrightLine />
+          <span className="flex gap-[22px]">
+            {legalNav.map((link) => (
+              <Link key={link.href} href={link.href} className="text-on-navy-muted">
+                {link.label}
               </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Legal">
-          <p className="eyebrow text-gold">Legal</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {legalNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="hover:text-white">
-                  {item.label}
-                </Link>
-              </li>
             ))}
-          </ul>
-        </nav>
-      </Container>
-      <Container className="border-t border-white/10 py-6 text-xs text-white/60">
-        {/* TODO: final footer copy, address and registration details. */}
-        <p>
-          &copy; {siteConfig.name}. Serving{" "}
-          {siteConfig.servedCountries.map((c) => c.name).join(", ")}.
-        </p>
+          </span>
+        </div>
       </Container>
     </footer>
+  );
+}
+
+/**
+ * The © year, cached daily: with Cache Components, an uncached `new Date()`
+ * during prerender is a build error, and a build-time constant would go stale
+ * at New Year (see node_modules/next/dist/docs/messages/blocking-prerender-current-time.md).
+ */
+async function CopyrightLine() {
+  "use cache";
+  cacheLife("days");
+  return (
+    <span>
+      © {new Date().getFullYear()} {siteConfig.name} · {siteConfig.legal.entityName} · SEC Reg. No.{" "}
+      {siteConfig.legal.secRegNo}
+    </span>
   );
 }
