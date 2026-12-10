@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
-import { ClipReveal } from "@/components/motion/clip-reveal";
 import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -19,7 +18,7 @@ export function FinalCta() {
     <section id="contact" className="scroll-mt-16 bg-navy text-white [--focus-ring:var(--color-gold)]">
       <Container className="flex flex-wrap items-center gap-x-14 gap-y-0">
         <div className="w-full pt-11 md:order-last md:w-auto md:min-w-0 md:flex-[1_1_440px] md:self-stretch md:py-14">
-          <ClipReveal className="h-full">
+          <div className="image-reveal h-full">
             <div className="relative h-[220px] overflow-hidden rounded-[4px_70px_4px_4px] md:h-full md:min-h-[460px] md:rounded-[16px_160px_16px_16px]">
               <Image
                 src={finalCta.image.src}
@@ -30,7 +29,7 @@ export function FinalCta() {
                 style={{ objectPosition: finalCta.image.objectPosition }}
               />
             </div>
-          </ClipReveal>
+          </div>
         </div>
 
         <Stagger className="min-w-0 flex-[1_1_520px] py-10 md:py-24">
@@ -55,7 +54,7 @@ export function FinalCta() {
               </Button>
               <a
                 href={`mailto:${finalCta.email}`}
-                className="font-semibold text-white underline-offset-[5px]"
+                className="font-semibold text-white underline underline-offset-[5px] hover:text-gold"
               >
                 {finalCta.email}
               </a>

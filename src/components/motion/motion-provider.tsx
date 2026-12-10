@@ -1,6 +1,6 @@
 "use client";
 
-import { domMax, LazyMotion, MotionConfig } from "motion/react";
+import { LazyMotion, MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
 
 /**
@@ -11,10 +11,12 @@ import type { ReactNode } from "react";
  * under prefers-reduced-motion; the leaves also drop their hidden states so
  * content appears instantly.
  */
+const loadFeatures = () => import("@/lib/motion-features").then((mod) => mod.default);
+
 export function MotionProvider({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <LazyMotion features={domMax} strict>
+      <LazyMotion features={loadFeatures} strict>
         {children}
       </LazyMotion>
     </MotionConfig>

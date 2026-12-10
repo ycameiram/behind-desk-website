@@ -208,9 +208,9 @@ export function Roadmap({
                   <button
                     onClick={() => goTo(i)}
                     aria-current={active ? "step" : undefined}
-                    aria-label={`Step ${i + 1}: ${s.title}`}
                     className="flex w-full flex-col items-center gap-3.5 transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
+                    <span className="sr-only">Step</span>
                     <m.span
                       initial={false}
                       animate={{ scale: active ? 1.08 : 1 }}
@@ -300,12 +300,12 @@ export function Roadmap({
                     <button
                       onClick={() => goTo(i)}
                       aria-current={active ? "step" : undefined}
-                      aria-label={`Step ${i + 1}: ${s.title}`}
                       className={cn(
                         "w-full rounded-[6px] border bg-navy-raised px-3 py-2.5 text-left text-sm",
                         active ? "border-gold" : "border-transparent",
                       )}
                     >
+                      <span className="sr-only">Step </span>
                       <span className="mr-2 font-bold text-gold">{i + 1}</span>
                       {s.title}
                     </button>
@@ -417,7 +417,7 @@ export function Roadmap({
           <span>{roadmapDefaults.footerNote}</span>
           <a
             href={siteConfig.calendlyUrl}
-            className="group/arrow font-semibold text-white underline-offset-4"
+            className="group/arrow font-semibold text-white underline underline-offset-4 hover:text-gold"
           >
             <ArrowLabel label={roadmapDefaults.footerCta} />
           </a>

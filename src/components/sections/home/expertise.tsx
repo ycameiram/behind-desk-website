@@ -44,7 +44,7 @@ export function Expertise() {
         </ul>
         <Link
           href={expertise.mobileCta.href}
-          className="group/arrow mt-5 inline-block text-[15px] font-semibold text-navy underline-offset-4"
+          className="group/arrow mt-5 inline-block text-[15px] font-semibold text-navy underline underline-offset-4 hover:text-gold-text"
         >
           <ArrowLabel label={expertise.mobileCta.label} />
         </Link>

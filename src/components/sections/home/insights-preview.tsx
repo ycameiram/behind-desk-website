@@ -28,7 +28,7 @@ export async function InsightsPreview() {
             aside={
               <Link
                 href={insightsSection.link.href}
-                className="group/arrow text-[15px] font-semibold text-navy underline-offset-4"
+                className="group/arrow text-[15px] font-semibold text-navy underline underline-offset-4 hover:text-gold-text"
               >
                 <ArrowLabel label={insightsSection.link.label} />
               </Link>

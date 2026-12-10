@@ -83,8 +83,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
         </MotionProvider>
-        <Analytics />
-        <SpeedInsights />
+        {/* These scripts only exist on Vercel; skip them elsewhere so the
+            console stays clean on other hosts and local production runs. */}
+        {process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );

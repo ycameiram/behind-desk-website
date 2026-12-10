@@ -79,7 +79,7 @@ export function AtAGlance() {
             </span>
             <a
               href={atAGlance.strip.link.href}
-              className="ml-auto text-[15px] font-semibold text-navy underline-offset-4 hover:text-gold-text"
+              className="ml-auto text-[15px] font-semibold text-navy underline underline-offset-4 hover:text-gold-text"
             >
               {atAGlance.strip.link.label}
             </a>

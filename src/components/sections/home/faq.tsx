@@ -31,7 +31,7 @@ export function Faq() {
         <h2 className="text-[34px] text-navy md:text-[44px]">{faq.heading}</h2>
         <p className="mt-[18px] text-base leading-[1.6] text-body">
           {faq.asideBefore}
-          <a href={`mailto:${faq.email}`} className="text-navy underline-offset-2">
+          <a href={`mailto:${faq.email}`} className="text-navy underline underline-offset-2 hover:text-gold-text">
             {faq.email}
           </a>
 

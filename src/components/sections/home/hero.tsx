@@ -41,6 +41,24 @@ export function Hero() {
 
   return (
     <Container as="section" className="flex flex-wrap items-center gap-x-14 gap-y-7 pt-7 pb-10 md:pt-[72px] md:pb-20">
+      {/* LCP: preload exactly the variant the viewport will use (React hoists
+          these to <head>; the media attributes keep the other one unloaded). */}
+      <link
+        rel="preload"
+        as="image"
+        imageSrcSet={desktopSrcSet}
+        imageSizes={common.sizes}
+        media="(min-width: 768px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        imageSrcSet={mobileSrcSet}
+        imageSizes={common.sizes}
+        media="(max-width: 767px)"
+        fetchPriority="high"
+      />
       {/* Image first on mobile (Mobile.dc.html), right column on desktop. */}
       <div className="w-full md:order-last md:w-auto md:min-w-0 md:flex-[1_1_440px]">
         <HeroVisual>
@@ -49,6 +67,8 @@ export function Hero() {
             <source media="(max-width: 767px)" srcSet={mobileSrcSet} />
             <img
               {...imgProps}
+              fetchPriority="high"
+              decoding="sync"
               alt={common.alt}
               className="block h-[300px] w-full object-cover object-[50%_25%] md:h-[600px] md:object-[50%_30%]"
             />

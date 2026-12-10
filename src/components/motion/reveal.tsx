@@ -1,6 +1,7 @@
 "use client";
 
 import { m, useReducedMotion } from "motion/react";
+import type { Variants } from "motion/react";
 import type { ReactNode } from "react";
 
 import { revealVariants, staggerVariants, viewportOnce } from "@/lib/motion";
@@ -16,21 +17,37 @@ type RevealProps = {
 
 const tags = { div: m.div, section: m.section, ul: m.ul, ol: m.ol, li: m.li, span: m.span, p: m.p, figure: m.figure } as const;
 
+/* The server renders the "hidden" style inline, so the client must render the
+   same motion element and let Motion own the style afterwards. A plain tag
+   here would leave the server's opacity-0 style attribute in place for
+   reduced-motion visitors (hydration keeps unknown attributes). Reduced
+   motion therefore swaps to zero-duration variants: same elements, instant
+   appearance, no movement. */
+
+const instantVariants: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0 } },
+};
+
+const instantStagger: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0, delayChildren: 0 } },
+};
+
 /**
  * Scroll reveal: opacity 0→1, y 16→0, once, when 20% visible. Under reduced
- * motion the element renders visible with no animation at all.
+ * motion the element appears instantly with no animation.
  */
 export function Reveal({ children, className, delay = 0, as = "div" }: RevealProps) {
   const reduced = useReducedMotion();
   const Tag = tags[as];
-  if (reduced) return <Tag className={className}>{children}</Tag>;
   return (
     <Tag
       className={className}
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
-      variants={delay ? withDelay(delay) : revealVariants}
+      variants={reduced ? instantVariants : delay ? withDelay(delay) : revealVariants}
     >
       {children}
     </Tag>
@@ -53,14 +70,13 @@ function withDelay(delay: number) {
 export function Stagger({ children, className, as = "div" }: Omit<RevealProps, "delay">) {
   const reduced = useReducedMotion();
   const Tag = tags[as];
-  if (reduced) return <Tag className={className}>{children}</Tag>;
   return (
     <Tag
       className={className}
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
-      variants={staggerVariants}
+      variants={reduced ? instantStagger : staggerVariants}
     >
       {children}
     </Tag>
@@ -71,9 +87,8 @@ export function Stagger({ children, className, as = "div" }: Omit<RevealProps, "
 export function RevealItem({ children, className, as = "div" }: Omit<RevealProps, "delay">) {
   const reduced = useReducedMotion();
   const Tag = tags[as];
-  if (reduced) return <Tag className={className}>{children}</Tag>;
   return (
-    <Tag className={className} variants={revealVariants}>
+    <Tag className={className} variants={reduced ? instantVariants : revealVariants}>
       {children}
     </Tag>
   );

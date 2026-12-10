@@ -263,7 +263,7 @@
 
 /* Section rhythm: 64–72px vertical on mobile, 104–112px on desktop. Sections
    that need the asymmetric reference padding (112 top / 96 bottom) override
-   one side with pt-*/pb-*. */
+   one side with pt-/pb- utilities. */
 @utility section-y {
   padding-block: 64px;
 
@@ -301,6 +301,27 @@
 
     :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
       transform: none;
+    }
+  }
+}
+
+/* Hero / final-CTA image reveal: clip-path inset(8% 0 0 0) -> inset(0) with
+   scale 1.04 -> 1. Pure CSS via @starting-style so it plays at first paint
+   (before hydration). Desktop-only: while the clip grows, the browser keeps
+   emitting later LCP candidates, which drags the mobile LCP timestamp past
+   hydration; on small screens the image paints at full size immediately.
+   Corner rounding comes from the frame's own border-radius. */
+@utility image-reveal {
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+    transition:
+      clip-path 0.6s cubic-bezier(0.32, 0.72, 0, 1),
+      transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+
+    @starting-style {
+      clip-path: inset(8% 0 0 0);
+      transform: scale(1.04);
     }
   }
 }

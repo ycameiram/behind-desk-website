@@ -43,7 +43,7 @@ export function PricingTeaser() {
               ))}
             </Stagger>
             <p className="m-0 text-sm leading-[1.55] text-muted">{left.note}</p>
-            <Button asChild className="group/arrow mt-auto w-full">
+            <Button asChild className="group/arrow mt-auto h-auto min-h-[46px] w-full py-3 whitespace-normal">
               <Link href={left.cta.href}>
                 <ArrowLabel label={left.cta.label} />
               </Link>
@@ -73,7 +73,7 @@ export function PricingTeaser() {
             </div>
             <Link
               href={right.link.href}
-              className="group/arrow mt-auto text-[15px] font-semibold text-white underline-offset-4"
+              className="group/arrow mt-auto text-[15px] font-semibold text-white underline underline-offset-4 hover:text-gold"
             >
               <ArrowLabel label={right.link.label} />
             </Link>
