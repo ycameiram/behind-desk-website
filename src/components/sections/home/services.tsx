@@ -87,7 +87,7 @@ export function Services() {
                 <article
                   id={card.id}
                   className={cn(
-                    "card-lift group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-card border",
+                    "card-lift group group/arrow flex h-full scroll-mt-24 flex-col overflow-hidden rounded-card border",
                     navy ? "surface-navy border-navy" : "border-line bg-white",
                   )}
                 >
@@ -146,13 +146,13 @@ export function Services() {
                       )}
                     </div>
                     {navy ? (
-                      <Button asChild variant="primary" className="group/arrow w-full bg-white text-navy">
+                      <Button asChild variant="primary" className="w-full bg-white text-navy">
                         <Link href={card.cta.href}>
                           <ArrowLabel label={card.cta.label} />
                         </Link>
                       </Button>
                     ) : (
-                      <Button asChild variant="secondary" className="group/arrow w-full">
+                      <Button asChild variant="secondary" className="w-full">
                         <Link href={card.cta.href}>
                           <ArrowLabel label={card.cta.label} />
                         </Link>

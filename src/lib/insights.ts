@@ -16,7 +16,13 @@ export const insightFrontmatterSchema = z.object({
   date: z.coerce.date(),
   /** Path under /public (e.g. /images/insights/foo.jpg) or absolute URL. */
   image: z.string().min(1),
+  /** Drafts render in development only; excluded from production pages,
+   * generateStaticParams and the sitemap. */
+  draft: z.boolean().optional().default(false),
 });
+
+/** Drafts are visible in development, never in production builds. */
+export const draftsVisible = process.env.NODE_ENV !== "production";
 
 export type InsightFrontmatter = z.infer<typeof insightFrontmatterSchema>;
 
@@ -56,10 +62,15 @@ export async function getInsight(
   const slugs = await getInsightSlugs();
   if (!slugs.includes(slug)) return null;
   const mod = await loadModule(slug);
-  return { meta: { slug, ...parseFrontmatter(slug, mod.frontmatter) }, Content: mod.default };
+  const meta = { slug, ...parseFrontmatter(slug, mod.frontmatter) };
+  if (meta.draft && !draftsVisible) return null;
+  return { meta, Content: mod.default };
 }
 
-/** All insights, newest first. */
+/**
+ * All visible insights, newest first. Drafts are included in development
+ * and excluded in production.
+ */
 export async function getAllInsights(): Promise<InsightMeta[]> {
   const slugs = await getInsightSlugs();
   const posts = await Promise.all(
@@ -68,5 +79,13 @@ export async function getAllInsights(): Promise<InsightMeta[]> {
       return { slug, ...parseFrontmatter(slug, mod.frontmatter) };
     }),
   );
-  return posts.sort((a, b) => b.date.getTime() - a.date.getTime());
+  return posts
+    .filter((p) => draftsVisible || !p.draft)
+    .sort((a, b) => b.date.getTime() - a.date.getTime());
+}
+
+/** Published (non-draft) insights only, newest first — for production surfaces. */
+export async function getPublishedInsights(): Promise<InsightMeta[]> {
+  const all = await getAllInsights();
+  return all.filter((p) => !p.draft);
 }

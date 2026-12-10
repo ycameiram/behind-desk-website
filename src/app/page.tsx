@@ -1,5 +1,7 @@
 import { AtAGlance } from "@/components/sections/home/at-a-glance";
 import { Hero } from "@/components/sections/home/hero";
+import { InsightsPreview } from "@/components/sections/home/insights-preview";
+import { PricingTeaser } from "@/components/sections/home/pricing-teaser";
 import { Roadmap } from "@/components/sections/home/roadmap";
 import { Expertise } from "@/components/sections/home/expertise";
 import { Services } from "@/components/sections/home/services";
@@ -19,6 +21,8 @@ export default function HomePage() {
       <div id="how" className="scroll-mt-16">
         <Roadmap path="eor" showTabs />
       </div>
+      <PricingTeaser />
+      <InsightsPreview />
     </>
   );
 }
