@@ -26,3 +26,4 @@
 - Images: `next/image` with `sizes`; only the hero is `priority`.
 - Accessibility: one `<h1>` per page, semantic headings, visible focus, 44px touch targets, `prefers-reduced-motion` respected, axe clean.
 - The repo is public: no secrets, no unprocessed photos, no zip files.
+- Tests & artifacts: e2e specs live in `e2e/` and are git-ignored, as are all screenshots, Playwright traces, videos, reports and ad-hoc test scripts (keep those under `.artifacts/`). Never commit any of them; before every commit and PR, check `git status` and `git diff --cached --name-only` for strays. Unit tests (Vitest, `*.test.ts` next to the code) ARE committed because CI runs them.

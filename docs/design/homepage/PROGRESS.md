@@ -37,7 +37,9 @@ permissions; its commits will dedupe when #4 merges into `develop`.
   the whole section hides in production while nothing is published. Three
   draft stubs created from the SPEC titles.
 - FAQ emits FAQPage JSON-LD; fees interpolated from `src/config/pricing.ts`.
-- QA: 36 unit + 33 e2e tests green; axe zero violations at 390 and 1440;
+- QA: 36 unit + 33 e2e tests green (e2e specs and full-page screenshots are
+  kept locally — `e2e/` and `docs/**/screenshots/` are git-ignored, not
+  committed); axe zero violations at 390 and 1440;
   keyboard walkthrough 66 tab stops all with visible focus; no horizontal
   scroll 360–1920; reduced-motion shows everything instantly with no movement.
 
