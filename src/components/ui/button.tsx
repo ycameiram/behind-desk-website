@@ -5,38 +5,42 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 /**
- * Brand button. Focus styling comes from the global :focus-visible ring
- * (2px, 3px offset; gold-text on light surfaces, gold inside .surface-navy).
+ * Brand buttons (SPEC "Shared UI patterns"): radius 8px, Inter 600, 15–16px.
+ * Focus styling comes from the global :focus-visible ring (2px, 3px offset).
+ *
+ * - `primary` (alias `default`): navy bg, white text; hover gold bg + navy-deep text.
+ * - `secondary`: 1.5px navy border, navy text; hover navy bg + white text.
+ * - `gold`: gold bg, navy-deep text, 700 weight. On navy backgrounds only.
+ * - `onNavyOutline`: 1.5px navy-border-strong border, white text. On navy only.
  */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-button border border-transparent font-sans font-semibold whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2.5 rounded-button border border-transparent font-sans font-semibold whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        /** Navy on light backgrounds. */
-        default: "bg-navy text-white hover:bg-navy-deep",
-        /** Gold on navy backgrounds only. */
-        gold: "bg-gold text-navy-deep hover:bg-[#d4b273]",
-        /** Light outline for light backgrounds. */
-        outline: "border-navy/25 bg-transparent text-navy hover:border-navy hover:bg-paper",
-        /** White outline for navy backgrounds. */
-        "outline-inverse":
-          "border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10",
-        secondary: "bg-paper text-navy hover:bg-line",
+        primary: "bg-navy text-white hover:bg-gold hover:text-navy-deep",
+        default: "bg-navy text-white hover:bg-gold hover:text-navy-deep",
+        secondary:
+          "border-[1.5px] border-navy bg-transparent text-navy hover:bg-navy hover:text-white",
+        gold: "bg-gold font-bold text-navy-deep",
+        onNavyOutline: "border-[1.5px] border-navy-border-strong bg-transparent text-white",
         ghost: "text-navy hover:bg-paper",
         destructive: "bg-destructive text-white hover:bg-destructive/90",
         link: "h-auto px-0 text-navy underline underline-offset-4 hover:text-gold-text",
       },
       size: {
-        default: "h-11 px-5 text-[0.9375rem]",
-        sm: "h-9 px-3.5 text-sm",
-        lg: "h-12 px-6 text-base",
+        /* Header CTA: 13px/22px padding, 15px text. */
+        sm: "h-11 px-[22px] text-[0.9375rem]",
+        /* Card / full-width buttons: 14px/24px padding, 15px text. */
+        default: "h-[46px] px-6 text-[0.9375rem]",
+        /* Hero / final CTA: 17px/26px padding, 16px text. */
+        lg: "h-[53px] px-[26px] text-base",
         icon: "size-11",
         "icon-sm": "size-9",
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "primary",
       size: "default",
     },
   },
@@ -44,7 +48,7 @@ const buttonVariants = cva(
 
 function Button({
   className,
-  variant = "default",
+  variant = "primary",
   size = "default",
   asChild = false,
   ...props
