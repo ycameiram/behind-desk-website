@@ -7,7 +7,7 @@ Update this file at the end of every phase. Newest entries at the top of each li
 | Phase | Scope | Status | PR |
 | --- | --- | --- | --- |
 | 0 | Foundation (images, tokens, primitives, logo) | Done | [#3](https://github.com/ycameiram/behind-desk-website/pull/3) |
-| 1 | Header + utility bar, Footer | Done | (opening) |
+| 1 | Header + utility bar, Footer | Done | [#4](https://github.com/ycameiram/behind-desk-website/pull/4) |
 | 2 | Hero, Trust bar | Not started | |
 | 3 | At a glance, Services | Not started | |
 | 4 | Expertise, Why | Not started | |
