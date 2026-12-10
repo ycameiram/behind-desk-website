@@ -47,8 +47,24 @@ export const mainNav = [
   { label: "Insights", href: "/insights" },
 ] as const;
 
+/** Footer link columns (SPEC Slice G2). */
+export const footerNav = {
+  services: [
+    { label: "Employer of Record", href: "/employer-of-record" },
+    { label: "Talent Solutions", href: "/talent-solutions" },
+    { label: "AI & Automation", href: "/ai-automation" },
+    { label: "EOR cost calculator", href: "/employer-of-record#calculator" },
+  ],
+  company: [
+    { label: "About us", href: "/about" },
+    { label: "How it works", href: "/#how" },
+    { label: "Insights", href: "/insights" },
+    { label: "Contact", href: "/contact" },
+  ],
+} as const;
+
 export const legalNav = [
   { label: "Privacy", href: "/privacy" },
   { label: "Security", href: "/security" },
-  { label: "Terms", href: "/terms" },
+  { label: "Terms of use", href: "/terms" },
 ] as const;

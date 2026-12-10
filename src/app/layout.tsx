@@ -5,6 +5,7 @@ import { Inter, Source_Serif_4 } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <MobileCtaBar />
         <Analytics />
         <SpeedInsights />
       </body>

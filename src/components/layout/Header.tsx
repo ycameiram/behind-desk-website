@@ -2,14 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
+import { HeaderNav } from "@/components/layout/HeaderNav";
 import { MobileNav } from "@/components/layout/MobileNav";
-import { SeasonalBanner } from "@/components/layout/SeasonalBanner";
+import { UtilityBar } from "@/components/layout/UtilityBar";
 import { Button } from "@/components/ui/button";
-import { mainNav, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 
 /**
- * Site header. The skip link is the first focusable element on every page.
- * TODO: final design (approved Nav), active-link state.
+ * Site chrome above the page (SPEC Slice G1): skip link, utility bar
+ * (not sticky), then the sticky white header.
  */
 export function Header() {
   return (
@@ -20,29 +21,38 @@ export function Header() {
       >
         Skip to main content
       </a>
-      <SeasonalBanner />
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/85">
-        <Container className="flex h-18 items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-3 rounded-button text-navy">
-            <Image src={siteConfig.logo} alt="" width={44} height={28} priority />
-            <span className="font-serif text-xl font-medium">{siteConfig.name}</span>
+      <UtilityBar />
+      <header className="sticky top-0 z-40 border-b border-line bg-white">
+        <Container className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 py-3.5 md:py-4">
+          <Link href="/" className="flex items-center gap-2.5 rounded-button md:gap-3">
+            <Image
+              src={siteConfig.logo}
+              alt=""
+              width={71}
+              height={46}
+              priority
+              className="h-[34px] w-auto md:h-[46px]"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="font-serif text-[19px] font-medium tracking-[-0.01em] text-navy md:text-[23px] md:font-semibold">
+                BehindDesk Global
+              </span>
+              <span className="mt-[5px] hidden text-[10px] font-semibold tracking-[0.24em] text-gold-text md:block">
+                EMPLOY · EMPOWER · AUTOMATE
+              </span>
+            </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-7 text-[0.9375rem] font-medium text-ink">
-              {mainNav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="rounded-sm hover:text-gold-text">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <HeaderNav />
 
           <div className="flex items-center gap-3">
-            <Button asChild className="hidden sm:inline-flex">
-              <Link href="/contact">Book a consultation</Link>
+            <Button asChild size="sm" className="hidden md:inline-flex">
+              <a href={siteConfig.calendlyUrl}>
+                Book a discovery call{" "}
+                <span aria-hidden="true" className="text-gold">
+                  →
+                </span>
+              </a>
             </Button>
             <MobileNav />
           </div>
