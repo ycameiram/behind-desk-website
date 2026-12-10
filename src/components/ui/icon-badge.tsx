@@ -1,39 +1,46 @@
-import type { LucideIcon } from "lucide-react";
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-/** lucide stroke width used across the site (docs/design/ASSETS.md). */
-export const ICON_STROKE_WIDTH = 1.6;
-
-type IconBadgeVariant =
-  /** 44px circle, white, gold-line border, navy icon (trust bar, Why rows). */
-  | "circle"
-  /** 44px rounded-10 gold-tint tile, navy icon (At-a-glance cards). */
-  | "tile"
-  /** 48px rounded-12 navy tile, gold icon (Expertise cards). */
-  | "navy";
-
-const variantClasses: Record<IconBadgeVariant, { badge: string; icon: string }> = {
-  circle: {
-    badge: "size-11 rounded-full border border-gold-line bg-white text-navy",
-    icon: "size-5",
+/**
+ * IconBadge (SPEC "Shared UI patterns", Phosphor duotone icons):
+ * - circle-light: 44px circle, white, gold-line border, navy icon (trust bar, Why rows)
+ * - tile-tint:    44px rounded-10 gold-tint tile, navy icon (At-a-glance cards)
+ * - tile-navy:    48px rounded-12 navy tile, gold icon (Expertise cards)
+ * - circle-navy:  48px navy circle, gold icon (hero price card)
+ * Depth: a subtle inner ring and a 1px top highlight (badge-depth-* utilities);
+ * no glow.
+ */
+const iconBadgeVariants = cva("flex flex-none items-center justify-center", {
+  variants: {
+    variant: {
+      "circle-light": "size-11 rounded-full border border-gold-line bg-white text-navy badge-depth-light",
+      "tile-tint": "size-11 rounded-panel bg-gold-tint text-navy badge-depth-light",
+      "tile-navy": "size-12 rounded-tile bg-navy text-gold badge-depth-navy",
+      "circle-navy": "size-12 rounded-full bg-navy text-gold badge-depth-navy",
+    },
   },
-  tile: { badge: "size-11 rounded-panel bg-gold-tint text-navy", icon: "size-[22px]" },
-  navy: { badge: "size-12 rounded-tile bg-navy text-gold", icon: "size-[22px]" },
+  defaultVariants: { variant: "circle-light" },
+});
+
+const iconSize: Record<NonNullable<VariantProps<typeof iconBadgeVariants>["variant"]>, number> = {
+  "circle-light": 20,
+  "tile-tint": 22,
+  "tile-navy": 22,
+  "circle-navy": 22,
 };
 
-type IconBadgeProps = {
-  icon: LucideIcon;
-  variant?: IconBadgeVariant;
+type IconBadgeProps = VariantProps<typeof iconBadgeVariants> & {
+  icon: PhosphorIcon;
   className?: string;
 };
 
-/** IconBadge (SPEC "Shared UI patterns"). Decorative: the icon is aria-hidden. */
-export function IconBadge({ icon: Icon, variant = "circle", className }: IconBadgeProps) {
-  const v = variantClasses[variant];
+/** Decorative by default: the icon is aria-hidden; the row's text labels it. */
+export function IconBadge({ icon: Glyph, variant = "circle-light", className }: IconBadgeProps) {
   return (
-    <span className={cn("flex flex-none items-center justify-center", v.badge, className)}>
-      <Icon aria-hidden="true" strokeWidth={ICON_STROKE_WIDTH} className={v.icon} />
+    <span className={cn(iconBadgeVariants({ variant }), className)}>
+      <Glyph aria-hidden="true" weight="duotone" size={iconSize[variant ?? "circle-light"]} />
     </span>
   );
 }

@@ -5,7 +5,7 @@ import { Inter, Source_Serif_4 } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { siteConfig } from "@/config/site";
 
 import "./globals.css";
@@ -76,14 +76,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <Header />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
-        <Footer />
-        <MobileCtaBar />
-        <Analytics />
-        <SpeedInsights />
+        <MotionProvider>
+          <Header />
+          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
+        {/* These scripts only exist on Vercel; skip them elsewhere so the
+            console stays clean on other hosts and local production runs. */}
+        {process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );

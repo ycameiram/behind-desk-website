@@ -2,15 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
+import { HeaderBar } from "@/components/layout/HeaderBar";
 import { HeaderNav } from "@/components/layout/HeaderNav";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { UtilityBar } from "@/components/layout/UtilityBar";
-import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
 /**
- * Site chrome above the page (SPEC Slice G1): skip link, utility bar
- * (not sticky), then the sticky white header.
+ * Site chrome above the page (SPEC Slice G1, navigation CTA removed): skip
+ * link, utility bar (not sticky), then the sticky white header. Scroll
+ * behaviour lives in HeaderBar; the height ease (76px→64px desktop) is CSS
+ * driven by its data-scrolled attribute.
  */
 export function Header() {
   return (
@@ -22,8 +24,8 @@ export function Header() {
         Skip to main content
       </a>
       <UtilityBar />
-      <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <Container className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 py-3.5 md:py-4">
+      <HeaderBar>
+        <Container className="flex h-[62px] items-center justify-between gap-x-5 transition-[height] duration-300 ease-out motion-reduce:transition-none md:h-[76px] md:group-data-scrolled/header:h-16">
           <Link href="/" className="flex items-center gap-2.5 rounded-button md:gap-3">
             <Image
               src={siteConfig.logo}
@@ -31,7 +33,7 @@ export function Header() {
               width={71}
               height={46}
               priority
-              className="h-[34px] w-auto md:h-[46px]"
+              className="h-[34px] w-auto motion-reduce:md:transition-none md:h-[46px] md:transition-[height] md:duration-300 md:group-data-scrolled/header:h-[38px]"
             />
             <span className="flex flex-col leading-none">
               <span className="font-serif text-[19px] font-medium tracking-[-0.01em] text-navy md:text-[23px] md:font-semibold">
@@ -44,20 +46,9 @@ export function Header() {
           </Link>
 
           <HeaderNav />
-
-          <div className="flex items-center gap-3">
-            <Button asChild size="sm" className="hidden md:inline-flex">
-              <a href={siteConfig.calendlyUrl}>
-                Book a discovery call{" "}
-                <span aria-hidden="true" className="text-gold">
-                  →
-                </span>
-              </a>
-            </Button>
-            <MobileNav />
-          </div>
+          <MobileNav />
         </Container>
-      </header>
+      </HeaderBar>
     </>
   );
 }

@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/layout/Container";
-import { getInsight, getInsightSlugs } from "@/lib/insights";
+import { getAllInsights, getInsight } from "@/lib/insights";
 
 /** Returned while there are no posts: Cache Components rejects an empty list. */
 const PLACEHOLDER_SLUG = "__placeholder__";
 
 export async function generateStaticParams() {
-  const slugs = await getInsightSlugs();
-  return slugs.length ? slugs.map((slug) => ({ slug })) : [{ slug: PLACEHOLDER_SLUG }];
+  // Visibility-aware: drafts are excluded in production builds.
+  const posts = await getAllInsights();
+  return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: PLACEHOLDER_SLUG }];
 }
 
 export async function generateMetadata({

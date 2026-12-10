@@ -1,4 +1,10 @@
-import { Building2, ReceiptText, Search, Users, Zap } from "lucide-react";
+import {
+  BuildingsIcon,
+  LightningIcon,
+  MagnifyingGlassIcon,
+  ReceiptIcon,
+  UsersThreeIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 
 import { Container } from "@/components/layout/Container";
@@ -225,7 +231,7 @@ export default function StyleguidePage() {
       <Section id="icon-badge" title="IconBadge">
         <div className="flex flex-wrap items-end gap-10 rounded-card border border-line p-6">
           <div className="space-y-3">
-            <IconBadge icon={ReceiptText} variant="circle" />
+            <IconBadge icon={ReceiptIcon} variant="circle-light" />
             <p className="text-sm text-muted">
               circle · 44px
               <br />
@@ -233,7 +239,7 @@ export default function StyleguidePage() {
             </p>
           </div>
           <div className="space-y-3">
-            <IconBadge icon={Building2} variant="tile" />
+            <IconBadge icon={BuildingsIcon} variant="tile-tint" />
             <p className="text-sm text-muted">
               tile · 44px rounded-10
               <br />
@@ -241,7 +247,7 @@ export default function StyleguidePage() {
             </p>
           </div>
           <div className="space-y-3">
-            <IconBadge icon={Zap} variant="navy" />
+            <IconBadge icon={LightningIcon} variant="tile-navy" />
             <p className="text-sm text-muted">
               navy · 48px rounded-12
               <br />
@@ -280,7 +286,7 @@ export default function StyleguidePage() {
       <Section id="card-lift" title="Card lift">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <div className="card-lift rounded-card border border-line bg-white p-7">
-            <IconBadge icon={Users} variant="tile" />
+            <IconBadge icon={UsersThreeIcon} variant="tile-tint" />
             <p className="mt-4 font-bold text-navy">Hover me</p>
             <p className="mt-1 text-sm text-muted">
               translateY(-3px), shadow-card-hover, gold border. No movement under reduced motion.
@@ -290,7 +296,7 @@ export default function StyleguidePage() {
             href="#card-lift"
             className="block card-lift rounded-card-sm border border-line bg-white p-7 no-underline"
           >
-            <IconBadge icon={Search} variant="navy" />
+            <IconBadge icon={MagnifyingGlassIcon} variant="tile-navy" />
             <p className="mt-4 font-bold text-navy">As a link card</p>
             <p className="mt-1 text-sm text-muted">
               The whole card is the link, like the expertise grid.
@@ -306,7 +312,7 @@ export default function StyleguidePage() {
             <p className="text-sm text-muted price">0 18px 40px navy/10%</p>
           </div>
           <div className="flex w-64 items-center gap-4 rounded-card-sm bg-white p-6 shadow-float">
-            <IconBadge icon={ReceiptText} variant="navy" className="rounded-full" />
+            <IconBadge icon={ReceiptIcon} variant="circle-navy" />
             <div>
               <p className="eyebrow text-muted">EOR from</p>
               <p className="font-serif text-h3 text-ink price">

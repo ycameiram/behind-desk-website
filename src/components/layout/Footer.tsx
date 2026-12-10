@@ -13,7 +13,7 @@ import { footerNav, legalNav, siteConfig } from "@/config/site";
 export function Footer() {
   return (
     <footer className="bg-navy-deep text-[15px] text-on-navy-muted">
-      <Container className="pt-[72px] pb-[104px] md:pb-9">
+      <Container className="pt-[72px] pb-9">
         <div className="flex flex-wrap justify-between gap-12">
           <div className="max-w-[380px] flex-[1_1_300px]">
             <div className="flex items-center gap-3">

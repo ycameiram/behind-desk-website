@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  * - `onNavyOutline`: 1.5px navy-border-strong border, white text. On navy only.
  */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-2.5 rounded-button border border-transparent font-sans font-semibold whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2.5 rounded-button border border-transparent font-sans font-semibold whitespace-nowrap transition-[color,background-color,border-color,transform] duration-200 select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

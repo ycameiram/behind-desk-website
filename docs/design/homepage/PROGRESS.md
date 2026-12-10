@@ -8,13 +8,54 @@ Update this file at the end of every phase. Newest entries at the top of each li
 | --- | --- | --- | --- |
 | 0 | Foundation (images, tokens, primitives, logo) | Done | [#3](https://github.com/ycameiram/behind-desk-website/pull/3) |
 | 1 | Header + utility bar, Footer | Done | [#4](https://github.com/ycameiram/behind-desk-website/pull/4) |
-| 2 | Hero, Trust bar | Not started | |
-| 3 | At a glance, Services | Not started | |
-| 4 | Expertise, Why | Not started | |
-| 5 | Roadmap | Not started | |
-| 6 | Pricing teaser, Insights | Not started | |
-| 7 | FAQ, Final CTA | Not started | |
-| 8 | Mobile, a11y, performance, QA | Not started | |
+| 2 | Hero, Trust bar | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 3 | At a glance, Services | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 4 | Expertise, Why | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 5 | Roadmap | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 6 | Pricing teaser, Insights | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 7 | FAQ, Final CTA | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+| 8 | Mobile, a11y, performance, QA | Done | [#5](https://github.com/ycameiram/behind-desk-website/pull/5) |
+
+Phases 2–8 were built in one pass on `feature/home-phase1-full` per the founders'
+"complete homepage" brief, which also overrides the SPEC in four places: full-page
+scope, no "Book a discovery call" button anywhere in the navigation (the
+mobile fixed CTA bar component was deleted), Phosphor icons instead of lucide,
+and licence to polish depth/micro-interactions. Branch is based on
+`feature/home-p1-chrome` because merging PR #4 was outside this session's
+permissions; its commits will dedupe when #4 merges into `develop`.
+
+### Full homepage build notes (phases 2–8)
+
+- All copy lives in `src/content/home.ts` (verbatim from SPEC.md), roadmap data +
+  Vitest tests in `src/content/roadmap.ts` / `roadmap.test.ts` (step counts 8/7/8,
+  phases contiguous). `src/app/page.tsx` only composes sections.
+- Motion: `motion` package via `<MotionConfig reducedMotion="user">` +
+  `<LazyMotion strict>` with `domMax` loaded as an async chunk; presets in
+  `src/lib/motion.ts`; sections stay Server Components with motion in small
+  client leaves (`Reveal`, `Stagger`, `RevealItem`, `ParallaxImage`).
+- Insights: `draft: true` frontmatter; drafts visible outside production only;
+  the whole section hides in production while nothing is published. Three
+  draft stubs created from the SPEC titles.
+- FAQ emits FAQPage JSON-LD; fees interpolated from `src/config/pricing.ts`.
+- QA: 36 unit + 33 e2e tests green; axe zero violations at 390 and 1440;
+  keyboard walkthrough 66 tab stops all with visible focus; no horizontal
+  scroll 360–1920; reduced-motion shows everything instantly with no movement.
+
+### Lighthouse (production build, mobile)
+
+| Method | Perf | A11y | BP | SEO | Notes |
+| --- | --- | --- | --- | --- | --- |
+| devtools throttling | **91** | 100 | 100 | 100 | FCP 1.3s · LCP 1.8s · TBT 340ms · CLS 0.009 |
+| simulated (default) | 76 | 100 | 100 | 100 | reports LCP 5.1s while its own trace observes LCP at 401ms |
+
+Simulated ("lantern") mode is misleading on localhost: every JS chunk finishes
+downloading before the hero image paints (no real network), so the simulator
+counts hydration as an LCP dependency and multiplies it by the 4× CPU factor.
+Ground truth was verified three ways: Lighthouse's own `observedLargestContentfulPaint`
+(401–637ms), a buffered `PerformanceObserver` under Lighthouse-like emulation +
+real 4× CPU throttle (452ms–1.2s, single candidate), and devtools-throttled
+Lighthouse (LCP 1.8s on a 1.6Mbps/150ms RTT link). Re-check on the real
+deployment, where CDN TTFB and HTTP/2 apply.
 
 ### Phase 1 notes
 
@@ -36,6 +77,56 @@ Update this file at the end of every phase. Newest entries at the top of each li
 
 <!-- Choices made where the spec allowed options, with a one-line reason. -->
 
+- **Full build:** `domMax` motion features instead of `domAnimation` — the
+  `layoutId` shared-layout animations (nav underline, roadmap tab background)
+  need it; loaded as an async chunk so it stays off the critical path.
+- **Full build:** Mobile (<768px) services and expertise follow Mobile.dc.html's
+  compact link cards and chip list rather than stacking the desktop cards.
+- **Full build:** The expertise regulated-roles note shows on mobile too — SPEC
+  defines it and it is a compliance statement; the mobile mock simply omits it.
+- **Full build:** Final CTA keeps its buttons and three route tiles on mobile
+  (SPEC content; the mobile reference crops before them).
+- **Full build:** Hero uses `getImageProps` + `<picture>` art direction (portrait
+  crop below 768px). One `alt` for both sources — a `<picture>` has a single
+  `img`. `fetchPriority="high"` and the two media-gated preloads are added
+  manually; `getImageProps` emits neither.
+- **Full build:** Image entrance reveal is pure CSS (`@starting-style` clip +
+  scale) instead of JS — plays at first paint, never waits for hydration —
+  and runs on ≥768px only: while the clip grows, the browser keeps emitting
+  later LCP candidates, which drags the measured mobile LCP past hydration.
+- **Full build:** `decoding="sync"` on the hero image so the LCP paint isn't
+  deferred a frame behind first paint by async decode.
+- **Full build:** `experimental.inlineCss` enabled — Tailwind keeps the whole
+  stylesheet ~13 KB, and inlining removes the render-blocking CSS request
+  (devtools-throttled FCP 2.4s → 1.3s). Revisit if the CSS grows.
+- **Full build:** `content-visibility: auto` on below-fold sections was tried
+  and reverted: no measurable gain (TBT is hydration-dominated) and it breaks
+  full-page rendering captures.
+- **Full build:** Roadmap step buttons use a visually hidden "Step" prefix
+  instead of SPEC's `aria-label="Step N: title"` — an aria-label that doesn't
+  contain the visible text fails WCAG 2.5.3 (label-in-name). Accessible name
+  is now "Step N {title}".
+- **Full build:** Reduced-motion reveals render the same motion elements with
+  zero-duration variants rather than plain tags. The server sends the hidden
+  (opacity-0) style inline; hydration keeps server attributes it doesn't
+  know about, so a plain tag left reduced-motion visitors with invisible
+  content. Instant appearance, no movement, same DOM both sides.
+- **Full build:** Links the reference underlines (at-a-glance strip, expertise
+  mobile link, FAQ email, insights "All insights →", pricing responsibilities
+  link, roadmap footer CTA) carry an explicit `underline` class — Tailwind's
+  preflight strips the default, and the FAQ email link otherwise fails axe's
+  link-in-text-block contrast rule.
+- **Full build:** Vercel `<Analytics>`/`<SpeedInsights>` render only when
+  `process.env.VERCEL` is set — locally their scripts 404 on every load
+  (console noise, Best Practices 96).
+- **Full build:** The pricing-card CTA wraps (`whitespace-normal`) so its long
+  label cannot force horizontal scroll at 360px.
+- **Full build:** Icon overrides per the founders' brief: Phosphor
+  (`*Icon` exports from `@phosphor-icons/react/dist/ssr`), duotone for
+  feature/badge icons, regular/bold for small inline UI; shared `<Icon>` and
+  cva `<IconBadge>` (circle-light, tile-tint, tile-navy, circle-navy) with an
+  inset top highlight and ring, no glow. CLAUDE.md icon rule updated.
+
 - **Phase 1:** Added tokens `--color-on-navy-soft #D8DEE8` (utility-bar base text in Nav.dc.html; also the roadmap's inactive tab colour for Phase 5) and `--shadow-cta-bar` (Mobile.dc.html bottom bar) — both values appear in the references but were missing from the SPEC token table, and CLAUDE.md forbids raw hexes in components.
 - **Phase 1:** Footer links get a plain hover underline; neither SPEC nor Footer.dc.html specifies any footer hover state (question logged below).
 - **Phase 1:** Tablet band (768–1023px): big logo + tagline + CTA + menu button; nav links only from 1024px (SPEC defines desktop and mobile headers; the reference's flex-wrap governs in between).
@@ -51,6 +142,17 @@ Update this file at the end of every phase. Newest entries at the top of each li
 ## Differences from the reference
 
 <!-- Anything that does not match the design at 1440 / 1024 / 768 / 390px, and why. -->
+
+- **Full build, navigation:** no "Book a discovery call" button in the desktop
+  header, mobile menu, or a fixed mobile bottom bar — removed per the founders'
+  brief, which overrides the reference. Page-level CTAs are unchanged.
+- **Full build, icons:** Phosphor replaces the reference's lucide set per the
+  founders' brief (duotone feature icons read slightly warmer than the mocks'
+  stroke icons; geometry and placement match).
+- **Full build, services/expertise grids:** `auto-fit, minmax()` like the
+  reference CSS, so the 768–1023px band shows 2 columns instead of a squeezed 3/4.
+- **Full build, insights:** hidden in production until an article is published
+  (SPEC behaviour); the reference canvas shows the three planned cards.
 
 - **Phase 1, header at 1440:** nav item gap 26px (reference 30px) and group gap 20px (reference 28px). With real browser font metrics the reference values overflow the 1240px container by ~33px and force the CTA onto a second row; the approved canvas shows a single row, so the gaps were trimmed just enough to keep it.
 - **Phase 1, header at 1024:** the nav wraps to a second row under the logo (logo + nav + CTA cannot fit in 944px). The reference's own `flex-wrap` produces the same layout at that width.

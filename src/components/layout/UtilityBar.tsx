@@ -42,7 +42,8 @@ async function SeasonalSlot() {
   const active = getActiveSeasonalMessage(new Date());
   if (!active) return DEFAULT_LINE;
   return (
-    <span className="text-cream">
+    // Streams in after the shell; @starting-style fades it in (CSS only).
+    <span className="text-cream opacity-100 transition-opacity duration-500 starting:opacity-0 motion-reduce:transition-none">
       <span aria-hidden="true" className="text-gold">
         ✦
       </span>

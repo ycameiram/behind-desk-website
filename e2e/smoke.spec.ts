@@ -17,6 +17,9 @@ const routes = [
 
 for (const route of routes) {
   test(`${route} renders one h1 and has no axe violations`, async ({ page }) => {
+    // Reduced motion: scroll reveals render instantly, so axe scans the
+    // settled page instead of elements mid-animation.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(route);
     await expect(page.locator("h1")).toHaveCount(1);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();

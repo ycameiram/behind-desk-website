@@ -22,7 +22,7 @@
 - Tailwind v4 tokens from `src/app/globals.css`. No raw hex values in components: add a token first.
 - Sections live in `src/components/sections/<page>/`, shared UI in `src/components/ui/`, page copy and data in `src/content/<page>.ts`.
 - Prices only from `src/config/pricing.ts`; email, Calendly and countries only from `src/config/site.ts`.
-- Icons: lucide-react, stroke width 1.6, `aria-hidden` when decorative.
+- Icons: Phosphor (`@phosphor-icons/react`, `*Icon` exports from `/dist/ssr`) via `src/components/ui/icon.tsx`. Feature/badge icons `weight="duotone"`; small inline UI icons (arrows, checks, plus, menu, close) `regular`/`bold`. Navy on light surfaces, gold on navy. `aria-hidden` when decorative. lucide-react stays only inside shadcn internals.
 - Images: `next/image` with `sizes`; only the hero is `priority`.
 - Accessibility: one `<h1>` per page, semantic headings, visible focus, 44px touch targets, `prefers-reduced-motion` respected, axe clean.
 - The repo is public: no secrets, no unprocessed photos, no zip files.

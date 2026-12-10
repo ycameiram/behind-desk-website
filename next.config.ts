@@ -13,6 +13,11 @@ const legacyRedirects: [source: string, destination: string][] = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Tailwind keeps the whole stylesheet ~13 KB, so inlining it removes the
+    // render-blocking CSS round trip (FCP/LCP on slow networks).
+    inlineCss: true,
+  },
   pageExtensions: ["ts", "tsx"],
   poweredByHeader: false,
   turbopack: {
