@@ -260,6 +260,50 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+/* Section rhythm: 64–72px vertical on mobile, 104–112px on desktop. Sections
+   that need the asymmetric reference padding (112 top / 96 bottom) override
+   one side with pt-*/pb-*. */
+@utility section-y {
+  padding-block: 64px;
+
+  @media (width >= 48rem) {
+    padding-block: 104px;
+  }
+}
+
+/* IconBadge depth: subtle inner ring + 1px top highlight; no glow. */
+@utility badge-depth-light {
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--color-white) 85%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-navy) 4%, transparent);
+}
+
+@utility badge-depth-navy {
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--color-white) 14%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-white) 6%, transparent);
+}
+
+/* Arrow nudge: an arrow marked `arrow-nudge-target` slides 4px right when the
+   wrapping link/button (`group/arrow`) is hovered or focused. Transform only;
+   off under reduced motion. */
+@utility arrow-nudge-target {
+  display: inline-block;
+  transition: transform 0.2s ease;
+
+  :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
+      transform: none;
+    }
+  }
+}
+
 /* Card hover lift (SPEC "Shared UI patterns"): translateY(-3px), hover shadow,
    border turns gold. Movement is disabled under prefers-reduced-motion (the
    reference keeps the instant shadow/border change). */
