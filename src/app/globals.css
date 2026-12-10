@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* The legacy static site is reference material only: keep it out of class scanning. */
+@source not "../../legacy";
+
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+
+@theme {
+  /* Fonts: next/font sets --font-serif / --font-sans on <html> (unlayered, so
+     it wins over these fallbacks). */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand colours */
+  --color-navy: #0b1f3a;
+  --color-navy-deep: #071427;
+  --color-gold: #c6a15b; /* ONLY on navy backgrounds */
+  --color-gold-text: #8b6a2b; /* ONLY on light backgrounds */
+  --color-ink: #111214;
+  --color-body: #3e4656;
+  --color-muted: #4a5263;
+  --color-line: #e6e3dc;
+  --color-paper: #f7f5f0;
+  --color-white: #ffffff;
+
+  /* Radius */
+  --radius-button: 8px;
+  --radius-card: 16px;
+
+  /* Layout */
+  --container-site: 1240px;
+
+  /* Type scale. Fluid between 375px and 1240px viewports. */
+  --text-h1: clamp(2.625rem, 1.975rem + 2.775vw, 4.125rem); /* 42 → 66 */
+  --text-h1--line-height: 1.04;
+  --text-h1--font-weight: 500;
+  --text-h1--letter-spacing: -0.015em;
+
+  --text-h2: clamp(2rem, 1.566rem + 1.85vw, 3rem); /* 32 → 48 */
+  --text-h2--line-height: 1.08;
+  --text-h2--font-weight: 500;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3: clamp(1.625rem, 1.517rem + 0.462vw, 1.875rem); /* 26 → 30 */
+  --text-h3--line-height: 1.15;
+  --text-h3--font-weight: 500;
+
+  --text-lead: 1.1875rem; /* 19 */
+  --text-lead--line-height: 1.6;
+
+  --text-eyebrow: 0.75rem; /* 12 */
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--font-weight: 600;
+  --text-eyebrow--letter-spacing: 0.16em;
+}
+
+/* shadcn/ui semantic tokens mapped onto the brand palette. */
+:root {
+  --background: var(--color-white);
+  --foreground: var(--color-ink);
+  --card: var(--color-white);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-navy);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-paper);
+  --secondary-foreground: var(--color-navy);
+  --muted: var(--color-paper);
+  --muted-foreground: var(--color-muted);
+  --accent: var(--color-paper);
+  --accent-foreground: var(--color-navy);
+  --destructive: #b42318;
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-gold-text);
+  --radius: 0.5rem; /* 8px: shadcn's rounded-lg == button radius */
+
+  /* Focus ring colour: gold-text on light surfaces, gold on navy (.surface-navy). */
+  --focus-ring: var(--color-gold-text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-heading: var(--font-serif);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Body copy: Inter 16/1.6, 17/1.6 from md. */
+  body {
+    background-color: var(--background);
+    color: var(--color-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (width >= 48rem) {
+    body {
+      font-size: 1.0625rem; /* 17 */
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply text-h1;
+  }
+  h2 {
+    @apply text-h2;
+  }
+  h3 {
+    @apply text-h3;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Visible focus ring: 2px, 3px offset. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+/* Max-width 1240px content column, 20px side padding on mobile, 40px from md. */
+@utility container-site {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 20px;
+  max-width: calc(var(--container-site) + 2 * 20px);
+
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+    max-width: calc(var(--container-site) + 2 * 40px);
+  }
+}
+
+/* Navy surface: switches the focus ring to gold (gold is only used on navy). */
+@utility surface-navy {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  --focus-ring: var(--color-gold);
+
+  & :where(h1, h2, h3) {
+    color: var(--color-white);
+  }
+}
+
+@utility lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  font-weight: var(--text-eyebrow--font-weight);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+}
+
+/* Prices and figures: tabular, lining numerals so columns align. */
+@utility price {
+  font-variant-numeric: tabular-nums lining-nums;
+}
