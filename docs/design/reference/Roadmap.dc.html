@@ -1,0 +1,179 @@
+<!-- DESIGN REFERENCE (read-only). Exported from the approved BehindDesk Global design canvas.
+     This is the source of truth for layout, spacing, colours and copy. It is NOT runnable code:
+     <x-dc>, <sc-for>, <sc-if>, <dc-import> and {{holes}} are design-tool markup. Rebuild it in Next.js/Tailwind.
+     Image paths point to the files listed in docs/design/ASSETS.md. "lucide:Name(navy|gold)" = lucide-react icon in that colour. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Client onboarding roadmap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rm-step{transition:transform .15s ease}.rm-step:hover{transform:translateY(-2px)}
+.rm-btn:hover{background:#C6A15B !important;color:#071427 !important}
+button:focus-visible,a:focus-visible{outline:2px solid #C6A15B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.rm-step{transition:none}.rm-step:hover{transform:none}}
+</style>
+</helmet>
+<section style="width: 100%; font-family: 'Inter', system-ui, sans-serif; background: #071427; color: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 104px 40px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #C6A15B">HOW IT WORKS</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 48px; line-height: 1.08; letter-spacing: -0.015em">{{heading}}</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #B9C2D3; max-width: 560px">{{intro}}</p>
+</div>
+<sc-if value="{{showTabs}}" hint-placeholder-val="{{ true }}">
+<div role="tablist" aria-label="Choose a service" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; background: #0E2240; border: 1px solid #1E3354; border-radius: 12px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="cursor: pointer; display: flex; align-items: center; gap: 9px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; padding: 12px 18px; border-radius: 9px; border: 0; background: {{t.bg}}; color: {{t.fg}}"><img src="{{t.icon}}" alt="" style="width: 18px; height: 18px">{{t.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat({{count}}, minmax(0, 1fr)); column-gap: 8px">
+<sc-for list="{{phases}}" as="ph" hint-placeholder-count="3">
+<div style="grid-column: span {{ph.span}}; border-top: 2px solid {{ph.line}}; padding-top: 12px; font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: {{ph.color}}">{{ph.label}}</div>
+</sc-for>
+</div>
+
+<ol style="list-style: none; margin: 28px 0 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat({{count}}, minmax(0, 1fr)); column-gap: 8px">
+<li aria-hidden="true" style="position: absolute; top: 25px; left: {{lineLeft}}; width: {{lineWidth}}; height: 2px; background: #22385A"></li>
+<li aria-hidden="true" style="position: absolute; top: 25px; left: {{lineLeft}}; width: {{fillWidth}}; height: 2px; background: #C6A15B"></li>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+<li style="position: relative; display: flex; justify-content: center">
+<button class="rm-step" onClick="{{s.pick}}" aria-current="{{s.current}}" aria-label="Step {{s.n}}: {{s.t}}" style="cursor: pointer; background: transparent; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; font-family: 'Inter', sans-serif; color: #fff; width: 100%">
+<span style="width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 600; background: {{s.bg}}; color: {{s.fg}}; border: 2px solid {{s.ring}}; box-shadow: 0 0 0 6px {{s.halo}}">{{s.n}}</span>
+<span style="font-size: 14px; line-height: 1.35; font-weight: 600; text-align: center; color: {{s.label}}; max-width: 130px">{{s.t}}</span>
+</button>
+</li>
+</sc-for>
+</ol>
+
+<div style="margin-top: 44px; background: #fff; color: #111214; border-radius: 14px; padding: 40px; display: flex; flex-wrap: wrap; gap: 36px">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #8B6A2B">STEP {{stepN}} OF {{count}} · {{phaseName}}</div>
+<h3 style="margin: 12px 0 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 34px; line-height: 1.15; color: #0B1F3A">{{title}}</h3>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #3E4656">{{desc}}</p>
+<div style="display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap">
+<button onClick="{{prev}}" disabled="{{atStart}}" style="cursor: pointer; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; padding: 12px 18px; border-radius: 8px; border: 1px solid #C9CED8; background: #fff; color: #0B1F3A; opacity: {{prevOpacity}}">← Back</button>
+<button class="rm-btn" onClick="{{next}}" disabled="{{atEnd}}" style="cursor: pointer; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 8px; border: 0; background: #0B1F3A; color: #fff; opacity: {{nextOpacity}}">Next step →</button>
+</div>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; border-left: 1px solid #ECE9E2; padding-left: 28px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #4A5263"><img src="lucide:Users(navy)" alt="" style="width: 20px; height: 20px">WHAT YOU DO</div>
+<ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{you}}" as="y" hint-placeholder-count="2">
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; margin-top: 2px; flex: none">{{y.x}}</li>
+</sc-for>
+</ul>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; border-left: 1px solid #ECE9E2; padding-left: 28px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #4A5263"><img src="lucide:ShieldCheck(navy)" alt="" style="width: 20px; height: 20px">WHAT WE DO</div>
+<ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{we}}" as="w" hint-placeholder-count="2">
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; margin-top: 2px; flex: none">{{w.x}}</li>
+</sc-for>
+</ul>
+<div style="margin-top: 22px; background: #F7F5F0; border-radius: 10px; padding: 16px 18px">
+<div style="font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #8B6A2B">OUTCOME</div>
+<div style="margin-top: 6px; font-size: 15px; font-weight: 600; color: #0B1F3A; line-height: 1.45">{{outcome}}</div>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #8D98AE">
+<span>Timelines depend on the role and scope; we confirm yours in writing. Candidate availability is never guaranteed.</span>
+<a href="https://calendly.com/hello-behinddeskglobal/30min" style="color: #fff; font-weight: 600">Start with step 1: book a discovery call →</a>
+</div>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"path":{"editor":"enum","options":["eor","talent","auto"],"default":"eor"},"showTabs":{"editor":"boolean","default":true},"heading":{"editor":"text","default":"From first call to ongoing support."},"intro":{"editor":"text","default":"Choose a service to see exactly what happens at each step, who does what, and what you get."},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { path: null, step: 0 }; }
+  renderVals() {
+    const P = ['GETTING STARTED', 'AGREEMENT & SET-UP', 'WORKING TOGETHER'];
+    const D = {
+      eor: [
+        ['Discovery', 0, 'A 30-minute call about your business, the role and how you want to work.', ['Share the role and your goals', 'Tell us if you have already chosen someone'], ['Explain how our EOR model works', 'Answer cost and timing questions'], 'A clear answer on whether EOR fits'],
+        ['Scope & responsibilities', 0, 'We confirm the role, salary, start date and who handles what, in writing.', ['Confirm salary, benefits and schedule'], ['Document responsibilities', 'Prepare a full cost breakdown'], 'Written scope and a full cost estimate'],
+        ['Agreement', 1, 'You review and sign the EOR service agreement.', ['Review the terms', 'Sign the agreement'], ['Walk you through any clause you ask about'], 'Signed agreement and confirmed fees'],
+        ['Your professional', 1, 'Bring the person you have chosen, or ask us to recruit for US$300 one-off.', ['Nominate your candidate, or approve a role brief', 'Interview shortlisted candidates'], ['Confirm the role and employment details', 'Source and screen candidates, if requested'], 'Your professional confirmed'],
+        ['Documents & onboarding', 1, 'Employment contract, onboarding paperwork and employee records.', ['Share onboarding and system access needs'], ['Issue the employment contract', 'Collect documents and set up records'], 'Professional onboarded'],
+        ['Payroll & statutory setup', 1, 'Payroll and government contributions are put in place.', ['Fund the first payroll as agreed'], ['Set up payroll', 'Register SSS, PhilHealth and Pag-IBIG contributions'], 'Ready for the first pay cycle'],
+        ['Employment starts', 2, 'Your professional begins working with your team.', ['Direct daily work and priorities', 'Provide tools and system access'], ['Confirm the start and check in after week one'], 'Work begins under your direction'],
+        ['Ongoing administration', 2, 'Monthly payroll, contributions, 13th-month pay and records.', ['Manage performance and priorities', 'Approve leave as agreed'], ['Run payroll and remittances', 'Keep records and agreed HR administration'], 'One predictable monthly invoice']
+      ],
+      talent: [
+        ['Discovery', 0, 'We learn about your team, workload and the skills you need.', ['Describe the work and the outcomes you want'], ['Recommend an engagement model'], 'A recommended model and next steps'],
+        ['Role & scope', 0, 'Hours, responsibilities, tools, budget and how success is measured.', ['Confirm hours, tools and budget'], ['Write the role brief', 'Confirm pricing'], 'An approved role brief'],
+        ['Sourcing & screening', 1, 'We search and screen against your brief.', ['Answer questions as candidates come in'], ['Skills testing', 'Interviews and reference checks'], 'A shortlist of screened candidates'],
+        ['Interviews & selection', 1, 'You meet the shortlist and make the choice.', ['Interview candidates', 'Make the final decision'], ['Schedule interviews', 'Share our screening notes'], 'Your professional selected'],
+        ['Agreement & onboarding', 1, 'Service agreement signed; onboarding and access set up.', ['Sign the service agreement', 'Provide system access'], ['Onboard your professional', 'Agree communication routines'], 'Ready to start'],
+        ['Service begins', 2, 'Your dedicated professional starts working with your team.', ['Set priorities for the work'], ['Check in closely during the first weeks'], 'Work underway'],
+        ['Ongoing coordination', 2, 'Regular check-ins, billing and support as your needs change.', ['Share feedback'], ['Coordinate the service', 'Help you scale up or down'], 'Support that adjusts with you']
+      ],
+      auto: [
+        ['Discovery', 0, 'We talk through the process you want to improve.', ['Describe the process and pain points'], ['Identify likely quick wins'], 'A shared understanding of the goal'],
+        ['Process review', 0, 'We map how the work happens today.', ['Walk us through current tools'], ['Map steps, systems and handoffs'], 'A current-state process map'],
+        ['Solution proposal', 0, 'A proposed workflow, tools, milestones and fixed price.', ['Review the proposal'], ['Recommend tools and approach', 'Define a fixed scope'], 'A proposal with fixed scope and price'],
+        ['Agreement', 1, 'Agreement signed and milestones confirmed.', ['Sign the agreement and pay the deposit'], ['Confirm milestones and contacts'], 'Project scheduled'],
+        ['Access & plan', 1, 'Secure, limited access to the systems we will connect.', ['Grant the access we need, and no more'], ['Confirm the build plan and test approach'], 'Build plan approved'],
+        ['Build & test', 1, 'We build, connect and test against agreed scenarios.', ['Test and give feedback'], ['Build and integrate', 'Fix issues found in testing'], 'A tested workflow'],
+        ['Launch & handover', 2, 'The solution goes live with documentation.', ['Approve go-live'], ['Launch', 'Document and train your team'], 'Live workflow and handover notes'],
+        ['Maintenance', 2, 'Optional monitoring, fixes and improvements, if included.', ['Tell us when your process changes'], ['Monitor and maintain', 'Suggest improvements'], 'A system that keeps up']
+      ]
+    };
+    const path = this.state.path ?? this.props.path ?? 'eor';
+    const data = D[path];
+    const n = data.length;
+    const step = Math.min(this.state.step, n - 1);
+    const cur = data[step];
+    const tabs = [['eor', 'Employer of Record', 'lucide:Building2(navy)', 'lucide:Building2(gold)'], ['talent', 'Outsourcing & talent', 'lucide:Users(navy)', 'lucide:Users(gold)'], ['auto', 'AI & automation', 'lucide:Zap(navy)', 'lucide:Zap(gold)']].map(([id, label, iOn, iOff]) => {
+      const on = id === path;
+      return { label, selected: on ? 'true' : 'false', icon: on ? iOn : iOff, bg: on ? '#C6A15B' : 'transparent', fg: on ? '#071427' : '#D8DEE8', pick: () => this.setState({ path: id, step: 0 }) };
+    });
+    const phases = [0, 1, 2].map((p) => {
+      const span = data.filter((d) => d[1] === p).length;
+      const on = cur[1] === p;
+      return { label: P[p], span, line: on ? '#C6A15B' : '#22385A', color: on ? '#C6A15B' : '#8D98AE' };
+    });
+    const steps = data.map((d, i) => {
+      const done = i < step, on = i === step;
+      return {
+        n: i + 1, t: d[0], current: on ? 'step' : 'false', pick: () => this.setState({ step: i }),
+        bg: on ? '#C6A15B' : (done ? '#0B1F3A' : '#071427'),
+        fg: on ? '#071427' : (done ? '#C6A15B' : '#B9C2D3'),
+        ring: on || done ? '#C6A15B' : '#3A4E6E',
+        halo: on ? 'rgba(198,161,91,0.18)' : 'transparent',
+        label: on ? '#FFFFFF' : (done ? '#E9DDC4' : '#8D98AE')
+      };
+    });
+    const colW = 100 / n;
+    return {
+      heading: this.props.heading ?? 'From first call to ongoing support.',
+      intro: this.props.intro ?? 'Choose a service to see exactly what happens at each step, who does what, and what you get.',
+      showTabs: this.props.showTabs ?? true,
+      tabs, phases, steps, count: n,
+      lineLeft: (colW / 2) + '%', lineWidth: (100 - colW) + '%', fillWidth: ((100 - colW) * step / (n - 1)) + '%',
+      stepN: step + 1, phaseName: P[cur[1]], title: cur[0], desc: cur[2],
+      you: cur[3].map((x) => ({ x })), we: cur[4].map((x) => ({ x })), outcome: cur[5],
+      prev: () => this.setState({ step: Math.max(0, step - 1) }),
+      next: () => this.setState({ step: Math.min(n - 1, step + 1) }),
+      atStart: step === 0, atEnd: step === n - 1,
+      prevOpacity: step === 0 ? 0.4 : 1, nextOpacity: step === n - 1 ? 0.4 : 1
+    };
+  }
+}
+</script>
+</body>
+</html>

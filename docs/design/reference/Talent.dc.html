@@ -1,0 +1,282 @@
+<!-- DESIGN REFERENCE (read-only). Exported from the approved BehindDesk Global design canvas.
+     This is the source of truth for layout, spacing, colours and copy. It is NOT runnable code:
+     <x-dc>, <sc-for>, <sc-if>, <dc-import> and {{holes}} are design-tool markup. Rebuild it in Next.js/Tailwind.
+     Image paths point to the files listed in docs/design/ASSETS.md. "lucide:Name(navy|gold)" = lucide-react icon in that colour. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BehindDesk Global — Talent Solutions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#0B1F3A}a:hover{color:#8B6A2B}
+a:focus-visible,button:focus-visible{outline:2px solid #C6A15B;outline-offset:3px}
+.lift{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(11,31,58,.10);border-color:#C6A15B !important}
+.bp{transition:background .2s ease,color .2s ease}.bp:hover{background:#C6A15B !important;color:#071427 !important}
+.bs{transition:background .2s ease,color .2s ease}.bs:hover{background:#0B1F3A !important;color:#fff !important}
+@media (prefers-reduced-motion:reduce){.lift,.bp,.bs{transition:none}.lift:hover{transform:none}}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111214; background: #fff; width: 100%; min-width: 0">
+
+<dc-import name="Nav" active="talent" seasonal="{{seasonal}}" hint-size="100%,124px"></dc-import>
+
+<!-- HERO -->
+<section style="background: #F7F5F0; border-bottom: 1px solid #ECE9E2">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 40px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #4A5263"><a href="Main.dc.html" style="color: #4A5263">Home</a> <span style="margin: 0 8px">/</span> <span aria-current="page" style="color: #0B1F3A; font-weight: 600">Talent Solutions</span></nav>
+<p style="margin: 30px 0 18px; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B"><img src="lucide:Users(navy)" alt="" style="width: 20px; height: 20px">02 · EMPOWER</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 62px; line-height: 1.04; letter-spacing: -0.02em; color: #0B1F3A">Specialist talent, carefully selected.</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #3E4656; max-width: 560px">Dedicated Filipino professionals and project specialists across eight business functions. We source, screen and support them; they work as part of your team.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
+<a class="bp" href="https://calendly.com/hello-behinddeskglobal/30min" style="background: #0B1F3A; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 17px 26px; border-radius: 8px">Book a discovery call</a>
+<a class="bs" href="#models" style="text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 8px; border: 1.5px solid #0B1F3A; color: #0B1F3A">Compare engagement models</a>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; position: relative; padding: 0 0 36px 36px">
+<img src="/images/interim/service-empower.jpg" alt="Professionals in healthcare and business attire" style="display: block; width: 100%; height: 520px; object-fit: cover; object-position: 50% 25%; border-radius: 16px 160px 16px 16px">
+<div style="position: absolute; left: 0; bottom: 0; background: #0B1F3A; color: #fff; border-radius: 14px; padding: 22px 24px; box-shadow: 0 24px 50px rgba(7,20,39,.22); width: 280px">
+<div style="font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #C6A15B">EVERY CANDIDATE IS</div>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<li style="display: flex; gap: 10px"><img src="lucide:Check(gold)" alt="" style="width: 18px; height: 18px">Matched to your written brief</li>
+<li style="display: flex; gap: 10px"><img src="lucide:Check(gold)" alt="" style="width: 18px; height: 18px">Skills tested for the role</li>
+<li style="display: flex; gap: 10px"><img src="lucide:Check(gold)" alt="" style="width: 18px; height: 18px">Interviewed and reference-checked</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SUB NAV -->
+<nav aria-label="On this page" style="position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E6E3DC">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 14px; font-weight: 600">
+<a href="#models" style="padding: 16px 0; text-decoration: none; color: #0B1F3A; border-bottom: 2px solid #C6A15B">Engagement models</a>
+<a href="#expertise" style="padding: 16px 0; text-decoration: none; color: #3E4656">Expertise</a>
+<a href="#screening" style="padding: 16px 0; text-decoration: none; color: #3E4656">How we select</a>
+<a href="#together" style="padding: 16px 0; text-decoration: none; color: #3E4656">Working together</a>
+<a href="#faq" style="padding: 16px 0; text-decoration: none; color: #3E4656">FAQ</a>
+</div>
+</nav>
+
+<!-- MODELS -->
+<section id="models" style="max-width: 1240px; margin: 0 auto; padding: 104px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="flex: 1 1 600px"><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">ENGAGEMENT MODELS</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A">Four ways to work with us.</h2></div>
+<p style="flex: 0 1 400px; margin: 0; font-size: 16px; line-height: 1.6; color: #3E4656">Not sure which fits? We recommend one on your discovery call.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; margin-top: 44px">
+<sc-for list="{{models}}" as="m" hint-placeholder-count="4">
+<div class="lift" style="border: 1px solid #E6E3DC; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #fff">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #0B1F3A; display: flex; align-items: center; justify-content: center"><img src="{{m.icon}}" alt="" style="width: 22px; height: 22px"></span>
+<h3 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 26px; color: #0B1F3A">{{m.name}}</h3>
+<div style="font-family: 'Source Serif 4', serif; font-size: 18px; color: #8B6A2B; font-weight: 600">{{m.hours}}</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3E4656">{{m.text}}</p>
+<dl style="margin: auto 0 0; padding-top: 16px; border-top: 1px solid #ECE9E2; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; font-size: 14px">
+<dt style="color: #4A5263">Best for</dt><dd style="margin: 0; font-weight: 600; color: #0B1F3A">{{m.best}}</dd>
+<dt style="color: #4A5263">Billing</dt><dd style="margin: 0; font-weight: 600; color: #0B1F3A">{{m.bill}}</dd>
+<dt style="color: #4A5263">Direction</dt><dd style="margin: 0; font-weight: 600; color: #0B1F3A">{{m.who}}</dd>
+</dl>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 20px; background: #F7F5F0; border-radius: 14px; padding: 20px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<span style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #3E4656"><img src="lucide:Building2(navy)" alt="" style="width: 22px; height: 22px">Want to employ a specific person yourself, with us as the employer in the Philippines?</span>
+<a href="EOR.dc.html" style="font-weight: 600; font-size: 15px; text-underline-offset: 4px">See Employer of Record →</a>
+</div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise" style="background: #F7F5F0; padding: 104px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="flex: 1 1 560px"><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">OUR EXPERTISE</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A">Eight business functions, one standard of selection.</h2></div>
+<div role="tablist" aria-label="Filter functions" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; background: #fff; border: 1px solid #E6E3DC; border-radius: 12px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button role="tab" aria-selected="{{f.selected}}" onClick="{{f.pick}}" style="cursor: pointer; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; padding: 11px 16px; border-radius: 9px; border: 0; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-top: 40px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+<div style="background: #fff; border: 1px solid #E6E3DC; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 48px; height: 48px; flex: none; border-radius: 12px; background: #0B1F3A; display: flex; align-items: center; justify-content: center"><img src="{{c.icon}}" alt="" style="width: 22px; height: 22px"></span>
+<h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #0B1F3A; line-height: 1.3">{{c.title}}</h3>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3E4656">{{c.text}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{c.roles}}" as="r" hint-placeholder-count="5">
+<span style="font-size: 13px; font-weight: 500; color: #0B1F3A; background: #F4F1EA; padding: 6px 11px; border-radius: 999px">{{r.x}}</span>
+</sc-for>
+</div>
+<sc-if value="{{c.hasNote}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; display: flex; gap: 8px; font-size: 13px; line-height: 1.5; color: #4A5263; background: #FBF8F1; border-radius: 8px; padding: 10px 12px"><img src="lucide:ShieldCheck(navy)" alt="" style="width: 16px; height: 16px; flex: none; margin-top: 1px">{{c.note}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- SCREENING -->
+<section id="screening" style="max-width: 1240px; margin: 0 auto; padding: 104px 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">HOW WE SELECT</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A">Four checks before anyone reaches your shortlist.</h2>
+<p style="margin: 20px 0 0; font-size: 17px; line-height: 1.6; color: #3E4656">You always meet candidates yourself and make the final decision.</p>
+<img src="/images/interim/insight-case-law.jpg" alt="Professional with glasses working on a laptop" style="display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 25%; border-radius: 16px; margin-top: 32px">
+</div>
+<ol style="flex: 1 1 480px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{checks}}" as="k" hint-placeholder-count="4">
+<li style="display: flex; gap: 22px">
+<div style="display: flex; flex-direction: column; align-items: center">
+<span style="width: 52px; height: 52px; flex: none; border-radius: 50%; background: #0B1F3A; display: flex; align-items: center; justify-content: center"><img src="{{k.icon}}" alt="" style="width: 22px; height: 22px"></span>
+<sc-if value="{{k.more}}" hint-placeholder-val="{{ true }}"><span style="width: 2px; flex: 1; min-height: 28px; background: #E2D6BC"></span></sc-if>
+</div>
+<div style="padding: 6px 0 30px"><div style="font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #8B6A2B">CHECK {{k.n}}</div><div style="font-weight: 700; font-size: 19px; color: #0B1F3A; margin-top: 4px">{{k.title}}</div><div style="font-size: 15px; line-height: 1.6; color: #3E4656; margin-top: 6px">{{k.text}}</div></div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<!-- TALENT ROADMAP -->
+<dc-import name="Roadmap" path="talent" show-tabs="{{ false }}" heading="From brief to first day." intro="Seven steps from your first call to an ongoing, well-supported engagement. Select any step to see who does what." hint-size="100%,1040px"></dc-import>
+
+<!-- WORKING TOGETHER -->
+<section id="together" style="max-width: 1240px; margin: 0 auto; padding: 104px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="flex: 1 1 600px"><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">WORKING TOGETHER</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A">What day-to-day looks like.</h2></div>
+<p style="flex: 0 1 400px; margin: 0; font-size: 16px; line-height: 1.6; color: #3E4656">The details are set in your service agreement before work begins.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 44px">
+<sc-for list="{{together}}" as="t" hint-placeholder-count="6">
+<div style="border: 1px solid #E6E3DC; border-radius: 14px; padding: 28px; display: flex; gap: 18px">
+<span style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: #F4EEE2; display: flex; align-items: center; justify-content: center"><img src="{{t.icon}}" alt="" style="width: 22px; height: 22px"></span>
+<div><div style="font-weight: 700; font-size: 17px; color: #0B1F3A">{{t.title}}</div><div style="font-size: 15px; line-height: 1.6; color: #3E4656; margin-top: 6px">{{t.text}}</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- AUTOMATION BAND -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 40px 104px">
+<div style="background: #0B1F3A; color: #fff; border-radius: 20px; overflow: hidden; display: flex; flex-wrap: wrap">
+<img src="/images/interim/service-automate.jpg" alt="Professional working at a laptop" style="flex: 1 1 380px; min-width: 0; height: 360px; object-fit: cover; object-position: 50% 35%">
+<div style="flex: 1 1 480px; min-width: 0; padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #C6A15B"><img src="lucide:Zap(gold)" alt="" style="width: 20px; height: 20px">PEOPLE + AUTOMATION</div>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 36px; line-height: 1.12">Give your professional better systems to work in.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #CDD4E1">Pair a dedicated professional with CRM setup and workflow automation, so repetitive work runs itself. Each part is scoped and priced separately.</p>
+<a href="Main.dc.html" style="color: #fff; font-weight: 600; font-size: 15px; text-underline-offset: 4px">Explore AI &amp; automation →</a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background: #F7F5F0; padding: 104px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 320px; min-width: 0; max-width: 400px">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">TALENT FAQ</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.08; color: #0B1F3A">Common questions.</h2>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: #3E4656">Still unsure? Email <a href="mailto:hello@behinddeskglobal.com">hello@behinddeskglobal.com</a>.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; border-top: 1px solid #0B1F3A">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid #E2DED4">
+<button aria-expanded="{{f.open}}" onClick="{{f.toggle}}" style="width: 100%; background: none; border: 0; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; cursor: pointer; text-align: left; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 600; color: #0B1F3A">
+<span>{{f.q}}</span><span aria-hidden="true" style="width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid #D9D4C8; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #8B6A2B">{{f.sign}}</span>
+</button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.65; color: #3E4656; max-width: 680px">{{f.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section style="background: #0B1F3A; color: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="flex: 1 1 560px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 46px; line-height: 1.08; letter-spacing: -0.015em">Tell us about the role.</h2>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #CDD4E1">We'll recommend a model and write the brief with you.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="bp" href="https://calendly.com/hello-behinddeskglobal/30min" style="background: #C6A15B; color: #071427; text-decoration: none; font-weight: 700; font-size: 16px; padding: 17px 26px; border-radius: 8px">Book a discovery call</a>
+<a href="mailto:hello@behinddeskglobal.com" style="color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 22px; border-radius: 8px; border: 1.5px solid #3A4E6E">Send a talent enquiry</a>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seasonal":{"editor":"boolean","default":true,"section":"Seasonal"},"$preview":{"width":1440,"height":7300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'all', faq: 0 }; }
+  renderVals() {
+    const s = this.state;
+    const all = [
+      ['tech', 'lucide:Code(gold)', 'Software Engineering & IT', 'Developers and IT specialists for product builds, maintenance and support.', ['Full-stack developers', 'Front-end & back-end', 'Mobile apps', 'QA & testing', 'UI/UX', 'DevOps & cloud', 'IT support'], ''],
+      ['tech', 'lucide:Zap(gold)', 'AI, Automation & Technology', 'Specialists who build and run the systems your team works in.', ['Automation specialists', 'CRM administration', 'GoHighLevel', 'Make, Zapier, n8n', 'Chatbots & voice agents', 'API integrations', 'Dashboards'], ''],
+      ['admin', 'lucide:HeartPulse(gold)', 'Healthcare Administration & Support', 'Non-clinical support for practices and healthcare businesses.', ['Medical VAs', 'Billing support', 'Patient coordination', 'Reception', 'Insurance verification', 'Scheduling'], 'Non-clinical roles only. Privacy requirements for patient data are agreed before access is given.'],
+      ['admin', 'lucide:ChartLine(gold)', 'Financial Planning, Accounting & Insurance', 'Administrative support for advice, accounting and insurance firms.', ['Planning assistants', 'Paraplanning support', 'XPLAN administration', 'SMSF admin support', 'Bookkeeping', 'Accounts payable'], 'Administrative support only. Our professionals do not provide regulated financial advice.'],
+      ['growth', 'lucide:PenLine(gold)', 'Digital & Creative', 'Design, content and marketing support for brands and agencies.', ['Graphic design', 'Video editing', 'Social media', 'Content writing', 'SEO', 'Email marketing'], ''],
+      ['growth', 'lucide:Target(gold)', 'Sales & Business Development', 'Pipeline, outreach and account support for growing sales teams.', ['SDRs & BDRs', 'Lead generation', 'Appointment setting', 'Account management', 'Sales operations'], ''],
+      ['growth', 'lucide:GraduationCap(gold)', 'Education & ESL', 'Teaching and learning support for schools and education providers.', ['Online English tutors', 'ESL teachers', 'Classroom assistants', 'Curriculum support', 'Student support'], ''],
+      ['admin', 'lucide:Briefcase(gold)', 'Business Operations & Administrative', 'The people who keep projects, inboxes and operations moving.', ['Executive assistants', 'Operations coordinators', 'Project managers', 'Customer experience', 'HR coordination', 'E-commerce support'], '']
+    ];
+    const fdefs = [['all', 'All functions'], ['tech', 'Technology'], ['admin', 'Specialist admin'], ['growth', 'Growth & education']];
+    const filters = fdefs.map(([id, label]) => { const on = s.cat === id; return { label, selected: on ? 'true' : 'false', pick: () => this.setState({ cat: id }), bg: on ? '#0B1F3A' : 'transparent', fg: on ? '#ffffff' : '#3E4656' }; });
+    const cats = all.filter((c) => s.cat === 'all' || c[0] === s.cat).map(([g, icon, title, text, roles, note]) => ({ icon, title, text, roles: roles.map((x) => ({ x })), note, hasNote: note !== '' }));
+    const faqData = [
+      ['How long does it take to find someone?', 'It depends on the role and how specialised it is. We give you an expected timeline when we agree the brief, and keep you updated as candidates come through.'],
+      ['Do I get to interview candidates?', 'Always. You meet the shortlist and make the final decision.'],
+      ['What if the professional is not the right fit?', '[To confirm: replacement terms and any guarantee period in the service agreement.]'],
+      ['Who manages the professional day to day?', 'You set priorities for the work. We coordinate the service, handle the employment side and check in regularly.'],
+      ['How does billing work?', 'Dedicated professionals are billed monthly. Projects are quoted with milestones. Scope changes are agreed in writing first.']
+    ];
+    return {
+      seasonal: this.props.seasonal ?? true,
+      filters, cats,
+      faqs: faqData.map(([q, a], i) => ({ q, a, open: s.faq === i, sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
+      models: [
+        { icon: 'lucide:FileText(gold)', name: 'Project-based', hours: 'Defined scope', text: 'A specialist delivers agreed work: a website, a design set, a data clean-up.', best: 'One-off deliverables', bill: 'Fixed quote, milestones', who: 'We deliver to scope' },
+        { icon: 'lucide:Clock(gold)', name: 'Part-time dedicated', hours: '10–30 hours a week', text: 'The same professional, working part of the week as part of your team.', best: 'Steady, lighter workloads', bill: 'Monthly', who: 'You set priorities' },
+        { icon: 'lucide:Users(gold)', name: 'Full-time dedicated', hours: 'Typically 40 hours a week', text: 'A dedicated professional working your hours, fully focused on your business.', best: 'Core, ongoing work', bill: 'Monthly', who: 'You set priorities' },
+        { icon: 'lucide:Building2(gold)', name: 'Team-based', hours: 'Custom team', text: 'Several professionals supporting a whole function, coordinated by us.', best: 'Whole functions', bill: 'Monthly, per team', who: 'Shared, as agreed' }
+      ],
+      checks: [
+        { n: 1, icon: 'lucide:FileText(gold)', title: 'Matched to your brief', text: 'We only consider people whose experience fits the written role brief you approved.', more: true },
+        { n: 2, icon: 'lucide:Code(gold)', title: 'Skills tested', text: 'A practical test designed for the role, from code challenges to writing samples.', more: true },
+        { n: 3, icon: 'lucide:MessageSquare(gold)', title: 'Structured interview', text: 'Communication, judgement and working style, assessed against the same questions.', more: true },
+        { n: 4, icon: 'lucide:ShieldCheck(gold)', title: 'References checked', text: 'We speak to previous employers or clients, with the candidate’s consent.', more: false }
+      ],
+      together: [
+        { icon: 'lucide:Clock(navy)', title: 'Communication & time zones', text: 'Working hours aligned to yours where agreed, with clear channels and response times.' },
+        { icon: 'lucide:ChartLine(navy)', title: 'Reporting', text: 'Regular check-ins and reporting in the format you prefer.' },
+        { icon: 'lucide:Lock(navy)', title: 'Data & access', text: 'Access limited to what the role needs, under confidentiality terms in your agreement.' },
+        { icon: 'lucide:ReceiptText(navy)', title: 'Billing', text: 'One clear monthly invoice for dedicated support; milestones for projects.' },
+        { icon: 'lucide:FileText(navy)', title: 'Scope changes', text: 'Changes are agreed in writing before work or pricing changes.' },
+        { icon: 'lucide:TrendingUp(navy)', title: 'Scaling up or down', text: 'Add hours, people or automation as your needs change, with notice as agreed.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
