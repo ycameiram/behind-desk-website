@@ -1,10 +1,12 @@
-import { Container } from "@/components/layout/Container";
+import { Hero } from "@/components/sections/home/hero";
+import { TrustBar } from "@/components/sections/home/trust-bar";
 
+/** Homepage: composition only; sections live in components/sections/home. */
 export default function HomePage() {
   return (
-    <Container className="py-24">
-      <h1 className="text-h1">BehindDesk Global</h1>
-      <p className="mt-6 lead">TODO: Build the Home page from the approved design.</p>
-    </Container>
+    <>
+      <Hero />
+      <TrustBar />
+    </>
   );
 }
