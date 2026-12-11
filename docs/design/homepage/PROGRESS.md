@@ -156,8 +156,8 @@ deployment, where CDN TTFB and HTTP/2 apply.
 - **Full build, insights:** hidden in production until an article is published
   (SPEC behaviour); the reference canvas shows the three planned cards.
 - **Hero card (2026-12-11, on request):** the floating card on the hero image
-  shows the brand tagline "Behind your business. Beyond expectations." with
-  the logo mark instead of `EOR FROM US$190 / employee / month`. SPEC.md is
+  shows the brand tagline "Behind your business. Beyond expectations." (text
+  only, no icon, on a navy card) instead of `EOR FROM US$190 / employee / month`. SPEC.md is
   updated; the reference canvas still shows the price card. The tagline is
   one string in `src/content/shared/brand.ts`, also used by the footer. The
   EOR price still appears in the pricing teaser and the FAQ.
