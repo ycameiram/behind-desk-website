@@ -48,6 +48,32 @@ export const siteConfig = {
   },
 } as const;
 
+/**
+ * Platforms named on /ai-automation (tool marquee, shown with their marks:
+ * sections/automation/tool-logos.tsx).
+ * Founders to confirm: list only tools we actually build with.
+ */
+export const automationPlatforms = [
+  "GoHighLevel",
+  "n8n",
+  "Make",
+  "Zapier",
+  "HubSpot",
+  "Salesforce",
+  "Xero",
+  "QuickBooks",
+  "Google Workspace",
+  "Microsoft 365",
+  "Slack",
+  "Calendly",
+  "OpenAI",
+  "Claude",
+  "Twilio",
+  "REST APIs & webhooks",
+] as const;
+
+export type AutomationPlatform = (typeof automationPlatforms)[number];
+
 export const mainNav = [
   { label: "Employer of Record", href: "/employer-of-record" },
   { label: "Talent Solutions", href: "/talent-solutions" },

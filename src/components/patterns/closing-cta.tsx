@@ -1,9 +1,12 @@
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import type { Route } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
 import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { cn } from "@/lib/utils";
 
 type SecondaryCta = { label: string; href: Route } | { label: string; externalHref: string };
 
@@ -16,11 +19,15 @@ type ClosingCtaProps = {
   secondaryCta: SecondaryCta;
   /** Unique heading id per page for aria-labelledby. */
   headingId: string;
+  /** navy (EOR/Talent/About) or dark: navy-deep with the gold dot grid (Automation). */
+  tone?: "navy" | "dark";
+  /** Optional gold icon eyebrow above the heading (Automation "START SMALL"). */
+  eyebrow?: { label: string; icon: PhosphorIcon };
 };
 
 /**
- * Closing CTA band (EOR/Talent): navy, gold primary button, outline
- * secondary link to another route.
+ * Closing CTA band: navy (or navy-deep with dot grid), gold primary button,
+ * outline secondary link to another route or anchor.
  */
 export function ClosingCta({
   heading,
@@ -28,16 +35,42 @@ export function ClosingCta({
   primaryCta,
   secondaryCta,
   headingId,
+  tone = "navy",
+  eyebrow,
 }: ClosingCtaProps) {
+  const dark = tone === "dark";
   return (
     <section
       aria-labelledby={headingId}
-      className="bg-navy text-white [--focus-ring:var(--color-gold)]"
+      className={cn(
+        "text-white [--focus-ring:var(--color-gold)]",
+        dark ? "dot-grid bg-navy-deep" : "bg-navy",
+      )}
     >
-      <Container className="flex flex-wrap items-center justify-between gap-8 py-16 md:py-[88px]">
+      <Container
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-8 py-16",
+          dark ? "md:py-24" : "md:py-[88px]",
+        )}
+      >
         <Stagger className="min-w-0 flex-[1_1_560px]">
+          {eyebrow && (
+            <RevealItem
+              as="p"
+              className="mt-0 mb-4 inline-flex items-center gap-2.5 text-eyebrow text-gold uppercase"
+            >
+              <Icon icon={eyebrow.icon} size="md" weight="duotone" />
+              {eyebrow.label}
+            </RevealItem>
+          )}
           <RevealItem as="div">
-            <h2 id={headingId} className="text-balance text-white md:text-[46px]">
+            <h2
+              id={headingId}
+              className={cn(
+                "text-balance text-white",
+                dark ? "md:text-[50px] md:leading-[1.06] md:tracking-[-0.015em]" : "md:text-[46px]",
+              )}
+            >
               {heading}
             </h2>
           </RevealItem>

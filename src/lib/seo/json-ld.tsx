@@ -27,15 +27,25 @@ type ServiceJsonLdInput = {
     priceCurrency: string;
     description: string;
   };
+  /** Named catalog of what the service covers (no prices), e.g. capabilities. */
+  catalog?: {
+    name: string;
+    items: readonly { name: string; description: string }[];
+  };
 };
 
-/** Service schema with the organisation and served countries from config. */
+/**
+ * Service schema with the organisation and served countries from config.
+ * An optional catalog becomes `hasOfferCatalog`: one Offer per item, each
+ * offering a Service by name and description, never a price.
+ */
 export function serviceJsonLd({
   name,
   serviceType,
   description,
   url,
   offer,
+  catalog,
 }: ServiceJsonLdInput): JsonLdObject {
   return {
     "@context": "https://schema.org",
@@ -47,6 +57,18 @@ export function serviceJsonLd({
     provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
     areaServed: siteConfig.servedCountries.map((c) => ({ "@type": "Country", name: c.name })),
     ...(offer ? { offers: { "@type": "Offer", ...offer } } : {}),
+    ...(catalog
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: catalog.name,
+            itemListElement: catalog.items.map((item) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: item.name, description: item.description },
+            })),
+          },
+        }
+      : {}),
   };
 }
 

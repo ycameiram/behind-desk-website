@@ -75,14 +75,14 @@ export function StickySubNav({ links, ariaLabel, layoutId }: StickySubNavProps) 
     <nav
       aria-label={ariaLabel}
       className={cn(
-        "sticky top-[62px] z-30 border-b border-line bg-white/95 transition-transform duration-[350ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:top-16",
+        "sticky top-[62px] z-30 border-b border-line bg-white transition-transform duration-[350ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:top-16",
         hidden && "-translate-y-[62px] md:-translate-y-16",
       )}
     >
       <Container className="relative">
         <div
           ref={rowRef}
-          className="flex gap-x-[30px] overflow-x-auto text-sm font-semibold whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex [scrollbar-width:none] gap-x-[30px] overflow-x-auto text-sm font-semibold whitespace-nowrap [&::-webkit-scrollbar]:hidden"
         >
           {links.map((link) => {
             const isActive = active === link.id;

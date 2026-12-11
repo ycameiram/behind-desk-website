@@ -13,15 +13,21 @@ export type BreadcrumbItem = {
 type BreadcrumbProps = {
   items: readonly BreadcrumbItem[];
   className?: string;
+  /** light (default) or navy: on-navy muted links, white current page. */
+  tone?: "light" | "navy";
 };
 
 /**
- * Page breadcrumb (EOR/Talent heroes): muted links, "/" separators, the
+ * Page breadcrumb (service heroes; navy tone on the Automation hero): muted links, "/" separators, the
  * current page bold navy with aria-current.
  */
-export function Breadcrumb({ items, className }: BreadcrumbProps) {
+export function Breadcrumb({ items, className, tone = "light" }: BreadcrumbProps) {
+  const navy = tone === "navy";
   return (
-    <nav aria-label="Breadcrumb" className={cn("text-sm text-muted", className)}>
+    <nav
+      aria-label="Breadcrumb"
+      className={cn("text-sm", navy ? "text-on-navy-muted" : "text-muted", className)}
+    >
       {items.map((item, i) => {
         const last = i === items.length - 1;
         return (
@@ -32,11 +38,20 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               </span>
             )}
             {item.href && !last ? (
-              <Link href={item.href} className="text-muted no-underline hover:text-gold-text">
+              <Link
+                href={item.href}
+                className={cn(
+                  "no-underline",
+                  navy ? "text-on-navy-muted hover:text-gold" : "text-muted hover:text-gold-text",
+                )}
+              >
                 {item.label}
               </Link>
             ) : (
-              <span aria-current={last ? "page" : undefined} className="font-semibold text-navy">
+              <span
+                aria-current={last ? "page" : undefined}
+                className={cn("font-semibold", navy ? "text-white" : "text-navy")}
+              >
                 {item.label}
               </span>
             )}

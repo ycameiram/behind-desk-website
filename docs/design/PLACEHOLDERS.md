@@ -19,3 +19,6 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | `[Careers page to be built]` | About talent band (note not rendered; button → `/contact?topic=careers` meanwhile) | future `/careers` route | Founders | Open |
 | Faith statement on/off | About → values (shown by default) | `siteConfig.about.showFaithStatement` | Founders | To confirm |
 | Social profiles (`sameAs`) | Organization JSON-LD (omitted until real profiles exist) | `src/lib/seo/json-ld.tsx` | Founders | Open |
+| `[Security details to confirm.]` | AI & Automation FAQ "How do you keep our data safe?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Open |
+| `[Pricing ranges to confirm.]` | AI & Automation FAQ "How is pricing set?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Open |
+| Automation platform names | AI & Automation tool marquee and finder tool chips | `src/config/site.ts` (`automationPlatforms`) | Founders | To confirm |

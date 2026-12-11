@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live workflow example</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.alf-run{animation:alfpulse 1.4s ease-in-out infinite}
+@keyframes alfpulse{0%,100%{box-shadow:0 0 0 0 rgba(198,161,91,.55)}50%{box-shadow:0 0 0 7px rgba(198,161,91,0)}}
+.alf-row{transition:background .35s cubic-bezier(.32,.72,0,1),border-color .35s cubic-bezier(.32,.72,0,1)}
+@media (prefers-reduced-motion:reduce){.alf-run{animation:none}.alf-row{transition:none}}
+</style>
+</helmet>
+<div role="img" aria-label="Illustrative example: a new website enquiry is added to the CRM, an AI assistant drafts a reply from your FAQs, your team approves it, a discovery call is booked and the pipeline dashboard updates." style="width: 100%; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; color: #fff; background: #0B1F3A; border: 1px solid #1E3354; border-radius: 20px; padding: 24px; box-shadow: 0 40px 80px rgba(0,0,0,.35)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #1E3354">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 32px; height: 32px; border-radius: 9px; background: #12284A; display: flex; align-items: center; justify-content: center"><img src="/_blob/729ff77e3c4b457aed496ec50b08b69d" alt="" style="width: 18px; height: 18px"></span>
+<div><div style="font-size: 14px; font-weight: 600">New enquiry → booked call</div><div style="font-size: 12px; color: #8D98AE">Example workflow</div></div>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #C6A15B; background: #12284A; border: 1px solid #22385A; padding: 6px 10px; border-radius: 999px"><span class="alf-run" style="width: 7px; height: 7px; border-radius: 50%; background: #C6A15B"></span>{{statusLabel}}</span>
+</div>
+
+<ol style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+<li class="alf-row" style="display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 12px; background: {{s.bg}}; border: 1px solid {{s.border}}">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: {{s.tile}}; display: flex; align-items: center; justify-content: center"><img src="{{s.icon}}" alt="" style="width: 18px; height: 18px; opacity: {{s.iconOpacity}}"></span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 11px; letter-spacing: 0.14em; font-weight: 600; color: {{s.kindColor}}">{{s.kind}}</div>
+<div style="font-size: 14px; font-weight: 600; margin-top: 2px; color: {{s.labelColor}}">{{s.label}}</div>
+</div>
+<span style="flex: none; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: {{s.stateColor}}; display: inline-flex; align-items: center; gap: 6px">
+<sc-if value="{{s.isDone}}" hint-placeholder-val="{{ true }}"><img src="/_blob/24167acfede111296e2c14d0c3d0dca9" alt="" style="width: 14px; height: 14px"></sc-if>
+<sc-if value="{{s.isRun}}" hint-placeholder-val="{{ false }}"><span class="alf-run" style="width: 7px; height: 7px; border-radius: 50%; background: #C6A15B"></span></sc-if>
+{{s.state}}</span>
+</li>
+</sc-for>
+</ol>
+
+<div style="margin-top: 16px; background: #071427; border: 1px solid #1E3354; border-radius: 12px; padding: 14px 16px; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 12px; line-height: 1.7; color: #B9C2D3; min-height: 92px">
+<div style="color: #8D98AE; margin-bottom: 4px">activity log</div>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="3">
+<div><span style="color: #C6A15B">{{l.time}}</span>&nbsp; {{l.text}}</div>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 12px; color: #8D98AE">Illustrative example. Every workflow is designed around your process.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":540,"height":680}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tick: 3 }; }
+  componentDidMount() {
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ tick: 6 }); return; }
+    this.timer = setInterval(() => this.setState({ tick: (this.state.tick + 1) % 9 }), 1500);
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  renderVals() {
+    const D = [
+      ['TRIGGER', 'New enquiry from your website', '/_blob/e4492ef8366a2494833e907a6d99d96b', 'Form received'],
+      ['CRM', 'Contact and deal created', '/_blob/cc4abcf85c7803fd282d1337e5b36323', 'Added to CRM'],
+      ['AI ASSISTANT', 'Reply drafted from your FAQs', '/_blob/1448ce971431c909a05bb0b95f1a981b', 'Reply drafted'],
+      ['HUMAN CHECK', 'Approved by your team', '/_blob/e3797347a31e954184e31788fef782b2', 'Reply approved and sent'],
+      ['SCHEDULING', 'Discovery call booked', '/_blob/2e6771eb0475e715647ce3ceaa4a9986', 'Call booked'],
+      ['REPORTING', 'Pipeline dashboard updated', '/_blob/f8ae942c0389333375bc1e3cef64d68d', 'Dashboard updated']
+    ];
+    const active = Math.min(this.state.tick, D.length);
+    const steps = D.map(([kind, label, icon], i) => {
+      const done = i < active, run = i === active, human = i === 3;
+      return {
+        kind, label, icon,
+        isDone: done, isRun: run,
+        state: done ? 'DONE' : run ? (human ? 'WAITING FOR YOU' : 'RUNNING') : 'QUEUED',
+        bg: run ? '#12284A' : 'transparent',
+        border: run ? '#C6A15B' : (done ? '#1E3354' : 'transparent'),
+        tile: done || run ? '#12284A' : '#0E2240',
+        iconOpacity: done || run ? 1 : 0.55,
+        kindColor: done || run ? '#C6A15B' : '#8D98AE',
+        labelColor: done || run ? '#FFFFFF' : '#B9C2D3',
+        stateColor: run ? '#C6A15B' : (done ? '#CDD4E1' : '#8D98AE')
+      };
+    });
+    const times = ['09:41:02', '09:41:03', '09:41:05', '09:46:18', '09:46:20', '09:46:21'];
+    const log = D.slice(0, active).map((d, i) => ({ time: times[i], text: '✓ ' + d[3] })).reverse().slice(0, 3);
+    return {
+      steps,
+      log: log.length ? log : [{ time: '09:41:00', text: 'waiting for a new enquiry…' }],
+      statusLabel: active >= D.length ? 'Completed' : (active === 3 ? 'Needs approval' : 'Running')
+    };
+  }
+}
+</script>
+</body>
+</html>

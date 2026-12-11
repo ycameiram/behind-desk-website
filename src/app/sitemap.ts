@@ -13,7 +13,7 @@ const staticRoutes = [
   { path: "", lastModified: "2026-12-11" },
   { path: "/employer-of-record", lastModified: "2026-12-11" },
   { path: "/talent-solutions", lastModified: "2026-12-11" },
-  { path: "/ai-automation", lastModified: "2026-12-10" },
+  { path: "/ai-automation", lastModified: "2026-12-11" },
   { path: "/about", lastModified: "2026-12-11" },
   { path: "/insights", lastModified: "2026-12-10" },
   { path: "/contact", lastModified: "2026-12-10" },
