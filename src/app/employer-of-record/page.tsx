@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { EorCalculator } from "@/components/sections/eor/calculator";
 import { EorHero } from "@/components/sections/eor/hero";
 import { EorIncluded } from "@/components/sections/eor/included";
 import { EorOverview } from "@/components/sections/eor/overview";
@@ -76,6 +77,7 @@ export default function EmployerOfRecordPage() {
       <EorTwoPaths />
       <EorProcess />
       <EorResponsibilities />
+      <EorCalculator />
     </>
   );
 }
