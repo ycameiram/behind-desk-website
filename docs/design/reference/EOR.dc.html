@@ -1,0 +1,405 @@
+<!-- DESIGN REFERENCE (read-only). Exported from the approved BehindDesk Global design canvas.
+     This is the source of truth for layout, spacing, colours and copy. It is NOT runnable code:
+     <x-dc>, <sc-for>, <sc-if>, <dc-import> and {{holes}} are design-tool markup. Rebuild it in Next.js/Tailwind.
+     Image paths point to the files listed in docs/design/ASSETS.md. "lucide:Name(navy|gold)" = lucide-react icon in that colour. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BehindDesk Global — Employer of Record</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#0B1F3A}a:hover{color:#8B6A2B}
+a:focus-visible,button:focus-visible{outline:2px solid #C6A15B;outline-offset:3px}
+.lift{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(11,31,58,.10);border-color:#C6A15B !important}
+.bp{transition:background .2s ease,color .2s ease}.bp:hover{background:#C6A15B !important;color:#071427 !important}
+.bs{transition:background .2s ease,color .2s ease}.bs:hover{background:#0B1F3A !important;color:#fff !important}
+@media (prefers-reduced-motion:reduce){.lift,.bp,.bs{transition:none}.lift:hover{transform:none}}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #111214; background: #fff; width: 100%; min-width: 0">
+
+<dc-import name="Nav" active="eor" seasonal="{{seasonal}}" hint-size="100%,124px"></dc-import>
+
+<!-- HERO -->
+<section style="background: #F7F5F0; border-bottom: 1px solid #ECE9E2">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 40px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #4A5263"><a href="Main.dc.html" style="color: #4A5263">Home</a> <span style="margin: 0 8px">/</span> <span aria-current="page" style="color: #0B1F3A; font-weight: 600">Employer of Record</span></nav>
+<p style="margin: 30px 0 18px; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B"><img src="lucide:Building2(navy)" alt="" style="width: 20px; height: 20px">01 · EMPLOY</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 62px; line-height: 1.04; letter-spacing: -0.02em; color: #0B1F3A">Employer of Record in the Philippines.</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: #3E4656; max-width: 560px">Employ a Filipino professional without setting up a local entity. We handle the employment administration; you direct the work. Every cost is shown before you sign.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
+<a class="bp" href="https://calendly.com/hello-behinddeskglobal/30min" style="background: #0B1F3A; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 17px 26px; border-radius: 8px">Book a discovery call</a>
+<a class="bs" href="#calculator" style="text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 8px; border: 1.5px solid #0B1F3A; color: #0B1F3A">Estimate your cost</a>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; gap: 0; align-items: flex-end">
+<img src="/images/interim/service-employ.jpg" alt="Professional in a navy blazer, arms crossed" style="display: block; width: 52%; height: 540px; object-fit: cover; object-position: 50% 15%; border-radius: 16px 0 0 16px">
+<div style="width: 48%; background: #fff; border-radius: 0 16px 16px 0; box-shadow: 0 24px 60px rgba(7,20,39,.12); padding: 30px 26px; align-self: stretch; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #4A5263">EOR MANAGEMENT FEE</div>
+<div><span style="font-family: 'Source Serif 4', serif; font-size: 46px; font-weight: 600; color: #0B1F3A; line-height: 1">US$190</span><div style="font-size: 14px; color: #4A5263; margin-top: 6px">per employee, per month</div></div>
+<ul style="margin: 4px 0 0; padding: 14px 0 0; border-top: 1px solid #ECE9E2; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<li style="display: flex; gap: 8px"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; flex: none">Employment contract</li>
+<li style="display: flex; gap: 8px"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; flex: none">Onboarding administration</li>
+<li style="display: flex; gap: 8px"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; flex: none">Payroll coordination</li>
+<li style="display: flex; gap: 8px"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; flex: none">SSS, PhilHealth, Pag-IBIG</li>
+<li style="display: flex; gap: 8px"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; flex: none">13th-month administration</li>
+<li style="display: flex; gap: 8px"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; flex: none">Records &amp; agreed HR admin</li>
+</ul>
+<div style="margin-top: auto; background: #F7F5F0; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #3E4656"><strong style="color: #0B1F3A">Optional recruitment:</strong> US$300 one-off per placement</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SUB NAV -->
+<nav aria-label="On this page" style="position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E6E3DC">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 14px; font-weight: 600">
+<a href="#overview" style="padding: 16px 0; text-decoration: none; color: #0B1F3A; border-bottom: 2px solid #C6A15B">Overview</a>
+<a href="#included" style="padding: 16px 0; text-decoration: none; color: #3E4656">What's included</a>
+<a href="#process" style="padding: 16px 0; text-decoration: none; color: #3E4656">How it works</a>
+<a href="#responsibilities" style="padding: 16px 0; text-decoration: none; color: #3E4656">Responsibilities</a>
+<a href="#calculator" style="padding: 16px 0; text-decoration: none; color: #3E4656">Pricing &amp; calculator</a>
+<a href="#good-to-know" style="padding: 16px 0; text-decoration: none; color: #3E4656">Good to know</a>
+<a href="#faq" style="padding: 16px 0; text-decoration: none; color: #3E4656">FAQ</a>
+</div>
+</nav>
+
+<!-- WHAT IS EOR -->
+<section id="overview" style="max-width: 1240px; margin: 0 auto; padding: 104px 40px 96px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0; max-width: 460px">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">IN PLAIN LANGUAGE</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A">What is an Employer of Record?</h2>
+<p style="margin: 22px 0 0; font-size: 17px; line-height: 1.65; color: #3E4656">An Employer of Record employs a professional on your behalf in another country. It holds the local employment contract and handles payroll, contributions and records, so you can build your team without opening a company there.</p>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; color: #3E4656">The professional works with your team every day. You decide their priorities and manage their performance.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; background: #F7F5F0; border-radius: 16px; padding: 40px">
+<div style="font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #4A5263">HOW THE ARRANGEMENT WORKS</div>
+<div style="margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr) 90px minmax(0, 1fr); align-items: center">
+<div style="background: #fff; border: 1px solid #E6E3DC; border-radius: 12px; padding: 20px; text-align: center"><img src="lucide:Briefcase(navy)" alt="" style="width: 28px; height: 28px"><div style="font-weight: 700; font-size: 16px; color: #0B1F3A; margin-top: 10px">Your business</div><div style="font-size: 13px; color: #4A5263; margin-top: 4px">Anywhere we serve</div></div>
+<div style="text-align: center; font-size: 12px; font-weight: 600; color: #8B6A2B; line-height: 1.3; padding: 0 6px"><div style="height: 2px; background: #C6A15B; margin-bottom: 8px"></div>Service agreement</div>
+<div style="background: #0B1F3A; color: #fff; border-radius: 12px; padding: 20px; text-align: center"><img src="/brand/behinddesk-logo-light.svg" alt="" style="height: 30px; width: auto"><div style="font-weight: 700; font-size: 16px; margin-top: 10px">BehindDesk Global</div><div style="font-size: 13px; color: #B9C2D3; margin-top: 4px">Employer in the Philippines</div></div>
+<div style="text-align: center; font-size: 12px; font-weight: 600; color: #8B6A2B; line-height: 1.3; padding: 0 6px"><div style="height: 2px; background: #C6A15B; margin-bottom: 8px"></div>Employment contract</div>
+<div style="background: #fff; border: 1px solid #E6E3DC; border-radius: 12px; padding: 20px; text-align: center"><img src="lucide:Users(navy)" alt="" style="width: 28px; height: 28px"><div style="font-weight: 700; font-size: 16px; color: #0B1F3A; margin-top: 10px">Your professional</div><div style="font-size: 13px; color: #4A5263; margin-top: 4px">Based in the Philippines</div></div>
+</div>
+<div style="margin: 0 calc(10% - 10px); height: 34px; border: 2px dashed #C6A15B; border-top: 0; border-radius: 0 0 14px 14px"></div>
+<div style="text-align: center; margin-top: 12px; font-size: 14px; font-weight: 600; color: #0B1F3A">You direct the daily work, priorities and performance</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: #4A5263; text-align: center">[Employing entity name and structure to be confirmed by Philippine counsel before publishing.]</p>
+</div>
+</div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section id="included" style="background: #F7F5F0; padding: 104px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="flex: 1 1 600px"><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">WHAT'S INCLUDED</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A">Local employment administration, handled.</h2></div>
+<p style="flex: 0 1 380px; margin: 0; font-size: 16px; line-height: 1.6; color: #3E4656">All covered by the US$190 monthly management fee.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 44px">
+<sc-for list="{{included}}" as="c" hint-placeholder-count="6">
+<div style="background: #fff; border: 1px solid #E6E3DC; border-radius: 14px; padding: 28px; display: flex; gap: 18px">
+<span style="width: 48px; height: 48px; flex: none; border-radius: 12px; background: #0B1F3A; display: flex; align-items: center; justify-content: center"><img src="{{c.icon}}" alt="" style="width: 22px; height: 22px"></span>
+<div><div style="font-weight: 700; font-size: 17px; color: #0B1F3A">{{c.title}}</div><div style="font-size: 15px; line-height: 1.55; color: #3E4656; margin-top: 6px">{{c.text}}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- TWO PATHS -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 104px 40px">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">TWO WAYS TO START</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A">Already have the person, or need us to find them?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px">
+<div class="lift" style="flex: 1 1 420px; min-width: 0; border: 1px solid #E6E3DC; border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 50%; background: #F4EEE2; display: flex; align-items: center; justify-content: center"><img src="lucide:Check(navy)" alt="" style="width: 24px; height: 24px"></span>
+<h3 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 28px; color: #0B1F3A">You've chosen someone</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4656">Tell us who they are and the role. We confirm the details and handle their employment.</p>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #ECE9E2; font-size: 15px"><strong style="color: #0B1F3A">US$190</strong> <span style="color: #4A5263">per month · no recruitment fee</span></div>
+</div>
+<div class="lift" style="flex: 1 1 420px; min-width: 0; background: #0B1F3A; color: #fff; border: 1px solid #0B1F3A; border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 52px; height: 52px; border-radius: 50%; background: #12284A; display: flex; align-items: center; justify-content: center"><img src="lucide:Search(gold)" alt="" style="width: 24px; height: 24px"></span>
+<h3 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 28px">You need us to find them</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #CDD4E1">We source, screen and shortlist candidates against your brief. You interview and choose.</p>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #22385A; font-size: 15px"><strong>US$190</strong> <span style="color: #B9C2D3">per month + </span><strong>US$300</strong> <span style="color: #B9C2D3">one-off per placement</span></div>
+</div>
+</div>
+</section>
+
+<!-- PROCESS (roadmap) -->
+<div id="process"><dc-import name="Roadmap" path="eor" show-tabs="{{ false }}" heading="Your EOR journey, step by step." intro="Eight steps from first call to ongoing administration. Select any step to see who does what." hint-size="100%,1040px"></dc-import></div>
+
+<!-- RESPONSIBILITIES -->
+<section id="responsibilities" style="max-width: 1240px; margin: 0 auto; padding: 104px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="flex: 1 1 600px"><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">RESPONSIBILITIES</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A">Who does what, side by side.</h2></div>
+<p style="flex: 0 1 400px; margin: 0; font-size: 16px; line-height: 1.6; color: #3E4656">This mirrors the responsibilities in your EOR service agreement.</p>
+</div>
+<div style="margin-top: 40px; border: 1px solid #E6E3DC; border-radius: 16px; overflow-x: auto">
+<table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; text-align: left">
+<thead><tr style="background: #0B1F3A; color: #fff"><th scope="col" style="padding: 18px 26px; font-size: 13px; letter-spacing: 0.1em; font-weight: 600; width: 34%">AREA</th><th scope="col" style="padding: 18px 26px; font-size: 13px; letter-spacing: 0.1em; font-weight: 600; color: #C6A15B">BEHINDDESK</th><th scope="col" style="padding: 18px 26px; font-size: 13px; letter-spacing: 0.1em; font-weight: 600">YOUR BUSINESS</th></tr></thead>
+<tbody>
+<sc-for list="{{resp}}" as="r" hint-placeholder-count="11">
+<tr style="border-top: 1px solid #ECE9E2; background: {{r.bg}}">
+<th scope="row" style="padding: 16px 26px; font-weight: 600; color: #0B1F3A">{{r.area}}</th>
+<td style="padding: 16px 26px"><span style="display: flex; gap: 10px; align-items: center; color: #3E4656"><img src="{{r.bi}}" alt="{{r.ba}}" style="width: 18px; height: 18px; flex: none">{{r.b}}</span></td>
+<td style="padding: 16px 26px"><span style="display: flex; gap: 10px; align-items: center; color: #3E4656"><img src="{{r.ci}}" alt="{{r.ca}}" style="width: 18px; height: 18px; flex: none">{{r.c}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #4A5263">Leave, disciplinary and termination processes follow your agreement and Philippine law. [Wording pending review by Philippine counsel.]</p>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator" style="background: #F7F5F0; padding: 104px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="flex: 1 1 600px"><p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">PRICING &amp; COST CALCULATOR</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A">See the full monthly cost before you commit.</h2></div>
+<p style="flex: 0 1 400px; margin: 0; font-size: 16px; line-height: 1.6; color: #3E4656">Our fee is fixed. Employment costs are passed through at cost, with nothing hidden inside them.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 44px; align-items: stretch">
+<div style="flex: 1 1 400px; min-width: 0; background: #fff; border: 1px solid #E6E3DC; border-radius: 16px; padding: 34px; display: flex; flex-direction: column; gap: 26px">
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend style="font-weight: 700; font-size: 16px; color: #0B1F3A; margin-bottom: 6px">1. Monthly base salary</legend>
+<p style="margin: 0 0 14px; font-size: 14px; color: #4A5263">Gross salary in Philippine pesos</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{salaries}}" as="o" hint-placeholder-count="6">
+<button aria-pressed="{{o.selected}}" onClick="{{o.pick}}" style="cursor: pointer; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; padding: 13px 6px; border-radius: 8px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; font-variant-numeric: tabular-nums">{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend style="font-weight: 700; font-size: 16px; color: #0B1F3A; margin-bottom: 14px">2. Do you need us to recruit?</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{recruitOpts}}" as="o" hint-placeholder-count="2">
+<button aria-pressed="{{o.selected}}" onClick="{{o.pick}}" style="cursor: pointer; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; padding: 13px 10px; border-radius: 8px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="margin-top: auto; background: #F7F5F0; border-radius: 12px; padding: 18px 20px; font-size: 13px; color: #4A5263">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; color: #0B1F3A">Assumptions (illustrative) <span style="display: inline-block; background: #F4EEE2; color: #0B1F3A; border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">Pending payroll verification</span></div>
+<dl style="margin: 10px 0 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0">
+<dt style="margin: 0; font-weight: 600; color: #0B1F3A; white-space: nowrap">Exchange rate</dt>
+<dd style="margin: 0; text-align: right; line-height: 1.5">₱58 = US$1</dd>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px solid #E2DED4">
+<dt style="margin: 0; font-weight: 600; color: #0B1F3A; white-space: nowrap">13th month</dt>
+<dd style="margin: 0; text-align: right; line-height: 1.5">Accrued at 1/12 of base pay</dd>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px solid #E2DED4">
+<dt style="margin: 0; font-weight: 600; color: #0B1F3A; white-space: nowrap">SSS employer share</dt>
+<dd style="margin: 0; text-align: right; line-height: 1.5">10% of the salary credit (capped at ₱35,000), plus EC</dd>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px solid #E2DED4">
+<dt style="margin: 0; font-weight: 600; color: #0B1F3A; white-space: nowrap">PhilHealth employer share</dt>
+<dd style="margin: 0; text-align: right; line-height: 1.5">2.5% on a ₱10,000–₱100,000 salary band</dd>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px solid #E2DED4">
+<dt style="margin: 0; font-weight: 600; color: #0B1F3A; white-space: nowrap">Pag-IBIG employer share</dt>
+<dd style="margin: 0; text-align: right; line-height: 1.5">2%, capped at a ₱10,000 salary</dd>
+</div>
+</dl>
+<div style="border-top: 1px solid #E2DED4; padding-top: 10px; line-height: 1.55">Excludes HMO, allowances, equipment and leave cover.</div>
+</div>
+</div>
+<div style="flex: 1.3 1 480px; min-width: 0; background: #fff; border: 1px solid #E6E3DC; border-radius: 16px; padding: 34px; box-shadow: 0 24px 50px rgba(11,31,58,.06)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap">
+<span style="font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #4A5263">ESTIMATED MONTHLY TOTAL</span>
+<span style="font-size: 13px; color: #4A5263">for a ₱{{salaryLabel}} salary</span>
+</div>
+<div style="font-family: 'Source Serif 4', serif; font-size: 56px; font-weight: 600; color: #0B1F3A; line-height: 1.1; margin-top: 8px; font-variant-numeric: tabular-nums">{{total}}</div>
+<div role="img" aria-label="Cost breakdown bar" style="display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin-top: 20px; background: #ECE9E2">
+<sc-for list="{{bar}}" as="b" hint-placeholder-count="4">
+<span style="width: {{b.w}}; background: {{b.c}}"></span>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; color: #4A5263">
+<sc-for list="{{bar}}" as="b" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{b.c}}"></span>{{b.label}}</span>
+</sc-for>
+</div>
+<div style="margin-top: 22px; border-top: 1px solid #ECE9E2">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #F2EFE9; font-size: 15px"><span style="color: #3E4656">{{r.label}}</span><span style="font-variant-numeric: tabular-nums; color: #4A5263">{{r.php}} <strong style="color: #111214; margin-left: 10px">{{r.usd}}</strong></span></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; font-size: 15px; font-weight: 700; color: #0B1F3A"><span>BehindDesk EOR fee</span><span>US$190.00</span></div>
+</div>
+<sc-if value="{{recruit}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 8px; background: #F4EEE2; border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; font-size: 15px"><span>One-off recruitment fee (first month only)</span><strong>US$300.00</strong></div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px">
+<a class="bp" href="https://calendly.com/hello-behinddeskglobal/30min" style="flex: 1 1 200px; text-align: center; background: #0B1F3A; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 15px; border-radius: 8px">Discuss my EOR setup</a>
+<a class="bs" href="mailto:hello@behinddeskglobal.com" style="flex: 1 1 160px; text-align: center; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px; border-radius: 8px; border: 1.5px solid #0B1F3A; color: #0B1F3A">Email me this estimate</a>
+</div>
+<p style="margin: 14px 0 0; font-size: 12px; color: #4A5263">Estimate only, not a quote. Your proposal confirms exact figures.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMPARISON -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 104px 40px 40px">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">GOOD TO KNOW</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; color: #0B1F3A; max-width: 820px">EOR, dedicated outsourcing or an independent contractor?</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #3E4656; max-width: 720px">They are not interchangeable. Choosing the wrong one can create classification and compliance risk.</p>
+<div style="margin-top: 36px; border: 1px solid #E6E3DC; border-radius: 16px; overflow-x: auto">
+<table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 15px; text-align: left">
+<thead><tr style="background: #F7F5F0"><th scope="col" style="padding: 18px 24px; width: 22%"></th>
+<th scope="col" style="padding: 18px 24px; font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 600; color: #0B1F3A">Employer of Record</th>
+<th scope="col" style="padding: 18px 24px; font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 600; color: #0B1F3A">Dedicated outsourcing</th>
+<th scope="col" style="padding: 18px 24px; font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 600; color: #0B1F3A">Independent contractor</th></tr></thead>
+<tbody>
+<sc-for list="{{compare}}" as="c" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #ECE9E2"><th scope="row" style="padding: 16px 24px; font-weight: 600; color: #0B1F3A">{{c.k}}</th><td style="padding: 16px 24px; color: #3E4656; background: #FBF8F1">{{c.a}}</td><td style="padding: 16px 24px; color: #3E4656">{{c.b}}</td><td style="padding: 16px 24px; color: #3E4656">{{c.c}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- GOOD TO KNOW -->
+<section id="good-to-know" style="max-width: 1240px; margin: 0 auto; padding: 40px 40px 104px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+<sc-for list="{{gtk}}" as="g" hint-placeholder-count="4">
+<div style="border: 1px solid #E6E3DC; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<img src="{{g.icon}}" alt="" style="width: 26px; height: 26px">
+<div style="font-weight: 700; font-size: 17px; color: #0B1F3A">{{g.title}}</div>
+<div style="font-size: 15px; line-height: 1.6; color: #3E4656">{{g.text}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background: #F7F5F0; padding: 104px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 320px; min-width: 0; max-width: 400px">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: 0.16em; font-weight: 600; color: #8B6A2B">EOR FAQ</p>
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 44px; line-height: 1.08; color: #0B1F3A">Common EOR questions.</h2>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: #3E4656">Still unsure? Email <a href="mailto:hello@behinddeskglobal.com">hello@behinddeskglobal.com</a>.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; border-top: 1px solid #0B1F3A">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="6">
+<div style="border-bottom: 1px solid #E2DED4">
+<button aria-expanded="{{f.open}}" onClick="{{f.toggle}}" style="width: 100%; background: none; border: 0; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; cursor: pointer; text-align: left; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 600; color: #0B1F3A">
+<span>{{f.q}}</span><span aria-hidden="true" style="width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid #D9D4C8; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #8B6A2B">{{f.sign}}</span>
+</button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.65; color: #3E4656; max-width: 680px">{{f.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section style="background: #0B1F3A; color: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="flex: 1 1 560px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 46px; line-height: 1.08; letter-spacing: -0.015em">Ready to employ in the Philippines?</h2>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #CDD4E1">Tell us about the role. We'll confirm the costs and responsibilities in writing.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="bp" href="https://calendly.com/hello-behinddeskglobal/30min" style="background: #C6A15B; color: #071427; text-decoration: none; font-weight: 700; font-size: 16px; padding: 17px 26px; border-radius: 8px">Book a discovery call</a>
+<a href="Talent.dc.html" style="color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 22px; border-radius: 8px; border: 1.5px solid #3A4E6E">Compare talent solutions</a>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,420px"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seasonal":{"editor":"boolean","default":true,"section":"Seasonal"},"$preview":{"width":1440,"height":8380}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { salary: 2, recruit: false, faq: 0 }; }
+  renderVals() {
+    const s = this.state;
+    const opts = [25000, 35000, 50000, 70000, 100000, 150000];
+    const salaries = opts.map((v, i) => { const on = s.salary === i; return { label: '₱' + v.toLocaleString('en-US'), selected: on ? 'true' : 'false', pick: () => this.setState({ salary: i }), bd: on ? '#0B1F3A' : '#D9D4C8', bg: on ? '#0B1F3A' : '#ffffff', fg: on ? '#ffffff' : '#0B1F3A' }; });
+    const recruitOpts = [[false, 'No, I have someone'], [true, 'Yes, recruit for me']].map(([v, label]) => { const on = s.recruit === v; return { label, selected: on ? 'true' : 'false', pick: () => this.setState({ recruit: v }), bd: on ? '#0B1F3A' : '#D9D4C8', bg: on ? '#0B1F3A' : '#ffffff', fg: on ? '#ffffff' : '#0B1F3A' }; });
+    const sal = opts[s.salary], fx = 58;
+    const thirteenth = sal / 12, sss = Math.min(sal, 35000) * 0.10, ph = Math.min(Math.max(sal, 10000), 100000) * 0.025, pi = Math.min(sal, 10000) * 0.02;
+    const peso = (n) => '₱' + Math.round(n).toLocaleString('en-US');
+    const usd = (n) => 'US$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const parts = [['Base salary', sal], ['13th-month accrual', thirteenth], ['SSS (employer share)', sss], ['PhilHealth (employer share)', ph], ['Pag-IBIG (employer share)', pi]];
+    const rows = parts.map(([label, v]) => ({ label, php: peso(v), usd: usd(v / fx) }));
+    const totalUsd = (sal + thirteenth + sss + ph + pi) / fx + 190;
+    const pct = (v) => ((v / fx) / totalUsd * 100).toFixed(2) + '%';
+    const bar = [
+      { label: 'Salary', w: pct(sal), c: '#0B1F3A' },
+      { label: '13th month', w: pct(thirteenth), c: '#4A6A9A' },
+      { label: 'Statutory', w: pct(sss + ph + pi), c: '#C6A15B' },
+      { label: 'EOR fee', w: (190 / totalUsd * 100).toFixed(2) + '%', c: '#8B6A2B' }
+    ];
+    const C = 'lucide:Check(navy)', D = 'lucide:Minus(navy)';
+    const respData = [
+      ['Employment contract & documents', 'Issues and maintains', C, 'Provides role details', D],
+      ['Onboarding administration', 'Handles', C, 'Shares access needs', D],
+      ['Payroll processing & payslips', 'Handles', C, 'Funds payroll as agreed', D],
+      ['SSS, PhilHealth & Pag-IBIG', 'Registers and remits', C, 'Funded in employment cost', D],
+      ['13th-month pay', 'Calculates and pays', C, 'Funded in employment cost', D],
+      ['Employee records', 'Maintains', C, 'Not required', D],
+      ['Daily work direction & priorities', 'Not involved', D, 'Directs', C],
+      ['Systems, tools & access', 'Not involved', D, 'Provides', C],
+      ['Supervision & performance', 'Not involved', D, 'Manages', C],
+      ['Leave requests', 'Records and administers', C, 'Approves', C],
+      ['Disciplinary & termination', 'Administers per law', C, 'Raises and decides with us', C]
+    ];
+    const resp = respData.map(([area, b, bi, c, ci], i) => ({ area, b, bi, ba: bi === C ? 'Yes' : 'No', c, ci, ca: ci === C ? 'Yes' : 'No', bg: i % 2 ? '#FCFBF8' : '#FFFFFF' }));
+    const faqData = [
+      ['Who is the legal employer?', 'Under our EOR model, BehindDesk Global [entity name] employs your professional in the Philippines. Your service agreement sets out the structure in full.'],
+      ['What does the US$190 fee cover?', 'Employment contract, onboarding administration, payroll coordination, statutory contributions, 13th-month administration, records and agreed HR administration. Salary and employment costs are billed at cost.'],
+      ['Can I bring someone I have already found?', 'Yes. There is no recruitment fee when you nominate your own professional.'],
+      ['Who manages the employee day to day?', 'You do: daily direction, priorities, systems, supervision and performance. We handle the employment administration.'],
+      ['How are leave and public holidays handled?', 'Leave follows Philippine law and the employment contract. You approve requests; we record and administer them.'],
+      ['Are there setup fees or minimum terms?', '[To confirm: setup fees, minimum term and notice period.]']
+    ];
+    return {
+      seasonal: this.props.seasonal ?? true,
+      salaries, recruitOpts, recruit: s.recruit, rows, bar, total: usd(totalUsd), salaryLabel: sal.toLocaleString('en-US'), resp,
+      faqs: faqData.map(([q, a], i) => ({ q, a, open: s.faq === i, sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
+      included: [
+        { icon: 'lucide:FileText(gold)', title: 'Contracts & documentation', text: 'Employment contract issued and kept up to date under Philippine requirements.' },
+        { icon: 'lucide:ClipboardList(gold)', title: 'Onboarding administration', text: 'Documents collected, records created and start date confirmed.' },
+        { icon: 'lucide:Wallet(gold)', title: 'Payroll coordination', text: 'Salary processed on schedule with payslips for your professional.' },
+        { icon: 'lucide:Landmark(gold)', title: 'Statutory contributions', text: 'SSS, PhilHealth and Pag-IBIG registrations and remittances.' },
+        { icon: 'lucide:Calendar(gold)', title: '13th-month pay', text: 'Calculated and paid as required, funded within employment costs.' },
+        { icon: 'lucide:Folder(gold)', title: 'Records & HR administration', text: 'Employee records and the HR administration agreed in your contract.' }
+      ],
+      compare: [
+        { k: 'Who employs the professional', a: 'BehindDesk, in the Philippines', b: 'BehindDesk, as service provider', c: 'No one; they are self-employed' },
+        { k: 'Who directs daily work', a: 'You', b: 'You set priorities; we coordinate', c: 'The contractor controls how work is done' },
+        { k: 'Payroll & contributions', a: 'Handled by BehindDesk', b: 'Handled by BehindDesk', c: 'Contractor handles their own' },
+        { k: 'Best for', a: 'Employing a specific person long term', b: 'Ongoing capacity without employment admin', c: 'Genuinely independent, defined work' },
+        { k: 'Main thing to watch', a: 'Clear written responsibilities', b: 'A well-defined scope', c: 'Misclassification if treated like staff' }
+      ],
+      gtk: [
+        { icon: 'lucide:Calendar(navy)', title: 'Leave & holidays', text: 'Statutory leave and Philippine public holidays apply. You approve leave; we administer it.' },
+        { icon: 'lucide:MessageSquare(navy)', title: 'Employee concerns', text: 'Your professional can raise employment questions with us directly and confidentially.' },
+        { icon: 'lucide:FileText(navy)', title: 'Performance & termination', text: 'Handled under the agreement and Philippine law, with due process. [Counsel review pending.]' },
+        { icon: 'lucide:Lock(navy)', title: 'Equipment & data', text: 'Agree equipment and data access up front. Equipment costs are separate.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

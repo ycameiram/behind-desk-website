@@ -1,0 +1,479 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* The legacy static site is reference material only: keep it out of class scanning. */
+@source not "../../legacy";
+
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+
+@theme {
+  /* Fonts: next/font sets --font-serif / --font-sans on <html> (unlayered, so
+     it wins over these fallbacks). */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand colours */
+  --color-navy: #0b1f3a;
+  --color-navy-deep: #071427;
+  --color-gold: #c6a15b; /* ONLY on navy backgrounds */
+  --color-gold-text: #8b6a2b; /* ONLY on light backgrounds */
+  --color-ink: #111214;
+  --color-body: #3e4656;
+  --color-muted: #4a5263;
+  --color-line: #e6e3dc;
+  --color-paper: #f7f5f0;
+  --color-white: #ffffff;
+
+  /* Supporting colours (docs/design/homepage/SPEC.md "Design tokens to add") */
+  --color-gold-tint: #f4eee2; /* icon tiles on light backgrounds */
+  --color-gold-line: #e2d6bc; /* borders of icon circles */
+  --color-line-soft: #ece9e2; /* inner dividers inside cards */
+  --color-line-warm: #e2ded4; /* dividers on paper sections (FAQ, Why) */
+  --color-chip: #f4f1ea; /* role chips */
+  --color-navy-raised: #12284a; /* raised elements on navy */
+  --color-navy-panel: #0e2240; /* segmented control background */
+  --color-navy-line: #22385a; /* dividers / inactive track on navy */
+  --color-navy-border: #1e3354; /* borders on navy */
+  --color-navy-border-strong: #3a4e6e; /* outline buttons / inactive rings on navy */
+  --color-on-navy-body: #cdd4e1; /* body text on navy */
+  --color-on-navy-muted: #b9c2d3; /* secondary text on navy */
+  --color-on-navy-dim: #8d98ae; /* fine print on navy */
+  --color-cream: #e9ddc4; /* seasonal message text */
+  --color-line-chip: #d9d4c8; /* mobile role chips + FAQ toggle border (reference) */
+  --color-line-cool: #c9ced8; /* roadmap Back button border (reference) */
+  --color-on-navy-soft: #d8dee8; /* utility bar default line, inactive roadmap tabs */
+  --color-paper-zebra: #fcfbf8; /* EOR responsibilities alternating rows (reference) */
+  --color-gold-wash: #fbf8f1; /* EOR comparison highlighted column (reference) */
+  --color-steel: #4a6a9a; /* EOR calculator bar: 13th-month segment (reference) */
+  --color-chip-tint: #f4f1ea; /* Talent expertise role chips (reference) */
+  --color-navy-edge: #2a3e5e; /* Automation: raised-tile borders, diagram connectors, dashed empty state on navy */
+  --color-gold-ink: #3e2f12; /* Automation process: sub-label text on a gold fill */
+  --color-error: #b42318; /* form errors: 6.5:1 on white, 6.1:1 on paper */
+  --color-error-tint: #fdf3f2; /* form error banner background */
+  /* Insights: article body text, and the dashed Draft badge border. */
+  --color-prose: #2b3342;
+  --color-line-draft: #b9b2a3;
+
+  /* Radius: 8 buttons / 10 small panels / 12 icon tiles / 14 small cards / 16 cards */
+  --radius-button: 8px;
+  --radius-panel: 10px;
+  --radius-tile: 12px;
+  --radius-card-sm: 14px;
+  --radius-card: 16px;
+
+  /* Shadows */
+  --shadow-card-hover: 0 18px 40px rgb(11 31 58 / 0.1);
+  --shadow-float: 0 24px 50px rgb(7 20 39 / 0.16);
+  --shadow-panel: 0 24px 60px rgb(7 20 39 / 0.12); /* EOR hero price panel */
+  --shadow-card-soft: 0 24px 50px rgb(11 31 58 / 0.06); /* EOR calculator result card */
+  --shadow-card-overlay: 0 24px 50px rgb(7 20 39 / 0.22); /* Talent hero candidate card (reference) */
+  --shadow-tile-lift: 0 22px 44px rgb(11 31 58 / 0.12); /* Automation bento tile hover (reference) */
+  --shadow-doc: 0 10px 24px rgb(11 31 58 / 0.06); /* Automation process "You get" document card */
+  --shadow-form: 0 30px 60px rgb(11 31 58 / 0.07); /* Contact form card */
+  --shadow-option-selected: 0 0 0 3px rgb(11 31 58 / 0.08); /* Contact topic card, selected */
+
+  --shadow-hero-card: 0 40px 80px rgb(0 0 0 / 0.35); /* Automation live workflow card (reference) */
+
+  /* Live-workflow status dot: a ring that grows and fades (the reference
+     animates box-shadow; transform + opacity keeps it on the compositor). */
+  --animate-pulse-ring: pulse-ring 1.4s ease-in-out infinite;
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+
+  /* Pure-CSS tool marquee: the track holds the list twice, so -50% loops. */
+  --animate-marquee: marquee 38s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Layout */
+  --container-site: 1240px;
+
+  /* Type scale. Fluid between 375px and 1240px viewports. */
+  --text-h1: clamp(2.625rem, 1.975rem + 2.775vw, 4.125rem); /* 42 → 66 */
+  --text-h1--line-height: 1.04;
+  --text-h1--font-weight: 500;
+  --text-h1--letter-spacing: -0.015em;
+
+  --text-h2: clamp(2rem, 1.566rem + 1.85vw, 3rem); /* 32 → 48 */
+  --text-h2--line-height: 1.08;
+  --text-h2--font-weight: 500;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3: clamp(1.625rem, 1.517rem + 0.462vw, 1.875rem); /* 26 → 30 */
+  --text-h3--line-height: 1.15;
+  --text-h3--font-weight: 500;
+
+  --text-lead: 1.1875rem; /* 19 */
+  --text-lead--line-height: 1.6;
+
+  --text-eyebrow: 0.75rem; /* 12 */
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--font-weight: 600;
+  --text-eyebrow--letter-spacing: 0.16em;
+}
+
+/* shadcn/ui semantic tokens mapped onto the brand palette. */
+:root {
+  --background: var(--color-white);
+  --foreground: var(--color-ink);
+  --card: var(--color-white);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-navy);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-paper);
+  --secondary-foreground: var(--color-navy);
+  --muted: var(--color-paper);
+  --muted-foreground: var(--color-muted);
+  --accent: var(--color-paper);
+  --accent-foreground: var(--color-navy);
+  --destructive: #b42318;
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-gold-text);
+  --radius: 0.5rem; /* 8px: shadcn's rounded-lg == button radius */
+
+  /* Focus ring colour: gold-text on light surfaces, gold on navy (.surface-navy). */
+  --focus-ring: var(--color-gold-text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-heading: var(--font-serif);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Body copy: Inter 16/1.6, 17/1.6 from md. */
+  body {
+    background-color: var(--background);
+    color: var(--color-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (width >= 48rem) {
+    body {
+      font-size: 1.0625rem; /* 17 */
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply text-h1;
+  }
+  h2 {
+    @apply text-h2;
+  }
+  h3 {
+    @apply text-h3;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Visible focus ring: 2px, 3px offset. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+/* Max-width 1240px content column, 20px side padding on mobile, 40px from md. */
+@utility container-site {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 20px;
+  max-width: calc(var(--container-site) + 2 * 20px);
+
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+    max-width: calc(var(--container-site) + 2 * 40px);
+  }
+}
+
+/* Navy surface: switches the focus ring to gold (gold is only used on navy). */
+@utility surface-navy {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  --focus-ring: var(--color-gold);
+
+  & :where(h1, h2, h3) {
+    color: var(--color-white);
+  }
+}
+
+@utility lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  font-weight: var(--text-eyebrow--font-weight);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+}
+
+/* Prices and figures: tabular, lining numerals so columns align. */
+@utility price {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Section rhythm: 64–72px vertical on mobile, 104–112px on desktop. Sections
+   that need the asymmetric reference padding (112 top / 96 bottom) override
+   one side with pt-/pb- utilities. */
+@utility section-y {
+  padding-block: 64px;
+
+  @media (width >= 48rem) {
+    padding-block: 104px;
+  }
+}
+
+/* IconBadge depth: subtle inner ring + 1px top highlight; no glow. */
+@utility badge-depth-light {
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--color-white) 85%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-navy) 4%, transparent);
+}
+
+@utility badge-depth-navy {
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--color-white) 14%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-white) 6%, transparent);
+}
+
+/* Arrow nudge: an arrow marked `arrow-nudge-target` slides 4px right when the
+   wrapping link/button (`group/arrow`) is hovered or focused. Transform only;
+   off under reduced motion. */
+@utility arrow-nudge-target {
+  display: inline-block;
+  transition: transform 0.2s ease;
+
+  :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
+      transform: none;
+    }
+  }
+}
+
+/* Downward twin of arrow-nudge-target for "↓" links (Contact "Write a
+   message"): slides 4px down. Transform only; off under reduced motion. */
+@utility arrow-nudge-down-target {
+  display: inline-block;
+  transition: transform 0.2s ease;
+
+  :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
+    transform: translateY(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
+      transform: none;
+    }
+  }
+}
+
+/* Hero / final-CTA image reveal: clip-path inset(8% 0 0 0) -> inset(0) with
+   scale 1.04 -> 1. Pure CSS via @starting-style so it plays at first paint
+   (before hydration). Desktop-only: while the clip grows, the browser keeps
+   emitting later LCP candidates, which drags the mobile LCP timestamp past
+   hydration; on small screens the image paints at full size immediately.
+   Corner rounding comes from the frame's own border-radius. */
+@utility image-reveal {
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+    transition:
+      clip-path 0.6s cubic-bezier(0.32, 0.72, 0, 1),
+      transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+
+    @starting-style {
+      clip-path: inset(8% 0 0 0);
+      transform: scale(1.04);
+    }
+  }
+}
+
+/* Subtle gold dot grid on navy-deep surfaces (Automation hero, process card,
+   closing CTA). 1px dots every 24px; the gold alpha is tuned per surface. */
+@utility dot-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-gold) 16%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 24px 24px;
+}
+
+@utility dot-grid-soft {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-gold) 14%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 24px 24px;
+}
+
+/* Automation bento tile lift (reference `.lift`): 4px up, deeper shadow, gold
+   border on hover or keyboard focus inside. No movement under reduced motion. */
+@utility tile-lift {
+  transition:
+    transform 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-tile-lift);
+    border-color: var(--color-gold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}
+
+/* Hero text rise without JavaScript (Automation hero, whose LCP is text):
+   opacity 0 -> 1 and y 16px -> 0 via @starting-style, so it plays at first
+   paint instead of waiting for hydration. Desktop only, like image-reveal:
+   on small screens the text paints in place immediately. Stagger with
+   --rise-delay. */
+@utility hero-rise {
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1) var(--rise-delay, 0s),
+      transform 0.5s cubic-bezier(0.32, 0.72, 0, 1) var(--rise-delay, 0s);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+
+/* Card hover lift (SPEC "Shared UI patterns"): translateY(-3px), hover shadow,
+   border turns gold. Movement is disabled under prefers-reduced-motion (the
+   reference keeps the instant shadow/border change). */
+@utility card-lift {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-gold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

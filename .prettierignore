@@ -1,0 +1,11 @@
+legacy/
+.next/
+out/
+build/
+coverage/
+node_modules/
+pnpm-lock.yaml
+playwright-report/
+test-results/
+next-env.d.ts
+docs/design/
