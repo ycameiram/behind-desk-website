@@ -51,6 +51,19 @@ export const siteConfig = {
     endpoint: "",
   },
 
+  /**
+   * /contact. Bracketed values are PLACEHOLDERS (docs/design/PLACEHOLDERS.md):
+   * production hides every sentence or row that would show one.
+   */
+  contact: {
+    replyTime: "[one business day]",
+    hours: "[hours]",
+    timezoneLabel: "Philippine time (UTC+8)",
+    city: "[City]",
+    /** Only true once the GHL workflow emails the sender a copy. */
+    sendsCopyToSender: false,
+  },
+
   about: {
     /**
      * The centred faith statement under the values grid on /about.

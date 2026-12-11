@@ -1,0 +1,85 @@
+# Contact page: build progress
+
+Branch `feature/contact` → PR into `develop`.
+
+Sources of truth: the canvas board `Contact.dc.html` ("Contact — v2
+(simplified)"), plus Nav and Footer. `ContactV1.dc.html` is superseded and
+ignored. Where the build brief and the board differ, the brief wins (see
+Decisions).
+
+## What was built
+
+### C1: content, config and validation
+
+- `siteConfig.contact` (`src/config/site.ts`): `replyTime`, `hours`,
+  `timezoneLabel`, `city`, `sendsCopyToSender` (false). Public values only.
+- `src/lib/placeholders.ts`: new `fillPlaceholders(template, values, dev)`.
+  - It fills `{replyTime}`-style tokens.
+  - In production it returns `null` when a value used is still `[bracketed]`,
+    so the caller drops the whole sentence, step, row or FAQ item.
+  - `stripPlaceholders` would leave broken text here ("replies within.").
+- `src/content/contact.ts`: all board copy, verbatim.
+  - Hero, the two path cards, the email line.
+  - "What happens next" and "Good to know".
+  - Form headings, labels and step texts; error messages; success copy;
+    the four FAQs.
+  - One typed topic list (`eor`, `talent`, `automation`, `careers`, `other`)
+    with label, Phosphor icon, hint, message label, placeholder and tip.
+  - Country options: the served countries, then Philippines and Other.
+- `src/lib/contact-params.ts`: `parseTopicParam` returns a topic id or null.
+  It accepts the legacy board id `auto` as `automation`, and ignores case and
+  spaces.
+- `src/lib/contact/schema.ts`: one zod schema for the client and the server.
+  - Rules:
+    - name: trimmed, 2–100 characters
+    - email: at most 254 characters, valid, lower-cased
+    - company: optional, at most 120 characters
+    - country: optional; AU, US, CA, UK, PH or OTHER
+    - message: trimmed, 10–2000 characters
+    - consent: `true`
+    - website: honeypot, must be empty
+    - startedAt: a number
+  - Careers needs an `https://` link with a real domain. The check runs even
+    while other fields are invalid, so every error shows at once.
+  - For careers the output drops company and country. For other topics it
+    drops the profile link. Values left over from an earlier topic are never
+    delivered.
+- Tests:
+  - `contact-params.test.ts`
+  - `contact/schema.test.ts`, covering every rule
+  - `content/contact.test.ts`
+  - the new `fillPlaceholders` cases
+
+## Decisions
+
+- **Topic id `automation`, not the board's `auto`.** The existing deep links
+  use `automation`; `auto` still works as an alias.
+- **Country list adds the Philippines.** The brief asks for the served
+  countries plus Philippines and Other; the board shows only the served four
+  and Other.
+- **Placeholders in production.** A sentence that would show a bracket is
+  dropped whole, never half-shown:
+  - the hero's second lead sentence
+  - "What happens next" step 2
+  - the hours row, and the "[City], " part of the location row
+  - the success reply sentence
+  - the FAQ "How quickly will you reply?"
+  - Development shows the brackets as drawn.
+- **Icons.** The board's icon images aren't readable, so icons were picked by
+  meaning (all Phosphor duotone):
+  - call card: VideoCamera
+  - message card: ChatCircle (the same image as "Something else")
+  - Good to know: Clock, MapPin, ShieldCheck
+  - message tip: Sparkle (the same image as "Automate a process")
+- **Step 2 title.** The board gives step 2 no visible title. A visually hidden
+  legend, "Your details and message" (from the step 1 hint "Next: your
+  details and message."), gives focus a target and screen readers a name.
+- **Error messages** are new plain-language copy (the board has none),
+  following the brief's example "Enter your work email, like
+  name@company.com".
+
+## Questions for the founders
+
+- Reply time, hours and city (placeholders, hidden in production).
+- The GoHighLevel webhook URL and whether the auto-reply copy is on (see
+  `GHL.md`).

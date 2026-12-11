@@ -23,3 +23,8 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | `[Pricing ranges to confirm.]` | AI & Automation FAQ "How is pricing set?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Open |
 | Automation platform names | AI & Automation tool marquee and finder tool chips | `src/config/site.ts` (`automationPlatforms`) | Founders | To confirm |
 | `[Newsletter provider]` (and the board's "[Newsletter tool to confirm.]") | Insights newsletter card and article strip (not rendered while `enabled: false`) | `siteConfig.newsletter` (`enabled`, `provider`, `endpoint`) | Founders | Open |
+| `[one business day]` (reply time) | Contact hero lead, "What happens next" step 2, success message, FAQ "How quickly will you reply?" (each sentence, step or item is dropped in production until filled; the meta description drops its reply clause) | `siteConfig.contact.replyTime` | Founders | Open |
+| `[hours]` | Contact "Good to know" hours row (row dropped in production until filled; no `hoursAvailable` in the ContactPage JSON-LD) | `siteConfig.contact.hours` | Founders | Open |
+| `[City]` | Contact "Good to know" location row ("[City], " dropped in production until filled) | `siteConfig.contact.city` | Founders | Open |
+| GoHighLevel webhook URL | Contact form delivery (production shows the error banner until set) | `GHL_WEBHOOK_URL` env var (server only, see `docs/design/contact/GHL.md`) | Founders | Open |
+| Auto-reply copy to the sender | Contact success screen "We've sent a copy to your inbox." (hidden until the GHL workflow sends it) | `siteConfig.contact.sendsCopyToSender` | Founders | Off |
