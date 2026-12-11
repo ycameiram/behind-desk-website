@@ -132,6 +132,29 @@ guardrails, engage, people band, FAQ and closing CTA → SEO → QA.
   - The toggles sit outside the `role="img"` wrappers so they stay
     operable.
   - The marquee toggle sits beside the band.
+- **Tool logos (requested after review):**
+  - The marquee shows each platform's monochrome mark beside its name,
+    replacing the artboard's mono text pills. The name stays as the
+    accessible text, and the marks are decorative.
+  - Sources:
+    - Simple Icons v16.40.0 path data (CC0), vendored in
+      `sections/automation/tool-logos.tsx` through a new `ui/brand-mark`
+      primitive: n8n, Make, Zapier, HubSpot, Xero, QuickBooks, Google,
+      Calendly, Claude.
+    - Phosphor: Slack, OpenAI, and Webhooks for "REST APIs & webhooks".
+    - Microsoft 365: the plain four-square mark.
+  - GoHighLevel, Salesforce and Twilio have no openly licensed mark, so
+    they show the name only (see Questions).
+  - The marks remain their owners' trademarks and are used only to name
+    the tools.
+- **Sticky sub-nav is opaque (shared pattern):** `bg-white` replaces
+  `bg-white/95`. When stuck, the bar overlaps the bottom of the navy hero,
+  and the translucency let the marquee show through. On EOR/Talent the
+  only change is sub-pixel text anti-aliasing in the bar; their `<main>`
+  regression baselines were refreshed for that.
+- **Reduced-motion tool list fix:** the list could not shrink, so it stayed
+  one clipped row instead of wrapping. It now wraps, and e2e checks that
+  it fits the viewport and spans more than one row.
 - **Reduced motion:** the workflow shows its completed state and the
   marquee is a static wrapping list (duplicate copy hidden), as approved.
 - **Hero LCP:** the navy hero rows now rise with CSS (`@starting-style`,
@@ -189,8 +212,15 @@ guardrails, engage, people band, FAQ and closing CTA → SEO → QA.
 6. v1-only copy ("Tools follow your needs…") is not used.
 7. The hero rise is CSS and desktop-only: on mobile the hero renders
    immediately.
+8. The tool marquee shows brand marks plus names instead of mono text
+   pills (requested after review).
 
 ## Questions
+
+- Official logo files for **GoHighLevel, Salesforce and Twilio**: they show
+  the name only for now. Drop SVGs into the logo map
+  (`sections/automation/tool-logos.tsx`) and they appear in the marquee.
+  Also confirm you are comfortable showing third-party brand marks.
 
 - Does `automationPlatforms` (`src/config/site.ts`, shown in the marquee and
   finder) list only tools you actually use and are happy to name?

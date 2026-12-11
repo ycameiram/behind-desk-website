@@ -5,6 +5,7 @@ import { automationPlatforms } from "@/config/site";
 import { automationHero, liveWorkflow, motionToggle, toolMarquee } from "@/content/automation";
 
 import { LiveWorkflow } from "./live-workflow";
+import { toolLogoItems } from "./tool-logos";
 
 /**
  * P1 + P2 — navy hero (Automation.dc.html): the shared PageHero in its navy
@@ -72,7 +73,7 @@ export function AutomationHero() {
       }
       footer={
         <ToolMarquee
-          items={automationPlatforms}
+          items={toolLogoItems(automationPlatforms)}
           ariaLabel={toolMarquee.ariaLabel}
           pauseLabel={motionToggle.pause}
           playLabel={motionToggle.play}
