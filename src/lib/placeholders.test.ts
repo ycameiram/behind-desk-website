@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isPlaceholder, resolvePlaceholderRows } from "./placeholders";
+import { isPlaceholder, resolvePlaceholders } from "./placeholders";
 
 describe("isPlaceholder", () => {
   it("detects bracketed values", () => {
@@ -15,20 +15,20 @@ describe("isPlaceholder", () => {
   });
 });
 
-describe("resolvePlaceholderRows", () => {
+describe("resolvePlaceholders", () => {
   const rows = [
     { label: "Email", value: "hello@behinddeskglobal.com" },
     { label: "Registered name", value: "[Registered entity name]" },
   ] as const;
 
   it("drops placeholder rows in production", () => {
-    const resolved = resolvePlaceholderRows(rows, false);
+    const resolved = resolvePlaceholders(rows, (r) => r.value, false);
     expect(resolved).toHaveLength(1);
     expect(resolved[0]).toMatchObject({ label: "Email", placeholder: false });
   });
 
   it("keeps placeholder rows in development, flagged", () => {
-    const resolved = resolvePlaceholderRows(rows, true);
+    const resolved = resolvePlaceholders(rows, (r) => r.value, true);
     expect(resolved).toHaveLength(2);
     expect(resolved[1]).toMatchObject({ label: "Registered name", placeholder: true });
   });

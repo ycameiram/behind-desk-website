@@ -10,15 +10,16 @@ export function isPlaceholder(value: string): boolean {
 }
 
 /**
- * Resolve rows whose `value` may still be a placeholder: production (dev =
+ * Resolve rows whose value may still be a placeholder: production (dev =
  * false) drops them; development keeps them, flagged so the pattern can
  * render its dev-only marker.
  */
-export function resolvePlaceholderRows<T extends { value: string }>(
+export function resolvePlaceholders<T>(
   rows: readonly T[],
+  getValue: (row: T) => string,
   dev: boolean,
 ): (T & { placeholder: boolean })[] {
   return rows
-    .filter((row) => dev || !isPlaceholder(row.value))
-    .map((row) => ({ ...row, placeholder: isPlaceholder(row.value) }));
+    .filter((row) => dev || !isPlaceholder(getValue(row)))
+    .map((row) => ({ ...row, placeholder: isPlaceholder(getValue(row)) }));
 }
