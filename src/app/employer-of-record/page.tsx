@@ -14,7 +14,10 @@ import { EorSubNav } from "@/components/sections/eor/sub-nav";
 import { EorTwoPaths } from "@/components/sections/eor/two-paths";
 import { pricing } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
-import { eorFaqJsonLdItems, eorMeta } from "@/content/eor";
+import { eorFaq, eorMeta } from "@/content/eor";
+import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
+import { faqJsonLd } from "@/lib/seo/faq-jsonld";
+import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
 
 export const metadata: Metadata = {
   title: eorMeta.title,
@@ -31,49 +34,28 @@ const pageUrl = `${siteConfig.url}/employer-of-record`;
 
 /** BreadcrumbList + Service + FAQPage (placeholder answers excluded). */
 const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-      { "@type": "ListItem", position: 2, name: "Employer of Record", item: pageUrl },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  breadcrumbJsonLd([
+    { name: "Home", url: siteConfig.url },
+    { name: "Employer of Record", url: pageUrl },
+  ]),
+  serviceJsonLd({
     name: "Employer of Record",
     serviceType: "Employer of Record",
     description: eorMeta.description,
     url: pageUrl,
-    provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    areaServed: siteConfig.servedCountries.map((c) => ({ "@type": "Country", name: c.name })),
-    offers: {
-      "@type": "Offer",
+    offer: {
       price: String(pricing.eorFee.amount),
       priceCurrency: pricing.currency,
       description: "Management fee per employee, per month. Employment costs billed at cost.",
     },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: eorFaqJsonLdItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  },
+  }),
+  faqJsonLd(eorFaq.items),
 ];
 
 export default function EmployerOfRecordPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        // `<` escaped so content can never break out of the script tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={jsonLd} />
       <EorHero />
       <EorSubNav />
       <EorOverview />

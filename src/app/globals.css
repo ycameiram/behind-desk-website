@@ -48,6 +48,7 @@
   --color-paper-zebra: #fcfbf8; /* EOR responsibilities alternating rows (reference) */
   --color-gold-wash: #fbf8f1; /* EOR comparison highlighted column (reference) */
   --color-steel: #4a6a9a; /* EOR calculator bar: 13th-month segment (reference) */
+  --color-chip-tint: #f4f1ea; /* Talent expertise role chips (reference) */
 
   /* Radius: 8 buttons / 10 small panels / 12 icon tiles / 14 small cards / 16 cards */
   --radius-button: 8px;

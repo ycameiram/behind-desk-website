@@ -1,6 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { RevealItem, Stagger } from "@/components/motion/reveal";
-import { IconBadge } from "@/components/ui/icon-badge";
+import { FeatureCard } from "@/components/patterns/feature-card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { eorIncluded } from "@/content/eor";
 
@@ -25,13 +25,7 @@ export function EorIncluded() {
         >
           {eorIncluded.cards.map((card) => (
             <RevealItem key={card.title} as="li">
-              <div className="flex h-full gap-[18px] rounded-card-sm border border-line bg-white p-7">
-                <IconBadge icon={card.icon} variant="tile-navy" />
-                <div>
-                  <div className="text-[17px] font-bold text-navy">{card.title}</div>
-                  <div className="mt-1.5 text-[15px] leading-[1.55] text-body">{card.text}</div>
-                </div>
-              </div>
+              <FeatureCard icon={card.icon} title={card.title} text={card.text} />
             </RevealItem>
           ))}
         </Stagger>

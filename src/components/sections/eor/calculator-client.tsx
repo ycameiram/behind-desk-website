@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Collapsible } from "radix-ui";
 
 import { Button } from "@/components/ui/button";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { calculatorAssumptions, pricing } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
 import { eorCalculatorCopy as copy } from "@/content/eor";
@@ -95,35 +96,6 @@ function AnimatedUsd({ value }: { value: number }) {
   const text = useTransform(mv, usd);
   if (reduced) return <span>{usd(value)}</span>;
   return <m.span>{text}</m.span>;
-}
-
-function SegmentedButton({
-  pressed,
-  onClick,
-  children,
-  className,
-}: {
-  pressed: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={cn(
-        "min-h-11 cursor-pointer rounded-button border-[1.5px] px-1.5 py-3 text-[15px] font-semibold transition-colors duration-200",
-        pressed
-          ? "border-navy bg-navy text-white"
-          : "border-line-chip bg-white text-navy hover:border-navy",
-        className,
-      )}
-    >
-      {children}
-    </button>
-  );
 }
 
 function Field({
@@ -322,18 +294,18 @@ export function EorCalculatorClient() {
         <fieldset className="m-0 border-0 p-0">
           <legend className="mb-1.5 text-base font-bold text-navy">{copy.salary.legend}</legend>
           <p className="mt-0 mb-3.5 text-sm text-muted">{copy.salary.hint}</p>
-          <div className="grid grid-cols-2 gap-2 min-[400px]:grid-cols-3">
-            {copy.salary.presetsPhp.map((value) => (
-              <SegmentedButton
-                key={value}
-                pressed={customText === "" && state.salaryPhp === value}
-                onClick={() => onPreset(value)}
-                className="tabular-nums"
-              >
-                ₱{value.toLocaleString("en-US")}
-              </SegmentedButton>
-            ))}
-          </div>
+          <SegmentedControl
+            options={copy.salary.presetsPhp.map((value) => ({
+              value: String(value),
+              label: `₱${value.toLocaleString("en-US")}`,
+            }))}
+            value={customText === "" ? String(state.salaryPhp) : null}
+            onChange={(value) => onPreset(Number(value))}
+            label={copy.salary.legend}
+            layoutId="eor-calc-presets"
+            className="grid grid-cols-2 gap-2 min-[400px]:grid-cols-3"
+            buttonClassName="px-1.5 py-3 text-[15px] tabular-nums"
+          />
           <div className="mt-3">
             <Field id="eor-custom-salary" label={copy.salary.customLabel} error={salaryError}>
               <input
@@ -352,18 +324,18 @@ export function EorCalculatorClient() {
 
         <fieldset className="m-0 border-0 p-0">
           <legend className="mb-3.5 text-base font-bold text-navy">{copy.recruit.legend}</legend>
-          <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2">
-            {copy.recruit.options.map((option) => (
-              <SegmentedButton
-                key={option.label}
-                pressed={state.recruit === option.value}
-                onClick={() => patch({ recruit: option.value })}
-                className="px-2.5"
-              >
-                {option.label}
-              </SegmentedButton>
-            ))}
-          </div>
+          <SegmentedControl
+            options={copy.recruit.options.map((option) => ({
+              value: option.value ? "1" : "0",
+              label: option.label,
+            }))}
+            value={state.recruit ? "1" : "0"}
+            onChange={(value) => patch({ recruit: value === "1" })}
+            label={copy.recruit.legend}
+            layoutId="eor-calc-recruit"
+            className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2"
+            buttonClassName="px-2.5 py-3 text-[15px]"
+          />
         </fieldset>
 
         {/* ----- more options (approved addition) ----- */}
@@ -414,17 +386,15 @@ export function EorCalculatorClient() {
                 <legend className="mb-1.5 text-sm font-semibold text-navy">
                   {copy.moreOptions.periodLabel}
                 </legend>
-                <div className="grid grid-cols-2 gap-2">
-                  {copy.moreOptions.periods.map((option) => (
-                    <SegmentedButton
-                      key={option.value}
-                      pressed={state.period === option.value}
-                      onClick={() => patch({ period: option.value })}
-                    >
-                      {option.label}
-                    </SegmentedButton>
-                  ))}
-                </div>
+                <SegmentedControl
+                  options={copy.moreOptions.periods}
+                  value={state.period}
+                  onChange={(value) => patch({ period: value })}
+                  label={copy.moreOptions.periodLabel}
+                  layoutId="eor-calc-period"
+                  className="grid grid-cols-2 gap-2"
+                  buttonClassName="px-1.5 py-3 text-[15px]"
+                />
               </fieldset>
             </div>
           </Collapsible.Content>
