@@ -78,3 +78,97 @@ export const articleBodyCopy = {
   note: "Note:",
   warning: "Warning:",
 } as const;
+
+const articles = (n: number) => (n === 1 ? "1 article" : `${n} articles`);
+
+/** Insights.dc.html hero. */
+export const journalHero = {
+  breadcrumb: { home: "Home", insights: "Insights" },
+  eyebrow: "THE BEHINDDESK JOURNAL",
+  heading: "Insights for hiring, employing and automating in the Philippines.",
+  lead: "Practical guides on Employer of Record, offshore teams and business automation, written by the BehindDesk team.",
+} as const;
+
+export const journalSearch = {
+  label: "Search articles",
+  placeholder: "Try “13th-month pay” or “CRM”",
+  clear: "Clear search",
+} as const;
+
+export const topicBar = { ariaLabel: "Topics" } as const;
+
+export const journalListing = {
+  latest: "Latest articles",
+  results: "Results",
+  /** Passed to the client listing as templates ({n} = the count). */
+  countOne: "1 article",
+  countMany: "{n} articles",
+  /** Polite live region (screen readers hear "Showing 6 articles"). */
+  announcePrefix: "Showing",
+  showMore: "Show more",
+  noResults: {
+    heading: "No articles match that search yet.",
+    text: "Try another word, or ask us directly. We're happy to help.",
+    clear: "Clear filters",
+  },
+} as const;
+
+export const browseTopics = {
+  eyebrow: "BROWSE BY TOPIC",
+  heading: "Start with what you need to know.",
+  cta: "See articles →",
+  comingSoon: "Coming soon",
+  count: articles,
+} as const;
+
+/** Topic pages: the other three topics. */
+export const moreTopics = { heading: "More topics" } as const;
+
+/** Production with zero published articles (not on the board). */
+export const journalEmpty = {
+  heading: "Our first articles are on the way.",
+  text: "We're writing practical guides on Employer of Record, offshore teams and business automation. In the meantime, see how we can help.",
+  links: [
+    { label: "Employer of Record →", href: "/employer-of-record" },
+    { label: "Talent Solutions →", href: "/talent-solutions" },
+    { label: "AI & Automation →", href: "/ai-automation" },
+  ],
+} as const;
+
+/** A topic with zero published articles (not on the board). */
+export const topicEmpty = {
+  heading: "We haven't published in this topic yet.",
+  text: "In the meantime, browse another topic.",
+} as const;
+
+/** Insights.dc.html newsletter card and Article.dc.html strip. */
+export const newsletterCopy = {
+  eyebrow: "THE JOURNAL, BY EMAIL",
+  heading: "Get new insights when we publish.",
+  text: "Practical, occasional, never spam. Unsubscribe in one click.",
+  emailLabel: "Work email",
+  placeholder: "you@company.com",
+  submit: "Subscribe",
+  submitting: "Subscribing…",
+  consent: { before: "By subscribing you agree to our", link: "Privacy Policy", after: "." },
+  providerNote: "[Newsletter tool to confirm.]",
+  success: {
+    heading: "You're on the list.",
+    text: "Check your inbox to confirm your subscription.",
+  },
+  /** Not on the board: shown only when the provider rejects or fails. */
+  error: "We couldn't subscribe you just now. Please try again, or email us.",
+  strip: {
+    heading: "Get new insights by email.",
+    text: "Practical, occasional, never spam.",
+    cta: "Subscribe",
+  },
+} as const;
+
+/** Insights.dc.html closing CTA (also after each article). */
+export const journalCta = {
+  heading: "Have a question an article didn't answer?",
+  lead: "Ask us directly. A 30-minute call is often the fastest way.",
+  primary: "Book a discovery call",
+  secondary: { label: "Send a question", href: "/contact" },
+} as const;

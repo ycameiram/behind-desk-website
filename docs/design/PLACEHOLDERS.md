@@ -22,3 +22,4 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | `[Security details to confirm.]` | AI & Automation FAQ "How do you keep our data safe?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Open |
 | `[Pricing ranges to confirm.]` | AI & Automation FAQ "How is pricing set?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Open |
 | Automation platform names | AI & Automation tool marquee and finder tool chips | `src/config/site.ts` (`automationPlatforms`) | Founders | To confirm |
+| `[Newsletter provider]` (and the board's "[Newsletter tool to confirm.]") | Insights newsletter card and article strip (not rendered while `enabled: false`) | `siteConfig.newsletter` (`enabled`, `provider`, `endpoint`) | Founders | Open |
