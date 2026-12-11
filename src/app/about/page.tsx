@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { AboutFacts } from "@/components/sections/about/facts";
 import { AboutHero } from "@/components/sections/about/hero";
 import { AboutMissionVision } from "@/components/sections/about/mission-vision";
+import { AboutStandards } from "@/components/sections/about/standards";
 import { AboutStory } from "@/components/sections/about/story";
+import { AboutValues } from "@/components/sections/about/values";
 import { aboutMeta } from "@/content/about";
 
 export const metadata: Metadata = {
@@ -19,6 +21,8 @@ export default function AboutPage() {
       <AboutFacts />
       <AboutMissionVision />
       <AboutStory />
+      <AboutValues />
+      <AboutStandards />
     </>
   );
 }
