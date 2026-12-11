@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { TalentHero } from "@/components/sections/talent/hero";
+import { TalentModels } from "@/components/sections/talent/models";
 import { TalentSubNav } from "@/components/sections/talent/sub-nav";
 import { siteConfig } from "@/config/site";
 import { talentFaq, talentMeta } from "@/content/talent";
@@ -42,6 +43,7 @@ export default function TalentSolutionsPage() {
       <JsonLd data={jsonLd} />
       <TalentHero />
       <TalentSubNav />
+      <TalentModels />
     </>
   );
 }
