@@ -361,9 +361,6 @@ export const eorFaq = {
   ],
 } as const;
 
-/** FAQ entries safe for JSON-LD: placeholder answers (bracketed) are excluded. */
-export const eorFaqJsonLdItems = eorFaq.items.filter((item) => !item.answer.includes("["));
-
 export const eorClosingCta = {
   heading: "Ready to employ in the Philippines?",
   lead: "Tell us about the role. We'll confirm the costs and responsibilities in writing.",

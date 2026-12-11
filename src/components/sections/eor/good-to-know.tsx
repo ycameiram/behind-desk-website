@@ -1,11 +1,11 @@
 import { Container } from "@/components/layout/Container";
 import { RevealItem, Stagger } from "@/components/motion/reveal";
-import { Icon } from "@/components/ui/icon";
+import { FeatureCard } from "@/components/patterns/feature-card";
 import { eorGoodToKnow } from "@/content/eor";
 
 /**
  * E10 — Good to know (EOR.dc.html #good-to-know): four plain cards with
- * bare 26px navy icons. The heading lives in the comparison section above;
+ * bare 28px navy icons. The heading lives in the comparison section above;
  * this grid carries the sub-nav anchor.
  */
 export function EorGoodToKnow() {
@@ -18,11 +18,13 @@ export function EorGoodToKnow() {
         >
           {eorGoodToKnow.cards.map((card) => (
             <RevealItem key={card.title} as="li">
-              <div className="flex h-full flex-col gap-3 rounded-card-sm border border-line bg-white p-[26px]">
-                <Icon icon={card.icon} size="xl" weight="duotone" className="text-navy" />
-                <div className="text-[17px] font-bold text-navy">{card.title}</div>
-                <div className="text-[15px] leading-[1.6] text-body">{card.text}</div>
-              </div>
+              <FeatureCard
+                icon={card.icon}
+                title={card.title}
+                text={card.text}
+                iconStyle="bare"
+                layout="column"
+              />
             </RevealItem>
           ))}
         </Stagger>

@@ -21,6 +21,9 @@
 - Server Components by default. `"use client"` only for real interactivity (roadmap, accordion, mobile menu, calculator, filters), kept as small leaf components.
 - Tailwind v4 tokens from `src/app/globals.css`. No raw hex values in components: add a token first.
 - Sections live in `src/components/sections/<page>/`, shared UI in `src/components/ui/`, page copy and data in `src/content/<page>.ts`.
+- Layering: `src/components/ui/` holds primitives (no business copy; variants via cva where useful). `src/components/patterns/` holds composite, page-agnostic building blocks (typed props, no copy, never imports from `src/content`). `src/components/sections/<page>/` are thin compositions that pull copy from content and pass it into patterns/ui. Copy shared by pages lives in `src/content/shared/*.ts`; all content files are typed with `as const`. Hooks in `src/lib/hooks/`, JSON-LD builders in `src/lib/seo/`, URL-param parsing in `src/lib/*-params.ts` (zod, unit-tested). `src/app/<route>/page.tsx` contains only metadata, JSON-LD and the section composition.
+- Named exports. No `any`. Keep components under ~150 lines. If two pages need the same shape, it belongs in `patterns/`, not copied.
+- Motion: shared presets only from `src/lib/motion.ts`; animate transform and opacity only; instant under `prefers-reduced-motion`.
 - Prices only from `src/config/pricing.ts`; email, Calendly and countries only from `src/config/site.ts`.
 - Icons: Phosphor (`@phosphor-icons/react`, `*Icon` exports from `/dist/ssr`) via `src/components/ui/icon.tsx`. Feature/badge icons `weight="duotone"`; small inline UI icons (arrows, checks, plus, menu, close) `regular`/`bold`. Navy on light surfaces, gold on navy. `aria-hidden` when decorative. lucide-react stays only inside shadcn internals.
 - Images: `next/image` with `sizes`; only the hero is `priority`.

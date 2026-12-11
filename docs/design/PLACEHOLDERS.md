@@ -13,3 +13,4 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | Calculator / fee verification | Prices everywhere | `src/config/pricing.ts` (`verified`) | Payroll | Pending |
 | Setup fees, minimum term, notice period | EOR FAQ (answer excluded from JSON-LD) | `src/content/eor.ts` | Founders | Open |
 | EOR legal wording | EOR copy, FAQ | n/a | Philippine counsel | Pending |
+| Replacement terms and guarantee period | Talent FAQ (answer excluded from JSON-LD) | `src/content/talent.ts` | Founders | Open |

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/reveal";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { eorComparison } from "@/content/eor";
 import { tween } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -58,7 +59,7 @@ export function EorComparison() {
                   </th>
                   {row.cells.map((cell, i) => (
                     <td
-                      key={cell}
+                      key={eorComparison.models[i]}
                       className={cn("px-6 py-4 align-top text-body", i === 0 && "bg-gold-wash")}
                     >
                       {cell}
@@ -72,24 +73,15 @@ export function EorComparison() {
 
         {/* Below lg: pick a model, read one column. */}
         <div className="mt-8 lg:hidden">
-          <div className="grid grid-cols-1 gap-2 min-[480px]:grid-cols-3" role="group" aria-label={eorComparison.eyebrow}>
-            {eorComparison.models.map((name, i) => (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={model === i}
-                onClick={() => setModel(i)}
-                className={cn(
-                  "min-h-11 cursor-pointer rounded-button border-[1.5px] px-3 py-3 text-sm font-semibold transition-colors duration-200",
-                  model === i
-                    ? "border-navy bg-navy text-white"
-                    : "border-line-chip bg-white text-navy hover:border-navy",
-                )}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            options={eorComparison.models.map((name, i) => ({ value: String(i), label: name }))}
+            value={String(model)}
+            onChange={(value) => setModel(Number(value))}
+            label={eorComparison.eyebrow}
+            layoutId="eor-comparison-switch"
+            className="grid grid-cols-1 gap-2 min-[480px]:grid-cols-3"
+            buttonClassName="px-3 py-3 text-sm"
+          />
           <AnimatePresence mode="wait" initial={false}>
             <m.dl
               key={model}

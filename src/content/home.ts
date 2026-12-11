@@ -2,24 +2,19 @@ import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import {
   BriefcaseIcon,
   BuildingsIcon,
-  ChartLineUpIcon,
   ClipboardTextIcon,
-  CodeIcon,
   FileTextIcon,
-  GraduationCapIcon,
-  HeartbeatIcon,
   LightningIcon,
   LockKeyIcon,
   MagnifyingGlassIcon,
   MapPinIcon,
-  PenNibIcon,
   ReceiptIcon,
-  TargetIcon,
   UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 import { pricing } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
+import { expertiseFunctions } from "@/content/shared/expertise";
 
 /**
  * Homepage copy, verbatim from docs/design/homepage/SPEC.md and the
@@ -248,56 +243,13 @@ export const expertise = {
   headingMobile: "Eight business functions.",
   cta: { label: "Browse all roles →", href: "/talent-solutions" },
   mobileCta: { label: "See every role →", href: "/talent-solutions" },
-  cards: [
-    {
-      icon: CodeIcon,
-      title: "Software Engineering & IT",
-      roles: "Full-stack, front-end and mobile developers, QA, UI/UX, DevOps, IT support",
-      chip: "Software & IT",
-    },
-    {
-      icon: LightningIcon,
-      title: "AI, Automation & Technology",
-      roles: "Automation specialists, CRM admins, GoHighLevel, n8n, chatbots, integrations",
-      chip: "AI & automation",
-    },
-    {
-      icon: HeartbeatIcon,
-      title: "Healthcare Administration",
-      roles: "Medical VAs, billing support, reception, scheduling, insurance verification",
-      chip: "Healthcare admin",
-    },
-    {
-      icon: ChartLineUpIcon,
-      title: "Financial Planning & Accounting",
-      roles: "Planning assistants, paraplanning support, XPLAN admin, bookkeeping",
-      chip: "Financial planning & accounting",
-    },
-    {
-      icon: PenNibIcon,
-      title: "Digital & Creative",
-      roles: "Graphic design, video editing, social media, content, SEO, email marketing",
-      chip: "Digital & creative",
-    },
-    {
-      icon: TargetIcon,
-      title: "Sales & Business Development",
-      roles: "SDRs and BDRs, lead generation, appointment setting, sales operations",
-      chip: "Sales & BD",
-    },
-    {
-      icon: GraduationCapIcon,
-      title: "Education & ESL",
-      roles: "Online English tutors, ESL teachers, classroom assistants, curriculum support",
-      chip: "Education & ESL",
-    },
-    {
-      icon: BriefcaseIcon,
-      title: "Business Operations & Admin",
-      roles: "Executive assistants, project coordinators, customer experience, HR support",
-      chip: "Operations & admin",
-    },
-  ],
+  /** One source for all eight functions: content/shared/expertise.ts. */
+  cards: expertiseFunctions.map((fn) => ({
+    icon: fn.icon,
+    title: fn.homeTitle ?? fn.title,
+    roles: fn.roles,
+    chip: fn.chip,
+  })),
   note: "Healthcare and financial roles are non-clinical and administrative; they do not provide regulated advice.",
 } as const;
 
