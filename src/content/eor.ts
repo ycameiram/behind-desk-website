@@ -226,6 +226,13 @@ export const eorCalculatorCopy = {
   assumptions: {
     title: "Assumptions (illustrative)",
     badge: "Pending payroll verification",
+    rowLabels: {
+      fx: "Exchange rate",
+      thirteenthMonth: "13th month",
+      sss: "SSS employer share",
+      philHealth: "PhilHealth employer share",
+      pagIbig: "Pag-IBIG employer share",
+    },
     excludesWithExtras: "Excludes equipment and leave cover.",
     excludesDefault: "Excludes HMO, allowances, equipment and leave cover.",
   },

@@ -51,17 +51,29 @@ const pendingVerification = !(
   calculatorAssumptions.pagIbig.verified
 );
 
-/** The assumptions sentence, built from config values only. */
-function assumptionsSentence(fx: number, hasExtras: boolean): string {
+/** The assumptions rows, built from config values only. */
+function assumptionRows(fx: number): { label: string; value: string }[] {
   const a = calculatorAssumptions;
+  const labels = copy.assumptions.rowLabels;
   return [
-    `₱${fx.toLocaleString("en-US")} = US$1`,
-    `13th-month accrued at 1/${a.thirteenthMonth.monthsPerYear} of base`,
-    `SSS employer ${pct(a.sss.employerRate)} of the salary credit (capped at ₱${a.sss.mscMaxPhp.toLocaleString("en-US")}) plus EC`,
-    `PhilHealth employer ${pct(a.philHealth.premiumRate * a.philHealth.employerShare)} (₱${a.philHealth.floorPhp.toLocaleString("en-US")}–₱${a.philHealth.ceilingPhp.toLocaleString("en-US")} band)`,
-    `Pag-IBIG employer ${pct(a.pagIbig.employerRate)} (capped at ₱${a.pagIbig.salaryCapPhp.toLocaleString("en-US")})`,
-  ].join(" · ")
-    .concat(`. ${hasExtras ? copy.assumptions.excludesWithExtras : copy.assumptions.excludesDefault}`);
+    { label: labels.fx, value: `₱${fx.toLocaleString("en-US")} = US$1` },
+    {
+      label: labels.thirteenthMonth,
+      value: `Accrued at 1/${a.thirteenthMonth.monthsPerYear} of base pay`,
+    },
+    {
+      label: labels.sss,
+      value: `${pct(a.sss.employerRate)} of the salary credit (capped at ₱${a.sss.mscMaxPhp.toLocaleString("en-US")}), plus EC`,
+    },
+    {
+      label: labels.philHealth,
+      value: `${pct(a.philHealth.premiumRate * a.philHealth.employerShare)} on a ₱${a.philHealth.floorPhp.toLocaleString("en-US")}–₱${a.philHealth.ceilingPhp.toLocaleString("en-US")} salary band`,
+    },
+    {
+      label: labels.pagIbig,
+      value: `${pct(a.pagIbig.employerRate)}, capped at a ₱${a.pagIbig.salaryCapPhp.toLocaleString("en-US")} salary`,
+    },
+  ];
 }
 
 /* ---------- small pieces ---------- */
@@ -419,8 +431,8 @@ export function EorCalculatorClient() {
         </Collapsible.Root>
 
         {/* ----- assumptions, from config only ----- */}
-        <div className="mt-auto rounded-tile bg-paper px-5 py-[18px] text-[13px] leading-[1.65] text-muted">
-          <div className="mb-1 flex flex-wrap items-center gap-2 font-bold text-navy">
+        <div className="mt-auto rounded-tile bg-paper px-5 py-[18px] text-[13px] text-muted">
+          <div className="flex flex-wrap items-center gap-2 font-bold text-navy">
             {copy.assumptions.title}
             {pendingVerification && (
               <span className="rounded-full bg-gold-tint px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-navy uppercase">
@@ -428,7 +440,20 @@ export function EorCalculatorClient() {
               </span>
             )}
           </div>
-          {assumptionsSentence(state.phpPerUsd, hasExtras)}
+          <dl className="mt-2.5">
+            {assumptionRows(state.phpPerUsd).map((row) => (
+              <div
+                key={row.label}
+                className="flex items-baseline justify-between gap-4 border-t border-line-warm py-[7px] first:border-t-0 first:pt-0"
+              >
+                <dt className="shrink-0 font-semibold text-navy">{row.label}</dt>
+                <dd className="text-right leading-[1.5]">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="border-t border-line-warm pt-2.5 leading-[1.55]">
+            {hasExtras ? copy.assumptions.excludesWithExtras : copy.assumptions.excludesDefault}
+          </p>
         </div>
       </div>
 
