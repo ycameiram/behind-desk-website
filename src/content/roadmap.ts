@@ -1,7 +1,11 @@
+import { automationStages, phaseIndex, type AutomationStage } from "@/content/automation-process";
+
 /**
  * Roadmap data, verbatim from docs/design/reference/Roadmap.dc.html (step
  * titles, phases, descriptions, lists, outcomes) and Mobile.dc.html (the
- * generic 8-step mobile stepper). Unit-tested in roadmap.test.ts.
+ * generic 8-step mobile stepper). The `auto` pathway derives from
+ * content/automation-process.ts, the single source for the automation
+ * stages. Unit-tested in roadmap.test.ts.
  */
 
 export const roadmapPhases = [
@@ -22,6 +26,18 @@ export type RoadmapStep = {
 };
 
 export type RoadmapPathId = "eor" | "talent" | "auto";
+
+/** An automation stage as a roadmap step (shorter roadmap wording where set). */
+function toRoadmapStep(stage: AutomationStage): RoadmapStep {
+  return {
+    title: stage.title,
+    phase: phaseIndex(stage.phase),
+    description: stage.roadmap.description ?? stage.description,
+    you: [...stage.roadmap.you],
+    we: [...stage.roadmap.we],
+    outcome: stage.roadmap.outcome,
+  };
+}
 
 export const roadmapPaths: Record<RoadmapPathId, RoadmapStep[]> = {
   eor: [
@@ -151,72 +167,7 @@ export const roadmapPaths: Record<RoadmapPathId, RoadmapStep[]> = {
       outcome: "Support that adjusts with you",
     },
   ],
-  auto: [
-    {
-      title: "Discovery",
-      phase: 0,
-      description: "We talk through the process you want to improve.",
-      you: ["Describe the process and pain points"],
-      we: ["Identify likely quick wins"],
-      outcome: "A shared understanding of the goal",
-    },
-    {
-      title: "Process review",
-      phase: 0,
-      description: "We map how the work happens today.",
-      you: ["Walk us through current tools"],
-      we: ["Map steps, systems and handoffs"],
-      outcome: "A current-state process map",
-    },
-    {
-      title: "Solution proposal",
-      phase: 0,
-      description: "A proposed workflow, tools, milestones and fixed price.",
-      you: ["Review the proposal"],
-      we: ["Recommend tools and approach", "Define a fixed scope"],
-      outcome: "A proposal with fixed scope and price",
-    },
-    {
-      title: "Agreement",
-      phase: 1,
-      description: "Agreement signed and milestones confirmed.",
-      you: ["Sign the agreement and pay the deposit"],
-      we: ["Confirm milestones and contacts"],
-      outcome: "Project scheduled",
-    },
-    {
-      title: "Access & plan",
-      phase: 1,
-      description: "Secure, limited access to the systems we will connect.",
-      you: ["Grant the access we need, and no more"],
-      we: ["Confirm the build plan and test approach"],
-      outcome: "Build plan approved",
-    },
-    {
-      title: "Build & test",
-      phase: 1,
-      description: "We build, connect and test against agreed scenarios.",
-      you: ["Test and give feedback"],
-      we: ["Build and integrate", "Fix issues found in testing"],
-      outcome: "A tested workflow",
-    },
-    {
-      title: "Launch & handover",
-      phase: 2,
-      description: "The solution goes live with documentation.",
-      you: ["Approve go-live"],
-      we: ["Launch", "Document and train your team"],
-      outcome: "Live workflow and handover notes",
-    },
-    {
-      title: "Maintenance",
-      phase: 2,
-      description: "Optional monitoring, fixes and improvements, if included.",
-      you: ["Tell us when your process changes"],
-      we: ["Monitor and maintain", "Suggest improvements"],
-      outcome: "A system that keeps up",
-    },
-  ],
+  auto: automationStages.map(toRoadmapStep),
 };
 
 export const roadmapTabs: { id: RoadmapPathId; label: string }[] = [

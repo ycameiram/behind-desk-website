@@ -1,7 +1,3 @@
-<!-- DESIGN REFERENCE (read-only). Exported from the approved BehindDesk Global design canvas.
-     This is the source of truth for layout, spacing, colours and copy. It is NOT runnable code:
-     <x-dc>, <sc-for>, <sc-if>, <dc-import> and {{holes}} are design-tool markup. Rebuild it in Next.js/Tailwind.
-     Image paths point to the files listed in docs/design/ASSETS.md. "lucide:Name(navy|gold)" = lucide-react icon in that colour. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -69,18 +65,18 @@ button:focus-visible,a:focus-visible{outline:2px solid #C6A15B;outline-offset:3p
 </div>
 </div>
 <div style="flex: 1 1 220px; min-width: 0; border-left: 1px solid #ECE9E2; padding-left: 28px">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #4A5263"><img src="lucide:Users(navy)" alt="" style="width: 20px; height: 20px">WHAT YOU DO</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #4A5263"><img src="/_blob/9dcaa88f00b586ace07b840ac5a98c7c" alt="" style="width: 20px; height: 20px">WHAT YOU DO</div>
 <ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{you}}" as="y" hint-placeholder-count="2">
-<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; margin-top: 2px; flex: none">{{y.x}}</li>
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><img src="/_blob/d709baaeac98461fda5a8a5b30345590" alt="" style="width: 18px; height: 18px; margin-top: 2px; flex: none">{{y.x}}</li>
 </sc-for>
 </ul>
 </div>
 <div style="flex: 1 1 220px; min-width: 0; border-left: 1px solid #ECE9E2; padding-left: 28px">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #4A5263"><img src="lucide:ShieldCheck(navy)" alt="" style="width: 20px; height: 20px">WHAT WE DO</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: #4A5263"><img src="/_blob/28e0ae00fa04fcdf83b3e1ea22ebed4e" alt="" style="width: 20px; height: 20px">WHAT WE DO</div>
 <ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{we}}" as="w" hint-placeholder-count="2">
-<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><img src="lucide:Check(navy)" alt="" style="width: 18px; height: 18px; margin-top: 2px; flex: none">{{w.x}}</li>
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5"><img src="/_blob/d709baaeac98461fda5a8a5b30345590" alt="" style="width: 18px; height: 18px; margin-top: 2px; flex: none">{{w.x}}</li>
 </sc-for>
 </ul>
 <div style="margin-top: 22px; background: #F7F5F0; border-radius: 10px; padding: 16px 18px">
@@ -123,14 +119,13 @@ class Component extends DCLogic {
         ['Ongoing coordination', 2, 'Regular check-ins, billing and support as your needs change.', ['Share feedback'], ['Coordinate the service', 'Help you scale up or down'], 'Support that adjusts with you']
       ],
       auto: [
-        ['Discovery', 0, 'We talk through the process you want to improve.', ['Describe the process and pain points'], ['Identify likely quick wins'], 'A shared understanding of the goal'],
-        ['Process review', 0, 'We map how the work happens today.', ['Walk us through current tools'], ['Map steps, systems and handoffs'], 'A current-state process map'],
-        ['Solution proposal', 0, 'A proposed workflow, tools, milestones and fixed price.', ['Review the proposal'], ['Recommend tools and approach', 'Define a fixed scope'], 'A proposal with fixed scope and price'],
-        ['Agreement', 1, 'Agreement signed and milestones confirmed.', ['Sign the agreement and pay the deposit'], ['Confirm milestones and contacts'], 'Project scheduled'],
-        ['Access & plan', 1, 'Secure, limited access to the systems we will connect.', ['Grant the access we need, and no more'], ['Confirm the build plan and test approach'], 'Build plan approved'],
-        ['Build & test', 1, 'We build, connect and test against agreed scenarios.', ['Test and give feedback'], ['Build and integrate', 'Fix issues found in testing'], 'A tested workflow'],
-        ['Launch & handover', 2, 'The solution goes live with documentation.', ['Approve go-live'], ['Launch', 'Document and train your team'], 'Live workflow and handover notes'],
-        ['Maintenance', 2, 'Optional monitoring, fixes and improvements, if included.', ['Tell us when your process changes'], ['Monitor and maintain', 'Suggest improvements'], 'A system that keeps up']
+        ['Discovery call', 0, 'A 30-minute conversation about your goals, your tools and the work that takes up your team\u2019s time.', ['Tell us how your team works today'], ['Point to the processes worth automating first', 'Give honest advice, even when the answer is \u201cnot yet\u201d'], 'A shortlist of processes to automate'],
+        ['Process review', 0, 'We map one process end to end: every step, hand-off, tool and exception.', ['Join a working session with the people who do the work'], ['Record volumes, timings and pain points', 'Capture edge cases and exceptions'], 'A current-state process map'],
+        ['Blueprint & proposal', 0, 'We design the future workflow and agree exactly what will be built, and for how much.', ['Review the blueprint', 'Approve the scope and sign'], ['Design AI steps and human checkpoints', 'Set fixed scope, milestones and price'], 'An approved automation blueprint'],
+        ['Build in a sandbox', 1, 'We build and connect everything in a safe test environment first.', ['Grant the access we need, and no more'], ['Build and integrate in test accounts', 'Show short demos as parts come together'], 'A working prototype'],
+        ['Test & approve', 1, 'We test real scenarios, then your team tries it before anything goes live.', ['Run acceptance testing', 'Sign off before launch'], ['Test normal cases, edge cases and failures', 'Fix and re-test'], 'A signed-off test checklist'],
+        ['Launch & handover', 2, 'The workflow goes live, we watch the first runs and train your team.', ['Approve the go-live time'], ['Monitor the first runs', 'Hand over the runbook and train your team'], 'A live workflow and documentation'],
+        ['Monitor & optimise', 2, 'Optional ongoing care: monitoring, fixes and improvements.', ['Tell us when your process changes'], ['Review alerts and fix issues', 'Suggest monthly improvements'], 'A system that keeps up']
       ]
     };
     const path = this.state.path ?? this.props.path ?? 'eor';
@@ -138,7 +133,7 @@ class Component extends DCLogic {
     const n = data.length;
     const step = Math.min(this.state.step, n - 1);
     const cur = data[step];
-    const tabs = [['eor', 'Employer of Record', 'lucide:Building2(navy)', 'lucide:Building2(gold)'], ['talent', 'Outsourcing & talent', 'lucide:Users(navy)', 'lucide:Users(gold)'], ['auto', 'AI & automation', 'lucide:Zap(navy)', 'lucide:Zap(gold)']].map(([id, label, iOn, iOff]) => {
+    const tabs = [['eor', 'Employer of Record', '/_blob/c1955738da1f1c79dccffb92068dbba5', '/_blob/f10271c6a6bc7f8ff8743dd18704bc4f'], ['talent', 'Outsourcing & talent', '/_blob/9dcaa88f00b586ace07b840ac5a98c7c', '/_blob/476302b3f2226d792f43afe01815721d'], ['auto', 'AI & automation', '/_blob/0bc3382297aa83e9fa47f50db2a48a54', '/_blob/25beff9a40afb044e7fe70b56ef223ce']].map(([id, label, iOn, iOff]) => {
       const on = id === path;
       return { label, selected: on ? 'true' : 'false', icon: on ? iOn : iOff, bg: on ? '#C6A15B' : 'transparent', fg: on ? '#071427' : '#D8DEE8', pick: () => this.setState({ path: id, step: 0 }) };
     });

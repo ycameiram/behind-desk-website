@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { roadmapPaths, roadmapPhases } from "@/content/roadmap";
 
 describe("roadmap data", () => {
-  it("has the designed step counts (8 EOR, 7 Talent, 8 Automation)", () => {
+  it("has the designed step counts (8 EOR, 7 Talent, 7 Automation)", () => {
     expect(roadmapPaths.eor).toHaveLength(8);
     expect(roadmapPaths.talent).toHaveLength(7);
-    expect(roadmapPaths.auto).toHaveLength(8);
+    expect(roadmapPaths.auto).toHaveLength(7);
   });
 
   it.each(Object.entries(roadmapPaths))("%s phases are contiguous and complete", (_id, steps) => {
@@ -29,5 +29,25 @@ describe("roadmap data", () => {
       expect(step.we.length).toBeGreaterThan(0);
       expect(step.outcome.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("roadmap auto pathway", () => {
+  it("derives from the automation process with the Roadmap.dc.html wording", () => {
+    expect(roadmapPaths.auto.map((s) => s.title)).toEqual([
+      "Discovery call",
+      "Process review",
+      "Blueprint & proposal",
+      "Build in a sandbox",
+      "Test & approve",
+      "Launch & handover",
+      "Monitor & optimise",
+    ]);
+    expect(roadmapPaths.auto.map((s) => s.phase)).toEqual([0, 0, 0, 1, 1, 2, 2]);
+    // Shorter roadmap descriptions win where the artboard differs.
+    expect(roadmapPaths.auto[3].description).toBe(
+      "We build and connect everything in a safe test environment first.",
+    );
+    expect(roadmapPaths.auto[0].outcome).toBe("A shortlist of processes to automate");
   });
 });

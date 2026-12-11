@@ -23,3 +23,16 @@ export function resolvePlaceholders<T>(
     .filter((row) => dev || !isPlaceholder(getValue(row)))
     .map((row) => ({ ...row, placeholder: isPlaceholder(getValue(row)) }));
 }
+
+/**
+ * Remove inline "[…]" notes from copy that is otherwise final (e.g. an FAQ
+ * answer ending in "[Pricing ranges to confirm.]"). Production shows the
+ * text without them; development keeps them so they stay visible.
+ */
+export function stripPlaceholders(text: string, dev: boolean): string {
+  if (dev) return text;
+  return text
+    .replace(/\s*\[[^\]]*\]/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
