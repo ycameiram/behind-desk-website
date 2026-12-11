@@ -155,6 +155,12 @@ deployment, where CDN TTFB and HTTP/2 apply.
   reference CSS, so the 768–1023px band shows 2 columns instead of a squeezed 3/4.
 - **Full build, insights:** hidden in production until an article is published
   (SPEC behaviour); the reference canvas shows the three planned cards.
+- **Hero card (2026-12-11, on request):** the floating card on the hero image
+  shows the brand tagline "Behind your business. Beyond expectations." with
+  the logo mark instead of `EOR FROM US$190 / employee / month`. SPEC.md is
+  updated; the reference canvas still shows the price card. The tagline is
+  one string in `src/content/shared/brand.ts`, also used by the footer. The
+  EOR price still appears in the pricing teaser and the FAQ.
 
 - **Phase 1, header at 1440:** nav item gap 26px (reference 30px) and group gap 20px (reference 28px). With real browser font metrics the reference values overflow the 1240px container by ~33px and force the CTA onto a second row; the approved canvas shows a single row, so the gaps were trimmed just enough to keep it.
 - **Phase 1, header at 1024:** the nav wraps to a second row under the logo (logo + nav + CTA cannot fit in 944px). The reference's own `flex-wrap` produces the same layout at that width.

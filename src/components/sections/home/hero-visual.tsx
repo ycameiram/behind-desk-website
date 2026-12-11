@@ -1,17 +1,18 @@
 "use client";
 
 import { m, useReducedMotion } from "motion/react";
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { ParallaxImage } from "@/components/motion/parallax-image";
-import { IconBadge } from "@/components/ui/icon-badge";
+import { siteConfig } from "@/config/site";
 import { hero } from "@/content/home";
 import { tween, viewportOnce } from "@/lib/motion";
 
 /**
  * Hero image column: the clip reveal is pure CSS (`image-reveal`, runs at
  * first paint so it never delays LCP); this leaf adds the gentle desktop
- * parallax inside the frame and the price card rising 0.25s later.
+ * parallax inside the frame and the tagline card rising 0.25s later.
  */
 export function HeroVisual({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion();
@@ -24,24 +25,21 @@ export function HeroVisual({ children }: { children: ReactNode }) {
         </ParallaxImage>
       </div>
 
-      {/* Floating price card (desktop design only; EOR fee from config). */}
-      <PriceCardReveal reduced={!!reduced}>
-        <IconBadge icon={hero.priceCard.icon} variant="circle-navy" />
-        <span>
-          <span className="block text-xs font-semibold tracking-[0.12em] text-muted">
-            {hero.priceCard.label}
-          </span>
-          <span className="price block font-serif text-[28px] leading-[1.1] font-semibold text-navy">
-            {hero.priceCard.amount}{" "}
-            <span className="font-sans text-sm font-medium text-muted">{hero.priceCard.per}</span>
-          </span>
+      {/* Floating tagline card (desktop design only): brand mark + tagline. */}
+      <CardReveal reduced={!!reduced}>
+        <span className="flex size-12 flex-none items-center justify-center rounded-full border border-line bg-paper">
+          <Image src={siteConfig.logo} alt="" width={40} height={26} className="h-[26px] w-auto" />
         </span>
-      </PriceCardReveal>
+        <p className="m-0 font-serif text-[22px] leading-[1.25] text-navy">
+          <span className="block">{hero.taglineCard.lead}</span>
+          <span className="block text-gold-text italic">{hero.taglineCard.close}</span>
+        </p>
+      </CardReveal>
     </div>
   );
 }
 
-function PriceCardReveal({ reduced, children }: { reduced: boolean; children: ReactNode }) {
+function CardReveal({ reduced, children }: { reduced: boolean; children: ReactNode }) {
   // Always a motion element: the server renders the hidden style inline, so a
   // plain div after hydration would keep reduced-motion visitors at opacity 0.
   return (
