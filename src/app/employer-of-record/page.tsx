@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
 import { EorCalculator } from "@/components/sections/eor/calculator";
+import { EorClosingCta } from "@/components/sections/eor/closing-cta";
+import { EorComparison } from "@/components/sections/eor/comparison";
+import { EorFaq } from "@/components/sections/eor/faq";
+import { EorGoodToKnow } from "@/components/sections/eor/good-to-know";
 import { EorHero } from "@/components/sections/eor/hero";
 import { EorIncluded } from "@/components/sections/eor/included";
 import { EorOverview } from "@/components/sections/eor/overview";
@@ -78,6 +82,10 @@ export default function EmployerOfRecordPage() {
       <EorProcess />
       <EorResponsibilities />
       <EorCalculator />
+      <EorComparison />
+      <EorGoodToKnow />
+      <EorFaq />
+      <EorClosingCta />
     </>
   );
 }
