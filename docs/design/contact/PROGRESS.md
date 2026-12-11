@@ -82,6 +82,30 @@ Decisions).
 - `GHL.md`: webhook set-up, field table, tags per topic, the internal
   notification and the optional auto-reply.
 
+### C3: page shell, hero and path cards
+
+- `src/app/contact/page.tsx` replaces the placeholder. It holds only
+  metadata, JSON-LD and the sections.
+- `sections/contact/hero.tsx` (server): paper hero with breadcrumb Home /
+  Contact, the CONTACT eyebrow with the gold rule, the H1, the lead, the path
+  cards and the email line, revealed on load with `Stagger`/`RevealItem`.
+- `sections/contact/path-cards.tsx` (server): two cards, each a single link
+  with `card-lift` and an arrow nudge. Two columns from `md`; the call card
+  comes first in the DOM, so it leads on mobile.
+  - Call card: navy, gold "RECOMMENDED" badge, three pills, "Choose a time →".
+    It goes to `siteConfig.calendlyUrl` in a new tab
+    (`rel="noopener noreferrer"`, sr-only "(opens in a new tab)").
+    `call-link.tsx` is a tiny client island that sends
+    `track("contact_call_click")`. It is a link, not an embed.
+  - Message card: white, two pills, "Write a message ↓".
+    `scroll-to-message-link.tsx` (client) scrolls to `#message` and focuses
+    the form heading. Smoothness comes from the global `scroll-behavior`,
+    which is already instant under reduced motion. Without JS it is a plain
+    `#message` link.
+- New tokens: `--shadow-form`, `--shadow-option-selected`. New utility:
+  `arrow-nudge-down-target` (the "↓" twin of `arrow-nudge-target`). New
+  `IconBadge` variants: `tile-raised-lg`, `tile-tint-xl` (the 52px tiles).
+
 ## Decisions
 
 - **Topic id `automation`, not the board's `auto`.** The existing deep links
@@ -106,6 +130,8 @@ Decisions).
 - **Step 2 title.** The board gives step 2 no visible title. A visually hidden
   legend, "Your details and message" (from the step 1 hint "Next: your
   details and message."), gives focus a target and screen readers a name.
+- **H1 size.** The H1 uses the site-wide `text-h1` scale (42 → 66px), like
+  every other page, rather than the board's fixed 56px.
 - **Error messages** are new plain-language copy (the board has none),
   following the brief's example "Enter your work email, like
   name@company.com".
