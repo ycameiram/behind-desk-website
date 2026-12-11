@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
 import { footerNav, legalNav, siteConfig } from "@/config/site";
+import { brandTaglineText } from "@/content/shared/brand";
 import { isPlaceholder } from "@/lib/placeholders";
 
 /** [Placeholder] config values stay visible in development only. */
@@ -36,9 +37,7 @@ export function Footer() {
               Philippine Employer of Record, specialist talent and business automation for
               international businesses.
             </p>
-            <p className="mt-3.5 font-serif text-[17px] text-cream italic">
-              Behind your business. Beyond expectations.
-            </p>
+            <p className="mt-3.5 font-serif text-[17px] text-cream italic">{brandTaglineText}</p>
           </div>
 
           <div className="flex flex-wrap gap-14">

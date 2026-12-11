@@ -14,6 +14,7 @@ import {
 
 import { pricing } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
+import { brandTagline } from "@/content/shared/brand";
 import { expertiseFunctions } from "@/content/shared/expertise";
 
 /**
@@ -65,12 +66,8 @@ export const hero = {
       objectPosition: "50% 25%",
     },
   },
-  priceCard: {
-    icon: ReceiptIcon,
-    label: "EOR FROM",
-    amount: eorFeeDisplay,
-    per: "/ employee / month",
-  },
+  /** Floating card on the hero image: the brand tagline (was the EOR price). */
+  taglineCard: brandTagline,
 } as const;
 
 /* -------------------------------- Trust bar ------------------------------- */
