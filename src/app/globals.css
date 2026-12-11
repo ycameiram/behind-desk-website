@@ -408,6 +408,26 @@
   }
 }
 
+/* Hero text rise without JavaScript (Automation hero, whose LCP is text):
+   opacity 0 -> 1 and y 16px -> 0 via @starting-style, so it plays at first
+   paint instead of waiting for hydration. Desktop only, like image-reveal:
+   on small screens the text paints in place immediately. Stagger with
+   --rise-delay. */
+@utility hero-rise {
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1) var(--rise-delay, 0s),
+      transform 0.5s cubic-bezier(0.32, 0.72, 0, 1) var(--rise-delay, 0s);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+
 /* Card hover lift (SPEC "Shared UI patterns"): translateY(-3px), hover shadow,
    border turns gold. Movement is disabled under prefers-reduced-motion (the
    reference keeps the instant shadow/border change). */

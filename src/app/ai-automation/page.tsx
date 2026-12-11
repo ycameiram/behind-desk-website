@@ -21,6 +21,7 @@ export const generateMetadata = pageMetadata({
   title: automationMeta.title,
   description: automationMeta.description,
   path: automationMeta.path,
+  robots: { index: true, follow: true },
 });
 
 const pageUrl = `${siteConfig.url}${automationMeta.path}`;
