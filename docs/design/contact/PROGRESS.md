@@ -50,6 +50,38 @@ Decisions).
   - `content/contact.test.ts`
   - the new `fillPlaceholders` cases
 
+### C2: delivery (server)
+
+- `src/lib/contact/deliver.ts` (`import "server-only"`):
+  - Spam: a filled honeypot, or under 3 seconds since `startedAt`, returns
+    `{ ok: true }` without delivering. This is the only success without
+    delivery.
+  - Rate limit: 5 per IP (first `x-forwarded-for` entry) per 10 minutes.
+    It is in-memory, so it is per instance only; the code comments say so.
+  - The flat payload is documented in `GHL.md`. The name is split on the
+    first space; UTMs come from the page URL.
+  - POST to `GHL_WEBHOOK_URL` with `AbortSignal.timeout(8000)`. A non-2xx,
+    a timeout or a network error returns `{ ok: false }`. Logs carry the
+    status or error kind only, never the upstream body or personal data.
+  - Missing env:
+    - development logs `[contact:dev] …` and returns ok
+    - production returns `{ ok: false }`
+- `src/app/contact/actions.ts` (`"use server"`): `submitContact(values,
+  { pageUrl })`.
+  - It checks for spam first, then re-validates with the shared schema, then
+    delivers.
+  - It returns `{status:"success"}`, `{status:"invalid", fieldErrors}` or
+    `{status:"error"}`.
+  - The page URL must be http(s); the `#fragment` is dropped.
+- Tests:
+  - `deliver.test.ts`: payload mapping, 2xx, non-2xx (body not logged),
+    timeout, network error, missing env in dev vs prod, honeypot, too fast,
+    rate limit
+  - `actions.test.ts`: re-validation, field errors, honeypot, failed delivery
+    → error, page URL cleaning
+- `GHL.md`: webhook set-up, field table, tags per topic, the internal
+  notification and the optional auto-reply.
+
 ## Decisions
 
 - **Topic id `automation`, not the board's `auto`.** The existing deep links
