@@ -67,7 +67,6 @@ export default async function ArticleOgImage({ params }: { params: Promise<{ slu
           {title}
         </div>
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img> */}
       <img src={logoSrc} alt="" width={140} height={90} />
     </div>,
     size,
