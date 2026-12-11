@@ -1,4 +1,6 @@
+import { AutomationCapabilities } from "@/components/sections/automation/capabilities";
 import { AutomationHero } from "@/components/sections/automation/hero";
+import { AutomationOutcomes } from "@/components/sections/automation/outcomes";
 import { AutomationSubNav } from "@/components/sections/automation/sub-nav";
 import { automationMeta } from "@/content/automation";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -14,6 +16,8 @@ export default function AiAutomationPage() {
     <>
       <AutomationHero />
       <AutomationSubNav />
+      <AutomationOutcomes />
+      <AutomationCapabilities />
     </>
   );
 }

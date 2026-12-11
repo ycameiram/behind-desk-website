@@ -174,6 +174,8 @@ export const automationBento = {
     title: "Integrations & APIs",
     text: "Your tools talking to each other, so data moves without retyping.",
     hub: ["CRM", "Email", "Calendar", "Forms", "Your data", "Accounting"],
+    /** The highlighted centre cell. */
+    center: "Your data",
   },
   reporting: {
     icon: ChartLineIcon,

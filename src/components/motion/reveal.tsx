@@ -4,10 +4,19 @@ import { m, useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
 import type { ReactNode } from "react";
 
-import { popVariants, revealVariants, staggerVariants, viewportOnce } from "@/lib/motion";
+import {
+  drawDownVariants,
+  drawVariants,
+  growVariants,
+  popVariants,
+  revealVariants,
+  staggerVariants,
+  viewportOnce,
+} from "@/lib/motion";
 
 type RevealProps = {
-  children: ReactNode;
+  /** Optional: grow/draw shapes are empty elements. */
+  children?: ReactNode;
   className?: string;
   /** Extra delay in seconds (e.g. the hero price card rises 0.25s later). */
   delay?: number;
@@ -97,9 +106,22 @@ export function Stagger({ children, className, as = "div" }: Omit<RevealProps, "
   );
 }
 
+/** Transform-only variants; under reduced motion they jump to rest (duration 0). */
+const shapeVariants = { grow: growVariants, draw: drawVariants, "draw-down": drawDownVariants } as const;
+
+function instantly(variants: Variants): Variants {
+  const visible = variants.visible;
+  if (typeof visible !== "object" || Array.isArray(visible)) return variants;
+  return { hidden: variants.hidden, visible: { ...visible, transition: { duration: 0 } } };
+}
+
 type RevealItemProps = Omit<RevealProps, "delay"> & {
-  /** rise (default): fade up. pop: fade + scale 0.9 → 1, for small badges. */
-  variant?: "rise" | "pop";
+  /**
+   * rise (default): fade up. pop: fade + scale 0.9 → 1, for small badges.
+   * grow: chart bar rising from 20% height. draw / draw-down: connector line
+   * drawing in from the left / top.
+   */
+  variant?: "rise" | "pop" | keyof typeof shapeVariants;
 };
 
 /**
@@ -110,7 +132,11 @@ export function RevealItem({ children, className, as = "div", variant = "rise" }
   const reduced = useReducedMotion();
   const Tag = tags[as];
   const variants =
-    variant === "pop"
+    variant in shapeVariants
+      ? reduced
+        ? instantly(shapeVariants[variant as keyof typeof shapeVariants])
+        : shapeVariants[variant as keyof typeof shapeVariants]
+      : variant === "pop"
       ? reduced
         ? instantPop
         : popVariants

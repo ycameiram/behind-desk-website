@@ -383,6 +383,31 @@
   background-size: 24px 24px;
 }
 
+/* Automation bento tile lift (reference `.lift`): 4px up, deeper shadow, gold
+   border on hover or keyboard focus inside. No movement under reduced motion. */
+@utility tile-lift {
+  transition:
+    transform 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-tile-lift);
+    border-color: var(--color-gold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}
+
 /* Card hover lift (SPEC "Shared UI patterns"): translateY(-3px), hover shadow,
    border turns gold. Movement is disabled under prefers-reduced-motion (the
    reference keeps the instant shadow/border change). */

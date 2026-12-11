@@ -45,3 +45,27 @@ export const popVariants: Variants = {
   hidden: { opacity: 0, scale: 0.9 },
   visible: { opacity: 1, scale: 1, transition: tween(0.4) },
 };
+
+/**
+ * Grow variants: scaleY 0.2→1 from the bottom edge, for chart bars that rise
+ * as their tile reveals (Automation reporting tile). Transform only.
+ */
+export const growVariants: Variants = {
+  hidden: { scaleY: 0.2, originY: 1 },
+  visible: { scaleY: 1, originY: 1, transition: tween(1.2) },
+};
+
+/**
+ * Draw variants: scaleX 0→1 from the left edge, for connector lines that
+ * draw in between nodes (Automation workflow tile, guardrails diagram).
+ */
+export const drawVariants: Variants = {
+  hidden: { scaleX: 0, originX: 0 },
+  visible: { scaleX: 1, originX: 0, transition: tween(0.5) },
+};
+
+/** Vertical draw: scaleY 0→1 from the top edge (diagram drop lines). */
+export const drawDownVariants: Variants = {
+  hidden: { scaleY: 0, originY: 0 },
+  visible: { scaleY: 1, originY: 0, transition: tween(0.4) },
+};
