@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { TalentExpertise } from "@/components/sections/talent/expertise";
 import { TalentHero } from "@/components/sections/talent/hero";
 import { TalentModels } from "@/components/sections/talent/models";
+import { TalentScreening } from "@/components/sections/talent/screening";
 import { TalentSubNav } from "@/components/sections/talent/sub-nav";
 import { siteConfig } from "@/config/site";
 import { talentFaq, talentMeta } from "@/content/talent";
@@ -46,6 +47,7 @@ export default function TalentSolutionsPage() {
       <TalentSubNav />
       <TalentModels />
       <TalentExpertise />
+      <TalentScreening />
     </>
   );
 }
