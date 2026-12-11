@@ -208,6 +208,58 @@ Decisions).
   types, contact point, breadcrumb and no placeholder in any string value;
   metadata title, canonical, OG and Twitter.
 
+### C7: QA
+
+- Gate: `pnpm lint && pnpm typecheck && pnpm test && pnpm build` all pass
+  (34 test files, 276 tests). `/contact` is partially prerendered (◐) like
+  every other page.
+- Playwright + axe (`e2e/contact.spec.ts`, git-ignored), 24 tests at 390
+  and 1440, green against both:
+  - a production build (`CONTACT_EXPECT=error`): without `GHL_WEBHOOK_URL`
+    the message path ends on the error banner, never a fake success
+  - the dev server (`CONTACT_EXPECT=success`): it logs `[contact:dev]` and
+    shows success
+  - Covered:
+    - one H1 and the H2s; no navbar CTA; the call link opens a new tab with
+      `noopener noreferrer`; the call card leads on mobile
+    - "Write a message" focuses the form heading
+    - Continue with nothing selected
+    - deep links `?topic=eor`, `careers` and `auto` open step 2 preselected,
+      with the canonical `/contact`; an unknown topic starts on step 1
+    - validation: error summary, inline errors, focus on the first invalid
+      field, and the careers https link
+    - Change and Back keep the topic and what was typed
+    - server error banner (action request aborted) keeps the values
+    - sending: `aria-busy`, the same width, and a second click sends nothing
+    - success: heading focused, no "copy sent" line, "Send another message"
+      resets
+    - reduced motion: steps swap instantly with no transform
+    - 44px controls
+  - axe (WCAG 2.0–2.2 A/AA) is clean on the page, step 1 with its error,
+    step 2 with errors, the error banner and success.
+- Responsive check at 360/390/768/1024/1280/1440, on `/contact` and
+  `?topic=careers` (production): no horizontal scroll, no `[` in the page,
+  3 FAQs, 2 H2s.
+- Lighthouse on the local production build, two runs each:
+
+  | Preset | Performance | Accessibility | Best practices | SEO |
+  | --- | --- | --- | --- | --- |
+  | Mobile | 95, 96 | 100 | 100 | 100 |
+  | Desktop | 100 | 100 | 100 | 100 |
+
+  CLS is 0. Mobile LCP is about 1.27s, TBT 220–260ms (hydrating the form
+  island).
+- Motion uses the shared presets only: `tween`, `spring` and `popVariants`.
+  Transform and opacity animate; the progress bar uses scaleX. The topic
+  cards' border and background change is a 200ms colour transition, as on
+  `card-lift` elsewhere.
+- No third-party scripts. Calendly is a plain link; Vercel Analytics was
+  already site-wide.
+- Screenshots in `.artifacts/contact/` (git-ignored), at 390 and 1440:
+  `path-cards`, `step1`, `step2-errors`, `sending`, `success`,
+  `error-banner`. Success comes from the dev run; the rest come from
+  production.
+
 ## Decisions
 
 - **Topic id `automation`, not the board's `auto`.** The existing deep links
