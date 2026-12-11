@@ -39,6 +39,18 @@ export const siteConfig = {
   address: "[Office address, Philippines]",
   founded: "[Year]",
 
+  /**
+   * Insights newsletter. Off until a provider is chosen
+   * (docs/design/PLACEHOLDERS.md): while off, no form renders anywhere.
+   * `endpoint` receives a JSON POST { email }; a non-2xx reply shows the
+   * error state, never a fake success.
+   */
+  newsletter: {
+    enabled: false,
+    provider: "[Newsletter provider]",
+    endpoint: "",
+  },
+
   about: {
     /**
      * The centred faith statement under the values grid on /about.

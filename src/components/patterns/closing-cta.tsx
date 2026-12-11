@@ -19,8 +19,11 @@ type ClosingCtaProps = {
   secondaryCta: SecondaryCta;
   /** Unique heading id per page for aria-labelledby. */
   headingId: string;
-  /** navy (EOR/Talent/About) or dark: navy-deep with the gold dot grid (Automation). */
-  tone?: "navy" | "dark";
+  /**
+   * navy (EOR/Talent/About), dark: navy-deep with the gold dot grid
+   * (Automation), or light: white with a top rule, navy buttons (Insights).
+   */
+  tone?: "navy" | "dark" | "light";
   /** Optional gold icon eyebrow above the heading (Automation "START SMALL"). */
   eyebrow?: { label: string; icon: PhosphorIcon };
 };
@@ -39,18 +42,24 @@ export function ClosingCta({
   eyebrow,
 }: ClosingCtaProps) {
   const dark = tone === "dark";
+  const light = tone === "light";
   return (
     <section
       aria-labelledby={headingId}
       className={cn(
-        "text-white [--focus-ring:var(--color-gold)]",
-        dark ? "dot-grid bg-navy-deep" : "bg-navy",
+        light
+          ? "border-t border-line-soft bg-white"
+          : "text-white [--focus-ring:var(--color-gold)]",
+        dark && "bg-navy-deep dot-grid",
+        tone === "navy" && "bg-navy",
       )}
     >
       <Container
         className={cn(
-          "flex flex-wrap items-center justify-between gap-8 py-16",
-          dark ? "md:py-24" : "md:py-[88px]",
+          "flex flex-wrap items-center justify-between",
+          light ? "gap-6 py-14 md:py-[72px]" : "gap-8 py-16",
+          dark && "md:py-24",
+          tone === "navy" && "md:py-[88px]",
         )}
       >
         <Stagger className="min-w-0 flex-[1_1_560px]">
@@ -67,25 +76,44 @@ export function ClosingCta({
             <h2
               id={headingId}
               className={cn(
-                "text-balance text-white",
-                dark ? "md:text-[50px] md:leading-[1.06] md:tracking-[-0.015em]" : "md:text-[46px]",
+                "text-balance",
+                light ? "text-[28px] leading-[1.15] text-navy md:text-[34px]" : "text-white",
+                dark && "md:text-[50px] md:leading-[1.06] md:tracking-[-0.015em]",
+                tone === "navy" && "md:text-[46px]",
               )}
             >
               {heading}
             </h2>
           </RevealItem>
-          <RevealItem as="p" className="mt-4 mb-0 text-lg leading-[1.6] text-on-navy-body">
+          <RevealItem
+            as="p"
+            className={
+              light
+                ? "mt-2.5 mb-0 text-base leading-[1.6] text-body"
+                : "mt-4 mb-0 text-lg leading-[1.6] text-on-navy-body"
+            }
+          >
             {lead}
           </RevealItem>
         </Stagger>
         <Stagger className="flex flex-wrap gap-3">
           <RevealItem as="div" className="max-sm:w-full">
-            <Button asChild variant="gold" size="lg" className="max-sm:w-full">
+            <Button
+              asChild
+              variant={light ? "primary" : "gold"}
+              size="lg"
+              className="max-sm:w-full"
+            >
               <a href={primaryCta.href}>{primaryCta.label}</a>
             </Button>
           </RevealItem>
           <RevealItem as="div" className="max-sm:w-full">
-            <Button asChild variant="onNavyOutline" size="lg" className="max-sm:w-full">
+            <Button
+              asChild
+              variant={light ? "secondary" : "onNavyOutline"}
+              size="lg"
+              className="max-sm:w-full"
+            >
               {"externalHref" in secondaryCta ? (
                 <a href={secondaryCta.externalHref}>{secondaryCta.label}</a>
               ) : (

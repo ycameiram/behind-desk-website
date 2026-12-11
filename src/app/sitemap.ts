@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
-import { getAllInsights } from "@/lib/insights";
+import { insightTopics } from "@/content/insights";
+import { getPublishedInsights } from "@/lib/insights";
+import { insightSitemapEntries, lastChanged } from "@/lib/insights/feeds";
 import { listingLastModified } from "@/lib/seo/last-modified";
 
 /**
@@ -24,17 +26,15 @@ const staticRoutes = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
-  const insights = await getAllInsights();
-  const newestInsight = insights[0]?.date; // newest first
+  // Published articles only, in every environment (drafts never appear).
+  const insights = await getPublishedInsights();
+  const newestInsight = insights.map(lastChanged).sort((a, b) => b.getTime() - a.getTime())[0];
   return [
     ...staticRoutes.map(({ path, lastModified }) => ({
       url: `${siteConfig.url}${path}`,
       lastModified:
         path === "/insights" ? listingLastModified(lastModified, newestInsight) : lastModified,
     })),
-    ...insights.map((post) => ({
-      url: `${siteConfig.url}/insights/${post.slug}`,
-      lastModified: post.date,
-    })),
+    ...insightSitemapEntries(siteConfig.url, insights, insightTopics),
   ];
 }

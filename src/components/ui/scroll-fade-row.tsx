@@ -1,10 +1,17 @@
 "use client";
 
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import {
+  type HTMLAttributes,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { cn } from "@/lib/utils";
 
-type ScrollFadeRowProps = {
+type ScrollFadeRowProps = Omit<HTMLAttributes<HTMLDivElement>, "style"> & {
   children: ReactNode;
   className?: string;
   /** Scroll-snap the children (mobile stage pills). */
@@ -16,9 +23,10 @@ const FADE = "24px";
 /**
  * Sideways-scrolling row with fade masks on the clipped edges only (the
  * mask follows the scroll position). The scrollbar is hidden; content stays
- * reachable by swipe, trackpad and keyboard focus.
+ * reachable by swipe, trackpad and keyboard focus. Extra attributes (role,
+ * aria-label, tabIndex) pass through, e.g. for a scrollable table region.
  */
-export function ScrollFadeRow({ children, className, snap = false }: ScrollFadeRowProps) {
+export function ScrollFadeRow({ children, className, snap = false, ...rest }: ScrollFadeRowProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [fade, setFade] = useState({ left: false, right: false });
 
@@ -47,11 +55,12 @@ export function ScrollFadeRow({ children, className, snap = false }: ScrollFadeR
 
   return (
     <div
+      {...rest}
       ref={ref}
       data-scroll-fade-row=""
       style={{ maskImage: mask, WebkitMaskImage: mask }}
       className={cn(
-        "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "[scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden",
         snap && "snap-x snap-mandatory",
         className,
       )}
