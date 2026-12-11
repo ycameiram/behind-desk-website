@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
-
 import { Container } from "@/components/layout/Container";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const generateMetadata = pageMetadata({
   title: "Contact",
   description: "Contact BehindDesk Global or book a 30-minute consultation.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

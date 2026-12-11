@@ -64,7 +64,7 @@ leadership / founders section is removed by the brief and is not built
 
 | Check | Result |
 | --- | --- |
-| `pnpm lint` / `typecheck` / `test` / `build` | clean, zero warnings; 74 unit tests pass |
+| `pnpm lint` / `typecheck` / `test` / `build` | clean, zero warnings; 78 unit tests pass |
 | Vitest additions | placeholder detection + production drop / development flag; Organization/AboutPage builders omit placeholder `foundingDate`/`address` and include them once real; faith-statement toggle; meta description ≤ 160 |
 | Playwright (local, chromium + mobile) | 64/64: About (12 tests on both projects: sections, one h1, no console errors; no founder/leadership text or Person JSON-LD; no `[placeholder]` text or JSON-LD values in production; JSON-LD types; server-rendered metadata incl. og/twitter image and robots; sitemap lastmod; no overflow 360–1920; hero/WHAT WE DO/story anchor/CTA links; every internal link returns < 400; hero card below image under lg, overlapping from lg; axe), plus the Talent and EOR suites |
 | axe | zero violations at 1440 and 390 (reduced-motion contexts) |
@@ -95,19 +95,24 @@ leadership / founders section is removed by the brief and is not built
 - **Title** uses `{ absolute }` so it renders exactly "About BehindDesk
   Global" instead of the root template's "About BehindDesk Global |
   BehindDesk Global".
-- **OG image (About, EOR, Talent):** a page-level `openGraph` replaces the
-  root one wholesale in Next 16 (documented merge behaviour), which dropped
-  the file-based `opengraph-image` and the root `type` / `siteName` /
-  `locale` on every page that sets its own. `src/lib/seo/og-image.ts` adds
-  `pageOpenGraph` / `pageTwitter` (root defaults, unit-tested); About, EOR
-  and Talent use `generateMetadata(_, parent)` and pass the parent's
-  resolved image via `inheritedOgImages`, so the URL keeps Next's content
-  hash (`/opengraph-image?<hash>`, same as Home) and social caches refresh
-  when the image changes. Twitter takes no images of its own, so Next fills
-  them from Open Graph, hash included. Awaiting `parent` reads no runtime
-  data, so the pages still prerender and the tags are in the initial
-  `<head>`. Verified on the production build for Home, EOR, Talent, About
-  and Contact.
+- **Page social metadata (every public page):** a page-level `openGraph`
+  replaces the root one wholesale in Next 16 (documented merge behaviour).
+  That dropped the file-based `opengraph-image` and the root `type` /
+  `siteName` / `locale` on EOR and Talent. Pages without their own
+  `openGraph` inherited the root `url: "/"`, so AI & Automation, Insights,
+  Contact, Privacy, Security and Terms reported `og:url` as the home page.
+  `src/lib/seo/page-metadata.ts` adds `pageMetadata()` (unit-tested): each
+  of those nine pages exports `generateMetadata = pageMetadata({ title,
+  description, path })`, which sets the canonical, `og:url` = the page's
+  path, `og:title` / `twitter:title` = the tab title (root template read
+  from the parent, so it is defined once), the root defaults, and the
+  site image read from the parent with Next's content hash
+  (`/opengraph-image?<hash>`, same as Home); Twitter copies it from Open
+  Graph. Awaiting `parent` reads no runtime data, so every page still
+  prerenders with the tags in the initial `<head>`. Side effect: EOR and
+  Talent `og:title` now include "| BehindDesk Global", like every other
+  page. Styleguide (noindex) and 404 still inherit; Insights articles keep
+  their own cover image.
 - **Sitemap `lastModified`:** a per-route content date map; only `/about` is
   set (2026-12-11). Build time was rejected because it changes on every
   deploy. Other routes keep no date until their content dates are known.

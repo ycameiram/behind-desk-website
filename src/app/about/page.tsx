@@ -1,5 +1,3 @@
-import type { Metadata, ResolvingMetadata } from "next";
-
 import { AboutClosingCta } from "@/components/sections/about/closing-cta";
 import { AboutCompanyDetails } from "@/components/sections/about/company-details";
 import { AboutFacts } from "@/components/sections/about/facts";
@@ -13,29 +11,16 @@ import { siteConfig } from "@/config/site";
 import { aboutMeta } from "@/content/about";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { aboutPageJsonLd, JsonLd } from "@/lib/seo/json-ld";
-import { inheritedOgImages, pageOpenGraph, pageTwitter } from "@/lib/seo/og-image";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-/** Reads the parent's resolved OG image so its content-hash URL is kept. */
-export async function generateMetadata(
-  _props: PageProps<"/about">,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
-  return {
-    // Absolute: the title already carries the brand, so skip the
-    // root "%s | BehindDesk Global" template.
-    title: { absolute: aboutMeta.title },
-    description: aboutMeta.description,
-    alternates: { canonical: aboutMeta.path },
-    robots: { index: true, follow: true },
-    openGraph: pageOpenGraph({
-      title: aboutMeta.title,
-      description: aboutMeta.description,
-      path: aboutMeta.path,
-      images: await inheritedOgImages(parent),
-    }),
-    twitter: pageTwitter({ title: aboutMeta.title, description: aboutMeta.description }),
-  };
-}
+export const generateMetadata = pageMetadata({
+  title: aboutMeta.title,
+  // The title already carries the brand: skip the root template.
+  absoluteTitle: true,
+  description: aboutMeta.description,
+  path: aboutMeta.path,
+  robots: { index: true, follow: true },
+});
 
 const pageUrl = `${siteConfig.url}${aboutMeta.path}`;
 

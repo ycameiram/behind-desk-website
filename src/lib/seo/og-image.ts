@@ -1,4 +1,4 @@
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata, ResolvedMetadata, ResolvingMetadata } from "next";
 
 import { siteConfig } from "@/config/site";
 
@@ -18,9 +18,11 @@ type OgImages = NonNullable<NonNullable<Metadata["openGraph"]>["images"]>;
 /**
  * The site OG image as Next resolved it for the root segment, including the
  * content-hash query (`/opengraph-image?<hash>`) that busts social caches
- * when the image changes. Read it from `generateMetadata`'s `parent`.
+ * when the image changes. Pass `generateMetadata`'s `parent` (awaited or not).
  */
-export async function inheritedOgImages(parent: ResolvingMetadata): Promise<OgImages> {
+export async function inheritedOgImages(
+  parent: ResolvingMetadata | ResolvedMetadata,
+): Promise<OgImages> {
   const images = (await parent).openGraph?.images;
   return images && images.length > 0 ? images : [defaultOgImage];
 }

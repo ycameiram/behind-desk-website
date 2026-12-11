@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
-
 import { Container } from "@/components/layout/Container";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const generateMetadata = pageMetadata({
   title: "AI & Automation",
   description: "AI and automation support for offshore teams.",
-  alternates: { canonical: "/ai-automation" },
-};
+  path: "/ai-automation",
+});
 
 export default function AiAutomationPage() {
   return (
