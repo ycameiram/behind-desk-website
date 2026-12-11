@@ -129,6 +129,27 @@ review, see `content/insights/REVIEW.md`).
   bar), then a calm panel ("Our first articles are on the way.") with links
   to the three service pages, then the closing CTA.
 
+### I4: topic pages `/insights/topic/[topic]`
+
+- `generateStaticParams` returns the four topic slugs; any other slug
+  404s through `notFound()`.
+- Same design as the index:
+  - breadcrumb Home / Insights / {Topic}
+  - the journal eyebrow, H1 = topic label, lead = board description
+  - the topic bar with this topic active
+  - search scoped to the topic
+  - the grid (no featured card)
+  - "More topics" with the other three topic cards
+  - the closing CTA
+- **No published articles in the topic:** a calm panel ("We haven't
+  published in this topic yet.") with links to the other topics, and
+  `robots: { index: false, follow: true }`.
+- **Instant navigation:** the topic is URL data, so the page reads `params`
+  inside Suspense. The dev overlay flagged the top-level read.
+  - Client navigations reuse one App Shell: the hero frame with breadcrumb
+    root, eyebrow and placeholders sized like the real hero.
+  - Each topic is prerendered, so first loads get the full HTML.
+
 ## Decisions
 
 - **`dynamicParams = false` is not available with Cache Components** (Next

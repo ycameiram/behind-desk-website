@@ -81,3 +81,35 @@ export function JournalHero({
     </section>
   );
 }
+
+/**
+ * Navigation shell for routes whose hero depends on the URL (topic pages):
+ * the same paper band, breadcrumb root and eyebrow, with soft placeholders
+ * where the topic's H1 and lead stream in. Sized like the real hero so the
+ * content swaps in without a jump.
+ */
+export function JournalHeroShell({
+  breadcrumb,
+  eyebrow,
+}: Pick<JournalHeroProps, "breadcrumb" | "eyebrow">) {
+  return (
+    <section aria-busy="true" className="border-b border-line-soft bg-paper">
+      <Container className="pt-10 pb-12 md:pt-14 md:pb-16">
+        <Breadcrumb items={breadcrumb} />
+        <p className="mt-[30px] mb-[18px] inline-flex items-center gap-2.5 text-eyebrow text-gold-text uppercase">
+          <span aria-hidden="true" className="h-px w-7 bg-gold" />
+          {eyebrow}
+        </p>
+        <div
+          aria-hidden="true"
+          className="h-[58px] w-2/3 max-w-[520px] rounded-tile bg-line-soft"
+        />
+        <div
+          aria-hidden="true"
+          className="mt-[22px] h-[60px] max-w-[620px] rounded-tile bg-line-soft/60"
+        />
+        <div aria-hidden="true" className="mt-8 h-11" />
+      </Container>
+    </section>
+  );
+}
