@@ -38,7 +38,7 @@ export function EorComparison() {
           <table className="w-full border-collapse text-left text-[15px]">
             <thead>
               <tr className="bg-paper">
-                <th scope="col" className="w-[22%] px-6 py-[18px]" />
+                <th scope="col" className="w-[22%] px-6 py-[18px]"><span className="sr-only">Comparison area</span></th>
                 {eorComparison.models.map((name) => (
                   <th
                     key={name}

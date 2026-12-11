@@ -17,7 +17,8 @@ const DEFAULT_LINE =
  */
 export function UtilityBar() {
   return (
-    <div className="bg-navy-deep text-[13px] text-on-navy-soft">
+    // A named region so the bar sits inside a landmark (axe: region).
+    <section aria-label="Service information" className="bg-navy-deep text-[13px] text-on-navy-soft">
       <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5">
         <span className="max-md:mx-auto max-md:text-center">
           <Suspense fallback={DEFAULT_LINE}>
@@ -33,7 +34,7 @@ export function UtilityBar() {
           </span>
         </span>
       </Container>
-    </div>
+    </section>
   );
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
-import { m, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { animate, m, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Collapsible } from "radix-ui";
@@ -69,12 +69,18 @@ function assumptionsSentence(fx: number, hasExtras: boolean): string {
 /** Total that springs to each new value; static under reduced motion. */
 function AnimatedUsd({ value }: { value: number }) {
   const reduced = useReducedMotion();
-  const spring = useSpring(value, { stiffness: 170, damping: 26 });
+  const mv = useMotionValue(value);
   useEffect(() => {
-    if (reduced) spring.jump(value);
-    else spring.set(value);
-  }, [value, reduced, spring]);
-  const text = useTransform(spring, usd);
+    if (reduced) {
+      mv.set(value);
+      return;
+    }
+    // animate() snaps to the exact target on completion (useSpring can rest
+    // a few cents off, which matters for a price).
+    const controls = animate(mv, value, { type: "spring", ...softSpring });
+    return () => controls.stop();
+  }, [value, reduced, mv]);
+  const text = useTransform(mv, usd);
   if (reduced) return <span>{usd(value)}</span>;
   return <m.span>{text}</m.span>;
 }
@@ -417,7 +423,7 @@ export function EorCalculatorClient() {
           <div className="mb-1 flex flex-wrap items-center gap-2 font-bold text-navy">
             {copy.assumptions.title}
             {pendingVerification && (
-              <span className="rounded-full bg-gold-tint px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-gold-text uppercase">
+              <span className="rounded-full bg-gold-tint px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-navy uppercase">
                 {copy.assumptions.badge}
               </span>
             )}

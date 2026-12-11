@@ -11,4 +11,5 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | Three Insights articles (drafts) | Home → Insights | `content/insights/*.mdx` | Founders | Draft |
 | Interim photo permissions | All photos | `public/images/interim/README.md` | Founders | Open |
 | Calculator / fee verification | Prices everywhere | `src/config/pricing.ts` (`verified`) | Payroll | Pending |
+| Setup fees, minimum term, notice period | EOR FAQ (answer excluded from JSON-LD) | `src/content/eor.ts` | Founders | Open |
 | EOR legal wording | EOR copy, FAQ | n/a | Philippine counsel | Pending |

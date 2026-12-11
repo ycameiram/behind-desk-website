@@ -24,6 +24,7 @@ export function EorSubNav() {
   const { scrollY } = useScroll();
   const [active, setActive] = useState<string>(eorSubNav.links[0].id);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const rowRef = useRef<HTMLDivElement | null>(null);
 
   const spy = useCallback(() => {
     let current: string = eorSubNav.links[0].id;
@@ -42,10 +43,14 @@ export function EorSubNav() {
   }, [spy]);
 
   // Keep the active link visible when the row scrolls sideways on mobile.
+  // Only the row scrolls (never scrollIntoView, which would scroll the page
+  // itself on load and rob the sections above of their reveal).
   useEffect(() => {
-    linkRefs.current[active]?.scrollIntoView({
-      block: "nearest",
-      inline: "nearest",
+    const row = rowRef.current;
+    const el = linkRefs.current[active];
+    if (!row || !el || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({
+      left: el.offsetLeft - (row.clientWidth - el.clientWidth) / 2,
       behavior: reduced ? "auto" : "smooth",
     });
   }, [active, reduced]);
@@ -59,7 +64,10 @@ export function EorSubNav() {
       )}
     >
       <Container>
-        <div className="flex gap-x-[30px] overflow-x-auto text-sm font-semibold whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          ref={rowRef}
+          className="flex gap-x-[30px] overflow-x-auto text-sm font-semibold whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {eorSubNav.links.map((link) => {
             const isActive = active === link.id;
             return (
