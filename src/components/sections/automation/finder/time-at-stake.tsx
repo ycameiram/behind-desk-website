@@ -18,7 +18,11 @@ export function AnimatedHours({ value }: { value: number }) {
   const text = useTransform(motionValue, (v) => format.format(Math.round(v)));
 
   useEffect(() => {
-    const controls = animate(motionValue, value, reduced ? { duration: 0 } : { duration: 0.6, ease });
+    const controls = animate(
+      motionValue,
+      value,
+      reduced ? { duration: 0 } : { duration: 0.6, ease },
+    );
     return () => controls.stop();
   }, [motionValue, value, reduced]);
 

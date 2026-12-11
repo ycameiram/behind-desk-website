@@ -18,7 +18,7 @@ type BentoTileProps = {
  */
 export function BentoTile({ icon, title, text, illustration }: BentoTileProps) {
   return (
-    <article className="flex h-full flex-col gap-3 rounded-[20px] border border-line bg-white p-[26px] tile-lift">
+    <article className="flex h-full tile-lift flex-col gap-3 rounded-[20px] border border-line bg-white p-[26px]">
       <Icon icon={icon} size="xl" weight="duotone" className="size-[26px] text-navy" />
       <h3 className="m-0 font-sans text-[19px] leading-snug font-bold text-navy">{title}</h3>
       <p className="m-0 text-[15px] leading-[1.55] text-body">{text}</p>

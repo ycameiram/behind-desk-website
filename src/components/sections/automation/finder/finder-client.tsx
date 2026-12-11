@@ -58,9 +58,13 @@ export function FinderClient() {
       <div className="mt-11 flex flex-wrap items-stretch gap-5">
         <FinderForm
           state={state}
-          onToggleTask={(id) => update({ ...state, tasks: toggleIn(finderTaskIds, state.tasks, id) })}
+          onToggleTask={(id) =>
+            update({ ...state, tasks: toggleIn(finderTaskIds, state.tasks, id) })
+          }
           onHours={(hours) => update({ ...state, hours })}
-          onToggleTool={(tool) => update({ ...state, tools: toggleIn(finderTools, state.tools, tool) })}
+          onToggleTool={(tool) =>
+            update({ ...state, tools: toggleIn(finderTools, state.tools, tool) })
+          }
         />
         <FinderResults
           ref={resultsRef}

@@ -16,7 +16,7 @@ type MonitorStripProps = {
  */
 export function MonitorStrip({ icon, title, text, statuses }: MonitorStripProps) {
   return (
-    <article className="flex h-full flex-wrap items-center gap-x-8 gap-y-[18px] rounded-[20px] border border-line bg-paper px-6 py-6 tile-lift md:px-7">
+    <article className="flex h-full tile-lift flex-wrap items-center gap-x-8 gap-y-[18px] rounded-[20px] border border-line bg-paper px-6 py-6 md:px-7">
       <div className="flex min-w-0 flex-[1_1_360px] items-center gap-3.5">
         <IconBadge icon={icon} variant="tile-navy" />
         <div>
@@ -30,9 +30,7 @@ export function MonitorStrip({ icon, title, text, statuses }: MonitorStripProps)
             key={status.label}
             className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-2"
           >
-            <span
-              className={cn("size-2 rounded-full", status.scheduled ? "bg-navy" : "bg-gold")}
-            />
+            <span className={cn("size-2 rounded-full", status.scheduled ? "bg-navy" : "bg-gold")} />
             {status.label}
           </span>
         ))}

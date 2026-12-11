@@ -18,7 +18,7 @@ export function AutomationProcess() {
     <section
       id={copy.id}
       aria-labelledby="automation-process-heading"
-      className="dot-grid-soft scroll-mt-28 bg-navy-deep text-white [--focus-ring:var(--color-gold)]"
+      className="scroll-mt-28 bg-navy-deep dot-grid-soft text-white [--focus-ring:var(--color-gold)]"
     >
       <Container className="section-y">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
@@ -30,7 +30,9 @@ export function AutomationProcess() {
               {copy.heading}
             </h2>
           </div>
-          <p className="m-0 flex-[0_1_420px] text-base leading-[1.6] text-on-navy-muted">{copy.intro}</p>
+          <p className="m-0 flex-[0_1_420px] text-base leading-[1.6] text-on-navy-muted">
+            {copy.intro}
+          </p>
         </Reveal>
         <Suspense fallback={<div aria-hidden="true" className="mt-11 min-h-[900px]" />}>
           <ProcessClient />

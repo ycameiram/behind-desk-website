@@ -49,7 +49,9 @@ export function AutomationHero() {
         <LiveWorkflow
           title={liveWorkflow.title}
           subtitle={liveWorkflow.subtitle}
-          headerIcon={<Icon icon={liveWorkflow.icon} size="sm" weight="duotone" className="size-[18px]" />}
+          headerIcon={
+            <Icon icon={liveWorkflow.icon} size="sm" weight="duotone" className="size-[18px]" />
+          }
           ariaLabel={liveWorkflow.ariaLabel}
           steps={liveWorkflow.steps.map((step) => ({
             kind: step.kind,

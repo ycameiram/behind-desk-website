@@ -23,7 +23,12 @@ export function AutomationFinder() {
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div className="min-w-0 flex-[1_1_600px]">
             <p className="m-0 mb-4 inline-flex items-center gap-2.5 text-eyebrow text-gold-text uppercase">
-              <Icon icon={automationFinder.eyebrowIcon} size="md" weight="duotone" className="text-navy" />
+              <Icon
+                icon={automationFinder.eyebrowIcon}
+                size="md"
+                weight="duotone"
+                className="text-navy"
+              />
               {automationFinder.eyebrow}
             </p>
             <h2 id="automation-finder-heading" className="m-0 text-balance text-navy">

@@ -34,7 +34,10 @@ export function StageDetail({ stage, number, total }: StageDetailProps) {
             {[1, 2, 3].map((n) => (
               <span
                 key={n}
-                className={cn("h-1.5 w-[18px] rounded-[3px]", n <= level ? "bg-gold" : "bg-line-soft")}
+                className={cn(
+                  "h-1.5 w-[18px] rounded-[3px]",
+                  n <= level ? "bg-gold" : "bg-line-soft",
+                )}
               />
             ))}
           </span>
@@ -43,32 +46,52 @@ export function StageDetail({ stage, number, total }: StageDetailProps) {
         </span>
       </div>
       <div className="flex items-start gap-[18px]">
-        <IconBadge icon={stage.icon} variant="tile-navy" className="size-14 rounded-card-sm max-sm:hidden" />
+        <IconBadge
+          icon={stage.icon}
+          variant="tile-navy"
+          className="size-14 rounded-card-sm max-sm:hidden"
+        />
         <div>
           <h3 className="m-0 text-[28px] leading-[1.12] text-navy md:text-[34px]">{stage.title}</h3>
-          <p className="m-0 mt-2.5 text-base leading-[1.6] text-body md:text-[17px]">{stage.description}</p>
+          <p className="m-0 mt-2.5 text-base leading-[1.6] text-body md:text-[17px]">
+            {stage.description}
+          </p>
         </div>
       </div>
       <div className="flex flex-wrap gap-5">
         <div className="min-w-0 flex-[1_1_240px]">
-          <h4 className="m-0 font-sans text-xs font-semibold tracking-[0.14em] text-muted">{copy.whatHappens}</h4>
+          <h4 className="m-0 font-sans text-xs font-semibold tracking-[0.14em] text-muted">
+            {copy.whatHappens}
+          </h4>
           <ul className="m-0 mt-3.5 flex list-none flex-col gap-3 p-0">
             {stage.whatHappens.map((item) => (
               <li key={item} className="flex gap-2.5 text-[15px] leading-normal text-ink">
-                <Icon icon={CheckIcon} size="sm" weight="bold" className="mt-0.5 size-[18px] text-gold-text" />
+                <Icon
+                  icon={CheckIcon}
+                  size="sm"
+                  weight="bold"
+                  className="mt-0.5 size-[18px] text-gold-text"
+                />
                 {item}
               </li>
             ))}
           </ul>
         </div>
         <div className="min-w-0 flex-[1_1_240px]">
-          <h4 className="m-0 font-sans text-xs font-semibold tracking-[0.14em] text-muted">{copy.youGet}</h4>
+          <h4 className="m-0 font-sans text-xs font-semibold tracking-[0.14em] text-muted">
+            {copy.youGet}
+          </h4>
           <DeliverableCard {...stage.deliverable} />
         </div>
       </div>
       {stage.note && (
         <p className="m-0 flex items-start gap-2.5 rounded-panel bg-gold-tint px-3.5 py-3 text-sm leading-normal text-body">
-          <Icon icon={copy.noteIcon} size="md" weight="duotone" className="mt-px size-[18px] text-navy" />
+          <Icon
+            icon={copy.noteIcon}
+            size="md"
+            weight="duotone"
+            className="mt-px size-[18px] text-navy"
+          />
           {stage.note}
         </p>
       )}

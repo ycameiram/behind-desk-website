@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export function PulseDot() {
   return (
     <span aria-hidden="true" className="relative inline-flex size-[7px] shrink-0">
-      <span className="absolute inset-0 rounded-full bg-gold motion-safe:animate-pulse-ring group-data-[paused=true]/wf:hidden" />
+      <span className="absolute inset-0 rounded-full bg-gold group-data-[paused=true]/wf:hidden motion-safe:animate-pulse-ring" />
       <span className="relative size-[7px] rounded-full bg-gold" />
     </span>
   );
@@ -83,7 +83,9 @@ export function WorkflowRow({ kind, label, icon, status, states, human }: Workfl
               current ? "text-gold" : status === "done" ? "text-on-navy-body" : "text-on-navy-dim",
             )}
           >
-            {key === "done" && <Icon icon={CheckIcon} size="sm" weight="bold" className="size-3.5 text-gold" />}
+            {key === "done" && (
+              <Icon icon={CheckIcon} size="sm" weight="bold" className="size-3.5 text-gold" />
+            )}
             {(key === "running" || key === "waiting") && <PulseDot />}
             {states[key]}
           </span>

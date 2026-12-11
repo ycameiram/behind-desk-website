@@ -59,8 +59,12 @@ export function FinderResults({ items, yearHours, mailto, ref }: FinderResultsPr
                   layout={!reduced}
                   initial={reduced ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: 8 }}
-                  transition={reduced ? { duration: 0 } : { ...softSpring, opacity: { duration: 0.45, ease } }}
+                  exit={
+                    reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: 8 }
+                  }
+                  transition={
+                    reduced ? { duration: 0 } : { ...softSpring, opacity: { duration: 0.45, ease } }
+                  }
                   className="flex gap-3.5 rounded-card-sm border border-navy-line bg-navy-raised px-[18px] py-4"
                 >
                   <span className="flex size-10 flex-none items-center justify-center rounded-panel border border-navy-edge bg-navy text-gold">
@@ -68,7 +72,9 @@ export function FinderResults({ items, yearHours, mailto, ref }: FinderResultsPr
                   </span>
                   <div className="min-w-0">
                     <h3 className="m-0 font-sans text-[15px] font-bold text-white">{item.title}</h3>
-                    <p className="m-0 mt-[3px] text-sm leading-normal text-on-navy-body">{item.text}</p>
+                    <p className="m-0 mt-[3px] text-sm leading-normal text-on-navy-body">
+                      {item.text}
+                    </p>
                     {item.tools.length > 0 && (
                       <p className="m-0 mt-1.5 text-xs text-gold">
                         {results.connects} {item.tools.join(", ")}
@@ -81,13 +87,19 @@ export function FinderResults({ items, yearHours, mailto, ref }: FinderResultsPr
           </ul>
           <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-navy-line pt-[18px]">
             <div>
-              <div className="text-xs font-semibold tracking-[0.12em] text-on-navy-muted">{results.timeLabel}</div>
+              <div className="text-xs font-semibold tracking-[0.12em] text-on-navy-muted">
+                {results.timeLabel}
+              </div>
               <div className="font-serif text-[40px] leading-[1.1] font-semibold">
                 <AnimatedHours value={yearHours} />{" "}
-                <span className="font-sans text-[15px] font-medium text-on-navy-muted">{results.timeUnit}</span>
+                <span className="font-sans text-[15px] font-medium text-on-navy-muted">
+                  {results.timeUnit}
+                </span>
               </div>
             </div>
-            <p className="m-0 max-w-[220px] text-xs leading-normal text-on-navy-dim">{results.timeNote}</p>
+            <p className="m-0 max-w-[220px] text-xs leading-normal text-on-navy-dim">
+              {results.timeNote}
+            </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <Button asChild variant="gold" className="flex-[1_1_200px]">

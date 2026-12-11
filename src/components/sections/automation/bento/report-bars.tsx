@@ -14,7 +14,12 @@ export function ReportBars() {
   return (
     <Stagger className="flex h-16 items-end gap-1.5 border-b border-line">
       {bars.map((bar) => (
-        <RevealItem key={bar} as="span" variant="grow" className={`flex-1 rounded-t-[4px] ${bar}`} />
+        <RevealItem
+          key={bar}
+          as="span"
+          variant="grow"
+          className={`flex-1 rounded-t-[4px] ${bar}`}
+        />
       ))}
     </Stagger>
   );

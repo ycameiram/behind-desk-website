@@ -30,7 +30,10 @@ export function AutomationCapabilities() {
       <Container className="pt-12 pb-16 md:pt-[72px] md:pb-[104px]">
         <Reveal>
           <Eyebrow className="mb-4">{automationBento.eyebrow}</Eyebrow>
-          <h2 id="automation-capabilities-heading" className="m-0 max-w-[760px] text-balance text-navy">
+          <h2
+            id="automation-capabilities-heading"
+            className="m-0 max-w-[760px] text-balance text-navy"
+          >
             {automationBento.heading}
           </h2>
         </Reveal>

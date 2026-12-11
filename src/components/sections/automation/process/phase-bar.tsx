@@ -35,7 +35,9 @@ export function PhaseBar({ current }: { current: number }) {
             >
               {phase.label}
             </span>
-            <span className={cn("hidden text-xs sm:inline", on ? "text-gold-ink" : "text-on-navy-dim")}>
+            <span
+              className={cn("hidden text-xs sm:inline", on ? "text-gold-ink" : "text-on-navy-dim")}
+            >
               {automationProcessSection.stagesLabel(phaseRange(phase.id))}
             </span>
           </li>

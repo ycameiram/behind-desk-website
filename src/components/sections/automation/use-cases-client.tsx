@@ -44,10 +44,12 @@ export function UseCasesClient() {
               layout={!reduced}
               initial={reduced ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.96 }}
+              exit={
+                reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.96 }
+              }
               transition={reduced ? { duration: 0 } : softSpring}
             >
-              <div className="flex h-full flex-col gap-2.5 rounded-card border border-line bg-white p-6 tile-lift">
+              <div className="flex h-full tile-lift flex-col gap-2.5 rounded-card border border-line bg-white p-6">
                 <span className="font-serif text-[15px] font-semibold text-gold-text">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -62,7 +64,12 @@ export function UseCasesClient() {
       </ul>
       {note && (
         <p className="m-0 mt-4 flex gap-2 text-sm text-muted">
-          <Icon icon={automationUseCases.noteIcon} size="md" weight="duotone" className="mt-px size-[18px] text-navy" />
+          <Icon
+            icon={automationUseCases.noteIcon}
+            size="md"
+            weight="duotone"
+            className="mt-px size-[18px] text-navy"
+          />
           {note}
         </p>
       )}
