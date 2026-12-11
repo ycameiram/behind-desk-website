@@ -59,7 +59,7 @@ export function EorComparison() {
                   </th>
                   {row.cells.map((cell, i) => (
                     <td
-                      key={cell}
+                      key={eorComparison.models[i]}
                       className={cn("px-6 py-4 align-top text-body", i === 0 && "bg-gold-wash")}
                     >
                       {cell}
