@@ -34,7 +34,10 @@ export function TalentHero() {
               alt={talentHero.image.alt}
               width={talentHero.image.width}
               height={talentHero.image.height}
-              priority
+              // LCP: preload in <head> and fetch ahead of other images (Next 16:
+              // `priority` is deprecated and no longer raises fetch priority).
+              preload
+              fetchPriority="high"
               sizes="(min-width: 768px) 46vw, 100vw"
               className="block h-[320px] w-full rounded-card object-cover object-[50%_25%] md:h-[520px] md:rounded-[16px_160px_16px_16px]"
             />

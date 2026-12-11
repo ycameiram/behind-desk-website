@@ -36,7 +36,10 @@ export function AboutHero() {
                 src={aboutHero.image.src}
                 alt={aboutHero.image.alt}
                 fill
-                priority
+                // LCP: preload in <head> and fetch ahead of other images (Next 16:
+                // `priority` is deprecated and no longer raises fetch priority).
+                preload
+                fetchPriority="high"
                 // The frame is taller than the 3:2 photo, so object-cover
                 // scales by height: ~560px tall spans ~840 CSS px of width
                 // (plus the 1.04 parallax scale). Hint that, not the slot.
