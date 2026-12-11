@@ -4,6 +4,10 @@ import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
 import { footerNav, legalNav, siteConfig } from "@/config/site";
+import { isPlaceholder } from "@/lib/placeholders";
+
+/** [Placeholder] config values stay visible in development only. */
+const DEV = process.env.NODE_ENV !== "production";
 
 /**
  * Site footer (SPEC Slice G2, reference Footer.dc.html): navy-deep, 72px top
@@ -76,7 +80,7 @@ export function Footer() {
               >
                 Book a discovery call
               </a>
-              <span>{siteConfig.address}</span>
+              {(DEV || !isPlaceholder(siteConfig.address)) && <span>{siteConfig.address}</span>}
             </div>
           </div>
         </div>
@@ -106,8 +110,11 @@ async function CopyrightLine() {
   cacheLife("days");
   return (
     <span>
-      © {new Date().getFullYear()} {siteConfig.name} · {siteConfig.legal.entityName} · SEC Reg. No.{" "}
-      {siteConfig.legal.secRegNo}
+      © {new Date().getFullYear()} {siteConfig.name}
+      {(DEV || !isPlaceholder(siteConfig.legal.entityName)) && <> · {siteConfig.legal.entityName}</>}
+      {(DEV || !isPlaceholder(siteConfig.legal.secRegNo)) && (
+        <> · SEC Reg. No. {siteConfig.legal.secRegNo}</>
+      )}
     </span>
   );
 }
