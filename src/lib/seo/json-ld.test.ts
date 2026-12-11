@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { aboutPageJsonLd, organizationJsonLd } from "./json-ld";
+import { aboutPageJsonLd, organizationJsonLd, serviceJsonLd } from "./json-ld";
 
 describe("organizationJsonLd", () => {
   it("omits foundingDate and address while they are placeholders", () => {
@@ -45,5 +45,43 @@ describe("aboutPageJsonLd", () => {
     const entity = page.mainEntity as Record<string, unknown>;
     expect(entity["@type"]).toBe("Organization");
     expect(entity).not.toHaveProperty("@context");
+  });
+});
+
+describe("serviceJsonLd", () => {
+  const base = {
+    name: "AI & business automation",
+    serviceType: "Business process automation",
+    description: "Automation",
+    url: "https://behinddeskglobal.com/ai-automation",
+  };
+
+  it("lists catalog items as offered services without prices", () => {
+    const service = serviceJsonLd({
+      ...base,
+      catalog: {
+        name: "What we build",
+        items: [
+          { name: "Workflow automation", description: "Approvals and hand-offs" },
+          { name: "CRM & pipelines", description: "Setup and clean-up" },
+        ],
+      },
+    });
+    const catalog = service.hasOfferCatalog as { itemListElement: Record<string, unknown>[] };
+    expect(catalog).toMatchObject({ "@type": "OfferCatalog", name: "What we build" });
+    expect(catalog.itemListElement).toHaveLength(2);
+    expect(catalog.itemListElement[0]).toEqual({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Workflow automation",
+        description: "Approvals and hand-offs",
+      },
+    });
+    expect(JSON.stringify(service)).not.toMatch(/price/i);
+  });
+
+  it("has no catalog unless one is given", () => {
+    expect(serviceJsonLd(base)).not.toHaveProperty("hasOfferCatalog");
   });
 });

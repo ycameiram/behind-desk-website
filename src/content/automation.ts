@@ -41,8 +41,9 @@ import type { FinderTaskId } from "@/lib/automation-finder";
 
 export const automationMeta = {
   title: "AI & Automation Services",
+  /** Brief's description trimmed to ≤160 characters (dropped "Find your first automations."). */
   description:
-    "AI-powered workflows, CRM systems and integrations built around how your business works, with human approval at every step that matters. Find your first automations.",
+    "AI-powered workflows, CRM systems and integrations built around how your business works, with human approval at every step that matters.",
   path: "/ai-automation",
 } as const;
 

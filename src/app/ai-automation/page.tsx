@@ -10,7 +10,11 @@ import { AutomationPeopleBand } from "@/components/sections/automation/people-ba
 import { AutomationProcess } from "@/components/sections/automation/process/process";
 import { AutomationSubNav } from "@/components/sections/automation/sub-nav";
 import { AutomationUseCases } from "@/components/sections/automation/use-cases";
-import { automationMeta } from "@/content/automation";
+import { siteConfig } from "@/config/site";
+import { automationBento, automationFaq, automationMeta } from "@/content/automation";
+import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
+import { faqJsonLd } from "@/lib/seo/faq-jsonld";
+import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const generateMetadata = pageMetadata({
@@ -19,9 +23,35 @@ export const generateMetadata = pageMetadata({
   path: automationMeta.path,
 });
 
+const pageUrl = `${siteConfig.url}${automationMeta.path}`;
+const { assistants, workflow, crm, integrations, reporting, documents, monitoring } =
+  automationBento;
+
+/** BreadcrumbList + Service (capabilities as an offer catalog, no prices) + FAQPage. */
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: "Home", url: siteConfig.url },
+    { name: "AI & Automation", url: pageUrl },
+  ]),
+  serviceJsonLd({
+    name: "AI & business automation",
+    serviceType: "Business process automation",
+    description: automationMeta.description,
+    url: pageUrl,
+    catalog: {
+      name: automationBento.heading,
+      items: [assistants, workflow, crm, integrations, reporting, documents, monitoring].map(
+        (tile) => ({ name: tile.title, description: tile.text }),
+      ),
+    },
+  }),
+  faqJsonLd(automationFaq.items),
+];
+
 export default function AiAutomationPage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <AutomationHero />
       <AutomationSubNav />
       <AutomationOutcomes />
