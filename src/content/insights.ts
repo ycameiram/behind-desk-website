@@ -172,3 +172,42 @@ export const journalCta = {
   primary: "Book a discovery call",
   secondary: { label: "Send a question", href: "/contact" },
 } as const;
+
+/** Article.dc.html: header, share, table of contents, end matter, rail. */
+export const articlePage = {
+  byline: "BehindDesk Global team",
+  updated: "Updated",
+  reviewedBy: "Reviewed by",
+  share: {
+    label: "Share",
+    copy: "Copy link",
+    copied: "Link copied",
+    linkedin: "LinkedIn",
+    linkedinLabel: "Share on LinkedIn",
+    emailLabel: "Share by email",
+  },
+  toc: { heading: "On this page" },
+  disclaimers: {
+    legal:
+      "General information only, not legal or tax advice. Laws and rates change; speak to a qualified adviser about your situation.",
+    general: "General information only. Check how it applies to your business.",
+  },
+  sources: "Sources",
+  feedback: {
+    question: "Was this article helpful?",
+    yes: "Yes",
+    no: "Not really",
+    thanks: "Thanks for the feedback.",
+  },
+  author: {
+    eyebrow: "WRITTEN BY",
+    name: "The BehindDesk Global team",
+    text: "Philippine Employer of Record, specialist talent and automation for international businesses.",
+  },
+  rail: {
+    heading: "Not sure which model fits?",
+    text: "We'll recommend one on a 30-minute call.",
+    cta: "Book a discovery call",
+  },
+  keepReading: { heading: "Keep reading", all: "All insights →" },
+} as const;

@@ -13,7 +13,7 @@ export const INSIGHT_DISCLAIMERS = ["legal", "general", "none"] as const;
 export type InsightDisclaimer = (typeof INSIGHT_DISCLAIMERS)[number];
 
 /** Lowercase, hyphenated (README). Files starting with "_" never match. */
-export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export { SLUG_PATTERN } from "./visibility";
 
 /** Route segments under /insights that an article slug must never take. */
 export const RESERVED_SLUGS = ["topic", "rss.xml"] as const;

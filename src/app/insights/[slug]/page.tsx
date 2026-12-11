@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
-import { Container } from "@/components/layout/Container";
-import { getAllInsights, getInsight } from "@/lib/insights";
+import { ArticleShell } from "@/components/sections/insights/article/article-body";
+import { ArticleView } from "@/components/sections/insights/article/article-view";
+import { getInsight, getInsights } from "@/lib/insights";
 
-/** Returned while there are no posts: Cache Components rejects an empty list. */
+/** Returned while there are no visible posts: Cache Components rejects an empty list. */
 const PLACEHOLDER_SLUG = "__placeholder__";
 
 export async function generateStaticParams() {
-  // Visibility-aware: drafts are excluded in production builds.
-  const posts = await getAllInsights();
+  // Visible posts only: drafts are excluded from production builds.
+  const posts = await getInsights();
   return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: PLACEHOLDER_SLUG }];
 }
 
@@ -28,20 +29,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function InsightPage({ params }: PageProps<"/insights/[slug]">) {
+async function Article({ params }: Pick<PageProps<"/insights/[slug]">, "params">) {
   const { slug } = await params;
-  const post = await getInsight(slug);
-  if (!post) notFound();
-  const { Content, meta } = post;
+  return <ArticleView slug={slug} />;
+}
 
+export default function InsightPage({ params }: PageProps<"/insights/[slug]">) {
   return (
-    <Container as="article" className="py-24">
-      <p className="eyebrow text-gold-text">{meta.tag}</p>
-      <h1 className="mt-4">{meta.title}</h1>
-      <p className="mt-6 lead">TODO: Design the article template.</p>
-      <div className="mt-10">
-        <Content />
-      </div>
-    </Container>
+    <Suspense fallback={<ArticleShell />}>
+      <Article params={params} />
+    </Suspense>
   );
 }

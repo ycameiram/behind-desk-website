@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 
 import { insightTopics } from "@/content/insights";
 import { parseFrontmatter, validateCollection } from "@/lib/insights/schema";
+import { isDraftSource } from "@/lib/insights/visibility";
 
 describe("insight topics", () => {
   it("has four unique slugs and categories", () => {
@@ -31,12 +32,16 @@ describe("content/insights/*.mdx", () => {
   it("every article has valid frontmatter and resolvable related slugs", async () => {
     const entries = await Promise.all(
       files.map(async (file) => {
-        const { frontmatter } = await evaluate(fs.readFileSync(path.join(dir, file), "utf8"), {
+        const source = fs.readFileSync(path.join(dir, file), "utf8");
+        const { frontmatter } = await evaluate(source, {
           ...runtime,
           remarkPlugins: [remarkFrontmatter, [remarkMdxFrontmatter, { name: "frontmatter" }]],
         });
         const slug = file.replace(/\.mdx$/, "");
-        return { slug, ...parseFrontmatter(slug, frontmatter) };
+        const parsed = parseFrontmatter(slug, frontmatter);
+        // The proxy's build-time draft check must agree with the real frontmatter.
+        expect(isDraftSource(source), slug).toBe(parsed.draft);
+        return { slug, ...parsed };
       }),
     );
     expect(entries.length).toBeGreaterThan(0);

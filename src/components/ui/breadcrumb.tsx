@@ -6,7 +6,10 @@ import { cn } from "@/lib/utils";
 
 export type BreadcrumbItem = {
   label: string;
-  /** Omit on the current page (the last item). */
+  /**
+   * Omit on the current page (the last item). A last item WITH an href is a
+   * parent link styled as the trail's end (article pages end on their topic).
+   */
   href?: Route;
 };
 
@@ -37,7 +40,14 @@ export function Breadcrumb({ items, className, tone = "light" }: BreadcrumbProps
                 /
               </span>
             )}
-            {item.href && !last ? (
+            {item.href && last ? (
+              <Link
+                href={item.href}
+                className={cn("font-semibold no-underline", navy ? "text-white" : "text-navy")}
+              >
+                {item.label}
+              </Link>
+            ) : item.href ? (
               <Link
                 href={item.href}
                 className={cn(

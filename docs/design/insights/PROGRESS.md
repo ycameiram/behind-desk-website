@@ -150,11 +150,92 @@ review, see `content/insights/REVIEW.md`).
     root, eyebrow and placeholders sized like the real hero.
   - Each topic is prerendered, so first loads get the full HTML.
 
+### I5: article pages `/insights/[slug]`
+
+- Matches `Article.dc.html`. Sections live in
+  `src/components/sections/insights/article/`.
+- **Reading progress:** a 2px gold bar fixed under the header.
+  - `useScroll` on the `<article>`, smoothed with `useSpring` (shared
+    `spring` preset), `scaleX` from the left.
+  - It slides up with the header when the header hides.
+  - Not rendered under reduced motion.
+- **Header:**
+  - breadcrumb Home / Insights / {Topic}, where the topic is a link
+  - tag eyebrow, plus a dashed Draft badge in development
+  - serif H1 and the excerpt as the dek
+  - rows rise with CSS (`Rise`, now shared in `src/components/motion/rise.tsx`)
+    so the H1 paints with the HTML
+- **Meta row:** logo mark, "BehindDesk Global team", `<time>` date,
+  "Updated {date}" and "Reviewed by" only when set, and reading time.
+- **Share** (client island), every control 44px:
+  - Copy link: Clipboard API; "Link copied" with a check for 2s, announced
+    in a `role="status"` region
+  - LinkedIn share-offsite URL
+  - Email `mailto:` with the title and URL
+- **Hero image:** `priority` (the page's LCP), 20px radius, 520px tall on
+  desktop, desktop-only parallax via `ParallaxImage`.
+- **Body grid:**
+  - xl: sticky "On this page" (220) · body (≤680) · sticky rail card (240)
+  - lg to xl: TOC · body
+  - below lg: an "On this page" disclosure with a spring chevron
+- **TOC:** headings from `derive.ts` (the same ids as rehype-slug).
+  - `useScrollSpy` marks the section in view with `aria-current="location"`.
+  - The gold left border is a `layoutId` indicator.
+  - Anchors use the site's smooth scroll, which is off under reduced motion.
+- **End of article:**
+  - sources (from frontmatter, open in a new tab)
+  - the disclaimer for the type (`none` shows nothing)
+  - feedback: `track("article_feedback", { slug, helpful })` from
+    `@vercel/analytics`, then a thank-you pops in (status region)
+  - the author box (team only, no names)
+- **After the article:** "Keep reading" (`getRelatedInsights`, compact
+  cards, staggered) → newsletter strip (only when enabled) → closing CTA.
+- **Static generation:** `generateStaticParams` returns visible slugs, or
+  the placeholder slug when there are none. `params` are read inside
+  Suspense with a header-sized shell, as on the topic pages.
+- **Real 404s** (`src/proxy.ts`):
+  - With Cache Components, a request-time `notFound()` streams after the
+    shell, so the status stays 200 (with noindex). The Next 16 docs
+    (`loading.md`, "Status codes") recommend checking the slug in Proxy.
+  - `next.config.ts` reads the `draft:` flags at build time
+    (`src/lib/insights/visibility.ts`) and inlines the published slugs via
+    `env`, so the proxy never touches the file system.
+  - In production, anything not published (drafts, the placeholder,
+    unknown slugs) and unknown topics are rewritten to a path no route
+    matches, which renders `app/not-found.tsx` with a 404.
+  - Development stays permissive for articles, so a new draft file shows
+    without a restart.
+  - A unit test checks the draft regex against the real frontmatter of
+    every article.
+  - Checked on a local production build: `/insights` and topics 200; all
+    seven drafts, `__placeholder__`, `/insights/nope` and
+    `/insights/topic/nope` 404.
+
 ## Decisions
 
 - **`dynamicParams = false` is not available with Cache Components** (Next
   16 docs, `dynamicParams`): unknown or draft slugs reach the page at
-  request time and call `notFound()`. The effect is the same 404.
+  request time and call `notFound()`. The proxy (I5) turns those into real
+  404 statuses before rendering.
 - **Drafts may be `related` targets.** Validation runs against every file,
   so a published article can point at a draft; the queries hide it until
   it is published.
+- **InlineCta icon** is picked from the link: calculator → Calculator,
+  another article → Article, anything else → Compass. The board shows one
+  example only.
+- **Index H1** is 58px as on the board and scales down with `clamp()` on
+  small screens. The article H1 is 56px, also as on the board.
+- **Copy the boards don't show** (empty states, search labels and counts,
+  "Coming soon", the sources heading, disclaimers by type) is written
+  plainly in `src/content/insights.ts`. Nothing was invented about people,
+  dates or results.
+- **Search** matches title, excerpt and tag. The board's example query
+  "CRM" returns the empty state, because no current article uses the word
+  there.
+- **Callout** (note / warning) is not on the boards. It uses existing
+  tokens: a line border with Info, or gold tint with Warning.
+- **Article rail copy** ("Not sure which model fits?") is the board's text
+  and shows on every article. Ask the founders if they want it per topic.
+- **Article eyebrow** is the article's `tag`, as the brief says. The board
+  mock shows the topic label there.
+- **Calendly links** open in the same tab, like everywhere else on the site.

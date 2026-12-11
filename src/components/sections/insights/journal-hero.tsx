@@ -1,8 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { Container } from "@/components/layout/Container";
+import { Rise } from "@/components/motion/rise";
 import { Breadcrumb, type BreadcrumbItem } from "@/components/ui/breadcrumb";
-import { cn } from "@/lib/utils";
 
 type JournalHeroProps = {
   breadcrumb: readonly BreadcrumbItem[];
@@ -14,24 +14,6 @@ type JournalHeroProps = {
   /** Full-width row under the heading (the topic bar). */
   below?: ReactNode;
 };
-
-/** One staggered row: CSS-only rise, so the H1 paints with the HTML (LCP). */
-function Rise({
-  index,
-  className,
-  children,
-}: {
-  index: number;
-  className?: string;
-  children: ReactNode;
-}) {
-  const style = { "--rise-delay": `${index * 0.06}s` } as CSSProperties;
-  return (
-    <div className={cn("hero-rise", className)} style={style}>
-      {children}
-    </div>
-  );
-}
 
 /**
  * Insights.dc.html hero, shared by /insights and the topic pages: paper
