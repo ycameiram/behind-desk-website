@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
-
 import { Container } from "@/components/layout/Container";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const generateMetadata = pageMetadata({
   title: "Insights",
   description: "Articles and guidance on hiring and employing in the Philippines.",
-  alternates: { canonical: "/insights" },
-};
+  path: "/insights",
+});
 
 export default function InsightsPage() {
   return (

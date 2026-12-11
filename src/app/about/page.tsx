@@ -1,18 +1,59 @@
-import type { Metadata } from "next";
+import { AboutClosingCta } from "@/components/sections/about/closing-cta";
+import { AboutCompanyDetails } from "@/components/sections/about/company-details";
+import { AboutFacts } from "@/components/sections/about/facts";
+import { AboutHero } from "@/components/sections/about/hero";
+import { AboutMissionVision } from "@/components/sections/about/mission-vision";
+import { AboutStandards } from "@/components/sections/about/standards";
+import { AboutStory } from "@/components/sections/about/story";
+import { AboutTalentBand } from "@/components/sections/about/talent-band";
+import { AboutValues } from "@/components/sections/about/values";
+import { siteConfig } from "@/config/site";
+import { aboutMeta } from "@/content/about";
+import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
+import { aboutPageJsonLd, JsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-import { Container } from "@/components/layout/Container";
+export const generateMetadata = pageMetadata({
+  title: aboutMeta.title,
+  // The title already carries the brand: skip the root template.
+  absoluteTitle: true,
+  description: aboutMeta.description,
+  path: aboutMeta.path,
+  robots: { index: true, follow: true },
+});
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "About BehindDesk Global, a Philippines-based remote business solutions company.",
-  alternates: { canonical: "/about" },
-};
+const pageUrl = `${siteConfig.url}${aboutMeta.path}`;
+
+/**
+ * BreadcrumbList + AboutPage with the Organization as mainEntity
+ * (foundingDate/address omitted while placeholders; no Person entries,
+ * no sameAs until real profiles exist).
+ */
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: "Home", url: siteConfig.url },
+    { name: "About", url: pageUrl },
+  ]),
+  aboutPageJsonLd({
+    name: aboutMeta.title,
+    description: aboutMeta.description,
+    url: pageUrl,
+  }),
+];
 
 export default function AboutPage() {
   return (
-    <Container className="py-24">
-      <h1 className="text-h1">About</h1>
-      <p className="mt-6 lead">TODO: Content and design to be confirmed.</p>
-    </Container>
+    <>
+      <JsonLd data={jsonLd} />
+      <AboutHero />
+      <AboutFacts />
+      <AboutMissionVision />
+      <AboutStory />
+      <AboutValues />
+      <AboutStandards />
+      <AboutTalentBand />
+      <AboutCompanyDetails />
+      <AboutClosingCta />
+    </>
   );
 }

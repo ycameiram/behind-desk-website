@@ -4,7 +4,7 @@ import { m, useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
 import type { ReactNode } from "react";
 
-import { revealVariants, staggerVariants, viewportOnce } from "@/lib/motion";
+import { popVariants, revealVariants, staggerVariants, viewportOnce } from "@/lib/motion";
 
 type RevealProps = {
   children: ReactNode;
@@ -15,7 +15,16 @@ type RevealProps = {
   as?: "div" | "section" | "ul" | "ol" | "li" | "span" | "p" | "figure";
 };
 
-const tags = { div: m.div, section: m.section, ul: m.ul, ol: m.ol, li: m.li, span: m.span, p: m.p, figure: m.figure } as const;
+const tags = {
+  div: m.div,
+  section: m.section,
+  ul: m.ul,
+  ol: m.ol,
+  li: m.li,
+  span: m.span,
+  p: m.p,
+  figure: m.figure,
+} as const;
 
 /* The server renders the "hidden" style inline, so the client must render the
    same motion element and let Motion own the style afterwards. A plain tag
@@ -27,6 +36,11 @@ const tags = { div: m.div, section: m.section, ul: m.ul, ol: m.ol, li: m.li, spa
 const instantVariants: Variants = {
   hidden: { opacity: 0, y: 16 },
   visible: { opacity: 1, y: 0, transition: { duration: 0 } },
+};
+
+const instantPop: Variants = {
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: { opacity: 1, scale: 1, transition: { duration: 0 } },
 };
 
 const instantStagger: Variants = {
@@ -83,12 +97,28 @@ export function Stagger({ children, className, as = "div" }: Omit<RevealProps, "
   );
 }
 
-/** One staggered child inside <Stagger>. Inherits timing from the container. */
-export function RevealItem({ children, className, as = "div" }: Omit<RevealProps, "delay">) {
+type RevealItemProps = Omit<RevealProps, "delay"> & {
+  /** rise (default): fade up. pop: fade + scale 0.9 → 1, for small badges. */
+  variant?: "rise" | "pop";
+};
+
+/**
+ * One staggered child inside <Stagger>. Inherits timing from the container;
+ * nested inside another RevealItem it animates with its parent row.
+ */
+export function RevealItem({ children, className, as = "div", variant = "rise" }: RevealItemProps) {
   const reduced = useReducedMotion();
   const Tag = tags[as];
+  const variants =
+    variant === "pop"
+      ? reduced
+        ? instantPop
+        : popVariants
+      : reduced
+        ? instantVariants
+        : revealVariants;
   return (
-    <Tag className={className} variants={reduced ? instantVariants : revealVariants}>
+    <Tag className={className} variants={variants}>
       {children}
     </Tag>
   );

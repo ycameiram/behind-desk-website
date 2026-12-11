@@ -36,3 +36,12 @@ export const staggerVariants: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: STAGGER_CHILDREN } },
 };
+
+/**
+ * Pop variants: opacity 0→1 and scale 0.9→1, for small badges that land as
+ * their row reveals (About standards checks). Transform + opacity only.
+ */
+export const popVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: { opacity: 1, scale: 1, transition: tween(0.4) },
+};

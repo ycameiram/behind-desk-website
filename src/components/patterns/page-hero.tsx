@@ -16,7 +16,8 @@ type Cta = {
 type PageHeroProps = {
   breadcrumb: readonly BreadcrumbItem[];
   eyebrow: string;
-  eyebrowIcon: PhosphorIcon;
+  /** Without an icon the eyebrow carries the 28px gold rule instead (About). */
+  eyebrowIcon?: PhosphorIcon;
   heading: string;
   lead: string;
   primaryCta: Cta;
@@ -25,6 +26,8 @@ type PageHeroProps = {
   media: ReactNode;
   /** Layout classes for the media column (flex direction, alignment). */
   mediaClassName?: string;
+  /** paper (EOR/Talent, bordered) or white (About). */
+  tone?: "paper" | "white";
 };
 
 /**
@@ -42,9 +45,10 @@ export function PageHero({
   secondaryCta,
   media,
   mediaClassName,
+  tone = "paper",
 }: PageHeroProps) {
   return (
-    <section className="border-b border-line-soft bg-paper">
+    <section className={tone === "white" ? "bg-white" : "border-b border-line-soft bg-paper"}>
       <Container className="flex flex-wrap items-center gap-10 pt-10 pb-14 md:gap-14 md:pt-14 md:pb-[88px]">
         <div className="min-w-0 flex-[1_1_520px]">
           <Stagger>
@@ -55,7 +59,11 @@ export function PageHero({
               as="p"
               className="mt-[30px] mb-[18px] inline-flex items-center gap-2.5 text-eyebrow text-gold-text uppercase"
             >
-              <Icon icon={eyebrowIcon} size="md" weight="duotone" className="text-navy" />
+              {eyebrowIcon ? (
+                <Icon icon={eyebrowIcon} size="md" weight="duotone" className="text-navy" />
+              ) : (
+                <span aria-hidden="true" className="h-px w-7 bg-gold" />
+              )}
               {eyebrow}
             </RevealItem>
             <RevealItem as="div">

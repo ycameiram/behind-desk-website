@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
-
 import { Container } from "@/components/layout/Container";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const generateMetadata = pageMetadata({
   title: "Security",
   description: "How BehindDesk Global protects client and employee data.",
-  alternates: { canonical: "/security" },
-};
+  path: "/security",
+});
 
 export default function SecurityPage() {
   return (

@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { TalentAutomationBand } from "@/components/sections/talent/automation-band";
 import { TalentClosingCta } from "@/components/sections/talent/closing-cta";
 import { TalentExpertise } from "@/components/sections/talent/expertise";
@@ -15,17 +13,13 @@ import { talentFaq, talentMeta } from "@/content/talent";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { faqJsonLd } from "@/lib/seo/faq-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const generateMetadata = pageMetadata({
   title: talentMeta.title,
   description: talentMeta.description,
-  alternates: { canonical: "/talent-solutions" },
-  openGraph: {
-    title: talentMeta.title,
-    description: talentMeta.description,
-    url: "/talent-solutions",
-  },
-};
+  path: "/talent-solutions",
+});
 
 const pageUrl = `${siteConfig.url}/talent-solutions`;
 

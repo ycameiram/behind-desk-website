@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { EorCalculator } from "@/components/sections/eor/calculator";
 import { EorClosingCta } from "@/components/sections/eor/closing-cta";
 import { EorComparison } from "@/components/sections/eor/comparison";
@@ -18,17 +16,13 @@ import { eorFaq, eorMeta } from "@/content/eor";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { faqJsonLd } from "@/lib/seo/faq-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const generateMetadata = pageMetadata({
   title: eorMeta.title,
   description: eorMeta.description,
-  alternates: { canonical: "/employer-of-record" },
-  openGraph: {
-    title: eorMeta.title,
-    description: eorMeta.description,
-    url: "/employer-of-record",
-  },
-};
+  path: "/employer-of-record",
+});
 
 const pageUrl = `${siteConfig.url}/employer-of-record`;
 
