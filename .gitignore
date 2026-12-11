@@ -44,3 +44,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tests & local artifacts: e2e specs, screenshots, traces and ad-hoc scripts
+# stay local (unit tests *.test.ts ARE committed; CI runs them)
+/e2e/
+/.artifacts/
+docs/**/screenshots/
+*.webm
+*.trace.zip

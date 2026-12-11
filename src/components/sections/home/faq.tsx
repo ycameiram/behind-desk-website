@@ -1,7 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/reveal";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { FaqAccordion } from "@/components/sections/home/faq-accordion";
+import { FaqAccordion } from "@/components/sections/shared/faq-accordion";
 import { faq } from "@/content/home";
 
 /**

@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
  * - tile-tint:    44px rounded-10 gold-tint tile, navy icon (At-a-glance cards)
  * - tile-navy:    48px rounded-12 navy tile, gold icon (Expertise cards)
  * - circle-navy:  48px navy circle, gold icon (hero price card)
+ * - circle-tint:  52px gold-tint circle, navy icon (EOR two-paths light card)
+ * - circle-raised: 52px navy-raised circle, gold icon (EOR two-paths navy card)
  * Depth: a subtle inner ring and a 1px top highlight (badge-depth-* utilities);
  * no glow.
  */
@@ -19,6 +21,8 @@ const iconBadgeVariants = cva("flex flex-none items-center justify-center", {
       "tile-tint": "size-11 rounded-panel bg-gold-tint text-navy badge-depth-light",
       "tile-navy": "size-12 rounded-tile bg-navy text-gold badge-depth-navy",
       "circle-navy": "size-12 rounded-full bg-navy text-gold badge-depth-navy",
+      "circle-tint": "size-[52px] rounded-full bg-gold-tint text-navy badge-depth-light",
+      "circle-raised": "size-[52px] rounded-full bg-navy-raised text-gold badge-depth-navy",
     },
   },
   defaultVariants: { variant: "circle-light" },
@@ -29,6 +33,8 @@ const iconSize: Record<NonNullable<VariantProps<typeof iconBadgeVariants>["varia
   "tile-tint": 22,
   "tile-navy": 22,
   "circle-navy": 22,
+  "circle-tint": 24,
+  "circle-raised": 24,
 };
 
 type IconBadgeProps = VariantProps<typeof iconBadgeVariants> & {

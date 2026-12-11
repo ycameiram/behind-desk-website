@@ -24,7 +24,11 @@ export function FinalCta() {
                 src={finalCta.image.src}
                 alt={finalCta.image.alt}
                 fill
-                sizes="(min-width: 1320px) 560px, (min-width: 768px) 46vw, 100vw"
+                // Near-square frame (min-h 460px, stretches taller) but a 3:2
+                // landscape photo: object-cover scales by height, so the photo
+                // spans ~850–900 CSS px of width. Hint that effective width,
+                // not the 560px slot, or the browser upscales a small candidate.
+                sizes="(min-width: 768px) 960px, 100vw"
                 className="object-cover"
                 style={{ objectPosition: finalCta.image.objectPosition }}
               />

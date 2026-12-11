@@ -21,7 +21,12 @@ export function Why() {
               src={why.image.src}
               alt={why.image.alt}
               fill
-              sizes="(min-width: 1320px) 560px, (min-width: 768px) 46vw, 100vw"
+              // The frame is a tall portrait but the photo is 3:2 landscape, so
+              // object-cover scales it by height: at ~660px tall the photo spans
+              // ~990 CSS px of width (plus the 1.04 parallax scale). The hint must
+              // reflect that effective width, not the 560px slot, or the browser
+              // picks a ~640w candidate and upscales it into a blur.
+              sizes="(min-width: 768px) 1024px, 100vw"
               className="object-cover"
               style={{ objectPosition: why.image.objectPosition }}
             />

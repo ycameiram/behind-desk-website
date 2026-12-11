@@ -167,3 +167,46 @@ const php = new Intl.NumberFormat("en-PH", {
 
 export const formatUsd = (n: number) => usd.format(n);
 export const formatPhp = (n: number) => php.format(n);
+
+export type PhpCalculatorInput = {
+  /** Monthly base salary in PHP (how clients think about Philippine pay). */
+  salaryPhp: number;
+  /** Monthly HMO / health cover in PHP. */
+  hmoPhp?: number;
+  /** Monthly allowances in PHP. */
+  allowancesPhp?: number;
+  /** PHP per 1 USD. Defaults to pricing.fx.phpPerUsd. */
+  phpPerUsd?: number;
+  /** Include the one-off recruitment fee. */
+  includeRecruitment?: boolean;
+};
+
+/** The FX rate calculateEorCost will use for the given override. */
+export function resolvePhpPerUsd(phpPerUsd?: number): number {
+  const fx = sanitizeAmount(phpPerUsd);
+  return fx >= 1 ? fx : pricing.fx.phpPerUsd;
+}
+
+/**
+ * PHP-denominated inputs → the same estimate as calculateEorCost. This is
+ * the only PHP→USD conversion step; all statutory maths stays in
+ * calculateEorCost and the rates in src/config/pricing.ts.
+ */
+export function calculateEorCostFromPhp(
+  input: PhpCalculatorInput,
+  period: Period = "monthly",
+  options: CalculatorOptions = {},
+): CalculatorResult {
+  const phpPerUsd = resolvePhpPerUsd(input.phpPerUsd);
+  return calculateEorCost(
+    {
+      salaryUsd: sanitizeAmount(input.salaryPhp) / phpPerUsd,
+      hmoUsd: sanitizeAmount(input.hmoPhp) / phpPerUsd,
+      bonusUsd: sanitizeAmount(input.allowancesPhp) / phpPerUsd,
+      phpPerUsd,
+      includeRecruitment: input.includeRecruitment,
+    },
+    period,
+    options,
+  );
+}

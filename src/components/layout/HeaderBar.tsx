@@ -4,6 +4,7 @@ import { m, useMotionValueEvent, useReducedMotion, useScroll } from "motion/reac
 import type { ReactNode } from "react";
 import { useState } from "react";
 
+import { useHeaderScroll } from "@/components/layout/header-scroll";
 import { spring } from "@/lib/motion";
 
 /**
@@ -19,7 +20,8 @@ export function HeaderBar({ children }: { children: ReactNode }) {
   const { scrollY } = useScroll();
   const reduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  // Shared so page companions (the EOR sub-nav) can follow the hide/show.
+  const { hidden, setHidden } = useHeaderScroll();
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;

@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import {
   calculateEorCost,
+  calculateEorCostFromPhp,
   formatUsd,
   monthlyBreakdown,
   pagIbigEmployerPhp,
   philHealthEmployerPhp,
   roundCents,
+  resolvePhpPerUsd,
   sanitizeAmount,
   sssEmployerPhp,
   sssMonthlySalaryCredit,
@@ -115,5 +117,45 @@ describe("helpers", () => {
 
   it("formatUsd", () => {
     expect(formatUsd(1362.64)).toBe("$1,362.64");
+  });
+});
+
+describe("calculateEorCostFromPhp (PHP inputs)", () => {
+  it("matches calculateEorCost exactly for every salary preset", () => {
+    const presets = [25_000, 35_000, 50_000, 70_000, 100_000, 150_000];
+    for (const salaryPhp of presets) {
+      for (const period of ["monthly", "annual"] as const) {
+        expect(calculateEorCostFromPhp({ salaryPhp }, period)).toEqual(
+          calculateEorCost({ salaryUsd: salaryPhp / 58 }, period),
+        );
+      }
+    }
+  });
+
+  it("converts HMO and allowances at the same rate as the salary", () => {
+    const r = calculateEorCostFromPhp({ salaryPhp: 58_000, hmoPhp: 2_900, allowancesPhp: 1_160 });
+    expect(r.breakdown.baseSalary).toBe(1_000);
+    expect(r.breakdown.hmo).toBe(50);
+    expect(r.breakdown.bonus).toBe(20);
+  });
+
+  it("honours a custom FX rate for the whole estimate", () => {
+    const r = calculateEorCostFromPhp({ salaryPhp: 50_000, phpPerUsd: 50 });
+    expect(r.phpPerUsd).toBe(50);
+    expect(r.breakdown.baseSalary).toBe(1_000);
+    expect(r.recurringTotalPhp).toBeCloseTo(r.recurringTotal * 50, 0);
+  });
+
+  it("passes the recruitment flag through", () => {
+    expect(calculateEorCostFromPhp({ salaryPhp: 50_000, includeRecruitment: true }).oneOffRecruitment).toBe(300);
+    expect(calculateEorCostFromPhp({ salaryPhp: 50_000 }).oneOffRecruitment).toBe(0);
+  });
+
+  it("resolvePhpPerUsd falls back to the configured rate for missing or absurd values", () => {
+    expect(resolvePhpPerUsd(undefined)).toBe(58);
+    expect(resolvePhpPerUsd(0)).toBe(58);
+    expect(resolvePhpPerUsd(0.5)).toBe(58);
+    expect(resolvePhpPerUsd(Number.NaN)).toBe(58);
+    expect(resolvePhpPerUsd(55.5)).toBe(55.5);
   });
 });

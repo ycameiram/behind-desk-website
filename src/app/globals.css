@@ -45,6 +45,9 @@
   --color-line-chip: #d9d4c8; /* mobile role chips + FAQ toggle border (reference) */
   --color-line-cool: #c9ced8; /* roadmap Back button border (reference) */
   --color-on-navy-soft: #d8dee8; /* utility bar default line, inactive roadmap tabs */
+  --color-paper-zebra: #fcfbf8; /* EOR responsibilities alternating rows (reference) */
+  --color-gold-wash: #fbf8f1; /* EOR comparison highlighted column (reference) */
+  --color-steel: #4a6a9a; /* EOR calculator bar: 13th-month segment (reference) */
 
   /* Radius: 8 buttons / 10 small panels / 12 icon tiles / 14 small cards / 16 cards */
   --radius-button: 8px;
@@ -56,6 +59,8 @@
   /* Shadows */
   --shadow-card-hover: 0 18px 40px rgb(11 31 58 / 0.1);
   --shadow-float: 0 24px 50px rgb(7 20 39 / 0.16);
+  --shadow-panel: 0 24px 60px rgb(7 20 39 / 0.12); /* EOR hero price panel */
+  --shadow-card-soft: 0 24px 50px rgb(11 31 58 / 0.06); /* EOR calculator result card */
 
   /* Layout */
   --container-site: 1240px;
