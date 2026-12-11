@@ -40,7 +40,14 @@ const nextConfig: NextConfig = {
 const withMDX = createMDX({
   options: {
     // Plugin names as strings so they work with Turbopack.
-    remarkPlugins: ["remark-frontmatter", ["remark-mdx-frontmatter", { name: "frontmatter" }]],
+    remarkPlugins: [
+      "remark-frontmatter",
+      ["remark-mdx-frontmatter", { name: "frontmatter" }],
+      "remark-gfm",
+    ],
+    // Heading ids; src/lib/insights/derive.ts builds the same ids for the
+    // "On this page" list (unit-tested against this pipeline).
+    rehypePlugins: ["rehype-slug"],
   },
 });
 
