@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 
 import { siteConfig } from "@/config/site";
 
 /**
- * The site-wide Open Graph image (src/app/opengraph-image.tsx). A page that
- * sets its own `openGraph` replaces the root one wholesale, which drops the
- * file-based image, so such pages pass this back in explicitly.
+ * Fallback for the site-wide Open Graph image (src/app/opengraph-image.tsx),
+ * used only if the parent metadata carries no image.
  */
 export const defaultOgImage = {
   url: "/opengraph-image",
@@ -14,23 +13,39 @@ export const defaultOgImage = {
   alt: siteConfig.name,
 } as const;
 
+type OgImages = NonNullable<NonNullable<Metadata["openGraph"]>["images"]>;
+
+/**
+ * The site OG image as Next resolved it for the root segment, including the
+ * content-hash query (`/opengraph-image?<hash>`) that busts social caches
+ * when the image changes. Read it from `generateMetadata`'s `parent`.
+ */
+export async function inheritedOgImages(parent: ResolvingMetadata): Promise<OgImages> {
+  const images = (await parent).openGraph?.images;
+  return images && images.length > 0 ? images : [defaultOgImage];
+}
+
 type PageSocialInput = {
   title: string;
   description: string;
-  /** Route path, resolved against metadataBase (e.g. "/about"). */
-  path: string;
 };
 
 /**
- * Page-level `openGraph`: the root layout's defaults (type, siteName,
- * locale) plus the site image, since Next replaces nested metadata fields
- * rather than merging them.
+ * Page-level `openGraph`. Next replaces nested metadata fields rather than
+ * merging them, so this restores the root layout's defaults (type,
+ * siteName, locale) and the site image alongside the page's own fields.
  */
 export function pageOpenGraph({
   title,
   description,
   path,
-}: PageSocialInput): NonNullable<Metadata["openGraph"]> {
+  images,
+}: PageSocialInput & {
+  /** Route path, resolved against metadataBase (e.g. "/about"). */
+  path: string;
+  /** From `inheritedOgImages(parent)`. */
+  images: OgImages;
+}): NonNullable<Metadata["openGraph"]> {
   return {
     type: "website",
     siteName: siteConfig.name,
@@ -38,19 +53,17 @@ export function pageOpenGraph({
     title,
     description,
     url: path,
-    images: [defaultOgImage],
+    images,
   };
 }
 
-/** Page-level `twitter` card with the site image. */
+/**
+ * Page-level `twitter` card. No `images` on purpose: Next then fills them
+ * from `openGraph.images`, hash query included.
+ */
 export function pageTwitter({
   title,
   description,
-}: Omit<PageSocialInput, "path">): NonNullable<Metadata["twitter"]> {
-  return {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [defaultOgImage],
-  };
+}: PageSocialInput): NonNullable<Metadata["twitter"]> {
+  return { card: "summary_large_image", title, description };
 }

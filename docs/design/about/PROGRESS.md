@@ -64,9 +64,9 @@ leadership / founders section is removed by the brief and is not built
 
 | Check | Result |
 | --- | --- |
-| `pnpm lint` / `typecheck` / `test` / `build` | clean, zero warnings; 72 unit tests pass |
+| `pnpm lint` / `typecheck` / `test` / `build` | clean, zero warnings; 74 unit tests pass |
 | Vitest additions | placeholder detection + production drop / development flag; Organization/AboutPage builders omit placeholder `foundingDate`/`address` and include them once real; faith-statement toggle; meta description ≤ 160 |
-| Playwright (local, chromium + mobile) | 62/62: About (11 tests on both projects: sections, one h1, no console errors; no founder/leadership text or Person JSON-LD; no `[placeholder]` text or JSON-LD values in production; JSON-LD types; server-rendered metadata incl. og/twitter image and robots; sitemap lastmod; no overflow 360–1920; hero/WHAT WE DO/story anchor/CTA links; every internal link returns < 400; hero card below image under lg, overlapping from lg; axe), plus the Talent and EOR suites |
+| Playwright (local, chromium + mobile) | 64/64: About (12 tests on both projects: sections, one h1, no console errors; no founder/leadership text or Person JSON-LD; no `[placeholder]` text or JSON-LD values in production; JSON-LD types; server-rendered metadata incl. og/twitter image and robots; sitemap lastmod; no overflow 360–1920; hero/WHAT WE DO/story anchor/CTA links; every internal link returns < 400; hero card below image under lg, overlapping from lg; axe), plus the Talent and EOR suites |
 | axe | zero violations at 1440 and 390 (reduced-motion contexts) |
 | Development placeholders | `next dev`: FOUNDED, Registered name, SEC no. and Registered office render with the "placeholder" marker; production build hides all four |
 | Keyboard walk (1440) | 31 tab stops, all with a visible focus outline. Sub-44px targets are all shared chrome (skip link, utility-bar email, desktop nav 40px, footer text links) and the inline breadcrumb "Home", unchanged from Home/EOR/Talent; none in the About body |
@@ -99,10 +99,15 @@ leadership / founders section is removed by the brief and is not built
   root one wholesale in Next 16 (documented merge behaviour), which dropped
   the file-based `opengraph-image` and the root `type` / `siteName` /
   `locale` on every page that sets its own. `src/lib/seo/og-image.ts` adds
-  `pageOpenGraph` / `pageTwitter` (root defaults + the site image,
-  unit-tested); About, EOR and Talent use them. Verified on the production
-  build: `og:image`, `twitter:image`, `og:site_name` and `og:type` on Home,
-  EOR, Talent, About, AI & Automation, Contact, Insights and Privacy.
+  `pageOpenGraph` / `pageTwitter` (root defaults, unit-tested); About, EOR
+  and Talent use `generateMetadata(_, parent)` and pass the parent's
+  resolved image via `inheritedOgImages`, so the URL keeps Next's content
+  hash (`/opengraph-image?<hash>`, same as Home) and social caches refresh
+  when the image changes. Twitter takes no images of its own, so Next fills
+  them from Open Graph, hash included. Awaiting `parent` reads no runtime
+  data, so the pages still prerender and the tags are in the initial
+  `<head>`. Verified on the production build for Home, EOR, Talent, About
+  and Contact.
 - **Sitemap `lastModified`:** a per-route content date map; only `/about` is
   set (2026-12-11). Build time was rejected because it changes on every
   deploy. Other routes keep no date until their content dates are known.

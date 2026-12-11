@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 
 import { EorCalculator } from "@/components/sections/eor/calculator";
 import { EorClosingCta } from "@/components/sections/eor/closing-cta";
@@ -18,19 +18,26 @@ import { eorFaq, eorMeta } from "@/content/eor";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { faqJsonLd } from "@/lib/seo/faq-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
-import { pageOpenGraph, pageTwitter } from "@/lib/seo/og-image";
+import { inheritedOgImages, pageOpenGraph, pageTwitter } from "@/lib/seo/og-image";
 
-export const metadata: Metadata = {
-  title: eorMeta.title,
-  description: eorMeta.description,
-  alternates: { canonical: "/employer-of-record" },
-  openGraph: pageOpenGraph({
+/** Reads the parent's resolved OG image so its content-hash URL is kept. */
+export async function generateMetadata(
+  _props: PageProps<"/employer-of-record">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  return {
     title: eorMeta.title,
     description: eorMeta.description,
-    path: "/employer-of-record",
-  }),
-  twitter: pageTwitter({ title: eorMeta.title, description: eorMeta.description }),
-};
+    alternates: { canonical: "/employer-of-record" },
+    openGraph: pageOpenGraph({
+      title: eorMeta.title,
+      description: eorMeta.description,
+      path: "/employer-of-record",
+      images: await inheritedOgImages(parent),
+    }),
+    twitter: pageTwitter({ title: eorMeta.title, description: eorMeta.description }),
+  };
+}
 
 const pageUrl = `${siteConfig.url}/employer-of-record`;
 
