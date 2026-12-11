@@ -254,6 +254,57 @@ review, see `content/insights/REVIEW.md`).
   feed has no items, the sitemap lists only `/insights`, `blogPost` is `[]`,
   and empty topics are `noindex, follow` with no CollectionPage.
 
+### I7: QA
+
+- **e2e** (`e2e/insights.spec.ts`, git-ignored like every spec) adapts to
+  the server it runs against:
+  - **Dev (drafts visible), 11 passed:**
+    - `/insights`, a topic and an article at 390 and 1440: one H1, axe
+      (WCAG 2.0/2.1/2.2 A and AA) with no violations, no skipped heading
+      levels, no console errors
+    - no horizontal scroll at 360, 390, 768, 1024, 1280 and 1440
+    - search writes `?q` and filters, and Clear resets it; topic chips
+      navigate
+    - TOC scroll-spy (`aria-current="location"`); Copy link (clipboard and
+      live region); LinkedIn URL; feedback thank-you; Keep reading;
+      `<time datetime>`
+    - the mobile "On this page" disclosure; the progress bar is shown with
+      motion and hidden under reduced motion
+    - all seven drafts return 200
+  - **Local production build (all drafts), 10 passed:**
+    - every draft, `__placeholder__`, an unknown slug and an unknown topic
+      return 404
+    - the 404 page hydrates cleanly and keeps "Insights" active
+    - the index and topic empty states; empty topics are `noindex`
+    - the feed and sitemap carry no drafts
+- **Touch targets:** no control under 44px on the three pages at 390;
+  inline links in running text are exempt.
+- **Bugs found and fixed in QA:**
+  - The reading-progress bar was a render branch on `useReducedMotion()`,
+    which caused a hydration mismatch under reduced motion. It is now
+    always rendered and hidden with `motion-reduce:hidden`.
+  - The proxied 404 rewrote to a root-level path, so the prerendered
+    not-found HTML had no active nav link while the browser (on
+    `/insights/...`) did: React error #418. It now rewrites to
+    `src/app/insights/missing`, a prerendered 404 inside `/insights`.
+    "missing" is a reserved slug.
+- **Lighthouse 13.8** (local production build; simulated mobile and the
+  desktop preset):
+  - `/insights`: performance 95–100 on mobile over three runs (TBT varies
+    between 50 and 260 ms) and 100 on desktop; accessibility,
+    best practices and SEO 100. LCP 1.1 s on mobile, CLS 0.
+  - `/insights/topic/eor-and-employment`: performance 100, accessibility
+    100, best practices 100. SEO 69 only because of the intentional
+    `noindex` on an empty topic (`is-crawlable`); it lifts when the topic
+    has a published article.
+  - **Article:** not measurable on a production build while every article
+    is a draft, because it 404s. On the dev server: accessibility 100,
+    best practices 100, and SEO 69 from the draft `noindex` only.
+    Performance needs a production build with a published article.
+- Screenshots in `.artifacts/insights/` (not committed):
+  - `final-{index,topic,article}-{390,1440}.png` (dev, drafts visible)
+  - `{index,topic}-prod-empty-{390,1440}.png` (production, zero articles)
+
 ## Decisions
 
 - **`dynamicParams = false` is not available with Cache Components** (Next
@@ -290,3 +341,5 @@ review, see `content/insights/REVIEW.md`).
   the image URL.
 - **The article OG image renders on request** (cached data), because it
   depends on the slug. Pages, the feed and the sitemap are prerendered.
+- **Proxy rewrite target** is `/insights/missing` (see I7) rather than a
+  root path, so the 404 page's header matches the URL on hydration.

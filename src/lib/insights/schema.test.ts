@@ -66,7 +66,7 @@ describe("validateCollection", () => {
     expect(() => validateCollection([{ slug: "a", related: ["a"] }])).toThrow(/itself/);
   });
 
-  it.each(["topic", "rss.xml"])("fails on the reserved slug %s", (slug) => {
+  it.each(["topic", "rss.xml", "missing"])("fails on the reserved slug %s", (slug) => {
     expect(() => validateCollection([{ slug }])).toThrow(/reserved/);
   });
 });

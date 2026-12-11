@@ -13,6 +13,9 @@
 /** Article file names: lowercase words joined by single hyphens. */
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/** Rewrite target for URLs that don't exist (src/app/insights/missing). */
+export const INSIGHT_NOT_FOUND_PATH = "/insights/missing";
+
 /** Env var carrying the comma-separated published slugs (build time). */
 export const PUBLISHED_SLUGS_ENV = "INSIGHTS_PUBLISHED_SLUGS";
 

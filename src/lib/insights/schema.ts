@@ -16,7 +16,7 @@ export type InsightDisclaimer = (typeof INSIGHT_DISCLAIMERS)[number];
 export { SLUG_PATTERN } from "./visibility";
 
 /** Route segments under /insights that an article slug must never take. */
-export const RESERVED_SLUGS = ["topic", "rss.xml"] as const;
+export const RESERVED_SLUGS = ["topic", "rss.xml", "missing"] as const;
 
 export const EXCERPT_MAX = 160;
 
