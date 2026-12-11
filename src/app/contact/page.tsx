@@ -1,4 +1,5 @@
 import { ContactHero } from "@/components/sections/contact/hero";
+import { MessageSection } from "@/components/sections/contact/message-section";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const generateMetadata = pageMetadata({
@@ -8,5 +9,10 @@ export const generateMetadata = pageMetadata({
 });
 
 export default function ContactPage() {
-  return <ContactHero />;
+  return (
+    <>
+      <ContactHero />
+      <MessageSection />
+    </>
+  );
 }

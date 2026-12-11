@@ -51,6 +51,8 @@
   --color-chip-tint: #f4f1ea; /* Talent expertise role chips (reference) */
   --color-navy-edge: #2a3e5e; /* Automation: raised-tile borders, diagram connectors, dashed empty state on navy */
   --color-gold-ink: #3e2f12; /* Automation process: sub-label text on a gold fill */
+  --color-error: #b42318; /* form errors: 6.5:1 on white, 6.1:1 on paper */
+  --color-error-tint: #fdf3f2; /* form error banner background */
   /* Insights: article body text, and the dashed Draft badge border. */
   --color-prose: #2b3342;
   --color-line-draft: #b9b2a3;

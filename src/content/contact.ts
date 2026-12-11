@@ -245,7 +245,8 @@ export const contactErrors = {
   topic: "Choose an option to continue.",
   name: "Enter your full name.",
   nameTooLong: "Enter a name under 100 characters.",
-  email: "Enter your work email, like name@company.com",
+  /** Neutral wording: careers labels the field "Email", not "Work email". */
+  email: "Enter your email, like name@company.com",
   emailTooLong: "Enter an email address under 254 characters.",
   companyTooLong: "Enter a company name under 120 characters.",
   country: "Choose a country from the list.",

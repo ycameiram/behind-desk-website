@@ -106,6 +106,73 @@ Decisions).
   `arrow-nudge-down-target` (the "↓" twin of `arrow-nudge-target`). New
   `IconBadge` variants: `tile-raised-lg`, `tile-tint-xl` (the 52px tiles).
 
+### C4: two-step form
+
+- `sections/contact/message-section.tsx` (server): `section#message`, named
+  by the form heading. From `lg` the aside sits on the left (max 380px);
+  below `lg` the form comes first. The DOM keeps the form first at every
+  width.
+- `sections/contact/next-steps.tsx` (server aside):
+  - "What happens next": numbered navy circles on a connecting line,
+    staggered on scroll. Step 2 is dropped in production while the reply
+    time is a placeholder.
+  - "Good to know": hours with the timezone, city plus served countries,
+    and the privacy line linking `/privacy`.
+- `sections/contact/form/*`, the only hydrated island besides the two links:
+  - `contact-form-from-params.tsx` reads `?topic=` with `useSearchParams`
+    inside `<Suspense>`. The prerendered fallback is the step 1 form; a valid
+    topic (including `auto`) starts on step 2, preselected.
+  - `use-contact-form.ts`: react-hook-form with `zodResolver(contactSchema)`
+    and `mode: "onTouched"`; `startedAt` is set on mount.
+    - Steps and direction; status `idle`/`sending`/`error`/`success`.
+    - Repeat submits are blocked by a ref.
+    - Server `fieldErrors` merge into the form like client errors. A topic
+      error returns to step 1.
+    - `track("contact_submit", { topic })` only on a confirmed success,
+      with no personal data.
+  - `contact-form.tsx`: card with `AnimatePresence mode="wait"`.
+    - Steps slide 16px with `tween(0.35)`; Back reverses the direction.
+    - Success cross-fades in.
+    - All instant under reduced motion.
+  - `form-header.tsx`: H2, "Step N of 2", and an `aria-hidden` progress bar
+    (navy fill, `spring` scaleX 0.5 → 1).
+  - `topic-step.tsx`: a real `fieldset`/`legend` (the legend holds an H3)
+    with native radios visually hidden inside label cards.
+    - Cards are at least 64px tall and wholly clickable, with a focus ring
+      on the card.
+    - Selected: navy border, paper, soft ring, a navy icon tile with a gold
+      icon, and the dot springs in.
+    - "Continue" is always focusable. With nothing chosen it shows the
+      inline error (`role="alert"`) and focuses the group.
+  - `details-step.tsx`, `contact-fields.tsx`, `message-field.tsx`,
+    `consent-field.tsx`, `submit-row.tsx`, `error-summary.tsx`, `field.tsx`
+    build step 2:
+    - "About: …" with "Change", which keeps the choice.
+    - Fields in two columns from `sm`, with autocomplete hints. Company and
+      country are hidden for careers, and the profile link is shown
+      (full width).
+    - The message label, placeholder and tip follow the topic; the tip is
+      linked by `aria-describedby`.
+    - The counter is visual; screen readers hear it politely only in the
+      last 200 characters.
+    - The textarea grows from 5 rows (`field-sizing: content`).
+    - Consent links `/privacy`. The honeypot is off-screen, `tabIndex=-1`,
+      `aria-hidden`.
+    - Inline errors have an icon, `aria-invalid` and `aria-describedby`.
+      A failed submit shows the error summary (`role="alert"`, linked
+      errors) and focuses the first invalid field in on-screen order.
+    - Sending: spinner and "Sending…" in the same grid cell, so the width is
+      kept; `aria-busy` and `aria-disabled`, so focus is not lost.
+    - Error banner (`role="alert"`) with the email link. Everything typed is
+      kept.
+  - `form-success.tsx`: `role="status"`, the check badge pops in
+    (`popVariants`), focus moves to the heading.
+    - "We've sent a copy…" only when `sendsCopyToSender`.
+    - "Book a discovery call" (Calendly, new tab).
+    - "Send another message" resets to step 1.
+- `ids.ts`: shared DOM ids in a plain module. A constant exported from a
+  `"use client"` file would reach server components as a client reference.
+
 ## Decisions
 
 - **Topic id `automation`, not the board's `auto`.** The existing deep links
@@ -130,11 +197,23 @@ Decisions).
 - **Step 2 title.** The board gives step 2 no visible title. A visually hidden
   legend, "Your details and message" (from the step 1 hint "Next: your
   details and message."), gives focus a target and screen readers a name.
+- **Form DOM order.** The form comes before the aside in the DOM at every
+  width (form first below `lg`, as asked). From `lg` the aside is placed on
+  the left with `flex-row-reverse`. The only focusable thing in the aside is
+  the privacy link.
+- **Sending keeps focus.** Send uses `aria-disabled` plus a guard rather than
+  `disabled`, which would drop keyboard focus mid-submit.
+- **Deep links show step 1 first, briefly.** The prerendered shell holds the
+  step 1 form; a `?topic=` link switches to step 2 on hydration. The form is
+  below the fold, so this causes no visible layout shift.
 - **H1 size.** The H1 uses the site-wide `text-h1` scale (42 → 66px), like
   every other page, rather than the board's fixed 56px.
 - **Error messages** are new plain-language copy (the board has none),
-  following the brief's example "Enter your work email, like
-  name@company.com".
+  modelled on the brief's example. The email message reads "Enter your
+  email, like name@company.com" rather than "work email", because the
+  careers form labels the field "Email".
+- **Error colour.** The board has no error state. New tokens: `error`
+  (#B42318, 6.5:1 on white) and `error-tint` (banner background).
 
 ## Questions for the founders
 

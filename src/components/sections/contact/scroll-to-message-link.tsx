@@ -2,9 +2,7 @@
 
 import type { MouseEvent, ReactNode } from "react";
 
-/** The form section and its heading (contact-form.tsx / success.tsx). */
-export const MESSAGE_SECTION_ID = "message";
-export const MESSAGE_HEADING_ID = "contact-form-heading";
+import { MESSAGE_HEADING_ID, MESSAGE_SECTION_ID } from "@/components/sections/contact/ids";
 
 /**
  * "Write a message ↓": scrolls to the form and moves focus to its heading,
