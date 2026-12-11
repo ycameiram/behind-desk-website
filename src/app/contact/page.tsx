@@ -1,3 +1,4 @@
+import { ContactFaq } from "@/components/sections/contact/faq";
 import { ContactHero } from "@/components/sections/contact/hero";
 import { MessageSection } from "@/components/sections/contact/message-section";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -13,6 +14,7 @@ export default function ContactPage() {
     <>
       <ContactHero />
       <MessageSection />
+      <ContactFaq />
     </>
   );
 }

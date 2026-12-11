@@ -173,6 +173,18 @@ Decisions).
 - `ids.ts`: shared DOM ids in a plain module. A constant exported from a
   `"use client"` file would reach server components as a client reference.
 
+### C5: FAQ
+
+- `sections/contact/faq.tsx` uses the shared `FaqSection` pattern on paper:
+  eyebrow "QUESTIONS", H2 "Before you get in touch.", and the shared Radix
+  accordion (animated height, first item open).
+- `patterns/faq-section.tsx`: `emailLead` is now optional. Contact has no
+  email line under the FAQ heading; EOR, Talent and Automation are unchanged.
+- `lib/contact/faq-items.ts` (+ test): fills `{replyTime}`. In production it
+  drops "How quickly will you reply?" while the reply time is a
+  placeholder. The FAQPage JSON-LD uses the same list.
+- The footer is the existing site footer (Footer.dc.html), unchanged.
+
 ## Decisions
 
 - **Topic id `automation`, not the board's `auto`.** The existing deep links
@@ -206,6 +218,9 @@ Decisions).
 - **Deep links show step 1 first, briefly.** The prerendered shell holds the
   step 1 form; a `?topic=` link switches to step 2 on hydration. The form is
   below the fold, so this causes no visible layout shift.
+- **FAQ toggle.** The shared accordion's plus turns into × (as on EOR and
+  Talent) rather than the board's separate +/− glyphs, so all FAQs on the
+  site behave the same.
 - **H1 size.** The H1 uses the site-wide `text-h1` scale (42 → 66px), like
   every other page, rather than the board's fixed 56px.
 - **Error messages** are new plain-language copy (the board has none),
