@@ -5,13 +5,17 @@ import { Container } from "@/components/layout/Container";
 import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
+type SecondaryCta =
+  | { label: string; href: Route }
+  | { label: string; externalHref: string };
+
 type ClosingCtaProps = {
   heading: string;
   lead: string;
   /** External or anchor href (Calendly): rendered as a plain <a>. */
   primaryCta: { label: string; href: string };
-  /** Internal route: rendered as a <Link>. */
-  secondaryCta: { label: string; href: Route };
+  /** Internal route (Link) or external/mailto href (plain <a>). */
+  secondaryCta: SecondaryCta;
   /** Unique heading id per page for aria-labelledby. */
   headingId: string;
 };
@@ -45,7 +49,11 @@ export function ClosingCta({ heading, lead, primaryCta, secondaryCta, headingId 
           </RevealItem>
           <RevealItem as="div" className="max-sm:w-full">
             <Button asChild variant="onNavyOutline" size="lg" className="max-sm:w-full">
-              <Link href={secondaryCta.href}>{secondaryCta.label}</Link>
+              {"externalHref" in secondaryCta ? (
+                <a href={secondaryCta.externalHref}>{secondaryCta.label}</a>
+              ) : (
+                <Link href={secondaryCta.href}>{secondaryCta.label}</Link>
+              )}
             </Button>
           </RevealItem>
         </Stagger>

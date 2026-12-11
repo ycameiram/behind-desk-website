@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { isPlaceholder } from "@/lib/placeholders";
 
 export type JsonLdObject = Record<string, unknown>;
 
@@ -46,5 +47,59 @@ export function serviceJsonLd({
     provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
     areaServed: siteConfig.servedCountries.map((c) => ({ "@type": "Country", name: c.name })),
     ...(offer ? { offers: { "@type": "Offer", ...offer } } : {}),
+  };
+}
+
+type OrganizationJsonLdInput = {
+  /** Defaults to siteConfig.founded; omitted while it is a [placeholder]. */
+  foundingDate?: string;
+  /** Defaults to siteConfig.address; omitted while it is a [placeholder]. */
+  address?: string;
+};
+
+/**
+ * The Organization entity, without `@context`, for embedding (e.g. as an
+ * AboutPage mainEntity). Placeholder foundingDate/address are left out so
+ * structured data never carries bracketed values. No sameAs until real
+ * profiles exist.
+ */
+export function organizationEntity(input: OrganizationJsonLdInput = {}): JsonLdObject {
+  const foundingDate = input.foundingDate ?? siteConfig.founded;
+  const address = input.address ?? siteConfig.address;
+  return {
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}${siteConfig.logo}`,
+    email: siteConfig.email,
+    areaServed: siteConfig.servedCountries.map((c) => ({ "@type": "Country", name: c.name })),
+    ...(isPlaceholder(foundingDate) ? {} : { foundingDate }),
+    ...(isPlaceholder(address)
+      ? {}
+      : { address: { "@type": "PostalAddress", streetAddress: address, addressCountry: "PH" } }),
+  };
+}
+
+/** Standalone Organization schema. */
+export function organizationJsonLd(input: OrganizationJsonLdInput = {}): JsonLdObject {
+  return { "@context": "https://schema.org", ...organizationEntity(input) };
+}
+
+type AboutPageJsonLdInput = {
+  name: string;
+  description: string;
+  /** Absolute page URL. */
+  url: string;
+};
+
+/** AboutPage schema with the Organization as its main entity. */
+export function aboutPageJsonLd({ name, description, url }: AboutPageJsonLdInput): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name,
+    description,
+    url,
+    mainEntity: organizationEntity(),
   };
 }

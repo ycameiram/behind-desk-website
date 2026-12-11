@@ -37,6 +37,15 @@ export const siteConfig = {
     secRegNo: "[—]",
   },
   address: "[Office address, Philippines]",
+  founded: "[Year]",
+
+  about: {
+    /**
+     * The centred faith statement under the values grid on /about.
+     * One switch for the founders: set to false to remove it site-wide.
+     */
+    showFaithStatement: true,
+  },
 } as const;
 
 export const mainNav = [

@@ -24,6 +24,8 @@ const buttonVariants = cva(
           "border-[1.5px] border-navy bg-transparent text-navy hover:bg-navy hover:text-white",
         gold: "bg-gold font-bold text-navy-deep",
         onNavyOutline: "border-[1.5px] border-navy-border-strong bg-transparent text-white",
+        /* White on navy bands; hover gold like the primary. */
+        white: "bg-white text-navy hover:bg-gold hover:text-navy-deep",
         ghost: "text-navy hover:bg-paper",
         destructive: "bg-destructive text-white hover:bg-destructive/90",
         link: "h-auto px-0 text-navy underline underline-offset-4 hover:text-gold-text",
