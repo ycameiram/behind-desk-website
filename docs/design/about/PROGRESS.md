@@ -64,7 +64,7 @@ leadership / founders section is removed by the brief and is not built
 
 | Check | Result |
 | --- | --- |
-| `pnpm lint` / `typecheck` / `test` / `build` | clean, zero warnings; 78 unit tests pass |
+| `pnpm lint` / `typecheck` / `test` / `build` | clean, zero warnings; 81 unit tests pass |
 | Vitest additions | placeholder detection + production drop / development flag; Organization/AboutPage builders omit placeholder `foundingDate`/`address` and include them once real; faith-statement toggle; meta description ≤ 160 |
 | Playwright (local, chromium + mobile) | 64/64: About (12 tests on both projects: sections, one h1, no console errors; no founder/leadership text or Person JSON-LD; no `[placeholder]` text or JSON-LD values in production; JSON-LD types; server-rendered metadata incl. og/twitter image and robots; sitemap lastmod; no overflow 360–1920; hero/WHAT WE DO/story anchor/CTA links; every internal link returns < 400; hero card below image under lg, overlapping from lg; axe), plus the Talent and EOR suites |
 | axe | zero violations at 1440 and 390 (reduced-motion contexts) |
@@ -113,9 +113,16 @@ leadership / founders section is removed by the brief and is not built
   Talent `og:title` now include "| BehindDesk Global", like every other
   page. Styleguide (noindex) and 404 still inherit; Insights articles keep
   their own cover image.
-- **Sitemap `lastModified`:** a per-route content date map; only `/about` is
-  set (2026-12-11). Build time was rejected because it changes on every
-  deploy. Other routes keep no date until their content dates are known.
+- **Sitemap `lastModified` (every route):** each static route carries its
+  content date, the day its visible copy last changed per git history
+  (build time rejected: it changes on every deploy; metadata-only and
+  zero-visual refactor commits not counted). Home, EOR, Talent, About:
+  2026-12-11. AI & Automation, Insights, Contact, Privacy, Security, Terms:
+  2026-12-10 (still the scaffold stubs). The route list is typed so a new
+  route without a date fails typecheck. `/insights` uses the later of its
+  own date and its newest article (`listingLastModified`, unit-tested);
+  articles keep their own dates. Bump a route's date when its content
+  changes.
 - **Standards list:** built on the shared `icon-check-list` (new
   `detailed` variant) and the existing Stagger/RevealItem leaves with a
   shared `popVariants` preset, so there is no page-specific client
