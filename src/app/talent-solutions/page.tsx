@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { TalentExpertise } from "@/components/sections/talent/expertise";
 import { TalentHero } from "@/components/sections/talent/hero";
 import { TalentModels } from "@/components/sections/talent/models";
 import { TalentSubNav } from "@/components/sections/talent/sub-nav";
@@ -44,6 +45,7 @@ export default function TalentSolutionsPage() {
       <TalentHero />
       <TalentSubNav />
       <TalentModels />
+      <TalentExpertise />
     </>
   );
 }

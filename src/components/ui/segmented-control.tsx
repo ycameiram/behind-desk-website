@@ -20,10 +20,11 @@ type SegmentedControlProps<T extends string> = {
   /** Unique per instance so the indicator never flies between controls. */
   layoutId: string;
   /**
-   * light: freestanding bordered buttons on white (calculator, comparison).
-   * navy:  pill group on a navy panel, matching the roadmap tablist's look.
+   * light:     freestanding bordered buttons on white (calculator, comparison).
+   * contained: pill group in a white bordered panel (Talent expertise filter).
+   * navy:      pill group on a navy panel, matching the roadmap tablist's look.
    */
-  variant?: "light" | "navy";
+  variant?: "light" | "contained" | "navy";
   /** Wrapper layout (e.g. grid columns). */
   className?: string;
   /** Extra button classes (text size / padding per use). */
@@ -48,17 +49,37 @@ export function SegmentedControl<T extends string>({
   buttonClassName,
 }: SegmentedControlProps<T>) {
   const reduced = useReducedMotion();
-  const light = variant === "light";
+
+  const wrap = {
+    light: "",
+    contained: "flex flex-wrap gap-1 rounded-tile border border-line bg-white p-[5px]",
+    navy: "flex flex-wrap gap-1 rounded-tile border border-navy-border bg-navy-panel p-[5px]",
+  }[variant];
+
+  const buttonFor = (pressed: boolean) =>
+    ({
+      light: cn(
+        "rounded-button border-[1.5px]",
+        pressed ? "border-navy text-white" : "border-line-chip bg-white text-navy hover:border-navy",
+      ),
+      contained: cn(
+        "rounded-[9px] px-4 py-[11px] text-sm",
+        pressed ? "text-white" : "text-body hover:text-navy",
+      ),
+      navy: cn(
+        "rounded-[9px] px-[18px] py-3 text-[15px]",
+        pressed ? "text-navy-deep" : "text-on-navy-soft hover:text-white",
+      ),
+    })[variant];
+
+  const indicator = {
+    light: "rounded-button bg-navy",
+    contained: "rounded-[9px] bg-navy",
+    navy: "rounded-[9px] bg-gold",
+  }[variant];
 
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className={cn(
-        !light && "flex flex-wrap gap-1 rounded-tile border border-navy-border bg-navy-panel p-[5px]",
-        className,
-      )}
-    >
+    <div role="group" aria-label={label} className={cn(wrap, className)}>
       {options.map((option) => {
         const pressed = option.value === value;
         return (
@@ -69,17 +90,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               "relative min-h-11 cursor-pointer font-semibold transition-colors duration-200",
-              light
-                ? cn(
-                    "rounded-button border-[1.5px]",
-                    pressed
-                      ? "border-navy text-white"
-                      : "border-line-chip bg-white text-navy hover:border-navy",
-                  )
-                : cn(
-                    "rounded-[9px] px-[18px] py-3 text-[15px]",
-                    pressed ? "text-navy-deep" : "text-on-navy-soft hover:text-white",
-                  ),
+              buttonFor(pressed),
               buttonClassName,
             )}
           >
@@ -88,10 +99,7 @@ export function SegmentedControl<T extends string>({
                 aria-hidden="true"
                 layoutId={layoutId}
                 transition={reduced ? { duration: 0 } : spring}
-                className={cn(
-                  "absolute inset-0",
-                  light ? "rounded-button bg-navy" : "rounded-[9px] bg-gold",
-                )}
+                className={cn("absolute inset-0", indicator)}
               />
             )}
             <span className="relative z-10">{option.label}</span>
