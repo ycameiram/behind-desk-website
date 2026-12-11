@@ -20,7 +20,8 @@ import { cn } from "@/lib/utils";
 const iconBadgeVariants = cva("flex flex-none items-center justify-center", {
   variants: {
     variant: {
-      "circle-light": "size-11 rounded-full border border-gold-line bg-white text-navy badge-depth-light",
+      "circle-light":
+        "size-11 rounded-full border border-gold-line bg-white text-navy badge-depth-light",
       "tile-tint": "size-11 rounded-panel bg-gold-tint text-navy badge-depth-light",
       "tile-navy": "size-12 rounded-tile bg-navy text-gold badge-depth-navy",
       "circle-navy": "size-12 rounded-full bg-navy text-gold badge-depth-navy",

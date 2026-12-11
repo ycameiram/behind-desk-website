@@ -20,7 +20,7 @@ export function AboutCompanyDetails() {
   return (
     <section id={aboutCompanyDetails.id} className="bg-paper py-16 md:py-[88px]">
       <Container className="flex flex-wrap items-start gap-x-14 gap-y-10">
-        <Reveal className="min-w-0 max-w-[400px] flex-[1_1_320px]">
+        <Reveal className="max-w-[400px] min-w-0 flex-[1_1_320px]">
           <Eyebrow className="mb-4">{aboutCompanyDetails.eyebrow}</Eyebrow>
           <h2 className="text-balance text-navy md:text-[38px]">{aboutCompanyDetails.heading}</h2>
           <p className="mt-4 mb-0 text-base leading-[1.6] text-pretty text-body">

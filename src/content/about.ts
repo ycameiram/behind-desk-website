@@ -165,7 +165,10 @@ export const aboutStandards = {
     "Trust is earned in the details. These commitments apply to every client, every professional and every project.",
   icon: CheckIcon,
   items: [
-    { title: "No invented claims", text: "No fake testimonials, statistics or case studies. Ever." },
+    {
+      title: "No invented claims",
+      text: "No fake testimonials, statistics or case studies. Ever.",
+    },
     {
       title: "Clear pricing, fair contracts",
       text: "Published fees, every cost line shown, and no hidden charges.",

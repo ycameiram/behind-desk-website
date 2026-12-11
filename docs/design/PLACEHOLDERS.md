@@ -4,9 +4,9 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 
 | Placeholder | Where it shows | Config key (suggested) | Owner | Status |
 | --- | --- | --- | --- | --- |
-| `[Registered entity name]` | Footer bottom bar | `siteConfig.legal.entityName` | Founders | Open |
-| `SEC Reg. No. [—]` | Footer bottom bar | `siteConfig.legal.secRegNo` | Founders | Open |
-| `[Office address, Philippines]` | Footer | `siteConfig.address` | Founders | Open |
+| `[Registered entity name]` | Footer bottom bar; About company details (hidden in production until filled) | `siteConfig.legal.entityName` | Founders | Open |
+| `SEC Reg. No. [—]` | Footer bottom bar; About company details (hidden in production until filled) | `siteConfig.legal.secRegNo` | Founders | Open |
+| `[Office address, Philippines]` | Footer; About company details; Organization JSON-LD `address` (all hidden/omitted in production until filled) | `siteConfig.address` | Founders | Open |
 | Holiday dates in seasonal message | Utility bar | `src/config/seasonal.ts` | Founders | Open |
 | Three Insights articles (drafts) | Home → Insights | `content/insights/*.mdx` | Founders | Draft |
 | Interim photo permissions | All photos | `public/images/interim/README.md` | Founders | Open |
@@ -14,3 +14,8 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | Setup fees, minimum term, notice period | EOR FAQ (answer excluded from JSON-LD) | `src/content/eor.ts` | Founders | Open |
 | EOR legal wording | EOR copy, FAQ | n/a | Philippine counsel | Pending |
 | Replacement terms and guarantee period | Talent FAQ (answer excluded from JSON-LD) | `src/content/talent.ts` | Founders | Open |
+| `[Year]` (founded) | About facts strip; Organization JSON-LD `foundingDate` (hidden/omitted in production until filled) | `siteConfig.founded` | Founders | Open |
+| `[Founders to review and personalise this story, including the year founded.]` | About → Our story (note not rendered; story copy as drawn) | `src/content/about.ts` (`aboutStory`) | Founders | Open |
+| `[Careers page to be built]` | About talent band (note not rendered; button → `/contact?topic=careers` meanwhile) | future `/careers` route | Founders | Open |
+| Faith statement on/off | About → values (shown by default) | `siteConfig.about.showFaithStatement` | Founders | To confirm |
+| Social profiles (`sameAs`) | Organization JSON-LD (omitted until real profiles exist) | `src/lib/seo/json-ld.tsx` | Founders | Open |

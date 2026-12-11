@@ -59,7 +59,10 @@ export function MediaBand({
         </p>
         <h2
           id={headingId}
-          className={cn("m-0 text-[28px] leading-[1.12] text-white", headingClassName ?? "md:text-4xl")}
+          className={cn(
+            "m-0 text-[28px] leading-[1.12] text-white",
+            headingClassName ?? "md:text-4xl",
+          )}
         >
           {heading}
         </h2>

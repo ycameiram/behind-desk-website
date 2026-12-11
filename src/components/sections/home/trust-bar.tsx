@@ -6,5 +6,7 @@ import { trustBar } from "@/content/home";
  * variant (bold title over muted text, badge lifts on hover).
  */
 export function TrustBar() {
-  return <IconFactStrip ariaLabel={trustBar.ariaLabel} items={trustBar.items} variant="statement" />;
+  return (
+    <IconFactStrip ariaLabel={trustBar.ariaLabel} items={trustBar.items} variant="statement" />
+  );
 }

@@ -49,7 +49,9 @@ export function AboutHero() {
             delay={0.25}
             className="mt-4 rounded-card-sm bg-navy px-6 py-[22px] text-white shadow-card-overlay [--focus-ring:var(--color-gold)] lg:absolute lg:right-0 lg:bottom-0 lg:mt-0 lg:w-[300px]"
           >
-            <div className="text-xs font-semibold tracking-[0.14em] text-gold">{whatWeDo.label}</div>
+            <div className="text-xs font-semibold tracking-[0.14em] text-gold">
+              {whatWeDo.label}
+            </div>
             <div className="mt-3.5 flex flex-col gap-2.5">
               {whatWeDo.rows.map((row, i) => (
                 <Link

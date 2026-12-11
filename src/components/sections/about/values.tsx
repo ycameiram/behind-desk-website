@@ -14,7 +14,7 @@ export function AboutValues() {
   const { heading } = aboutValues;
   const faithStatement = faithStatementFor(siteConfig.about.showFaithStatement);
   return (
-    <section id={aboutValues.id} className="section-y bg-paper">
+    <section id={aboutValues.id} className="bg-paper section-y">
       <Container>
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div className="min-w-0 flex-[1_1_600px]">
@@ -38,7 +38,7 @@ export function AboutValues() {
         </Stagger>
         {faithStatement && (
           <Reveal>
-            <p className="mx-auto mt-7 mb-0 max-w-[720px] text-center font-serif text-lg italic leading-[1.6] text-body">
+            <p className="mx-auto mt-7 mb-0 max-w-[720px] text-center font-serif text-lg leading-[1.6] text-body italic">
               {faithStatement}
             </p>
           </Reveal>

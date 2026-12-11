@@ -111,7 +111,9 @@ async function CopyrightLine() {
   return (
     <span>
       © {new Date().getFullYear()} {siteConfig.name}
-      {(DEV || !isPlaceholder(siteConfig.legal.entityName)) && <> · {siteConfig.legal.entityName}</>}
+      {(DEV || !isPlaceholder(siteConfig.legal.entityName)) && (
+        <> · {siteConfig.legal.entityName}</>
+      )}
       {(DEV || !isPlaceholder(siteConfig.legal.secRegNo)) && (
         <> · SEC Reg. No. {siteConfig.legal.secRegNo}</>
       )}

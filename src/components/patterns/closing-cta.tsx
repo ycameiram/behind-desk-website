@@ -5,9 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
-type SecondaryCta =
-  | { label: string; href: Route }
-  | { label: string; externalHref: string };
+type SecondaryCta = { label: string; href: Route } | { label: string; externalHref: string };
 
 type ClosingCtaProps = {
   heading: string;
@@ -24,7 +22,13 @@ type ClosingCtaProps = {
  * Closing CTA band (EOR/Talent): navy, gold primary button, outline
  * secondary link to another route.
  */
-export function ClosingCta({ heading, lead, primaryCta, secondaryCta, headingId }: ClosingCtaProps) {
+export function ClosingCta({
+  heading,
+  lead,
+  primaryCta,
+  secondaryCta,
+  headingId,
+}: ClosingCtaProps) {
   return (
     <section
       aria-labelledby={headingId}

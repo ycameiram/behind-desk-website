@@ -12,7 +12,7 @@ type ValueCardProps = {
  */
 export function ValueCard({ letter, title, text }: ValueCardProps) {
   return (
-    <div className="card-lift group flex h-full gap-[22px] rounded-card border border-line bg-white p-7 md:p-[30px]">
+    <div className="group flex h-full card-lift gap-[22px] rounded-card border border-line bg-white p-7 md:p-[30px]">
       <span
         aria-hidden="true"
         className="flex size-16 flex-none items-center justify-center rounded-card-sm bg-navy font-serif text-[34px] font-semibold text-gold badge-depth-navy transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"

@@ -25,13 +25,21 @@ type IconFactStripProps = {
 
 /**
  * Paper band with four icon facts (Home trust bar / About at-a-glance):
- * 1px line-soft borders, items stagger in, grid 1 → 2 → 4.
+ * 1px line-soft borders, items stagger in, grid 1 → 2 → 4 (3 when a
+ * placeholder fact is dropped).
  */
 export function IconFactStrip({ ariaLabel, items, variant }: IconFactStripProps) {
   return (
     <section aria-label={ariaLabel} className="border-y border-line-soft bg-paper">
       <Container>
-        <Stagger className="grid grid-cols-1 gap-x-8 gap-y-6 py-[34px] min-[480px]:grid-cols-2 lg:grid-cols-4">
+        <Stagger
+          className={cn(
+            "grid grid-cols-1 gap-x-8 gap-y-6 py-[34px] min-[480px]:grid-cols-2",
+            // The design's auto-fit grid fills the row, so a strip with a
+            // dropped placeholder fact (three items) spans three columns.
+            items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4",
+          )}
+        >
           {items.map((item) => (
             <RevealItem key={item.title}>
               <div

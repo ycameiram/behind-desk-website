@@ -13,7 +13,7 @@ import { aboutStory } from "@/content/about";
  */
 export function AboutStory() {
   return (
-    <section id={aboutStory.id} className="section-y bg-paper">
+    <section id={aboutStory.id} className="bg-paper section-y">
       <Container className="flex flex-wrap items-center gap-x-16 gap-y-10">
         <Reveal className="min-w-0 flex-[1_1_440px]">
           <div className="image-reveal">

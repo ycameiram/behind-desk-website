@@ -17,7 +17,11 @@ describe("organizationJsonLd", () => {
     const org = organizationJsonLd({ foundingDate: "2024", address: "1 Street, Manila" });
     expect(org).toMatchObject({
       foundingDate: "2024",
-      address: { "@type": "PostalAddress", streetAddress: "1 Street, Manila", addressCountry: "PH" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1 Street, Manila",
+        addressCountry: "PH",
+      },
     });
   });
 
