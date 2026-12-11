@@ -18,16 +18,18 @@ import { eorFaq, eorMeta } from "@/content/eor";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { faqJsonLd } from "@/lib/seo/faq-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
+import { pageOpenGraph, pageTwitter } from "@/lib/seo/og-image";
 
 export const metadata: Metadata = {
   title: eorMeta.title,
   description: eorMeta.description,
   alternates: { canonical: "/employer-of-record" },
-  openGraph: {
+  openGraph: pageOpenGraph({
     title: eorMeta.title,
     description: eorMeta.description,
-    url: "/employer-of-record",
-  },
+    path: "/employer-of-record",
+  }),
+  twitter: pageTwitter({ title: eorMeta.title, description: eorMeta.description }),
 };
 
 const pageUrl = `${siteConfig.url}/employer-of-record`;

@@ -15,16 +15,18 @@ import { talentFaq, talentMeta } from "@/content/talent";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { faqJsonLd } from "@/lib/seo/faq-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
+import { pageOpenGraph, pageTwitter } from "@/lib/seo/og-image";
 
 export const metadata: Metadata = {
   title: talentMeta.title,
   description: talentMeta.description,
   alternates: { canonical: "/talent-solutions" },
-  openGraph: {
+  openGraph: pageOpenGraph({
     title: talentMeta.title,
     description: talentMeta.description,
-    url: "/talent-solutions",
-  },
+    path: "/talent-solutions",
+  }),
+  twitter: pageTwitter({ title: talentMeta.title, description: talentMeta.description }),
 };
 
 const pageUrl = `${siteConfig.url}/talent-solutions`;

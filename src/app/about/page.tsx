@@ -13,7 +13,7 @@ import { siteConfig } from "@/config/site";
 import { aboutMeta } from "@/content/about";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { aboutPageJsonLd, JsonLd } from "@/lib/seo/json-ld";
-import { defaultOgImage } from "@/lib/seo/og-image";
+import { pageOpenGraph, pageTwitter } from "@/lib/seo/og-image";
 
 export const metadata: Metadata = {
   // Absolute: the title already carries the brand, so skip the
@@ -22,21 +22,12 @@ export const metadata: Metadata = {
   description: aboutMeta.description,
   alternates: { canonical: aboutMeta.path },
   robots: { index: true, follow: true },
-  openGraph: {
+  openGraph: pageOpenGraph({
     title: aboutMeta.title,
     description: aboutMeta.description,
-    url: aboutMeta.path,
-    type: "website",
-    siteName: siteConfig.name,
-    locale: "en",
-    images: [defaultOgImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: aboutMeta.title,
-    description: aboutMeta.description,
-    images: [defaultOgImage],
-  },
+    path: aboutMeta.path,
+  }),
+  twitter: pageTwitter({ title: aboutMeta.title, description: aboutMeta.description }),
 };
 
 const pageUrl = `${siteConfig.url}${aboutMeta.path}`;

@@ -64,7 +64,7 @@ leadership / founders section is removed by the brief and is not built
 
 | Check | Result |
 | --- | --- |
-| `pnpm lint` / `typecheck` / `test` / `build` | clean, zero warnings; 69 unit tests pass |
+| `pnpm lint` / `typecheck` / `test` / `build` | clean, zero warnings; 72 unit tests pass |
 | Vitest additions | placeholder detection + production drop / development flag; Organization/AboutPage builders omit placeholder `foundingDate`/`address` and include them once real; faith-statement toggle; meta description ≤ 160 |
 | Playwright (local, chromium + mobile) | 62/62: About (11 tests on both projects: sections, one h1, no console errors; no founder/leadership text or Person JSON-LD; no `[placeholder]` text or JSON-LD values in production; JSON-LD types; server-rendered metadata incl. og/twitter image and robots; sitemap lastmod; no overflow 360–1920; hero/WHAT WE DO/story anchor/CTA links; every internal link returns < 400; hero card below image under lg, overlapping from lg; axe), plus the Talent and EOR suites |
 | axe | zero violations at 1440 and 390 (reduced-motion contexts) |
@@ -95,10 +95,14 @@ leadership / founders section is removed by the brief and is not built
 - **Title** uses `{ absolute }` so it renders exactly "About BehindDesk
   Global" instead of the root template's "About BehindDesk Global |
   BehindDesk Global".
-- **OG image:** a page-level `openGraph` replaces the root one wholesale in
-  Next 16 (documented merge behaviour), which dropped the file-based
-  `opengraph-image`. `src/lib/seo/og-image.ts` exports the site image and
-  /about passes it to Open Graph and Twitter.
+- **OG image (About, EOR, Talent):** a page-level `openGraph` replaces the
+  root one wholesale in Next 16 (documented merge behaviour), which dropped
+  the file-based `opengraph-image` and the root `type` / `siteName` /
+  `locale` on every page that sets its own. `src/lib/seo/og-image.ts` adds
+  `pageOpenGraph` / `pageTwitter` (root defaults + the site image,
+  unit-tested); About, EOR and Talent use them. Verified on the production
+  build: `og:image`, `twitter:image`, `og:site_name` and `og:type` on Home,
+  EOR, Talent, About, AI & Automation, Contact, Insights and Privacy.
 - **Sitemap `lastModified`:** a per-route content date map; only `/about` is
   set (2026-12-11). Build time was rejected because it changes on every
   deploy. Other routes keep no date until their content dates are known.
