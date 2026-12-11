@@ -26,7 +26,9 @@ export function Hero() {
     width: hero.image.desktop.width,
     height: hero.image.desktop.height,
     quality: 75,
-    priority: true,
+    // Not lazy. The preload <link>s below carry fetchPriority="high"
+    // (getImageProps renders no preload of its own; `priority` is deprecated).
+    loading: "eager",
   });
   const {
     props: { srcSet: mobileSrcSet, ...imgProps },
@@ -36,7 +38,7 @@ export function Hero() {
     width: hero.image.mobile.width,
     height: hero.image.mobile.height,
     quality: 75,
-    priority: true,
+    loading: "eager",
   });
 
   return (

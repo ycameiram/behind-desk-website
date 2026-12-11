@@ -33,7 +33,10 @@ export function EorHero() {
               alt={eorHero.image.alt}
               width={eorHero.image.width}
               height={eorHero.image.height}
-              priority
+              // LCP: preload in <head> and fetch ahead of other images (Next 16:
+              // `priority` is deprecated and no longer raises fetch priority).
+              preload
+              fetchPriority="high"
               sizes="(min-width: 768px) 24vw, 100vw"
               className="block h-[280px] w-full rounded-t-card object-cover object-[50%_15%] md:h-[540px] md:rounded-[16px_0_0_16px]"
             />
