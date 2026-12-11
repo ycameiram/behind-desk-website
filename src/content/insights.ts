@@ -58,3 +58,23 @@ export type InsightTopicSlug = InsightTopic["slug"];
 
 /** The "All topics" chip. */
 export const allTopics = { label: "All topics", icon: FolderIcon } as const;
+
+/** Card labels (Insights.dc.html grid and featured card). */
+export const insightCardCopy = {
+  readMore: "Read →",
+  readArticle: "Read the article →",
+  featured: "Featured",
+  /** Development-only badge on draft articles. */
+  draft: "Draft",
+  byline: "BehindDesk team",
+  minRead: (minutes: number) => `${minutes} min read`,
+} as const;
+
+/** Labels used inside article bodies (MDX components). */
+export const articleBodyCopy = {
+  keyTakeaway: "Key takeaway",
+  newTab: "(opens in a new tab)",
+  tableLabel: "Scrollable table",
+  note: "Note:",
+  warning: "Warning:",
+} as const;

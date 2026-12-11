@@ -1,0 +1,76 @@
+import {
+  Children,
+  cloneElement,
+  type ComponentProps,
+  isValidElement,
+  type ReactElement,
+} from "react";
+
+import { ScrollFadeRow } from "@/components/ui/scroll-fade-row";
+import { articleBodyCopy } from "@/content/insights";
+
+/**
+ * GFM tables: a focusable, labelled region that scrolls sideways inside the
+ * article (never the page), with a fade on the clipped edge. Header cells
+ * are column headers; the first cell of each body row becomes a row header.
+ */
+
+export function MdxTable(props: ComponentProps<"table">) {
+  return (
+    <div className="mb-7 overflow-hidden rounded-card-sm border border-line">
+      <ScrollFadeRow role="region" aria-label={articleBodyCopy.tableLabel} tabIndex={0}>
+        <table
+          className="w-full min-w-[560px] border-collapse text-left text-sm leading-[1.5]"
+          {...props}
+        />
+      </ScrollFadeRow>
+    </div>
+  );
+}
+
+export function MdxThead(props: ComponentProps<"thead">) {
+  return <thead className="bg-paper" {...props} />;
+}
+
+export function MdxTh({ style, ...props }: ComponentProps<"th">) {
+  return (
+    <th
+      scope="col"
+      className="px-4 py-3 align-bottom font-semibold text-navy"
+      style={style}
+      {...props}
+    />
+  );
+}
+
+type MdxTdProps = ComponentProps<"td"> & { rowHeader?: boolean };
+
+export function MdxTd({ rowHeader, style, ...props }: MdxTdProps) {
+  if (rowHeader) {
+    return (
+      <th
+        scope="row"
+        className="px-4 py-3 align-top font-semibold text-navy"
+        style={style}
+        {...(props as ComponentProps<"th">)}
+      />
+    );
+  }
+  return <td className="px-4 py-3 align-top text-body" style={style} {...props} />;
+}
+
+/** Body rows: promote the first cell to a row header. */
+export function MdxTr({ children, ...props }: ComponentProps<"tr">) {
+  const items = Children.toArray(children);
+  const firstCell = items.findIndex(isValidElement);
+  const cells = items.map((child, index) =>
+    index === firstCell && isValidElement(child) && child.type === MdxTd
+      ? cloneElement(child as ReactElement<MdxTdProps>, { rowHeader: true })
+      : child,
+  );
+  return (
+    <tr className="border-t border-line-soft in-[thead]:border-t-0" {...props}>
+      {cells}
+    </tr>
+  );
+}

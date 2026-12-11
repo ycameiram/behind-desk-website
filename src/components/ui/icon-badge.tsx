@@ -16,6 +16,8 @@ import { cn } from "@/lib/utils";
  * - circle-raised: 52px navy-raised circle, gold icon (EOR two-paths navy card)
  * - tile-tint-lg: 48px rounded-12 gold-tint tile, navy icon (Automation outcomes)
  * - tile-raised:  52px rounded-14 navy-raised tile, navy-edge border, gold icon (Automation AI tile)
+ * - tile-navy-sm: 40px rounded-10 navy tile, gold icon (Insights key takeaway)
+ * - tile-raised-sm: 44px rounded-12 navy-raised tile, gold icon (Insights inline CTA)
  * Depth: a subtle inner ring and a 1px top highlight (badge-depth-* utilities);
  * no glow.
  */
@@ -35,6 +37,8 @@ const iconBadgeVariants = cva("flex flex-none items-center justify-center", {
       "tile-tint-lg": "size-12 rounded-tile bg-gold-tint text-navy badge-depth-light",
       "tile-raised":
         "size-[52px] rounded-card-sm border border-navy-edge bg-navy-raised text-gold badge-depth-navy",
+      "tile-navy-sm": "size-10 rounded-panel bg-navy text-gold badge-depth-navy",
+      "tile-raised-sm": "size-11 rounded-tile bg-navy-raised text-gold badge-depth-navy",
     },
   },
   defaultVariants: { variant: "circle-light" },
@@ -52,6 +56,8 @@ const iconSize: Record<NonNullable<VariantProps<typeof iconBadgeVariants>["varia
   "circle-raised": 24,
   "tile-tint-lg": 24,
   "tile-raised": 26,
+  "tile-navy-sm": 20,
+  "tile-raised-sm": 22,
 };
 
 type IconBadgeProps = VariantProps<typeof iconBadgeVariants> & {

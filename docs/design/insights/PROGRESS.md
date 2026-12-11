@@ -51,6 +51,35 @@ review, see `content/insights/REVIEW.md`).
   - search
   - every real article validates
 
+### I2: shared card and MDX components
+
+- `patterns/insight-card.tsx`: `featured`, `default` and `compact`
+  variants from the board.
+  - The whole card is one link with the card-lift hover, a gentle image
+    zoom and an arrow nudge.
+  - Gold-text eyebrow, serif title, excerpt, and `<time>` date · "n min
+    read" (en-AU, "11 Dec 2026").
+  - A development-only Draft badge.
+  - The home `InsightsPreview` now uses it, and still hides when there are
+    no articles.
+- MDX elements (`src/components/mdx/*`, wired in `src/mdx-components.tsx`):
+  - Headings: serif H2 (with `scroll-margin-top` for the sticky header)
+    and H3.
+  - Text: 18px / 1.75 paragraphs capped at 680px; lists, with the board's
+    numbered circles for ordered lists; strong, hr, blockquote.
+  - Links: internal via `next/link`; external open in a new tab with
+    `rel="noopener noreferrer"` and a visually hidden "(opens in a new
+    tab)".
+  - Tables: a focusable, labelled region that scrolls sideways with an
+    edge fade (`ScrollFadeRow` now passes region attributes through).
+    Header cells get `scope="col"`; the first cell of each body row
+    becomes `<th scope="row">`.
+  - `KeyTakeaway`, `Callout` (note / warning) and `InlineCta` (the navy
+    link card).
+- Tokens: `prose` (#2B3342, article text) and `line-draft` (#B9B2A3, Draft
+  badge). IconBadge sizes: `tile-navy-sm` (40px) and `tile-raised-sm`
+  (44px).
+
 ## Decisions
 
 - **`dynamicParams = false` is not available with Cache Components** (Next
