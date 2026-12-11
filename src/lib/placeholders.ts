@@ -25,6 +25,28 @@ export function resolvePlaceholders<T>(
 }
 
 /**
+ * Interpolate `{key}` tokens in a sentence whose values may still be
+ * placeholders (e.g. "replies within {replyTime}."). Development fills them
+ * in, brackets and all; production returns null when any value used is a
+ * placeholder, so the caller drops the whole sentence or row instead of
+ * showing half of it. Unknown tokens are left as written.
+ */
+export function fillPlaceholders(
+  template: string,
+  values: Readonly<Record<string, string>>,
+  dev: boolean,
+): string | null {
+  let blocked = false;
+  const text = template.replace(/\{(\w+)\}/g, (token, key: string) => {
+    const value = values[key];
+    if (value === undefined) return token;
+    if (isPlaceholder(value) && !dev) blocked = true;
+    return value;
+  });
+  return blocked ? null : text;
+}
+
+/**
  * Remove inline "[…]" notes from copy that is otherwise final (e.g. an FAQ
  * answer ending in "[Pricing ranges to confirm.]"). Production shows the
  * text without them; development keeps them so they stay visible.

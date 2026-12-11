@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { isPlaceholder, resolvePlaceholders, stripPlaceholders } from "./placeholders";
+import {
+  fillPlaceholders,
+  isPlaceholder,
+  resolvePlaceholders,
+  stripPlaceholders,
+} from "./placeholders";
 
 describe("isPlaceholder", () => {
   it("detects bracketed values", () => {
@@ -51,5 +56,35 @@ describe("stripPlaceholders", () => {
 
   it("leaves clean text untouched", () => {
     expect(stripPlaceholders("No brackets here.", false)).toBe("No brackets here.");
+  });
+});
+
+describe("fillPlaceholders", () => {
+  const template = "A person from our team replies within {replyTime}.";
+
+  it("fills real values in both modes", () => {
+    const values = { replyTime: "one business day" };
+    expect(fillPlaceholders(template, values, false)).toBe(
+      "A person from our team replies within one business day.",
+    );
+    expect(fillPlaceholders(template, values, true)).toBe(
+      "A person from our team replies within one business day.",
+    );
+  });
+
+  it("keeps placeholders visible in development", () => {
+    expect(fillPlaceholders(template, { replyTime: "[one business day]" }, true)).toBe(
+      "A person from our team replies within [one business day].",
+    );
+  });
+
+  it("returns null in production when any value used is a placeholder", () => {
+    expect(fillPlaceholders(template, { replyTime: "[one business day]" }, false)).toBeNull();
+    expect(fillPlaceholders("{a} and {b}", { a: "real", b: "[pending]" }, false)).toBeNull();
+  });
+
+  it("ignores unused placeholder values and unknown tokens", () => {
+    expect(fillPlaceholders("Hi {name}", { other: "[x]" }, false)).toBe("Hi {name}");
+    expect(fillPlaceholders("No tokens.", { replyTime: "[x]" }, false)).toBe("No tokens.");
   });
 });

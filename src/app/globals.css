@@ -51,6 +51,8 @@
   --color-chip-tint: #f4f1ea; /* Talent expertise role chips (reference) */
   --color-navy-edge: #2a3e5e; /* Automation: raised-tile borders, diagram connectors, dashed empty state on navy */
   --color-gold-ink: #3e2f12; /* Automation process: sub-label text on a gold fill */
+  --color-error: #b42318; /* form errors: 6.5:1 on white, 6.1:1 on paper */
+  --color-error-tint: #fdf3f2; /* form error banner background */
   /* Insights: article body text, and the dashed Draft badge border. */
   --color-prose: #2b3342;
   --color-line-draft: #b9b2a3;
@@ -70,6 +72,8 @@
   --shadow-card-overlay: 0 24px 50px rgb(7 20 39 / 0.22); /* Talent hero candidate card (reference) */
   --shadow-tile-lift: 0 22px 44px rgb(11 31 58 / 0.12); /* Automation bento tile hover (reference) */
   --shadow-doc: 0 10px 24px rgb(11 31 58 / 0.06); /* Automation process "You get" document card */
+  --shadow-form: 0 30px 60px rgb(11 31 58 / 0.07); /* Contact form card */
+  --shadow-option-selected: 0 0 0 3px rgb(11 31 58 / 0.08); /* Contact topic card, selected */
 
   --shadow-hero-card: 0 40px 80px rgb(0 0 0 / 0.35); /* Automation live workflow card (reference) */
 
@@ -336,6 +340,25 @@
 
   :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
     transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
+      transform: none;
+    }
+  }
+}
+
+/* Downward twin of arrow-nudge-target for "↓" links (Contact "Write a
+   message"): slides 4px down. Transform only; off under reduced motion. */
+@utility arrow-nudge-down-target {
+  display: inline-block;
+  transition: transform 0.2s ease;
+
+  :where(.group\/arrow):where(:hover, :focus-visible, :focus-within) & {
+    transform: translateY(4px);
   }
 
   @media (prefers-reduced-motion: reduce) {
