@@ -185,6 +185,29 @@ Decisions).
   placeholder. The FAQPage JSON-LD uses the same list.
 - The footer is the existing site footer (Footer.dc.html), unchanged.
 
+### C6: SEO
+
+- `lib/seo/contact-seo.ts` (+ tests):
+  - `contactDescription(dev)`, at most 160 characters. The reply clause is
+    added only when the reply time is real and still fits; production drops
+    it while it is a placeholder.
+  - `contactPageJsonLd`: ContactPage → mainEntity Organization (the shared
+    `organizationEntity`, placeholders omitted) with a ContactPoint:
+    `contactType: "customer service"`, email, `areaServed` = the served
+    countries, `availableLanguage: ["English"]`. No `hoursAvailable`.
+  - `contactJsonLd`: ContactPage + BreadcrumbList (Home / Contact) + FAQPage
+    (`faqJsonLd`, which already drops placeholder answers).
+- `app/contact/page.tsx`: `pageMetadata` with title "Contact", canonical
+  `/contact` (every `?topic=` link canonicalises to it), OG and Twitter
+  through the helpers; `<JsonLd>`; then the three sections.
+- Headings: one H1 (hero); H2 "Send us a message" (or the success heading)
+  and "Before you get in touch."; step titles are H3s inside the legends.
+- Sitemap: `/contact` lastModified `2026-12-11`. Bump it to the merge date if
+  the PR merges later.
+- Tests: description length and no placeholder in production; the JSON-LD
+  types, contact point, breadcrumb and no placeholder in any string value;
+  metadata title, canonical, OG and Twitter.
+
 ## Decisions
 
 - **Topic id `automation`, not the board's `auto`.** The existing deep links
@@ -221,6 +244,11 @@ Decisions).
 - **FAQ toggle.** The shared accordion's plus turns into × (as on EOR and
   Talent) rather than the board's separate +/− glyphs, so all FAQs on the
   site behave the same.
+- **Meta description wording.** The brief's example is 163 characters with
+  the reply clause. "send BehindDesk Global a message about" became "message
+  BehindDesk Global about" (154 with "one business day").
+- **No `hoursAvailable`.** Even once hours are filled, free-text hours
+  can't be turned into OpeningHoursSpecification safely; add it by hand then.
 - **H1 size.** The H1 uses the site-wide `text-h1` scale (42 → 66px), like
   every other page, rather than the board's fixed 56px.
 - **Error messages** are new plain-language copy (the board has none),

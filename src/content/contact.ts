@@ -112,6 +112,15 @@ export const contactCountryOptions = [
 export const contactCountryCodes = contactCountryOptions.map((option) => option.value);
 export type ContactCountryCode = (typeof contactCountryOptions)[number]["value"];
 
+/** SEO. The reply clause is dropped while replyTime is a placeholder. */
+export const contactMeta = {
+  title: "Contact",
+  description:
+    "Book a free 30-minute discovery call or message BehindDesk Global about Employer of Record, Filipino talent or automation.",
+  descriptionReply: "We reply within {replyTime}.",
+  breadcrumb: { home: "Home", current: "Contact" },
+} as const;
+
 /* ----------------------------------------------------------------------------
  * Hero + the two paths
  * -------------------------------------------------------------------------- */
