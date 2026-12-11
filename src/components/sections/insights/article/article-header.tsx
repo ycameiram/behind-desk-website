@@ -125,7 +125,11 @@ export function ArticleHeader({ post }: { post: InsightMeta }) {
   );
 }
 
-/** 520px hero image (20px radius), gentle desktop parallax; the page's LCP. */
+/**
+ * 520px hero image (20px radius), gentle desktop parallax; the page's LCP.
+ * Next 16: `priority` is deprecated and only preloads; `preload` plus
+ * `fetchPriority="high"` also puts the request ahead of other images.
+ */
 export function ArticleHeroImage({ post }: { post: InsightMeta }) {
   return (
     <Container>
@@ -134,7 +138,8 @@ export function ArticleHeroImage({ post }: { post: InsightMeta }) {
           src={post.image}
           alt={post.imageAlt}
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="(min-width: 1320px) 1240px, calc(100vw - 40px)"
           className="object-cover object-[50%_30%]"
         />

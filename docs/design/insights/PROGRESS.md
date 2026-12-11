@@ -297,10 +297,19 @@ review, see `content/insights/REVIEW.md`).
     100, best practices 100. SEO 69 only because of the intentional
     `noindex` on an empty topic (`is-crawlable`); it lifts when the topic
     has a published article.
-  - **Article:** not measurable on a production build while every article
-    is a draft, because it 404s. On the dev server: accessibility 100,
-    best practices 100, and SEO 69 from the draft `noindex` only.
-    Performance needs a production build with a published article.
+  - **With one article published** (measured with `draft: false` set
+    temporarily on `eor-outsourcing-or-contractor` for a local build, then
+    restored; never committed):
+    - article: performance 98–99 on mobile over five runs and 100 on
+      desktop; accessibility, best practices and SEO 100. LCP (the hero
+      image) 1.7–1.8 s on mobile and 0.6 s on desktop; CLS 0.
+    - `/insights`: 98 mobile / 99 desktop; topic page: 100 / 99. Every
+      other category 100.
+  - **Fix from this run:** the article hero was requested at Low priority.
+    In Next 16, `priority` is deprecated and only adds a preload, so mobile
+    scored 94 in two of three runs. The hero now uses `preload` +
+    `fetchPriority="high"` (Next 16 image docs).
+
 - Screenshots in `.artifacts/insights/` (not committed):
   - `final-{index,topic,article}-{390,1440}.png` (dev, drafts visible)
   - `{index,topic}-prod-empty-{390,1440}.png` (production, zero articles)
@@ -343,3 +352,6 @@ review, see `content/insights/REVIEW.md`).
   depends on the slug. Pages, the feed and the sitemap are prerendered.
 - **Proxy rewrite target** is `/insights/missing` (see I7) rather than a
   root path, so the 404 page's header matches the URL on hydration.
+- **Other pages' heroes** (home, About, EOR, header logo) still use the
+  deprecated `priority`. They are outside this module; worth the same
+  `preload` + `fetchPriority="high"` change in a follow-up.
