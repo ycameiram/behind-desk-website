@@ -211,6 +211,49 @@ review, see `content/insights/REVIEW.md`).
     seven drafts, `__placeholder__`, `/insights/nope` and
     `/insights/topic/nope` 404.
 
+### I6: SEO
+
+- **`/insights`:**
+  - `pageMetadata` "Insights" with the meta description and canonical.
+  - The RSS feed is linked via `alternates.types`; `pageMetadata` gained an
+    `alternateTypes` option.
+  - JSON-LD: `Blog` (one `BlogPosting` per published article) and a
+    `BreadcrumbList`.
+- **Topics:**
+  - Title "{Topic} insights", the same RSS link.
+  - JSON-LD: `CollectionPage` → `ItemList` plus a `BreadcrumbList`, only
+    when the topic has a published article. Empty topics stay
+    `noindex, follow`.
+- **Articles:** `insightArticleMetadata` (`src/lib/seo/insight-metadata.ts`).
+  - Title, description, canonical.
+  - Open Graph `article` with `publishedTime`, `modifiedTime`
+    (updated || date) and `section` (the topic).
+  - Twitter `summary_large_image`.
+  - No explicit `images`: the segment's `opengraph-image.tsx` supplies them,
+    since explicit images would override the file. Drafts (development only)
+    are `noindex`.
+  - JSON-LD: `BlogPosting` and a `BreadcrumbList`
+    (`src/lib/seo/insights-jsonld.ts`). It carries headline, description,
+    image, both dates, the organisation (with logo) as author and
+    publisher, `mainEntityOfPage`, `articleSection` and `wordCount`. It is
+    rendered only for published articles.
+- **`/insights/[slug]/opengraph-image`:** 1200×630, navy, gold rule, tag,
+  title and the light logo. It follows the root image's font set-up
+  (ImageResponse default). Unknown or draft slugs 404.
+- **Sitemap:** published articles (lastModified = updated || date) and topic
+  pages with at least one published article (their newest change).
+  `/insights` keeps `listingLastModified`. Drafts never appear, in any
+  environment.
+- **RSS:** `src/app/insights/rss.xml/route.ts`.
+  - RSS 2.0 with an `atom:link` self link, published articles only,
+    absolute URLs, `Content-Type: application/rss+xml`.
+  - The body is cached, so it is prerendered with the build.
+- Tests: JSON-LD builders, RSS (escaping, ordering, drafts, empty channel),
+  sitemap inclusion and exclusion, article metadata, and `alternateTypes`.
+- Checked on a local production build with zero published articles: the
+  feed has no items, the sitemap lists only `/insights`, `blogPost` is `[]`,
+  and empty topics are `noindex, follow` with no CollectionPage.
+
 ## Decisions
 
 - **`dynamicParams = false` is not available with Cache Components** (Next
@@ -239,3 +282,11 @@ review, see `content/insights/REVIEW.md`).
 - **Article eyebrow** is the article's `tag`, as the brief says. The board
   mock shows the topic label there.
 - **Calendly links** open in the same tab, like everywhere else on the site.
+- **Article OG title font** is ImageResponse's default sans, as on the root
+  image, not the serif the brief mentions. A serif needs a font file in
+  the repo; ask if one should be added.
+- **OG image alt** is the site name: the `alt` export is static.
+  Per-article alt text would need `generateImageMetadata`, which changes
+  the image URL.
+- **The article OG image renders on request** (cached data), because it
+  depends on the slug. Pages, the feed and the sitemap are prerendered.

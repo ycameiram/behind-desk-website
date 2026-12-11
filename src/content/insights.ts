@@ -82,6 +82,16 @@ export const articleBodyCopy = {
 const articles = (n: number) => (n === 1 ? "1 article" : `${n} articles`);
 
 /** Insights.dc.html hero. */
+/** /insights metadata, JSON-LD and the RSS channel. */
+export const insightsSeo = {
+  title: "Insights",
+  description:
+    "Practical guides on Employer of Record, offshore teams and business automation in the Philippines, written by the BehindDesk team.",
+  blogName: "The BehindDesk Journal",
+  feedTitle: "BehindDesk Global insights",
+  feedLinkTitle: "BehindDesk Global insights (RSS)",
+} as const;
+
 export const journalHero = {
   breadcrumb: { home: "Home", insights: "Insights" },
   eyebrow: "THE BEHINDDESK JOURNAL",

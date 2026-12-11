@@ -9,21 +9,50 @@ import { JournalNewsletter } from "@/components/sections/insights/newsletter";
 import { TopicNav } from "@/components/sections/insights/topic-nav";
 import {
   browseTopics,
+  insightsSeo,
   insightTopics,
   journalEmpty,
   journalHero,
   journalListing,
   journalSearch,
 } from "@/content/insights";
-import { featuredInsight, getInsights, topicCounts } from "@/lib/insights";
+import { siteConfig } from "@/config/site";
+import { featuredInsight, getInsights, getPublishedInsights, topicCounts } from "@/lib/insights";
+import { INSIGHTS_FEED_PATH } from "@/lib/insights/feeds";
+import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
+import { blogJsonLd } from "@/lib/seo/insights-jsonld";
+import { JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const generateMetadata = pageMetadata({
-  title: "Insights",
-  description:
-    "Practical guides on Employer of Record, offshore teams and business automation in the Philippines, written by the BehindDesk team.",
+  title: insightsSeo.title,
+  description: insightsSeo.description,
   path: "/insights",
+  alternateTypes: {
+    "application/rss+xml": [{ url: INSIGHTS_FEED_PATH, title: insightsSeo.feedLinkTitle }],
+  },
 });
+
+/** Blog + BreadcrumbList; published articles only (never drafts). */
+async function InsightsJsonLd() {
+  const published = await getPublishedInsights();
+  return (
+    <JsonLd
+      data={[
+        blogJsonLd({
+          name: insightsSeo.blogName,
+          description: insightsSeo.description,
+          path: "/insights",
+          posts: published,
+        }),
+        breadcrumbJsonLd([
+          { name: journalHero.breadcrumb.home, url: siteConfig.url },
+          { name: journalHero.breadcrumb.insights, url: `${siteConfig.url}/insights` },
+        ]),
+      ]}
+    />
+  );
+}
 
 const breadcrumb = [
   { label: journalHero.breadcrumb.home, href: "/" as const },
@@ -41,6 +70,7 @@ export default async function InsightsPage() {
   if (posts.length === 0) {
     return (
       <>
+        <InsightsJsonLd />
         <JournalHero breadcrumb={breadcrumb} {...heroCopy} />
         <JournalEmpty
           heading={journalEmpty.heading}
@@ -55,6 +85,7 @@ export default async function InsightsPage() {
   const counts = topicCounts(posts);
   return (
     <>
+      <InsightsJsonLd />
       <JournalHero
         breadcrumb={breadcrumb}
         {...heroCopy}

@@ -10,6 +10,8 @@ type PageMetadataInput = {
   /** Route path: canonical and og:url (e.g. "/contact"). */
   path: string;
   robots?: Metadata["robots"];
+  /** Extra `<link rel="alternate">` by MIME type, e.g. an RSS feed. */
+  alternateTypes?: Record<string, { url: string; title: string }[]>;
 };
 
 /**
@@ -27,6 +29,7 @@ export function pageMetadata({
   description,
   path,
   robots,
+  alternateTypes,
 }: PageMetadataInput) {
   return async function generateMetadata(
     _props: unknown,
@@ -38,7 +41,7 @@ export function pageMetadata({
     return {
       title: absoluteTitle ? { absolute: title } : title,
       description,
-      alternates: { canonical: path },
+      alternates: { canonical: path, ...(alternateTypes ? { types: alternateTypes } : {}) },
       ...(robots ? { robots } : {}),
       openGraph: pageOpenGraph({
         title: tabTitle,

@@ -10,7 +10,10 @@ import { JournalHero, JournalHeroShell } from "@/components/sections/insights/jo
 import { JournalSearch } from "@/components/sections/insights/journal-search";
 import { JournalListing } from "@/components/sections/insights/listing-client";
 import { TopicNav } from "@/components/sections/insights/topic-nav";
+import { siteConfig } from "@/config/site";
 import {
+  type InsightTopic,
+  insightsSeo,
   insightTopics,
   journalHero,
   journalListing,
@@ -18,7 +21,11 @@ import {
   moreTopics,
   topicEmpty,
 } from "@/content/insights";
-import { getInsights, topicCounts, topicForSlug } from "@/lib/insights";
+import { getInsights, getPublishedInsights, topicCounts, topicForSlug } from "@/lib/insights";
+import { INSIGHTS_FEED_PATH } from "@/lib/insights/feeds";
+import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
+import { collectionPageJsonLd } from "@/lib/seo/insights-jsonld";
+import { JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /** The four topics. Any other slug 404s in the page (Cache Components has no dynamicParams). */
@@ -39,7 +46,34 @@ export async function generateMetadata(
     path: `/insights/topic/${topic.slug}`,
     // Nothing published in this topic yet: keep the empty page out of search.
     robots: count === 0 ? { index: false, follow: true } : undefined,
+    alternateTypes: {
+      "application/rss+xml": [{ url: INSIGHTS_FEED_PATH, title: insightsSeo.feedLinkTitle }],
+    },
   })(undefined, parent);
+}
+
+/** CollectionPage + ItemList + BreadcrumbList; published articles only, none when empty. */
+async function TopicJsonLd({ topic }: { topic: InsightTopic }) {
+  const posts = (await getPublishedInsights()).filter((p) => p.category === topic.category);
+  if (!posts.length) return null;
+  const path = `/insights/topic/${topic.slug}`;
+  return (
+    <JsonLd
+      data={[
+        collectionPageJsonLd({
+          name: `${topic.label} insights`,
+          description: topic.seoDescription,
+          path,
+          posts,
+        }),
+        breadcrumbJsonLd([
+          { name: journalHero.breadcrumb.home, url: siteConfig.url },
+          { name: journalHero.breadcrumb.insights, url: `${siteConfig.url}/insights` },
+          { name: topic.label, url: `${siteConfig.url}${path}` },
+        ]),
+      ]}
+    />
+  );
 }
 
 /**
@@ -105,6 +139,7 @@ async function TopicContent({ params }: Pick<PageProps<"/insights/topic/[topic]"
 
   return (
     <>
+      <TopicJsonLd topic={topic} />
       <JournalHero {...hero} aside={<JournalSearch {...journalSearch} />} />
       <JournalListing items={listingItems(posts)} copy={journalListing} />
       <BrowseTopics

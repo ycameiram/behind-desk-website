@@ -56,4 +56,17 @@ describe("pageMetadata", () => {
     })({}, parent());
     expect(indexed.robots).toEqual({ index: true, follow: true });
   });
+
+  it("adds alternate links by type (the insights RSS feed) next to the canonical", async () => {
+    const md = await pageMetadata({
+      title: "Insights",
+      description: "d",
+      path: "/insights",
+      alternateTypes: { "application/rss+xml": [{ url: "/insights/rss.xml", title: "Feed" }] },
+    })({}, parent());
+    expect(md.alternates).toEqual({
+      canonical: "/insights",
+      types: { "application/rss+xml": [{ url: "/insights/rss.xml", title: "Feed" }] },
+    });
+  });
 });
