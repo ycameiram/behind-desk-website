@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 
+import { TalentAutomationBand } from "@/components/sections/talent/automation-band";
+import { TalentClosingCta } from "@/components/sections/talent/closing-cta";
 import { TalentExpertise } from "@/components/sections/talent/expertise";
+import { TalentFaq } from "@/components/sections/talent/faq";
 import { TalentHero } from "@/components/sections/talent/hero";
 import { TalentModels } from "@/components/sections/talent/models";
+import { TalentProcess } from "@/components/sections/talent/process";
 import { TalentScreening } from "@/components/sections/talent/screening";
 import { TalentSubNav } from "@/components/sections/talent/sub-nav";
+import { TalentTogether } from "@/components/sections/talent/together";
 import { siteConfig } from "@/config/site";
 import { talentFaq, talentMeta } from "@/content/talent";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
@@ -48,6 +53,11 @@ export default function TalentSolutionsPage() {
       <TalentModels />
       <TalentExpertise />
       <TalentScreening />
+      <TalentProcess />
+      <TalentTogether />
+      <TalentAutomationBand />
+      <TalentFaq />
+      <TalentClosingCta />
     </>
   );
 }
