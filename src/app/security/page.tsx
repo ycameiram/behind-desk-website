@@ -1,10 +1,11 @@
 import { Container } from "@/components/layout/Container";
+import { legalMeta } from "@/content/legal";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const generateMetadata = pageMetadata({
-  title: "Security",
-  description: "How BehindDesk Global protects client and employee data.",
-  path: "/security",
+  title: legalMeta.security.title,
+  description: legalMeta.security.description,
+  path: legalMeta.security.path,
 });
 
 export default function SecurityPage() {

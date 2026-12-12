@@ -62,3 +62,72 @@ The other old links were in-page anchors (`#eor`, `#services`, `#industries`, `#
 - The sitemap only contains indexable pages that return 200: the static pages, the
   published articles, and topic pages that have articles. Verified: all 14 URLs return 200.
 - `/styleguide` is `noindex, nofollow` and disallowed in robots.txt.
+
+## Phase 3: on-page SEO
+
+### Titles and descriptions (for founder approval)
+
+Search titles and descriptions only: nothing visible on the pages changed. Each lives
+in the page's own `src/content/*` file, marked "needs founder approval". Numbers are
+character counts of the full title as it appears in search results.
+
+| Page | Before | After |
+| --- | --- | --- |
+| `/` title | BehindDesk Global \| Employer of Record and talent in the Philippines (68, too long) | BehindDesk Global \| Philippine EOR, Talent and Automation (57) |
+| `/about` title | About BehindDesk Global (23, too short) | About BehindDesk Global, a Philippines-based partner (52) |
+| `/talent-solutions` title | Talent Solutions \| BehindDesk Global (36) | Filipino Talent and Outsourcing \| BehindDesk Global (51), adds the words people search for |
+| `/insights` title | Insights \| BehindDesk Global (28, too short) | Insights on EOR, Talent and Automation \| BehindDesk Global (58) |
+| `/contact` title | Contact \| BehindDesk Global (27, too short) | Contact Us or Book a Discovery Call \| BehindDesk Global (55) |
+| `/security` title | Security \| BehindDesk Global (28, too short) | Security and Data Protection \| BehindDesk Global (48) |
+| `/employer-of-record` description | The hero paragraph (164, cut off in results) | Employ a Filipino professional without setting up a local entity. We handle the employment administration; you direct the work. Every cost shown upfront. (153) |
+| `/privacy` description | How BehindDesk Global collects, uses and protects personal information. (71, too short) | How BehindDesk Global collects, uses, shares and protects personal information, and how to ask to access, correct or delete your information. (141) |
+| `/terms` description | Terms governing use of the BehindDesk Global website. (53, too short) | The terms for using the BehindDesk Global website: general information only, no client relationship, our intellectual property and how to reach us. (147) |
+| `/security` description | How BehindDesk Global protects client and employee data. (56, too short) | How BehindDesk Global protects business information: need-to-know access, staff training, secure communication and how we respond to incidents. (143) |
+| Case study title | When an offshore “contractor” relationship is tested. \| BehindDesk Global (73, too long) | Pascua v Doessel: offshore contractors \| BehindDesk Global (58). The article's visible headline is unchanged. |
+| Case study description | A real Fair Work Commission matter that highlights why the structure behind an offshore team matters. (101, too short) | A Philippines-based worker engaged as a contractor was found to be an employee. What the Fair Work Commission case means for structuring an offshore team. (154) |
+
+The case study uses two new optional article fields, `seoTitle` and `seoDescription`
+(documented in `content/insights/README.md`), so a long headline or short excerpt can
+stay as written on the page.
+
+Unchanged (already within range): Employer of Record title, AI & Automation title and
+description, About, Talent, Contact, Insights and home descriptions, topic pages, the
+"Introducing" article, Privacy Policy and Terms of Use titles.
+
+Verified on the production build: every indexable page has exactly one title and one
+description, within 30–60 and 120–160 characters, and no two pages share either.
+
+### Headings, links, images
+
+- **Headings**: every page has exactly one H1, and heading levels never skip (no H2
+  followed directly by an H4). No changes needed.
+- **Link text**: every link says where it goes ("Explore Employer of Record", "See the
+  full responsibilities table"). There are no "Read more" or "Click here" links; the
+  two icon-only share links have an `aria-label`. No changes needed.
+- **Internal links**: every internal link on every page points at a page that exists.
+- **Image alt text**: every image has an `alt` attribute. Photos that carry meaning
+  describe what is shown ("Professional in a navy blazer, arms crossed"). Images left
+  empty on purpose (`alt=""`) are decorative or sit right next to text that says the same
+  thing: the logo beside the "BehindDesk Global" wordmark, article card photos under
+  their titles. That is the correct pattern for screen readers.
+- **File names**: images are already named for what they show
+  (`home-hero.jpg`, `service-employ.jpg`, `insight-case-law.jpg`). No renames.
+
+### Share images (Open Graph)
+
+*Open Graph* is the standard that LinkedIn, Facebook, X, Slack and WhatsApp read to
+build the preview card when someone shares a link.
+
+- One generator, `src/lib/seo/og-card.tsx`: navy background, gold rule, gold eyebrow,
+  title, description, and the light logo with the domain along the bottom.
+- Every page now has its own card (`opengraph-image.tsx` in each route folder) instead
+  of one generic image. The copy comes from `src/content/shared/og.ts`, which reuses
+  each page's search title and description, so a card never says something the page
+  doesn't. Articles and topic pages build theirs from the article or topic.
+- `pageMetadata` no longer copies the home image into every page. A unit test
+  (`src/lib/seo/og-card.test.ts`) fails if a page is added without its own card.
+- Verified on every indexable page: `og:title`, `og:description`, `og:url` (equal to the
+  canonical), `og:image`, `twitter:card` (`summary_large_image`) and `twitter:image`.
+- The cards use the default font built into the image generator (Geist), as the
+  existing article card did. Using the brand serif would mean committing a font file
+  for the generator; not done.

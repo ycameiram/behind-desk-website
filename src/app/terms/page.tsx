@@ -1,10 +1,11 @@
 import { Container } from "@/components/layout/Container";
+import { legalMeta } from "@/content/legal";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const generateMetadata = pageMetadata({
-  title: "Terms of Use",
-  description: "Terms governing use of the BehindDesk Global website.",
-  path: "/terms",
+  title: legalMeta.terms.title,
+  description: legalMeta.terms.description,
+  path: legalMeta.terms.path,
 });
 
 export default function TermsPage() {

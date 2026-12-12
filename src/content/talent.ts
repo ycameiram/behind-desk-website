@@ -22,8 +22,9 @@ import { siteConfig } from "@/config/site";
  * config; the expertise data lives in content/shared/expertise.ts.
  */
 
+/** Search title (was "Talent Solutions"): needs founder approval (docs/seo-performance/REPORT.md). */
 export const talentMeta = {
-  title: "Talent Solutions",
+  title: "Filipino Talent and Outsourcing",
   description:
     "Dedicated Filipino professionals and project specialists across eight business functions. We source, screen and support them; they work as part of your team.",
 } as const;

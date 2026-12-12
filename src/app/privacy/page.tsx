@@ -1,10 +1,11 @@
 import { Container } from "@/components/layout/Container";
+import { legalMeta } from "@/content/legal";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const generateMetadata = pageMetadata({
-  title: "Privacy Policy",
-  description: "How BehindDesk Global collects, uses and protects personal information.",
-  path: "/privacy",
+  title: legalMeta.privacy.title,
+  description: legalMeta.privacy.description,
+  path: legalMeta.privacy.path,
 });
 
 export default function PrivacyPage() {

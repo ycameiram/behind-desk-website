@@ -363,7 +363,12 @@ export const eorClosingCta = {
   secondaryCta: { label: "Compare talent solutions", href: "/talent-solutions" },
 } as const;
 
+/**
+ * Search description: the hero lead (164 characters) trimmed to fit search
+ * results. Needs founder approval (docs/seo-performance/REPORT.md).
+ */
 export const eorMeta = {
   title: "Employer of Record in the Philippines",
-  description: eorHero.lead,
+  description:
+    "Employ a Filipino professional without setting up a local entity. We handle the employment administration; you direct the work. Every cost shown upfront.",
 } as const;

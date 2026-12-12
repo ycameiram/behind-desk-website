@@ -20,11 +20,18 @@ export const RESERVED_SLUGS = ["topic", "rss.xml", "missing"] as const;
 
 export const EXCERPT_MAX = 160;
 
+/** Search-result title limit before " | BehindDesk Global" (20 chars) is added: 60 in total. */
+export const SEO_TITLE_MAX = 40;
+
 export const insightFrontmatterSchema = z.object({
   title: z.string().min(1),
   tag: z.string().min(1),
   category: z.enum(INSIGHT_CATEGORIES),
   excerpt: z.string().min(1).max(EXCERPT_MAX),
+  /** Optional search-result title when `title` is too long for search results. */
+  seoTitle: z.string().min(1).max(SEO_TITLE_MAX).optional(),
+  /** Optional meta description (120–160 characters) when the excerpt is too short. */
+  seoDescription: z.string().min(120).max(EXCERPT_MAX).optional(),
   date: z.coerce.date(),
   updated: z.coerce.date().optional(),
   /** Path under /public (e.g. /images/interim/foo.jpg). */

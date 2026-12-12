@@ -36,7 +36,8 @@ const sans = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Employer of Record and talent in the Philippines`,
+    // Fallback only: every page sets its own title (home: src/content/home.ts).
+    default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

@@ -78,16 +78,17 @@ describe("/contact metadata", () => {
       openGraph: { images: [{ url: "https://behinddeskglobal.com/opengraph-image?x" }] },
     } as unknown as ResolvedMetadata);
 
-  it("is titled Contact, canonical /contact, with OG and Twitter from the helpers", async () => {
+  it("uses the contact search title, canonical /contact, with OG and Twitter from the helpers", async () => {
     const { description } = contactMeta;
     const md = await pageMetadata({ title: contactMeta.title, description, path: "/contact" })(
       {},
       parent(),
     );
-    expect(md.title).toBe("Contact");
+    const tabTitle = `${contactMeta.title} | BehindDesk Global`;
+    expect(md.title).toBe(contactMeta.title);
     expect(md.description).toBe(description);
     expect(md.alternates).toEqual({ canonical: "/contact" });
-    expect(md.openGraph).toMatchObject({ url: "/contact", title: "Contact | BehindDesk Global" });
-    expect(md.twitter).toMatchObject({ title: "Contact | BehindDesk Global", description });
+    expect(md.openGraph).toMatchObject({ url: "/contact", title: tabTitle });
+    expect(md.twitter).toMatchObject({ title: tabTitle, description });
   });
 });

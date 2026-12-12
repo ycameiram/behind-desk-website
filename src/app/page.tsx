@@ -9,6 +9,15 @@ import { Expertise } from "@/components/sections/home/expertise";
 import { Services } from "@/components/sections/home/services";
 import { Why } from "@/components/sections/home/why";
 import { TrustBar } from "@/components/sections/home/trust-bar";
+import { homeMeta } from "@/content/home";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+
+export const generateMetadata = pageMetadata({
+  title: homeMeta.title,
+  absoluteTitle: true,
+  description: homeMeta.description,
+  path: "/",
+});
 
 /** Homepage: composition only; sections live in components/sections/home. */
 export default function HomePage() {

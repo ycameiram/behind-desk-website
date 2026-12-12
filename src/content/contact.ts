@@ -104,8 +104,9 @@ export const contactCountryCodes = contactCountryOptions.map((option) => option.
 export type ContactCountryCode = (typeof contactCountryOptions)[number]["value"];
 
 /** SEO. */
+/** Search title (was "Contact"): needs founder approval (docs/seo-performance/REPORT.md). */
 export const contactMeta = {
-  title: "Contact",
+  title: "Contact Us or Book a Discovery Call",
   description:
     "Book a free 30-minute discovery call or message BehindDesk Global about Employer of Record, Filipino talent or automation.",
   breadcrumb: { home: "Home", current: "Contact" },
