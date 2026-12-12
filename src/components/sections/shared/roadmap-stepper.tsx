@@ -1,7 +1,8 @@
 "use client";
 
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
-import { m, useReducedMotion } from "motion/react";
+import { m, useInView, useReducedMotion } from "motion/react";
+import { useRef } from "react";
 
 import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { Icon } from "@/components/ui/icon";
@@ -22,16 +23,19 @@ type RoadmapStepperProps = {
  * gold progress line grows (scaleX) to the active step, done steps turn
  * into checks, the active one carries a soft halo and a gold marker that
  * glides between steps. Reduced motion: everything is instant and still.
+ * The halo loops only while the stepper is on screen.
  */
 export function RoadmapStepper({ steps, step, onSelect }: RoadmapStepperProps) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
   const n = steps.length;
   const colW = 100 / n;
   const current = steps[step] ?? steps[0]!;
   const grid = { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` };
 
   return (
-    <div className="mt-14 hidden md:block">
+    <div ref={ref} className="mt-14 hidden md:block">
       <div className="grid gap-x-3" style={grid}>
         {roadmapPhases.map((label, p) => {
           const span = steps.filter((s) => s.phase === p).length;
@@ -84,7 +88,10 @@ export function RoadmapStepper({ steps, step, onSelect }: RoadmapStepperProps) {
                     {active && (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-0 rounded-full bg-gold motion-safe:animate-halo"
+                        className={cn(
+                          "absolute inset-0 rounded-full bg-gold motion-safe:animate-halo",
+                          !inView && "[animation-play-state:paused]",
+                        )}
                       />
                     )}
                     <m.span

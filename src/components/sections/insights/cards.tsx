@@ -10,9 +10,10 @@ import type { ListingItem } from "./listing-client";
 const draftLabel = (post: InsightMeta) => (post.draft ? insightCardCopy.draft : undefined);
 
 /** Grid card (Insights.dc.html): tag eyebrow, excerpt, date · reading time, "Read →". */
-export function GridCard({ post }: { post: InsightMeta }) {
+export function GridCard({ post, priority }: { post: InsightMeta; priority?: boolean }) {
   return (
     <InsightCard
+      priority={priority}
       href={`/insights/${post.slug}`}
       eyebrow={post.tag}
       title={post.title}
@@ -69,12 +70,19 @@ export function FeaturedCard({ post }: { post: InsightMeta }) {
   );
 }
 
-/** Listing items for the client island (cards rendered on the server). */
-export function listingItems(posts: readonly InsightMeta[]): ListingItem[] {
-  return posts.map((post) => ({
+/**
+ * Listing items for the client island (cards rendered on the server).
+ * `prioritiseFirst`: the first card's image is the page's largest element
+ * (topic pages, which have no featured card above the grid).
+ */
+export function listingItems(
+  posts: readonly InsightMeta[],
+  { prioritiseFirst = false }: { prioritiseFirst?: boolean } = {},
+): ListingItem[] {
+  return posts.map((post, index) => ({
     slug: post.slug,
     search: searchText(post),
-    card: <GridCard post={post} />,
+    card: <GridCard post={post} priority={prioritiseFirst && index === 0} />,
   }));
 }
 

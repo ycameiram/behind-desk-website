@@ -183,3 +183,64 @@ and, for some types, to show richer results (breadcrumb trails, a logo, a site n
   crawl; localhost isn't reachable, and preview deployments now block crawlers on
   purpose. It is in `LAUNCH-CHECKLIST.md` for the first production deploy (or paste a
   page's HTML into the test's "Code" tab).
+
+## Phase 5: performance
+
+### How it was measured
+
+Lighthouse 13 on a local production build (`VERCEL_ENV=production pnpm build`, then
+`next start`), simulated mid-range phone on a slow 4G connection ("mobile") and a
+desktop profile. A single Lighthouse run varies by several points, so every change below
+was measured as the **median of 3 runs**. The phase 1 baseline was one run per page;
+re-measuring the unchanged home page with 3 runs gave performance 98 / LCP 2.19 s /
+TBT 37 ms, against the single baseline run's 87 / 3.39 s / 260 ms. Part of the
+headline improvement in the final table is that noise. The per-change numbers below
+are the reliable ones.
+
+Terms: **LCP** (Largest Contentful Paint) is when the biggest thing on screen appears;
+target 2.5 s or less. **TBT** (Total Blocking Time) is how long the page is too busy to
+respond to a tap while loading; target 200 ms or less. **CLS** (Cumulative Layout Shift)
+is how much things jump around; target 0.1 or less.
+
+### Changes, each measured before and after (mobile, median of 3)
+
+| Change | Page | Before | After |
+| --- | --- | --- | --- |
+| First article card on a topic page loads eagerly at high priority (it is the largest element there; it was lazy-loaded) | `/insights/topic/company-news` | perf 94, LCP 3.01 s | perf 100, LCP 1.66 s |
+| | `/insights/topic/eor-and-employment` | perf 100, LCP 1.29 s | unchanged |
+| Header logo: `loading="eager"` instead of the deprecated `priority` (which also preloaded it on every page, competing with the hero image) | `/` | LCP 2.19 s | LCP 1.97 s |
+| Images served as AVIF first, WebP as fallback (about 20% smaller for photos) | all | WebP | AVIF, verified with `curl` |
+| `/brand/*` logos cached for a day in the browser (they were revalidated on every page view) | all | `max-age=0` | `max-age=86400, stale-while-revalidate=604800` |
+| Roadmap halo animation pauses when the roadmap is off screen | `/`, `/employer-of-record` | always running | runs only while visible |
+| Removed the unused `@mdx-js/react` dependency (`src/mdx-components.tsx` replaces it) | none (build only) | | |
+
+### Tried and rejected
+
+| Experiment | Result | Decision |
+| --- | --- | --- |
+| Stop preloading the serif font files | `/` LCP 1.97 s → 3.68 s, small layout shifts appeared (CLS 0.009–0.026) | Rejected, reverted |
+| Remove the serif font's optical-size (`opsz`) axis | Fonts per page 294 KB → 148 KB; `/about` LCP 2.03 → 1.35 s, `/employer-of-record` 1.81 → 1.40 s; `/` about the same | **Not applied: needs founder approval.** `opsz` adjusts the serif's letter shapes for large and small sizes; without it, large headings look slightly different. One line in `src/app/layout.tsx`. |
+
+### Checked, no change needed
+
+- **Fonts**: the italic serif *is* used (footer tagline, home hero card, About values,
+  article quotes), so it stays.
+- **Lazy-loading below-the-fold interactive parts** with `next/dynamic`: after the
+  changes above, mobile TBT is 20–130 ms on every page (target ≤200 ms), and the
+  shared JavaScript is mostly the Next.js framework itself. Splitting the roadmap,
+  calculator or form into separate chunks would add requests for no measurable gain, so
+  it wasn't done.
+- **Motion library**: loaded with `LazyMotion` and the small `m` components everywhere
+  (no full `motion.` imports). Tree-shaking works.
+- **Scroll-spy** (tables of contents, sticky sub-navigation): it runs on the motion
+  library's scroll value, which fires at most once per frame, so it is already throttled.
+- **Continuous animations**: the tool marquee and the live workflow already pause when
+  off screen, when the tab is hidden, and under reduced motion.
+- **Caching**: JavaScript, CSS and fonts are served `immutable` for a year (content-hashed
+  file names). Pages are prerendered (static shell plus streamed parts). Optimised
+  images are cached for 4 hours by default.
+- **Third parties**: none. Only Vercel Analytics and Speed Insights, which load from the
+  site's own domain and only on Vercel.
+- **Images**: every image has `sizes`; only the hero images are preloaded; none is larger
+  than 2400 px or 300 KB.
+

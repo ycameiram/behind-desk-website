@@ -14,9 +14,6 @@ importers:
       '@mdx-js/loader':
         specifier: ^3.1.1
         version: 3.1.1
-      '@mdx-js/react':
-        specifier: ^3.1.1
-        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
       '@next/mdx':
         specifier: ^16.5.1
         version: 16.5.1(@mdx-js/loader@3.1.1)(@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1))
@@ -4994,6 +4991,7 @@ snapshots:
       '@types/mdx': 2.0.14
       '@types/react': 19.3.3
       react: 19.3.1
+    optional: true
 
   '@modelcontextprotocol/core@2.5.0':
     dependencies:

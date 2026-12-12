@@ -30,6 +30,11 @@ type InsightCardProps = {
   headingLevel?: "h2" | "h3";
   /** `sizes` for next/image; defaults suit the 1/2/3-column grid. */
   sizes?: string;
+  /**
+   * The card whose image is the page's largest element (the first card on
+   * a topic page): load it eagerly at high priority instead of lazily.
+   */
+  priority?: boolean;
 };
 
 const imageHeight = {
@@ -59,6 +64,7 @@ export function InsightCard({
   byline,
   headingLevel = "h3",
   sizes = "(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw",
+  priority = false,
 }: InsightCardProps) {
   const featured = variant === "featured";
   const compact = variant === "compact";
@@ -89,6 +95,7 @@ export function InsightCard({
           alt=""
           fill
           sizes={featured ? "(min-width: 768px) 55vw, 100vw" : sizes}
+          {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
           className="object-cover object-[50%_30%] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </span>
