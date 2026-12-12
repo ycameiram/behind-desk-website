@@ -10,6 +10,7 @@ import { Services } from "@/components/sections/home/services";
 import { Why } from "@/components/sections/home/why";
 import { TrustBar } from "@/components/sections/home/trust-bar";
 import { homeMeta } from "@/content/home";
+import { JsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const generateMetadata = pageMetadata({
@@ -23,6 +24,7 @@ export const generateMetadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <Hero />
       <TrustBar />
       <AtAGlance />

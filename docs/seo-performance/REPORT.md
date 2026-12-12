@@ -131,3 +131,55 @@ build the preview card when someone shares a link.
 - The cards use the default font built into the image generator (Geist), as the
   existing article card did. Using the brand serif would mean committing a font file
   for the generator; not done.
+
+## Phase 4: structured data
+
+*Structured data* (JSON-LD) is a block of machine-readable facts in each page, in the
+shared schema.org vocabulary. Search engines use it to understand who the business is
+and, for some types, to show richer results (breadcrumb trails, a logo, a site name).
+
+### What changed
+
+- **Organization**, on every page from the root layout. Now built by one function
+  (`organizationJsonLd` in `src/lib/seo/json-ld.tsx`) instead of a hand-written object in
+  the layout. Adds:
+  - an `@id` (`https://behinddeskglobal.com/#organization`), so the Organization on
+    every page, and the provider of each Service, the publisher of each article and the
+    main entity of About and Contact, are recognised as one company;
+  - a **PNG logo** (`public/brand/behinddesk-logo-512.png`, 512×512, white background).
+    Google doesn't accept SVG for the Organization logo. The PNG is generated from the
+    SVG by `scripts/generate-logo-png.mjs`; re-run it if the logo changes;
+  - a **contact point** (customer service, the public email, the four served countries,
+    English). This is the same builder the Contact page already used, now shared. No
+    phone number or opening hours, because none are published;
+  - `alternateName` "BehindDesk" and the site description;
+  - `sameAs` (links to official social profiles) from the new `siteConfig.social`. It is
+    empty, so nothing is output yet. Listed in `docs/design/PLACEHOLDERS.md`.
+- **WebSite** on the home page: name "BehindDesk Global", alternate name "BehindDesk",
+  URL, publisher. This is what Google uses for the site name shown above results. No
+  `SearchAction` (that is for sites with their own search box).
+- Articles and the Insights listing now name the publisher with the PNG logo too.
+
+### Audit of what was already there (no changes needed)
+
+| Type | Pages | Notes |
+| --- | --- | --- |
+| Service | EOR, Talent, AI & Automation | EOR carries an Offer with the published US$190 monthly fee. Talent and AI show no price on the page, so their schema has none. AI lists what it builds as an OfferCatalog without prices. |
+| FAQPage | Home, EOR, Talent, AI, Contact | Every question in the schema is visible on the page with its answer. Since 2023 Google shows FAQ rich results only for government and health sites, so no visible change in search is expected; the markup is still valid and other engines read it. |
+| BreadcrumbList | All service pages, About, Contact, Insights, topics, articles | Positions, names and URLs correct; matches the visible breadcrumbs. The legal pages get theirs in phase 6. |
+| Blog / CollectionPage / BlogPosting | Insights, topic pages, articles | Headline, image, dates, author and publisher (the company, never a person), section and word count. Empty topic pages are `noindex` and emit none. |
+| ContactPage, AboutPage | Contact, About | Organization as the main entity. |
+
+### Validation
+
+- Unit tests: `src/lib/seo/json-ld.test.ts` (Organization id, PNG logo, contact point,
+  no `sameAs` while empty, no bracketed placeholders, WebSite without SearchAction,
+  Service provider id), plus the existing breadcrumb, FAQ, contact and insights tests.
+- Production build, every indexable page: each JSON-LD block parses, has
+  `@context`, has the fields Google requires for its type, breadcrumb positions run
+  1, 2, 3…, every FAQ question is visible on the page, and no value contains a
+  `[placeholder]`. All pages passed.
+- **Google Rich Results Test: not run yet.** It needs a public URL that Google can
+  crawl; localhost isn't reachable, and preview deployments now block crawlers on
+  purpose. It is in `LAUNCH-CHECKLIST.md` for the first production deploy (or paste a
+  page's HTML into the test's "Code" tab).

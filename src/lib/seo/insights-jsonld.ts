@@ -1,7 +1,7 @@
 import { siteConfig } from "@/config/site";
 import type { InsightMeta } from "@/lib/insights/queries";
 import { isoDay } from "@/lib/insights/format";
-import type { JsonLdObject } from "@/lib/seo/json-ld";
+import { type JsonLdObject, ORGANIZATION_ID, organizationLogo } from "@/lib/seo/json-ld";
 
 type PostSummary = Pick<InsightMeta, "slug" | "title" | "excerpt" | "image" | "date" | "updated">;
 
@@ -13,9 +13,10 @@ export const insightUrl = (slug: string) => absolute(`/insights/${slug}`);
 export function insightOrganization(): JsonLdObject {
   return {
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: { "@type": "ImageObject", url: absolute(siteConfig.logo) },
+    logo: organizationLogo(),
   };
 }
 

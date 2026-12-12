@@ -18,7 +18,7 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | `[Founders to review and personalise this story, including the year founded.]` | About → Our story (note not rendered; story copy as drawn) | `src/content/about.ts` (`aboutStory`) | Founders | Open |
 | `[Careers page to be built]` | About talent band (note not rendered; button → `/contact?topic=careers` meanwhile) | future `/careers` route | Founders | Open |
 | Faith statement on/off | About → values (shown by default) | `siteConfig.about.showFaithStatement` | Founders | To confirm |
-| Social profiles (`sameAs`) | Organization JSON-LD (omitted until real profiles exist) | `src/lib/seo/json-ld.tsx` | Founders | Open |
+| Social profiles (`sameAs`) | Organization JSON-LD on every page (omitted while the list is empty). Add full URLs of official profiles only, e.g. the LinkedIn company page | `siteConfig.social` | Founders | Open |
 | `[Security details to confirm.]` | AI & Automation FAQ "How do you keep our data safe?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | `[Pricing ranges to confirm.]` | AI & Automation FAQ "How is pricing set?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | Automation platform names | AI & Automation tool marquee and finder tool chips | `src/config/site.ts` (`automationPlatforms`) | Founders | To confirm |

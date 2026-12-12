@@ -78,7 +78,12 @@ describe("blogPostingJsonLd", () => {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: { "@type": "ImageObject", url: `${siteConfig.url}${siteConfig.logo}` },
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}${siteConfig.logoPng.src}`,
+        width: 512,
+        height: 512,
+      },
     };
     expect(data).toMatchObject({
       "@type": "BlogPosting",

@@ -13,3 +13,13 @@ Phase 8 completes this list. Items so far:
 - [ ] After the first production deploy, open `https://behinddeskglobal.com/robots.txt`:
       it must say `Allow: /` and list the sitemap. A preview URL's robots.txt must say
       `Disallow: /`.
+
+## Structured data
+
+- [ ] After the first production deploy, run Google's Rich Results Test
+      (https://search.google.com/test/rich-results) on `/`, `/employer-of-record`,
+      `/insights` and one article. Expect: Organization, WebSite (home), Breadcrumbs,
+      FAQ (detected, though Google no longer shows FAQ results for most sites) and
+      Article. Record any warnings in `docs/seo-performance/REPORT.md`.
+- [ ] Also run the Schema Markup Validator (https://validator.schema.org) on the same
+      pages; it checks every type, including those Google doesn't show.

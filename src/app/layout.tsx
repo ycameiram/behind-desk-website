@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { HeaderScrollProvider } from "@/components/layout/header-scroll";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { siteConfig } from "@/config/site";
+import { JsonLd, organizationJsonLd } from "@/lib/seo/json-ld";
 
 import "./globals.css";
 
@@ -56,28 +57,11 @@ export const viewport: Viewport = {
   themeColor: "#0B1F3A",
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}${siteConfig.logo}`,
-  email: siteConfig.email,
-  description: siteConfig.description,
-  areaServed: siteConfig.servedCountries.map((c) => ({ "@type": "Country", name: c.name })),
-};
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <script
-          type="application/ld+json"
-          // JSON-LD from static config; `<` is escaped to prevent breaking out of the tag.
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={organizationJsonLd()} />
         <MotionProvider>
           <HeaderScrollProvider>
             <Header />

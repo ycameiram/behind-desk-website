@@ -54,8 +54,13 @@ export function serviceJsonLd({
     serviceType,
     description,
     url,
-    provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    areaServed: siteConfig.servedCountries.map((c) => ({ "@type": "Country", name: c.name })),
+    provider: {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    areaServed: servedCountries(),
     ...(offer ? { offers: { "@type": "Offer", ...offer } } : {}),
     ...(catalog
       ? {
@@ -72,6 +77,33 @@ export function serviceJsonLd({
   };
 }
 
+/** Stable ids so every page's Organization and WebSite are one entity each. */
+export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
+export const WEBSITE_ID = `${siteConfig.url}/#website`;
+
+const servedCountries = () =>
+  siteConfig.servedCountries.map((c) => ({ "@type": "Country", name: c.name }));
+
+/** The square PNG logo (SVG isn't accepted for Organization.logo). */
+export function organizationLogo(): JsonLdObject {
+  const { src, width, height } = siteConfig.logoPng;
+  return { "@type": "ImageObject", url: `${siteConfig.url}${src}`, width, height };
+}
+
+/**
+ * How to reach us: the general email, for the served countries, in
+ * English. No telephone or hours: neither is published.
+ */
+export function contactPointEntity(): JsonLdObject {
+  return {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    email: siteConfig.email,
+    areaServed: servedCountries(),
+    availableLanguage: ["English"],
+  };
+}
+
 type OrganizationJsonLdInput = {
   /** Only when provided: the founding year is not published. */
   foundingDate?: string;
@@ -82,18 +114,23 @@ type OrganizationJsonLdInput = {
 /**
  * The Organization entity, without `@context`, for embedding (e.g. as an
  * AboutPage mainEntity). Placeholder foundingDate/address are left out so
- * structured data never carries bracketed values. No sameAs until real
- * profiles exist.
+ * structured data never carries bracketed values. `sameAs` lists the
+ * official profiles in siteConfig.social, and is left out while that is empty.
  */
 export function organizationEntity(input: OrganizationJsonLdInput = {}): JsonLdObject {
   const { foundingDate, address } = input;
   return {
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: siteConfig.name,
+    alternateName: siteConfig.shortName,
     url: siteConfig.url,
-    logo: `${siteConfig.url}${siteConfig.logo}`,
+    logo: organizationLogo(),
+    description: siteConfig.description,
     email: siteConfig.email,
-    areaServed: siteConfig.servedCountries.map((c) => ({ "@type": "Country", name: c.name })),
+    areaServed: servedCountries(),
+    contactPoint: contactPointEntity(),
+    ...(siteConfig.social.length > 0 ? { sameAs: [...siteConfig.social] } : {}),
     ...(!foundingDate || isPlaceholder(foundingDate) ? {} : { foundingDate }),
     ...(!address || isPlaceholder(address)
       ? {}
@@ -101,9 +138,27 @@ export function organizationEntity(input: OrganizationJsonLdInput = {}): JsonLdO
   };
 }
 
-/** Standalone Organization schema. */
+/** Standalone Organization schema (every page, from the root layout). */
 export function organizationJsonLd(input: OrganizationJsonLdInput = {}): JsonLdObject {
   return { "@context": "https://schema.org", ...organizationEntity(input) };
+}
+
+/**
+ * WebSite schema for the home page: tells search engines the site's name
+ * (and short name) for search results. No SearchAction: the site has no
+ * site-wide search.
+ */
+export function websiteJsonLd(): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: siteConfig.name,
+    alternateName: siteConfig.shortName,
+    url: siteConfig.url,
+    inLanguage: "en",
+    publisher: { "@id": ORGANIZATION_ID },
+  };
 }
 
 type AboutPageJsonLdInput = {
