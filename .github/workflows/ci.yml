@@ -90,4 +90,6 @@ jobs:
         with:
           name: lighthouse
           path: .lighthouseci/
+          # The folder name starts with a dot; v4 skips hidden files by default.
+          include-hidden-files: true
           retention-days: 14

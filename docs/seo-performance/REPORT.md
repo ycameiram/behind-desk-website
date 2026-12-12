@@ -109,15 +109,22 @@ the legal pages, both built from the approved boards.
    found. Lighthouse CI only warns on performance, so this won't block a pull request.
    After launch, Vercel Speed Insights shows the real visitors' LCP; if it is above
    2.5 s on this page, look again.
-2. **The AI & Automation page's HTML is large** (847 KB before compression, mostly the
+2. **TBT is just over target on CI machines for the three service pages.** In the
+   first CI run (GitHub's shared 2-core machines, best of 3 runs): EOR 237 ms, Talent
+   202 ms, AI & Automation 226 ms, against a 200 ms target. Their performance scores
+   still passed 90, and locally the same pages measure 96–164 ms. Lighthouse CI shows
+   these as warnings. If real-visitor data after launch shows slow taps on these
+   pages, the interactive sections (calculator, finder, expertise filter) are where to
+   start.
+3. **The AI & Automation page's HTML is large** (847 KB before compression, mostly the
    data React needs to make the page interactive). It doesn't hurt the scores today,
    but it is the first place to look if the page gets slower.
-3. **Fonts are 296 KB per page** until the optical-size decision above.
-4. **Google Rich Results Test** needs a public URL; it is on the launch checklist.
-5. **The fuller Content-Security-Policy is report-only.** Enforce it after a few weeks
+4. **Fonts are 296 KB per page** until the optical-size decision above.
+5. **Google Rich Results Test** needs a public URL; it is on the launch checklist.
+6. **The fuller Content-Security-Policy is report-only.** Enforce it after a few weeks
    without reports on the live site (phase 6).
-6. **Organization `sameAs` is empty** until the LinkedIn page (or other profiles) exist.
-7. **No real-visitor data yet.** Core Web Vitals from real visitors appear in Search
+7. **Organization `sameAs` is empty** until the LinkedIn page (or other profiles) exist.
+8. **No real-visitor data yet.** Core Web Vitals from real visitors appear in Search
    Console and Speed Insights a few weeks after launch.
 
 ## Phase 8: final checks
