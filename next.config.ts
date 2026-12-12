@@ -5,6 +5,7 @@ import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 import { PUBLISHED_SLUGS_ENV, publishedSlugs } from "./src/lib/insights/visibility";
+import { isIndexableDeployment, noindexHeaders } from "./src/lib/seo/indexing";
 
 /**
  * Published (non-draft) insight slugs, read once at build time and inlined
@@ -44,6 +45,10 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    // Previews and local builds: X-Robots-Tag noindex on every response.
+    return noindexHeaders(isIndexableDeployment());
   },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({
