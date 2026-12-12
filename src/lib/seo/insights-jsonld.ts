@@ -54,20 +54,24 @@ export function blogJsonLd({ name, description, path, posts }: ListingInput): Js
   };
 }
 
-/** Topic page: CollectionPage whose main entity is the ItemList of articles. */
+/**
+ * Topic page: CollectionPage whose main entity is the ItemList of articles,
+ * part of the Blog that /insights declares (same name, so the two match).
+ */
 export function collectionPageJsonLd({
   name,
   description,
   path,
   posts,
-}: ListingInput): JsonLdObject {
+  blogName,
+}: ListingInput & { blogName: string }): JsonLdObject {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name,
     description,
     url: absolute(path),
-    isPartOf: { "@type": "Blog", name: "Insights", url: absolute("/insights") },
+    isPartOf: { "@type": "Blog", name: blogName, url: absolute("/insights") },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: posts.length,

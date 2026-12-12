@@ -355,3 +355,24 @@ review, see `content/insights/REVIEW.md`).
 - **Other pages' heroes** (home, About, EOR, header logo) still use the
   deprecated `priority`. They are outside this module; worth the same
   `preload` + `fetchPriority="high"` change in a follow-up.
+- **First two articles published (2026-12-12, founder decision,
+  `feature/insights-publish`).** The case study from the old site
+  (`pascua-v-doessel-offshore-contractors`, slug kept) now carries the old
+  site's text verbatim, restructured into MDX: the h3 is the opening `##`,
+  "The contractor question" is a `##` with the old h3 as `###` and the four
+  points as a bold-label list, "Important:" in `<Callout tone="note">`,
+  "The practical takeaway:" in `<KeyTakeaway>` (label kept, so the panel
+  shows both the component's eyebrow and the old label). The old
+  "General information only…" note is not repeated: `disclaimer: "legal"`
+  already renders the site's equivalent note at the end. The founder
+  overrode the lawyer-review gate for it (it was already public on the old
+  site); see `content/insights/REVIEW.md`. `introducing-behinddesk-global`
+  is published unchanged. The case study is the one featured article.
+- **SEO check for the publish.** Titles, descriptions, canonicals, OG and
+  Twitter cards, BlogPosting and BreadcrumbList JSON-LD, the sitemap and
+  the RSS feed were already correct. Two fixes: topic pages now decide
+  `noindex` from published articles only (drafts no longer make a topic
+  indexable in development), and the topic CollectionPage's `isPartOf` Blog
+  uses the same name as the /insights Blog JSON-LD ("The BehindDesk
+  Journal", was "Insights"). A content test now checks that at most one
+  article is featured and that it is published.
