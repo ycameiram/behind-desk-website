@@ -56,6 +56,15 @@ export const siteConfig = {
     sendsCopyToSender: false,
   },
 
+  /** /privacy, /terms, /security. */
+  legal: {
+    /**
+     * The "At a glance" plain-English summaries above the legal text. Off
+     * until the founders approve the wording (docs/seo-performance/PRIVACY-GAPS.md).
+     */
+    showSummaries: false,
+  },
+
   about: {
     /**
      * The centred faith statement under the values grid on /about.

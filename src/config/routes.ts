@@ -2,6 +2,8 @@
  * Every public, indexable static route, with its content date: the day the
  * page's visible copy last changed (not the build time, which would churn
  * on every deploy). Update a route's date whenever its content changes.
+ * Legal pages use their text's "Last updated" date (src/content/legal.ts;
+ * src/content/legal.test.ts keeps the two equal).
  *
  * One list for the sitemap (src/app/sitemap.ts) and the SEO audit
  * (scripts/seo-audit.mjs reads the sitemap it produces). Article and topic
@@ -16,9 +18,9 @@ export const PUBLIC_ROUTES = [
   { path: "/about", lastModified: "2026-12-11" },
   { path: "/insights", lastModified: "2026-12-10" },
   { path: "/contact", lastModified: "2026-12-11" },
-  { path: "/privacy", lastModified: "2026-12-10" },
-  { path: "/security", lastModified: "2026-12-10" },
-  { path: "/terms", lastModified: "2026-12-10" },
+  { path: "/privacy", lastModified: "2026-08-13" },
+  { path: "/security", lastModified: "2026-08-13" },
+  { path: "/terms", lastModified: "2026-08-13" },
 ] as const satisfies readonly { path: `/${string}`; lastModified: string }[];
 
 export type PublicRoutePath = (typeof PUBLIC_ROUTES)[number]["path"];

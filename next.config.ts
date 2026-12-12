@@ -6,6 +6,7 @@ import type { NextConfig } from "next";
 
 import { PUBLISHED_SLUGS_ENV, publishedSlugs } from "./src/lib/insights/visibility";
 import { isIndexableDeployment, noindexHeaders } from "./src/lib/seo/indexing";
+import { securityHeaderRules } from "./src/lib/security-headers";
 
 /**
  * Published (non-draft) insight slugs, read once at build time and inlined
@@ -52,6 +53,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Security headers on every response (src/lib/security-headers.ts).
+      ...securityHeaderRules(),
       // Logos change rarely and keep their names: one day in the browser,
       // then a week of background revalidation.
       {

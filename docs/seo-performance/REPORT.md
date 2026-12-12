@@ -244,3 +244,61 @@ is how much things jump around; target 0.1 or less.
 - **Images**: every image has `sizes`; only the hero images are preloaded; none is larger
   than 2400 px or 300 KB.
 
+## Phase 6: security headers and legal pages
+
+### Security headers
+
+Set on every response in `next.config.ts` from `src/lib/security-headers.ts`
+(unit-tested). Verified with `curl -I` on a page and on a 404:
+
+| Header | Value | What it does |
+| --- | --- | --- |
+| Strict-Transport-Security | `max-age=63072000; includeSubDomains` | Browsers use HTTPS only, for two years, on the domain and subdomains |
+| X-Content-Type-Options | `nosniff` | Browsers don't guess file types (blocks a class of script injection) |
+| Referrer-Policy | `strict-origin-when-cross-origin` | Other sites see only `behinddeskglobal.com`, never the full page address |
+| Permissions-Policy | `camera=(), microphone=(), geolocation=()` | No page can ask for the camera, microphone or location |
+| X-Frame-Options | `DENY` | The site can't be shown inside another site's frame (clickjacking) |
+| Content-Security-Policy | `frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'` | Enforced: same framing rule, plus no `<base>` or form hijacking and no plugins |
+| Content-Security-Policy-Report-Only | the fuller policy (below) | Logs, never blocks |
+
+**The Content-Security-Policy trade-off.** A CSP lists where scripts, styles and images
+may come from. Next.js puts small inline scripts in every page (the page's data), so a
+strict policy needs either `'unsafe-inline'` for scripts or a *nonce* (a random value per
+response). Nonces require every page to be rendered on each request, which turns off
+the static, CDN-cached pages and makes the site slower. So:
+
+- the enforced policy has only the four directives that can't break anything;
+- the fuller policy (`default-src 'self'`, scripts from the site and Vercel's analytics
+  host, styles, images, fonts and connections from the site only, no frames) runs as
+  **Report-Only**: browsers write what it *would* block to the DevTools console without
+  blocking.
+
+Checked on 9 pages in Chrome: the only report is on `/contact`, where the form
+validation library (zod) tests whether `eval` is allowed. That test catches its own
+error and falls back, so nothing breaks; zod's source notes that strict CSPs report
+it anyway. To enforce the fuller policy later: watch the production console for a few
+weeks, then rename the header to `Content-Security-Policy` and add
+`upgrade-insecure-requests`.
+
+### Legal pages
+
+Built from the design boards (Privacy/Terms/Security.dc.html):
+
+- **Text verbatim** from the old site's pages (`legacy/*.html`, last updated 13 August
+  2026). `src/content/legal.test.ts` parses the old HTML and fails if one word, title,
+  list item or the date differs.
+- **One template** for the three pages (`src/components/sections/legal/legal-page.tsx`)
+  built from page-agnostic parts in `src/components/patterns/legal/`. Hero with
+  breadcrumb, "Last updated", reading time and a **Print or save as PDF** button; tabs
+  between the three pages; a sticky numbered **On this page** list (the article table of
+  contents, moved to `src/components/patterns/` and now shared, with optional section
+  numbers); the navy contact card; "Also read".
+- **"At a glance" summaries**: built, hidden until approved
+  (`siteConfig.legal.showSummaries`).
+- **Print**: header, footer, tabs, table of contents and cards are hidden when printing.
+- **SEO**: titles and descriptions from phase 3, a share card each, `WebPage` and
+  `BreadcrumbList` structured data, and the sitemap date is the text's last change
+  (kept equal by a test).
+- **Checked**: one H1 each, axe accessibility scan clean at 1440 px and 390 px, mobile
+  Lighthouse performance 99–100.
+- What the policy text doesn't yet cover is in `PRIVACY-GAPS.md`.

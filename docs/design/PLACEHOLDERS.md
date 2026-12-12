@@ -28,3 +28,5 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | `[City]` | Contact "Good to know" location row ("[City], " dropped in production until filled) | `siteConfig.contact.city` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | GoHighLevel webhook URL | Contact form delivery (production shows the error banner until set) | `GHL_WEBHOOK_URL` env var (server only, see `docs/design/contact/GHL.md`) | Founders | Open |
 | Auto-reply copy to the sender | Contact success screen "We've sent a copy to your inbox." (hidden until the GHL workflow sends it) | `siteConfig.contact.sendsCopyToSender` | Founders | Off |
+| Legal "At a glance" summaries | Privacy, Terms and Security pages, above the legal text (not rendered while off) | `siteConfig.legal.showSummaries` | Founders + lawyer | Off |
+| Legal text review | Privacy, Terms, Security: verbatim from the old site, including the "should be reviewed by qualified legal counsel" notes and the personal email in Privacy section 10 (`docs/seo-performance/PRIVACY-GAPS.md`) | `src/content/legal.ts` | Founders + lawyer | Open |
