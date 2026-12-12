@@ -1,6 +1,137 @@
 # Performance and SEO report
 
-Working notes per phase. Phase 8 turns this into the final before/after report.
+Final report of the performance and SEO work on branch `feature/performance-seo`
+(December 2026). The summary comes first; the details of each phase follow. Terms
+(LCP, TBT, CLS, Lighthouse) are explained in `BASELINE.md`.
+
+## Summary
+
+- **Every target is met** on a local production build:
+  - mobile Lighthouse: Accessibility 100, Best practices 100 and SEO 100 on every
+    indexable page; Performance 98–100 on the main pages (median of several runs)
+    and 92–100 on the others (one run each);
+  - desktop: 99–100 in every category on every page;
+  - LCP 1.3–2.0 s (target 2.5 s), CLS 0 (target 0.1), TBT 70–165 ms (target 200 ms).
+- **Search engines**: preview deployments can no longer be indexed, every page has its
+  own canonical URL, title, description, share card and structured data, the sitemap
+  is complete and tested, and there is a real 404 page.
+- **Trust**: security headers on every response, and the three legal pages are now
+  real pages with the legal text word for word.
+- **Guard rails**: an SEO audit script and Lighthouse CI run on every pull request; a
+  budget (`BUDGET.md`) says how heavy each page may get.
+- **Waiting for the founders**: new search titles and descriptions, a one-line 404
+  message, removing a font axis (halves font size), and the legal review. See
+  "For founder approval" below.
+
+## Before and after
+
+Mobile (simulated mid-range phone on slow 4G), local production build. **Before** is
+`develop` at the start of this work (479d158), **after** is this branch. Each number
+is the median of several Lighthouse runs: 3 before, 6 after (from two separate
+sessions), 44 for `/ai-automation` after its fix. Lighthouse varies by several points
+between runs, so medians are the honest comparison.
+
+| Page | Performance | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- |
+| `/` | 95 → 98 | 1.84 → 2.00 s | 186 → 75 ms | 0 → 0 |
+| `/employer-of-record` | 99 → 98 | 1.84 → 1.74 s | 76 → 164 ms | 0 → 0 |
+| `/talent-solutions` | 99 → 99 | 1.92 → 1.77 s | 80 → 96 ms | 0 → 0 |
+| `/ai-automation` | 73 → 98 | 5.88 → 1.77 s | 249 → 134 ms | 0 → 0 |
+| `/about` | 98 → 99 | 2.03 → 1.81 s | 128 → 85 ms | 0 → 0 |
+| `/insights` | 100 → 98 | 1.32 → 1.31 s | 81 → 135 ms | 0 → 0 |
+| `/insights/topic/company-news` | 95 → 100 | 2.86 → 1.58 s | 97 → 70 ms | 0 → 0 |
+| `/contact` | 99 → 99 | 1.36 → 1.37 s | 98 → 109 ms | 0 → 0 |
+| `/privacy` | 100 → 99 | 1.10 → 1.36 s | 89 → 123 ms | 0 → 0 |
+
+Notes on the table:
+
+- **AI & Automation (73 → 98)**: the biggest change. About half of all runs on this page
+  were slow (simulated LCP near 6 s), on `develop` too. Found in phase 8: with
+  reduced motion on, the hero's live workflow made React throw a hydration error and
+  rebuild the section, and its timing confused how Lighthouse estimates LCP.
+  Fixed (see "Phase 8" below). After the fix, 41 of 44 runs scored 92–99. The other 3,
+  all in one measuring session, still showed about 6 s; see "Remaining issues".
+- **Company-news topic (95 → 100, LCP 2.86 → 1.58 s)**: the first article photo now
+  loads immediately instead of lazily (phase 5).
+- **Home LCP (1.84 → 2.00 s)**: the same within run-to-run variation (the hero photo is
+  now AVIF, 18 KB instead of 24 KB). TBT fell from 186 to 75 ms. The first visit after
+  a deploy is slower (about 3.5 s) because the server creates the resized photo
+  on demand; on Vercel the CDN keeps it after that first request.
+- **EOR TBT (76 → 164 ms)**: within the target; single runs on this page range 50–180 ms
+  in both versions.
+- **Privacy**: was a placeholder before; it is now the full policy, still 99.
+
+Single runs of every page, with all four categories, are in the phase reports
+(`.artifacts/lighthouse/`, not committed). In those: Accessibility, Best practices and
+SEO are 100 on every page except the two topic pages with no articles yet (SEO 69
+because they are deliberately `noindex`, so search engines skip empty pages); desktop
+Performance is 99–100 everywhere.
+
+JavaScript per page is unchanged within 1 KB, except the legal pages (+3.4 KB, the
+table of contents and print button). See `BUDGET.md`.
+
+## What changed, by phase
+
+| Phase | What | Commit |
+| --- | --- | --- |
+| 1 | Baseline measurements (`BASELINE.md`) | 758d29e |
+| 2 | Previews never indexed, canonical URLs, sitemap from one tested list, real 404 page | b5fb444 |
+| 3 | Titles and descriptions, a share card per page, `KEYWORDS.md` | 01fa6e0 |
+| 4 | Structured data: one Organization with PNG logo and contact point, WebSite | d5068e8 |
+| 5 | First topic-page photo eager, deprecated `priority` removed from the header logo, AVIF images, logo caching, roadmap animation pauses off screen, unused dependency removed | ded2386 |
+| 6 | Security headers, the three legal pages from the design boards, `PRIVACY-GAPS.md` | 8c4ece4 |
+| 7 | SEO audit script, Lighthouse CI, CI job, `BUDGET.md`; zod no longer trips the CSP | 7a5a0c2 |
+| 8 | Live-workflow hydration fix; this report and `LAUNCH-CHECKLIST.md` | 2ec84ea and the final commit |
+
+No visible copy, layout, design or motion changed, apart from the new 404 page and
+the legal pages, both built from the approved boards.
+
+## For founder approval
+
+1. **Search titles and descriptions**: what Google shows, not what's on the page. The
+   full list, before and after, is under phase 3 "Titles and descriptions". Each lives
+   in its page's `src/content/*` file, marked "needs founder approval".
+2. **The 404 page's line**: "The page may have moved, or the address may have a typo.
+   These links will get you back on track." (`src/content/not-found.ts`).
+3. **Removing the serif's optical-size axis** (phase 5): fonts per page 294 → 148 KB,
+   faster on every page, but large headings look slightly different. One line in
+   `src/app/layout.tsx`.
+4. **Legal**: review the text with a lawyer, the "At a glance" summaries (built, hidden),
+   and the gaps in `PRIVACY-GAPS.md`.
+
+## Remaining issues
+
+1. **AI & Automation: occasional slow Lighthouse runs.** After the fix, 3 of 44 runs
+   (all in one session) still showed a simulated LCP near 6 s, while the page actually
+   painted its main text within 0.5 s. When the main text paints a frame after the
+   first paint, or Chrome records no LCP element, Lighthouse's phone simulation counts
+   all the JavaScript loaded before that moment. The trigger in that session wasn't
+   found. Lighthouse CI only warns on performance, so this won't block a pull request.
+   After launch, Vercel Speed Insights shows the real visitors' LCP; if it is above
+   2.5 s on this page, look again.
+2. **The AI & Automation page's HTML is large** (847 KB before compression, mostly the
+   data React needs to make the page interactive). It doesn't hurt the scores today,
+   but it is the first place to look if the page gets slower.
+3. **Fonts are 296 KB per page** until the optical-size decision above.
+4. **Google Rich Results Test** needs a public URL; it is on the launch checklist.
+5. **The fuller Content-Security-Policy is report-only.** Enforce it after a few weeks
+   without reports on the live site (phase 6).
+6. **Organization `sameAs` is empty** until the LinkedIn page (or other profiles) exist.
+7. **No real-visitor data yet.** Core Web Vitals from real visitors appear in Search
+   Console and Speed Insights a few weeks after launch.
+
+## Phase 8: final checks
+
+- **Hydration error on AI & Automation, fixed.** Found while investigating the page's
+  uneven scores. The hero's live workflow shows its finished state to visitors with
+  reduced motion. The server can't know that setting, so the HTML always has the
+  starting state, and React threw error #418 (hydration mismatch) on every such visit,
+  then rebuilt the section. A new hook, `useHydrated` (`src/lib/hooks/use-hydrated.ts`,
+  tested), switches to the finished state only after hydration. Checked on 11 pages,
+  phone and desktop, with and without reduced motion: no errors left.
+- **SEO audit on the final build**: 14 pages, 20 internal link targets, passed.
+- **CSP**: no reports on any page with zod (contact, EOR, AI, Talent).
+- **Bundle**: per-page JavaScript within 1 KB of the start, legal pages +3.4 KB.
 
 ## Phase 2: technical SEO foundations
 
@@ -208,7 +339,7 @@ is how much things jump around; target 0.1 or less.
 | --- | --- | --- | --- |
 | First article card on a topic page loads eagerly at high priority (it is the largest element there; it was lazy-loaded) | `/insights/topic/company-news` | perf 94, LCP 3.01 s | perf 100, LCP 1.66 s |
 | | `/insights/topic/eor-and-employment` | perf 100, LCP 1.29 s | unchanged |
-| Header logo: `loading="eager"` instead of the deprecated `priority` (which also preloaded it on every page, competing with the hero image) | `/` | LCP 2.19 s | LCP 1.97 s |
+| Header logo: `loading="eager"` instead of `priority`, which is deprecated in Next.js 16. Checked again in phase 8: the logo is requested at low priority before and after (React adds a preload hint for it either way), so the LCP difference here is run-to-run variation, not this change | `/` | LCP 2.19 s | LCP 1.97 s |
 | Images served as AVIF first, WebP as fallback (about 20% smaller for photos) | all | WebP | AVIF, verified with `curl` |
 | `/brand/*` logos cached for a day in the browser (they were revalidated on every page view) | all | `max-age=0` | `max-age=86400, stale-while-revalidate=604800` |
 | Roadmap halo animation pauses when the roadmap is off screen | `/`, `/employer-of-record` | always running | runs only while visible |
@@ -334,8 +465,8 @@ services, About, Insights, Contact) on the mobile profile, and judges the median
 | Performance | should be 90 or more; below that CI shows a warning but passes |
 
 Performance is a warning, not a failure, because the score moves by several points
-from run to run on shared CI machines (see "AI & Automation page" under remaining
-issues). Reports are kept as a downloadable CI artifact for 14 days. Locally:
+from run to run on shared CI machines. The speed and size budgets from `BUDGET.md`
+(LCP, CLS, TBT, JavaScript, fonts, images) are warnings for the same reason. Reports are kept as a downloadable CI artifact for 14 days. Locally:
 start the production build on port 3000, then `pnpm lhci`; reports go to
 `.lighthouseci/` (git-ignored).
 

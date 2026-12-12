@@ -32,8 +32,8 @@ export function Header() {
               alt=""
               width={71}
               height={46}
-              // Above the fold but never the largest element: load eagerly
-              // without a preload hint competing with the hero image.
+              // Above the fold but never the largest element: load eagerly at
+              // normal priority (`priority` is deprecated in Next.js 16).
               loading="eager"
               className="h-[34px] w-auto motion-reduce:md:transition-none md:h-[46px] md:transition-[height] md:duration-300 md:group-data-scrolled/header:h-[38px]"
             />
