@@ -2,6 +2,8 @@
  * Talent expertise filter ⇄ URL (?function=tech|admin|growth), so filtered
  * views can be shared. Anything invalid falls back to "all" (no param).
  */
+import "@/lib/zod-config";
+
 import { z } from "zod";
 
 import type { ExpertiseFilterId } from "@/content/shared/expertise";

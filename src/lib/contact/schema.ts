@@ -3,6 +3,8 @@
  * zodResolver) and the server action, which re-validates everything.
  * Messages are plain language from content/contact.ts.
  */
+import "@/lib/zod-config";
+
 import { z } from "zod";
 
 import { contactCountryCodes, contactErrors, contactTopicIds } from "@/content/contact";

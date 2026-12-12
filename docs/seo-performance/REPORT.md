@@ -275,8 +275,8 @@ the static, CDN-cached pages and makes the site slower. So:
 
 Checked on 9 pages in Chrome: the only report is on `/contact`, where the form
 validation library (zod) tests whether `eval` is allowed. That test catches its own
-error and falls back, so nothing breaks; zod's source notes that strict CSPs report
-it anyway. To enforce the fuller policy later: watch the production console for a few
+error and falls back, so nothing breaks. Lighthouse still counted it as a logged issue
+(best practices 96 on `/contact`), so phase 7 turned that test off (see there). To enforce the fuller policy later: watch the production console for a few
 weeks, then rename the header to `Content-Security-Policy` and add
 `upgrade-insecure-requests`.
 
@@ -302,3 +302,60 @@ Built from the design boards (Privacy/Terms/Security.dc.html):
 - **Checked**: one H1 each, axe accessibility scan clean at 1440 px and 390 px, mobile
   Lighthouse performance 99–100.
 - What the policy text doesn't yet cover is in `PRIVACY-GAPS.md`.
+
+## Phase 7: automated checks
+
+### SEO audit (`pnpm seo:audit`)
+
+`scripts/seo-audit.mjs` checks a running production build the way a search engine
+sees it. It reads `robots.txt` and the sitemap, then for every page in the sitemap:
+
+- the page answers 200, is not `noindex`, and its canonical equals its sitemap URL;
+- exactly one title (60 characters or fewer) and one description (160 or fewer; a
+  warning under 120), and no two pages share either;
+- exactly one H1, and every image has an `alt` attribute;
+- every JSON-LD block parses and has `@context` and `@type`;
+- every internal link on the page resolves to a 200 page (a warning if it redirects);
+- and an unknown address answers 404 with `noindex`.
+
+It exits with an error if anything fails, so CI stops. Run it locally with
+`VERCEL_ENV=production pnpm build && pnpm start`, then `pnpm seo:audit` in a second
+terminal. Result on the final build: **14 pages, 20 internal link targets, passed**.
+
+### Lighthouse CI (`pnpm lhci`)
+
+`lighthouserc.json` runs Lighthouse 3 times on each main page (home, the three
+services, About, Insights, Contact) on the mobile profile, and judges the median run:
+
+| Category | Rule |
+| --- | --- |
+| SEO | must be 100, otherwise CI fails |
+| Accessibility, Best practices | must be 95 or more, otherwise CI fails |
+| Performance | should be 90 or more; below that CI shows a warning but passes |
+
+Performance is a warning, not a failure, because the score moves by several points
+from run to run on shared CI machines (see "AI & Automation page" under remaining
+issues). Reports are kept as a downloadable CI artifact for 14 days. Locally:
+start the production build on port 3000, then `pnpm lhci`; reports go to
+`.lighthouseci/` (git-ignored).
+
+### CI
+
+A second job, **SEO audit and Lighthouse**, runs after the existing checks pass
+(`needs: verify`). It builds with `VERCEL_ENV=production`, starts the site, then runs
+the SEO audit and Lighthouse CI. The existing job is unchanged.
+
+### Fixed along the way
+
+- **Contact page best practices 96 → 100.** Lighthouse logged the form library's
+  `eval` test (see phase 6) as a browser issue. zod now runs with its `jitless`
+  setting (`src/lib/zod-config.ts`, imported by every module that uses zod; a test
+  enforces it), which skips the test. No CSP report is left on any page. Only zod's
+  `config` function is imported there: a first version that re-exported all of zod
+  from one module added about 98 KB to four pages, caught by the bundle analyzer and
+  undone before commit.
+
+### Budget
+
+`BUDGET.md` sets the JavaScript and page-weight limits at the final measurements
+plus 10%, and explains how to check them.
