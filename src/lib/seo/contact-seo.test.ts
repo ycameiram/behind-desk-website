@@ -2,17 +2,9 @@ import type { ResolvedMetadata, ResolvingMetadata } from "next";
 import { describe, expect, it } from "vitest";
 
 import { siteConfig } from "@/config/site";
-import { contactMeta } from "@/content/contact";
-import { contactFaqItems } from "@/lib/contact/faq-items";
-import {
-  contactDescription,
-  contactJsonLd,
-  contactPageJsonLd,
-  META_DESCRIPTION_MAX,
-} from "@/lib/seo/contact-seo";
+import { contactFaq, contactMeta } from "@/content/contact";
+import { contactJsonLd, contactPageJsonLd, META_DESCRIPTION_MAX } from "@/lib/seo/contact-seo";
 import { pageMetadata } from "@/lib/seo/page-metadata";
-
-const replyIsPlaceholder = siteConfig.contact.replyTime.includes("[");
 
 /** Every string value in a JSON-LD tree (keys and array brackets excluded). */
 function strings(value: unknown): string[] {
@@ -22,28 +14,24 @@ function strings(value: unknown): string[] {
   return [];
 }
 
-describe("contactDescription", () => {
-  it("fits in 160 characters in both modes", () => {
-    expect(contactDescription(false).length).toBeLessThanOrEqual(META_DESCRIPTION_MAX);
-    expect(contactDescription(true).length).toBeLessThanOrEqual(META_DESCRIPTION_MAX);
-  });
+describe("contact meta description", () => {
+  const { description } = contactMeta;
 
-  it("never shows a placeholder in production", () => {
-    const description = contactDescription(false);
-    expect(description).not.toContain("[");
-    if (replyIsPlaceholder) expect(description).not.toContain("We reply within");
+  it("fits in 160 characters and has no placeholder", () => {
+    expect(description.length).toBeLessThanOrEqual(META_DESCRIPTION_MAX);
+    expect(description).not.toMatch(/\[|\{\w+\}/);
   });
 
   it("names the call, the message and the three services", () => {
-    expect(contactDescription(false)).toMatch(/discovery call/);
-    expect(contactDescription(false)).toMatch(/Employer of Record, Filipino talent or automation/);
+    expect(description).toMatch(/discovery call/);
+    expect(description).toMatch(/Employer of Record, Filipino talent or automation/);
   });
 });
 
 describe("contactJsonLd", () => {
   const data = contactJsonLd({
-    description: contactDescription(false),
-    faqItems: contactFaqItems(false),
+    description: contactMeta.description,
+    faqItems: contactFaq.items,
   });
 
   it("emits ContactPage, BreadcrumbList and FAQPage", () => {
@@ -76,15 +64,10 @@ describe("contactJsonLd", () => {
     ]);
   });
 
-  it("contains no placeholder anywhere in production output", () => {
+  it("contains no placeholder anywhere", () => {
     const values = strings(data);
     expect(values.length).toBeGreaterThan(10);
     expect(values.filter((value) => /\[|\{\w+\}/.test(value))).toEqual([]);
-  });
-
-  it("leaves placeholder answers out of FAQPage even with development items", () => {
-    const dev = contactJsonLd({ description: "d", faqItems: contactFaqItems(true) });
-    expect(strings(dev[2]).filter((value) => value.includes("["))).toEqual([]);
   });
 });
 
@@ -96,7 +79,7 @@ describe("/contact metadata", () => {
     } as unknown as ResolvedMetadata);
 
   it("is titled Contact, canonical /contact, with OG and Twitter from the helpers", async () => {
-    const description = contactDescription(false);
+    const { description } = contactMeta;
     const md = await pageMetadata({ title: contactMeta.title, description, path: "/contact" })(
       {},
       parent(),

@@ -79,7 +79,7 @@ Reference: `Nav.dc.html`.
 ## Slice G2 — Footer (shared)
 
 Reference: `Footer.dc.html`. navy-deep, 72px top padding.
-- Col 1: light logo + `BehindDesk Global` (serif 23/600 white); text `Philippine Employer of Record, specialist talent and business automation for international businesses.`; italic serif line in `cream`: `Behind your business. Beyond expectations.`
+- Col 1: light logo + `BehindDesk Global` (serif 23/600 white); text `Philippine Employer of Record, specialist talent and business automation for international businesses.`; italic serif line in `cream`: `Your Business in the Spotlight. Our Team Behind It.` (brand tagline from `src/content/shared/brand.ts`; changed on founder request on 2026-12-12)
 - `SERVICES`: Employer of Record, Talent Solutions, AI & Automation, EOR cost calculator (→ `/employer-of-record#calculator`)
 - `COMPANY`: About us, How it works (→ `/#how`), Insights, Contact
 - `GET IN TOUCH`: email, Book a discovery call (Calendly), `[Office address, Philippines]`
@@ -100,7 +100,7 @@ Reference: `Main.dc.html` → `<!-- HERO -->`. White background. Desktop: two co
   - Users · `Empower` · `Specialist talent →` → `/talent-solutions`
   - Zap · `Automate` · `AI & systems →` → `/ai-automation`
 - Image: `home-hero.jpg`, height 600px, `object-position: 50% 30%`, radius `16px 160px 16px 16px`. `priority` loading. Alt: `Four professionals collaborating around laptops`.
-- Floating tagline card overlapping the image's bottom-left (−32px), navy, radius 14, `shadow-float`, desktop only: the brand tagline alone in serif 22px, "Behind your business." white and "Beyond expectations." italic `gold` (from `src/content/shared/brand.ts`, shared with the footer). Changed on request on 2026-12-11; it replaces the earlier `EOR FROM US$190 / employee / month` price card, which `reference/Main.dc.html` still shows.
+- Floating tagline card overlapping the image's bottom-left (−32px), navy, radius 14, `shadow-float`, desktop only: the brand tagline alone in serif 22px, "Your Business in the Spotlight." white and "Our Team Behind It." italic `gold` (from `src/content/shared/brand.ts`, shared with the footer; wording changed on founder request on 2026-12-12, card max width 380px so the first line fits). Changed on request on 2026-12-11; it replaces the earlier `EOR FROM US$190 / employee / month` price card, which `reference/Main.dc.html` still shows.
 - Mobile (<768px): follow `Mobile.dc.html` hero: image first (`home-hero-mobile.jpg`, 300px tall, radius `4px 80px 4px 4px`), then eyebrow, H1, lead, full-width primary button, then two secondary buttons side by side (`Explore EOR`, `Talent solutions`). The floating price card and the 3-column quick-link box are hidden on mobile (they are not in the mobile design). Use art direction (`<picture>` / `getImageProps`) so mobile downloads only the portrait image.
 
 > **Mobile rule for every slice:** where `Mobile.dc.html` shows a section, match it. Where it does not (trust bar, at a glance, why, pricing teaser, insights, FAQ), stack the desktop layout into one column in the same order, with 20px side padding, 64–72px section padding, H2 at 32px, and grids collapsing to one column (two columns for the trust bar and expertise from 480px).
@@ -181,6 +181,8 @@ Note below (14px muted): `Healthcare and financial roles are non-clinical and ad
 
 Reference: `Roadmap.dc.html` (copy ALL step data verbatim from its script: 8 EOR steps, 7 Talent steps, 8 Automation steps, each with title, phase, description, "you" list, "we" list, outcome). Put data in `src/content/roadmap.ts`, typed.
 
+> **Changed on founder request (2026-12-12):** every pathway now has **5 steps**. EOR uses the founder's titles and descriptions verbatim (`Confirm your requirements`, `Finalize your agreement`, `Prepare employment documents`, `Set up employment`, `Welcome your new team member`); Talent and Automation are condensed from their existing steps. The stepper now shows each step's description under its title, done steps show a check, the active step has a soft gold halo and a sliding gold marker, and the track draws in on scroll (progress line animates `scaleX`). Mobile replaces the generic 8-step stepper with the pathway's own steps as a vertical timeline that opens the who-does-what card in place; the tabs are one responsive tablist. The EOR page uses eyebrow `THE EOR ONBOARDING JOURNEY`, H2 `From hiring decision to day one.` and intro `Bring your chosen Filipino professional onboard through a clear, coordinated employment process.` The detail panel and its content are unchanged.
+
 Component `<Roadmap path="eor" | "talent" | "auto" showTabs heading intro />`. Homepage: `path="eor"`, tabs shown, wrapper `id="how"`. Defaults: heading `From first call to ongoing support.`, intro `Choose a service to see exactly what happens at each step, who does what, and what you get.`
 
 Layout (navy-deep section, padding 104):
@@ -188,7 +190,7 @@ Layout (navy-deep section, padding 104):
 2. Phase row: grid with one column per step; three phase labels span their steps (`GETTING STARTED`, `AGREEMENT & SET-UP`, `WORKING TOGETHER`), 2px top border; active phase gold, others `navy-line` / `on-navy-dim`.
 3. Stepper: a button per step (52px circle with serif number + title 14/600 below, max 130px). Track line (2px `navy-line`) from first to last circle centre, gold fill up to the active step. States: active = gold fill, navy-deep number, 6px gold halo (18% opacity); done = navy fill, gold number, gold ring; upcoming = navy-deep fill, `on-navy-muted` number, `navy-border-strong` ring.
 4. Detail panel (white, radius 14, padding 40), three columns: (a) `STEP n OF N · PHASE` (gold-text eyebrow), H3 title (serif 34), description 17, buttons `← Back` (outline, disabled at first) and `Next step →` (primary, disabled at last); (b) `WHAT YOU DO` (Users icon) checklist; (c) `WHAT WE DO` (ShieldCheck icon) checklist + `OUTCOME` box (`paper`, radius 10).
-5. Footer line (14px `on-navy-dim`): `Timelines depend on the role and scope; we confirm yours in writing. Candidate availability is never guaranteed.` + white link `Start with step 1: book a discovery call →` (Calendly).
+5. Footer line: white link `Start with step 1: book a discovery call →` (Calendly). The earlier note `Timelines depend on the role and scope; …` was removed on founder request on 2026-12-12.
 
 Behaviour & a11y:
 - Client component; everything else on the page stays a Server Component.

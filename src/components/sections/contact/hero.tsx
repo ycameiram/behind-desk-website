@@ -4,20 +4,13 @@ import { PathCards } from "@/components/sections/contact/path-cards";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { siteConfig } from "@/config/site";
-import { contactHero, contactPaths, contactPlaceholderValues } from "@/content/contact";
-import { fillPlaceholders } from "@/lib/placeholders";
-
-const dev = process.env.NODE_ENV !== "production";
+import { contactHero, contactPaths } from "@/content/contact";
 
 /**
  * Paper hero: breadcrumb, CONTACT eyebrow with the gold rule, H1, lead, the
- * two path cards and the email line, staggering in on load. The lead's
- * reply-time sentence is dropped in production while it is a placeholder.
+ * two path cards and the email line, staggering in on load.
  */
 export function ContactHero() {
-  const reply = fillPlaceholders(contactHero.leadReply, contactPlaceholderValues, dev);
-  const lead = reply ? `${contactHero.lead} ${reply}` : contactHero.lead;
-
   return (
     <section className="border-b border-line-soft bg-paper">
       <Container className="pt-10 pb-14 md:pt-14 md:pb-[72px]">
@@ -43,7 +36,7 @@ export function ContactHero() {
               as="p"
               className="mt-5 text-[17px] leading-[1.6] text-pretty text-body md:text-lead"
             >
-              {lead}
+              {contactHero.lead}
             </RevealItem>
           </div>
           <RevealItem>

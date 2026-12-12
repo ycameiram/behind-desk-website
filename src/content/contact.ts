@@ -1,16 +1,14 @@
 /**
  * Contact page copy and data. Copy is VERBATIM from the approved canvas board
- * Contact.dc.html ("Contact — v2 (simplified)"). Sentences holding a
- * placeholder use {replyTime} / {hours} / {city} tokens, filled from
- * siteConfig.contact through lib/placeholders `fillPlaceholders`, which drops
- * them in production while the value is still bracketed.
+ * Contact.dc.html ("Contact — v2 (simplified)"). The reply-time, hours and
+ * city placeholders were removed on founder request (2026-12-12), with the
+ * sentences, step, row and FAQ that held them.
  */
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import {
   BriefcaseIcon,
   BuildingsIcon,
   ChatCircleIcon,
-  ClockIcon,
   MapPinIcon,
   ShieldCheckIcon,
   SparkleIcon,
@@ -18,14 +16,7 @@ import {
   VideoCameraIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
-import { servedCountries, siteConfig } from "@/config/site";
-
-/** Token values for every {token} in this file. */
-export const contactPlaceholderValues = {
-  replyTime: siteConfig.contact.replyTime,
-  hours: siteConfig.contact.hours,
-  city: siteConfig.contact.city,
-} as const;
+import { servedCountries } from "@/config/site";
 
 /* ----------------------------------------------------------------------------
  * Topics: one list, ids match the existing deep links (/contact?topic=…).
@@ -112,12 +103,11 @@ export const contactCountryOptions = [
 export const contactCountryCodes = contactCountryOptions.map((option) => option.value);
 export type ContactCountryCode = (typeof contactCountryOptions)[number]["value"];
 
-/** SEO. The reply clause is dropped while replyTime is a placeholder. */
+/** SEO. */
 export const contactMeta = {
   title: "Contact",
   description:
     "Book a free 30-minute discovery call or message BehindDesk Global about Employer of Record, Filipino talent or automation.",
-  descriptionReply: "We reply within {replyTime}.",
   breadcrumb: { home: "Home", current: "Contact" },
 } as const;
 
@@ -129,9 +119,7 @@ export const contactHero = {
   breadcrumb: { home: "Home", current: "Contact" },
   eyebrow: "CONTACT",
   heading: "Let's talk about what you need.",
-  /** Production drops `leadReply` while replyTime is a placeholder. */
   lead: "Choose whichever is easier for you.",
-  leadReply: "Either way, a person from our team replies within {replyTime}.",
 } as const;
 
 export const contactPaths = {
@@ -160,15 +148,10 @@ export const contactPaths = {
 
 export const contactNextSteps = {
   eyebrow: "WHAT HAPPENS NEXT",
-  /** Production drops a step whose title still holds a placeholder. */
   steps: [
     {
       title: "A person reads your message",
       text: "Not a bot. It goes straight to our team.",
-    },
-    {
-      title: "We reply within {replyTime}",
-      text: "With answers, or a few short questions.",
     },
     {
       title: "A call, if it helps",
@@ -179,17 +162,9 @@ export const contactNextSteps = {
 
 export const contactGoodToKnow = {
   eyebrow: "GOOD TO KNOW",
-  hours: {
-    icon: ClockIcon,
-    label: "Hours:",
-    /** Dropped in production while hours is a placeholder. */
-    text: `Monday to Friday, {hours} ${siteConfig.contact.timezoneLabel}`,
-  },
   location: {
     icon: MapPinIcon,
     label: "Based in:",
-    /** "{city}, " is dropped in production while city is a placeholder. */
-    city: "{city}, ",
     text: "Philippines. Serving Australia, the US, Canada and the UK.",
   },
   privacy: {
@@ -269,8 +244,6 @@ export const contactSuccess = {
   heading: "Thanks. Your message is on its way.",
   /** Only when siteConfig.contact.sendsCopyToSender is true. */
   copySent: "We've sent a copy to your inbox.",
-  /** Production drops this sentence while replyTime is a placeholder. */
-  reply: "A person from our team will reply within {replyTime}.",
   talk: "Would you rather talk it through?",
   talkCta: "Book a discovery call",
   again: "Send another message",
@@ -283,17 +256,11 @@ export const contactSuccess = {
 export const contactFaq = {
   eyebrow: "QUESTIONS",
   heading: "Before you get in touch.",
-  /** Production drops an item whose answer still holds a placeholder. */
   items: [
     {
       question: "Is the discovery call free?",
       answer:
         "Yes. It is a no-obligation 30-minute video call to understand what you need and recommend the right next step.",
-    },
-    {
-      question: "How quickly will you reply?",
-      answer:
-        "Within {replyTime}, Monday to Friday, Philippine time. If you book a call, you choose the time yourself.",
     },
     {
       question: "Do I need to know which service I need?",

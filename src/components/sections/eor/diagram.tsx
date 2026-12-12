@@ -116,7 +116,6 @@ export function EorDiagram() {
           {d.bracketLabel}
         </m.div>
       </m.div>
-      <p className="mt-[22px] mb-0 text-center text-[13px] text-muted">{d.counselNote}</p>
     </figure>
   );
 }

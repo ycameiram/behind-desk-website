@@ -604,7 +604,7 @@ export const automationFaq = {
     {
       question: "How do you keep our data safe?",
       answer:
-        "We connect systems with only the permissions a workflow needs, build in test environments first, and agree data handling in writing before any build. [Security details to confirm.]",
+        "We connect systems with only the permissions a workflow needs, build in test environments first, and agree data handling in writing before any build.",
     },
     {
       question: "What happens after launch?",
@@ -614,7 +614,7 @@ export const automationFaq = {
     {
       question: "How is pricing set?",
       answer:
-        "After a process review, you receive a fixed-scope proposal: a setup fee for the build and an optional monthly retainer. [Pricing ranges to confirm.]",
+        "After a process review, you receive a fixed-scope proposal: a setup fee for the build and an optional monthly retainer.",
     },
   ],
 } as const;
