@@ -8,6 +8,7 @@
 import {
   CalendarBlankIcon,
   CheckIcon,
+  HandHeartIcon,
   MapPinIcon,
   SquaresFourIcon,
   TargetIcon,
@@ -16,6 +17,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 
 import { siteConfig } from "@/config/site";
+import { brandTaglineText } from "@/content/shared/brand";
 
 export const aboutMeta = {
   title: "About BehindDesk Global",
@@ -33,7 +35,7 @@ export const aboutMeta = {
 export const aboutHero = {
   breadcrumb: { home: "Home", current: "About" },
   eyebrow: "ABOUT BEHINDDESK GLOBAL",
-  heading: "Behind your business. Beyond expectations.",
+  heading: brandTaglineText,
   lead: "BehindDesk Global is a Philippines-based partner for international businesses. We employ, source and support Filipino professionals, and build the systems they work in, with clear arrangements and real care for the people involved.",
   primaryCta: { label: "Book a discovery call", href: siteConfig.calendlyUrl },
   secondaryCta: { label: "Read our story", href: "#story" },
@@ -71,17 +73,27 @@ export const aboutFacts = {
 
 /* ----------------------------- Mission / vision ---------------------------- */
 
+/** Founder-supplied wording (2026-12-12), verbatim. */
 export const aboutMissionVision = {
-  mission: {
-    eyebrow: "OUR MISSION",
-    icon: TargetIcon,
-    statement:
-      "To help businesses grow through exceptional talent, innovative technology and reliable solutions, delivered with integrity and excellence.",
-  },
+  ariaLabel: "Our vision, mission and purpose",
   vision: {
     eyebrow: "OUR VISION",
     icon: TrendUpIcon,
     statement: "Empowering people. Transforming businesses. Creating opportunities worldwide.",
+    detail:
+      "To accelerate business growth and unlock human potential by combining the power of AI, innovative technology, and the human touch.",
+  },
+  mission: {
+    eyebrow: "OUR MISSION",
+    icon: TargetIcon,
+    statement:
+      "To help businesses thrive through exceptional talent, intelligent technology, and reliable solutions that simplify operations, accelerate growth, and deliver lasting impact with integrity and excellence.",
+  },
+  purpose: {
+    eyebrow: "OUR PURPOSE",
+    icon: HandHeartIcon,
+    statement:
+      "To honor God by leveraging our talents and technology to serve others, empower people through meaningful opportunities, and create lasting value through ethical leadership, responsible innovation, and sustainable growth.",
   },
 } as const;
 

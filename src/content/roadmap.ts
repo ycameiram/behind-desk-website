@@ -179,8 +179,6 @@ export const roadmapTabs: { id: RoadmapPathId; label: string }[] = [
 export const roadmapDefaults = {
   heading: "From first call to ongoing support.",
   intro: "Choose a service to see exactly what happens at each step, who does what, and what you get.",
-  footerNote:
-    "Timelines depend on the role and scope; we confirm yours in writing. Candidate availability is never guaranteed.",
   footerCta: "Start with step 1: book a discovery call →",
 } as const;
 

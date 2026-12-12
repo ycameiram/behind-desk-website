@@ -101,8 +101,6 @@ export function EorResponsibilities() {
             </li>
           ))}
         </Reveal>
-
-        <p className="mt-3.5 mb-0 text-[13px] text-muted">{r.note}</p>
       </Container>
     </section>
   );

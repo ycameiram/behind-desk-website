@@ -413,8 +413,7 @@ export function Roadmap({
         </div>
 
         {/* Footer line */}
-        <div className="mt-[22px] flex flex-wrap justify-between gap-3 text-sm text-on-navy-dim">
-          <span>{roadmapDefaults.footerNote}</span>
+        <div className="mt-[22px] flex flex-wrap gap-3 text-sm">
           <a
             href={siteConfig.calendlyUrl}
             className="group/arrow font-semibold text-white underline underline-offset-4 hover:text-gold"

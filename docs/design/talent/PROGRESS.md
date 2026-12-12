@@ -116,6 +116,7 @@ changes from the build brief are listed under Differences.
 5. Automation band link → `/ai-automation` (design links the home artboard).
 6. FAQPage JSON-LD excludes the bracketed replacement-terms answer.
 7. No "Book a discovery call" in the navigation; page CTAs stay.
+- **Founder copy update (2026-12-12):** the hero "Every candidate is" card now lists: Vetted and verified, Skills-screened, Interviewed, Reference-checked, Shortlisted to match your hiring requirements. Engagement-model billing: Project-based "Fixed quote, milestone payments"; Part-time and Full-time "Every 2 weeks"; Team-based "Every 2 weeks, per team". The Working-together billing card and the billing FAQ answer were aligned to the same cadence.
 
 ## Questions for the founders
 

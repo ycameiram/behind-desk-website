@@ -147,6 +147,7 @@ leadership / founders section is removed by the brief and is not built
    the About artboard.
 7. H1 66px site token vs 64px (see Decisions).
 8. Facts strip has three columns from lg while FOUNDED is a placeholder.
+- **Founder copy update (2026-12-12):** the H1 is the new brand tagline "Your Business in the Spotlight. Our Team Behind It." The vision/mission section is now vision, mission and purpose, in the founder's wording, verbatim: Vision as a full-width navy card (statement plus a detail line), Mission and Purpose as two outline cards. `StatementCard` gained optional `detail` and `size` props for this. The reference still shows the old two-card layout.
 
 ## Questions for the founders
 

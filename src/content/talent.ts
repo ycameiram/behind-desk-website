@@ -47,9 +47,11 @@ export const talentHero = {
   candidateCard: {
     label: "EVERY CANDIDATE IS",
     items: [
-      "Matched to your written brief",
-      "Skills tested for the role",
-      "Interviewed and reference-checked",
+      "Vetted and verified",
+      "Skills-screened",
+      "Interviewed",
+      "Reference-checked",
+      "Shortlisted to match your hiring requirements",
     ],
   },
 } as const;
@@ -81,7 +83,7 @@ export const talentModels = {
       hours: "Defined scope",
       text: "A specialist delivers agreed work: a website, a design set, a data clean-up.",
       best: "One-off deliverables",
-      billing: "Fixed quote, milestones",
+      billing: "Fixed quote, milestone payments",
       direction: "We deliver to scope",
     },
     {
@@ -90,7 +92,7 @@ export const talentModels = {
       hours: "10–30 hours a week",
       text: "The same professional, working part of the week as part of your team.",
       best: "Steady, lighter workloads",
-      billing: "Monthly",
+      billing: "Every 2 weeks",
       direction: "You set priorities",
     },
     {
@@ -99,7 +101,7 @@ export const talentModels = {
       hours: "Typically 40 hours a week",
       text: "A dedicated professional working your hours, fully focused on your business.",
       best: "Core, ongoing work",
-      billing: "Monthly",
+      billing: "Every 2 weeks",
       direction: "You set priorities",
     },
     {
@@ -108,7 +110,7 @@ export const talentModels = {
       hours: "Custom team",
       text: "Several professionals supporting a whole function, coordinated by us.",
       best: "Whole functions",
-      billing: "Monthly, per team",
+      billing: "Every 2 weeks, per team",
       direction: "Shared, as agreed",
     },
   ],
@@ -200,7 +202,7 @@ export const talentTogether = {
     {
       icon: ReceiptIcon,
       title: "Billing",
-      text: "One clear monthly invoice for dedicated support; milestones for projects.",
+      text: "One clear invoice every 2 weeks for dedicated support; milestone payments for projects.",
     },
     {
       icon: FileTextIcon,
@@ -257,7 +259,7 @@ export const talentFaq = {
     {
       question: "How does billing work?",
       answer:
-        "Dedicated professionals are billed monthly. Projects are quoted with milestones. Scope changes are agreed in writing first.",
+        "Dedicated professionals and teams are billed every 2 weeks. Projects are quoted with milestone payments. Scope changes are agreed in writing first.",
     },
   ],
 } as const;

@@ -189,7 +189,6 @@ export const eorResponsibilities = {
     ["Leave requests", "Records and administers", "yes", "Approves", "yes"],
     ["Disciplinary & termination", "Administers per law", "yes", "Raises and decides with us", "yes"],
   ] as [string, string, ResponsibilityMark, string, ResponsibilityMark][],
-  note: "Leave, disciplinary and termination processes follow your agreement and Philippine law. [Wording pending review by Philippine counsel.]",
 } as const;
 
 export const eorCalculatorCopy = {

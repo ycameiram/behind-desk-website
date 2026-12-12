@@ -166,6 +166,7 @@ deployment, where CDN TTFB and HTTP/2 apply.
 - **Phase 1, header at 1024:** the nav wraps to a second row under the logo (logo + nav + CTA cannot fit in 944px). The reference's own `flex-wrap` produces the same layout at that width.
 
 - **Focus ring colour on light backgrounds:** the reference uses gold `#C6A15B` everywhere (2.4:1 on white, below WCAG 1.4.11's 3:1 for focus indicators). The scaffold keeps `gold-text #8B6A2B` on light surfaces and gold inside navy surfaces. Ring size/offset (2px, 3px) match the reference.
+- **Founder copy update (2026-12-12):** brand tagline is now "Your Business in the Spotlight. Our Team Behind It." (hero tagline card, footer, About H1, all via `brandTagline` in `src/content/shared/brand.ts`). Tagline card widened from 330px to 380px so the first line fits. The roadmap footer note "Timelines depend on the role and scope; …" is removed. SPEC updated to match.
 
 ## Questions for the founders
 

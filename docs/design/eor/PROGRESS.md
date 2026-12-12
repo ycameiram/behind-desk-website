@@ -121,6 +121,7 @@ config, FAQ JSON-LD without placeholder answers.
   illustration (e.g. ₱50,000 → US$1,209.77 vs US$1,205.17 in the mock).
 - Comparison/responsibilities tables never scroll sideways (approved
   change 4): stacked cards / segmented switcher instead.
+- **Founder copy update (2026-12-12):** the responsibilities note "Leave, disciplinary and termination processes follow your agreement and Philippine law. [Wording pending review by Philippine counsel.]" is removed on founder request. The roadmap footer note "Timelines depend on …" is removed too (shared roadmap).
 
 ## Questions for the founders
 
