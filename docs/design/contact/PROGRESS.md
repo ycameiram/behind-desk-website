@@ -309,6 +309,7 @@ Decisions).
   careers form labels the field "Email".
 - **Error colour.** The board has no error state. New tokens: `error`
   (#B42318, 6.5:1 on white) and `error-tint` (banner background).
+- **Placeholders removed (2026-12-12, founder request):** reply time, hours and city are gone along with the sentences that held them (hero lead clause, "We reply within" step, hours row, success sentence, "How quickly will you reply?" FAQ, meta description clause). The page now matches what production already showed. `lib/contact/faq-items.ts` was deleted.
 
 ## Questions for the founders
 

@@ -7,15 +7,26 @@ type StatementCardProps = {
   eyebrow: string;
   icon: PhosphorIcon;
   statement: string;
+  /** Optional supporting sentence under the statement, in body text. */
+  detail?: string;
   /** navy: filled navy card, gold eyebrow. outline: white card, line border. */
   variant: "navy" | "outline";
+  /** lg: serif 26→32px (short statements). md: serif 21→24px (longer ones). */
+  size?: "lg" | "md";
 };
 
 /**
- * Mission/vision statement card (About): icon eyebrow over a serif 32px
- * statement, navy or outlined white.
+ * Vision/mission/purpose statement card (About): icon eyebrow over a serif
+ * statement (and an optional supporting sentence), navy or outlined white.
  */
-export function StatementCard({ eyebrow, icon, statement, variant }: StatementCardProps) {
+export function StatementCard({
+  eyebrow,
+  icon,
+  statement,
+  detail,
+  variant,
+  size = "lg",
+}: StatementCardProps) {
   return (
     <div
       className={cn(
@@ -39,12 +50,25 @@ export function StatementCard({ eyebrow, icon, statement, variant }: StatementCa
       </p>
       <p
         className={cn(
-          "m-0 font-serif text-[26px] leading-[1.25] font-medium text-balance md:text-[32px]",
+          "m-0 font-serif font-medium text-balance",
+          size === "lg"
+            ? "text-[26px] leading-[1.25] md:text-[32px]"
+            : "text-[21px] leading-[1.4] md:text-[24px]",
           variant === "navy" ? "text-white" : "text-navy",
         )}
       >
         {statement}
       </p>
+      {detail && (
+        <p
+          className={cn(
+            "m-0 max-w-[760px] text-[17px] leading-[1.6] text-pretty",
+            variant === "navy" ? "text-on-navy-body" : "text-body",
+          )}
+        >
+          {detail}
+        </p>
+      )}
     </div>
   );
 }

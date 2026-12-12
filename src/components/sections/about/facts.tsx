@@ -1,18 +1,10 @@
 import { IconFactStrip } from "@/components/patterns/icon-fact-strip";
 import { aboutFacts } from "@/content/about";
-import { resolvePlaceholders } from "@/lib/placeholders";
 
 /**
  * A2 — Facts strip (About.dc.html): the shared icon fact strip in its
- * fact variant. A fact whose value is still a [placeholder] (FOUNDED
- * until the year is confirmed) is dropped in production and marked in
- * development.
+ * fact variant. FOUNDED was removed with the placeholders (2026-12-12).
  */
 export function AboutFacts() {
-  const items = resolvePlaceholders(
-    aboutFacts.items,
-    (item) => item.text,
-    process.env.NODE_ENV !== "production",
-  );
-  return <IconFactStrip ariaLabel={aboutFacts.ariaLabel} items={items} variant="fact" />;
+  return <IconFactStrip ariaLabel={aboutFacts.ariaLabel} items={aboutFacts.items} variant="fact" />;
 }

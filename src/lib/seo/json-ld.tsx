@@ -73,9 +73,9 @@ export function serviceJsonLd({
 }
 
 type OrganizationJsonLdInput = {
-  /** Defaults to siteConfig.founded; omitted while it is a [placeholder]. */
+  /** Only when provided: the founding year is not published. */
   foundingDate?: string;
-  /** Defaults to siteConfig.address; omitted while it is a [placeholder]. */
+  /** Only when provided: the office address is not published. */
   address?: string;
 };
 
@@ -86,8 +86,7 @@ type OrganizationJsonLdInput = {
  * profiles exist.
  */
 export function organizationEntity(input: OrganizationJsonLdInput = {}): JsonLdObject {
-  const foundingDate = input.foundingDate ?? siteConfig.founded;
-  const address = input.address ?? siteConfig.address;
+  const { foundingDate, address } = input;
   return {
     "@type": "Organization",
     name: siteConfig.name,
@@ -95,8 +94,8 @@ export function organizationEntity(input: OrganizationJsonLdInput = {}): JsonLdO
     logo: `${siteConfig.url}${siteConfig.logo}`,
     email: siteConfig.email,
     areaServed: siteConfig.servedCountries.map((c) => ({ "@type": "Country", name: c.name })),
-    ...(isPlaceholder(foundingDate) ? {} : { foundingDate }),
-    ...(isPlaceholder(address)
+    ...(!foundingDate || isPlaceholder(foundingDate) ? {} : { foundingDate }),
+    ...(!address || isPlaceholder(address)
       ? {}
       : { address: { "@type": "PostalAddress", streetAddress: address, addressCountry: "PH" } }),
   };

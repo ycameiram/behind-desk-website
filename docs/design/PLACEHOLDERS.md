@@ -4,27 +4,27 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 
 | Placeholder | Where it shows | Config key (suggested) | Owner | Status |
 | --- | --- | --- | --- | --- |
-| `[Registered entity name]` | Footer bottom bar; About company details (hidden in production until filled) | `siteConfig.legal.entityName` | Founders | Open |
-| `SEC Reg. No. [—]` | Footer bottom bar; About company details (hidden in production until filled) | `siteConfig.legal.secRegNo` | Founders | Open |
-| `[Office address, Philippines]` | Footer; About company details; Organization JSON-LD `address` (all hidden/omitted in production until filled) | `siteConfig.address` | Founders | Open |
-| Holiday dates in seasonal message | Utility bar | `src/config/seasonal.ts` | Founders | Open |
+| `[Registered entity name]` | Footer bottom bar; About company details (hidden in production until filled) | `siteConfig.legal.entityName` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
+| `SEC Reg. No. [—]` | Footer bottom bar; About company details (hidden in production until filled) | `siteConfig.legal.secRegNo` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
+| `[Office address, Philippines]` | Footer; About company details; Organization JSON-LD `address` (all hidden/omitted in production until filled) | `siteConfig.address` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
+| Holiday dates in seasonal message | Utility bar | `src/config/seasonal.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | Three Insights articles (drafts) | Home → Insights | `content/insights/*.mdx` | Founders | Partly done: 2 published 2026-12-12 (case study, introducing post); the rest stay drafts |
 | Interim photo permissions | All photos | `public/images/interim/README.md` | Founders | Open |
 | Calculator / fee verification | Prices everywhere | `src/config/pricing.ts` (`verified`) | Payroll | Pending |
-| Setup fees, minimum term, notice period | EOR FAQ (answer excluded from JSON-LD) | `src/content/eor.ts` | Founders | Open |
+| Setup fees, minimum term, notice period | EOR FAQ (answer excluded from JSON-LD) | `src/content/eor.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | EOR legal wording | EOR copy, FAQ | n/a | Philippine counsel | Pending |
-| Replacement terms and guarantee period | Talent FAQ (answer excluded from JSON-LD) | `src/content/talent.ts` | Founders | Open |
-| `[Year]` (founded) | About facts strip; Organization JSON-LD `foundingDate` (hidden/omitted in production until filled) | `siteConfig.founded` | Founders | Open |
+| Replacement terms and guarantee period | Talent FAQ (answer excluded from JSON-LD) | `src/content/talent.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
+| `[Year]` (founded) | About facts strip; Organization JSON-LD `foundingDate` (hidden/omitted in production until filled) | `siteConfig.founded` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | `[Founders to review and personalise this story, including the year founded.]` | About → Our story (note not rendered; story copy as drawn) | `src/content/about.ts` (`aboutStory`) | Founders | Open |
 | `[Careers page to be built]` | About talent band (note not rendered; button → `/contact?topic=careers` meanwhile) | future `/careers` route | Founders | Open |
 | Faith statement on/off | About → values (shown by default) | `siteConfig.about.showFaithStatement` | Founders | To confirm |
 | Social profiles (`sameAs`) | Organization JSON-LD (omitted until real profiles exist) | `src/lib/seo/json-ld.tsx` | Founders | Open |
-| `[Security details to confirm.]` | AI & Automation FAQ "How do you keep our data safe?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Open |
-| `[Pricing ranges to confirm.]` | AI & Automation FAQ "How is pricing set?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Open |
+| `[Security details to confirm.]` | AI & Automation FAQ "How do you keep our data safe?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
+| `[Pricing ranges to confirm.]` | AI & Automation FAQ "How is pricing set?" (note stripped in production; answer excluded from JSON-LD) | `src/content/automation.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | Automation platform names | AI & Automation tool marquee and finder tool chips | `src/config/site.ts` (`automationPlatforms`) | Founders | To confirm |
-| `[Newsletter provider]` (and the board's "[Newsletter tool to confirm.]") | Insights newsletter card and article strip (not rendered while `enabled: false`) | `siteConfig.newsletter` (`enabled`, `provider`, `endpoint`) | Founders | Open |
-| `[one business day]` (reply time) | Contact hero lead, "What happens next" step 2, success message, FAQ "How quickly will you reply?" (each sentence, step or item is dropped in production until filled; the meta description drops its reply clause) | `siteConfig.contact.replyTime` | Founders | Open |
-| `[hours]` | Contact "Good to know" hours row (row dropped in production until filled; no `hoursAvailable` in the ContactPage JSON-LD) | `siteConfig.contact.hours` | Founders | Open |
-| `[City]` | Contact "Good to know" location row ("[City], " dropped in production until filled) | `siteConfig.contact.city` | Founders | Open |
+| `[Newsletter provider]` (and the board's "[Newsletter tool to confirm.]") | Insights newsletter card and article strip (not rendered while `enabled: false`) | `siteConfig.newsletter` (`enabled`, `provider`, `endpoint`) | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
+| `[one business day]` (reply time) | Contact hero lead, "What happens next" step 2, success message, FAQ "How quickly will you reply?" (each sentence, step or item is dropped in production until filled; the meta description drops its reply clause) | `siteConfig.contact.replyTime` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
+| `[hours]` | Contact "Good to know" hours row (row dropped in production until filled; no `hoursAvailable` in the ContactPage JSON-LD) | `siteConfig.contact.hours` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
+| `[City]` | Contact "Good to know" location row ("[City], " dropped in production until filled) | `siteConfig.contact.city` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | GoHighLevel webhook URL | Contact form delivery (production shows the error banner until set) | `GHL_WEBHOOK_URL` env var (server only, see `docs/design/contact/GHL.md`) | Founders | Open |
 | Auto-reply copy to the sender | Contact success screen "We've sent a copy to your inbox." (hidden until the GHL workflow sends it) | `siteConfig.contact.sendsCopyToSender` | Founders | Off |

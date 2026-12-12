@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { roadmapPaths, roadmapPhases } from "@/content/roadmap";
 
 describe("roadmap data", () => {
-  it("has the designed step counts (8 EOR, 7 Talent, 7 Automation)", () => {
-    expect(roadmapPaths.eor).toHaveLength(8);
-    expect(roadmapPaths.talent).toHaveLength(7);
-    expect(roadmapPaths.auto).toHaveLength(7);
+  it("has five steps per pathway", () => {
+    expect(roadmapPaths.eor).toHaveLength(5);
+    expect(roadmapPaths.talent).toHaveLength(5);
+    expect(roadmapPaths.auto).toHaveLength(5);
   });
 
   it.each(Object.entries(roadmapPaths))("%s phases are contiguous and complete", (_id, steps) => {
@@ -32,22 +32,37 @@ describe("roadmap data", () => {
   });
 });
 
+describe("roadmap EOR pathway", () => {
+  it("uses the founder's five steps, verbatim", () => {
+    expect(roadmapPaths.eor.map((s) => s.title)).toEqual([
+      "Confirm your requirements",
+      "Finalize your agreement",
+      "Prepare employment documents",
+      "Set up employment",
+      "Welcome your new team member",
+    ]);
+    expect(roadmapPaths.eor.map((s) => s.phase)).toEqual([0, 1, 1, 1, 2]);
+  });
+});
+
 describe("roadmap auto pathway", () => {
-  it("derives from the automation process with the Roadmap.dc.html wording", () => {
+  it("derives from the automation process, merging the first and last pairs", () => {
     expect(roadmapPaths.auto.map((s) => s.title)).toEqual([
-      "Discovery call",
-      "Process review",
+      "Discovery & process review",
       "Blueprint & proposal",
       "Build in a sandbox",
       "Test & approve",
-      "Launch & handover",
-      "Monitor & optimise",
+      "Launch & optimise",
     ]);
-    expect(roadmapPaths.auto.map((s) => s.phase)).toEqual([0, 0, 0, 1, 1, 2, 2]);
+    expect(roadmapPaths.auto.map((s) => s.phase)).toEqual([0, 0, 1, 1, 2]);
     // Shorter roadmap descriptions win where the artboard differs.
-    expect(roadmapPaths.auto[3].description).toBe(
+    expect(roadmapPaths.auto[2].description).toBe(
       "We build and connect everything in a safe test environment first.",
     );
-    expect(roadmapPaths.auto[0].outcome).toBe("A shortlist of processes to automate");
+    // A merged step carries both stages' lists.
+    expect(roadmapPaths.auto[0].you).toEqual([
+      "Tell us how your team works today",
+      "Join a working session with the people who do the work",
+    ]);
   });
 });
