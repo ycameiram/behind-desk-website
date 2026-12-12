@@ -122,6 +122,7 @@ config, FAQ JSON-LD without placeholder answers.
 - Comparison/responsibilities tables never scroll sideways (approved
   change 4): stacked cards / segmented switcher instead.
 - **Founder copy update (2026-12-12):** the responsibilities note "Leave, disciplinary and termination processes follow your agreement and Philippine law. [Wording pending review by Philippine counsel.]" is removed on founder request. The roadmap footer note "Timelines depend on …" is removed too (shared roadmap).
+- **Founder update (2026-12-12), second round:** the process section uses the founder's 5-step EOR journey ("From hiring decision to day one."). The diagram's counsel note, the "[Counsel review pending.]" note, the entity name in "Who is the legal employer?" and the unanswered "Are there setup fees or minimum terms?" FAQ were removed with the placeholders.
 
 ## Questions for the founders
 

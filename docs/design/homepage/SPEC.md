@@ -181,6 +181,8 @@ Note below (14px muted): `Healthcare and financial roles are non-clinical and ad
 
 Reference: `Roadmap.dc.html` (copy ALL step data verbatim from its script: 8 EOR steps, 7 Talent steps, 8 Automation steps, each with title, phase, description, "you" list, "we" list, outcome). Put data in `src/content/roadmap.ts`, typed.
 
+> **Changed on founder request (2026-12-12):** every pathway now has **5 steps**. EOR uses the founder's titles and descriptions verbatim (`Confirm your requirements`, `Finalize your agreement`, `Prepare employment documents`, `Set up employment`, `Welcome your new team member`); Talent and Automation are condensed from their existing steps. The stepper now shows each step's description under its title, done steps show a check, the active step has a soft gold halo and a sliding gold marker, and the track draws in on scroll (progress line animates `scaleX`). Mobile replaces the generic 8-step stepper with the pathway's own steps as a vertical timeline that opens the who-does-what card in place; the tabs are one responsive tablist. The EOR page uses eyebrow `THE EOR ONBOARDING JOURNEY`, H2 `From hiring decision to day one.` and intro `Bring your chosen Filipino professional onboard through a clear, coordinated employment process.` The detail panel and its content are unchanged.
+
 Component `<Roadmap path="eor" | "talent" | "auto" showTabs heading intro />`. Homepage: `path="eor"`, tabs shown, wrapper `id="how"`. Defaults: heading `From first call to ongoing support.`, intro `Choose a service to see exactly what happens at each step, who does what, and what you get.`
 
 Layout (navy-deep section, padding 104):

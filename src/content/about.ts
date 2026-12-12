@@ -6,7 +6,6 @@
  */
 
 import {
-  CalendarBlankIcon,
   CheckIcon,
   HandHeartIcon,
   MapPinIcon,
@@ -17,7 +16,6 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 
 import { siteConfig } from "@/config/site";
-import { brandTaglineText } from "@/content/shared/brand";
 
 export const aboutMeta = {
   title: "About BehindDesk Global",
@@ -34,8 +32,7 @@ export const aboutMeta = {
 
 export const aboutHero = {
   breadcrumb: { home: "Home", current: "About" },
-  eyebrow: "ABOUT BEHINDDESK GLOBAL",
-  heading: brandTaglineText,
+  heading: "About BehindDesk Global",
   lead: "BehindDesk Global is a Philippines-based partner for international businesses. We employ, source and support Filipino professionals, and build the systems they work in, with clear arrangements and real care for the people involved.",
   primaryCta: { label: "Book a discovery call", href: siteConfig.calendlyUrl },
   secondaryCta: { label: "Read our story", href: "#story" },
@@ -66,7 +63,6 @@ export const aboutFacts = {
       title: "SERVING",
       text: siteConfig.servedCountries.map((c) => c.code).join(" · "),
     },
-    { icon: CalendarBlankIcon, title: "FOUNDED", text: siteConfig.founded },
     { icon: SquaresFourIcon, title: "SERVICES", text: "Employ · Empower · Automate" },
   ],
 } as const;
@@ -224,9 +220,6 @@ export const aboutCompanyDetails = {
   heading: "Who you are working with.",
   intro: "The details you would want to check before signing anything.",
   rows: [
-    { label: "Registered name", value: siteConfig.legal.entityName },
-    { label: "SEC registration no.", value: siteConfig.legal.secRegNo },
-    { label: "Registered office", value: siteConfig.address },
     { label: "Email", value: siteConfig.email },
     {
       label: "Markets served",

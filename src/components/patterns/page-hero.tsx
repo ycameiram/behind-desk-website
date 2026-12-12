@@ -15,8 +15,9 @@ type Cta = {
 
 type PageHeroProps = {
   breadcrumb: readonly BreadcrumbItem[];
-  eyebrow: string;
-  /** Without an icon the eyebrow carries the 28px gold rule instead (About). */
+  /** Optional: without it the H1 follows the breadcrumb directly (About). */
+  eyebrow?: string;
+  /** Without an icon the eyebrow carries the 28px gold rule instead. */
   eyebrowIcon?: PhosphorIcon;
   /** Plain text, or inline markup for a highlighted word (Automation). */
   heading: ReactNode;
@@ -102,26 +103,28 @@ export function PageHero({
             <Item css={navy} index={0} as="div">
               <Breadcrumb items={breadcrumb} tone={navy ? "navy" : "light"} />
             </Item>
-            <Item
-              css={navy}
-              index={1}
-              as="p"
-              // Plain concatenation: cn() would merge text-eyebrow (size) away as a colour.
-              className={`mt-[30px] mb-[18px] inline-flex items-center gap-2.5 text-eyebrow uppercase ${navy ? "text-gold" : "text-gold-text"}`}
-            >
-              {eyebrowIcon ? (
-                <Icon
-                  icon={eyebrowIcon}
-                  size="md"
-                  weight="duotone"
-                  className={navy ? "text-gold" : "text-navy"}
-                />
-              ) : (
-                <span aria-hidden="true" className="h-px w-7 bg-gold" />
-              )}
-              {eyebrow}
-            </Item>
-            <Item css={navy} index={2} as="div">
+            {eyebrow && (
+              <Item
+                css={navy}
+                index={1}
+                as="p"
+                // Plain concatenation: cn() would merge text-eyebrow (size) away as a colour.
+                className={`mt-[30px] mb-[18px] inline-flex items-center gap-2.5 text-eyebrow uppercase ${navy ? "text-gold" : "text-gold-text"}`}
+              >
+                {eyebrowIcon ? (
+                  <Icon
+                    icon={eyebrowIcon}
+                    size="md"
+                    weight="duotone"
+                    className={navy ? "text-gold" : "text-navy"}
+                  />
+                ) : (
+                  <span aria-hidden="true" className="h-px w-7 bg-gold" />
+                )}
+                {eyebrow}
+              </Item>
+            )}
+            <Item css={navy} index={2} as="div" className={eyebrow ? undefined : "mt-[30px]"}>
               <h1 className={cn("text-balance", navy ? "text-white" : "text-navy")}>{heading}</h1>
             </Item>
             <Item

@@ -161,7 +161,6 @@ export const newsletterCopy = {
   submit: "Subscribe",
   submitting: "Subscribing…",
   consent: { before: "By subscribing you agree to our", link: "Privacy Policy", after: "." },
-  providerNote: "[Newsletter tool to confirm.]",
   success: {
     heading: "You're on the list.",
     text: "Check your inbox to confirm your subscription.",

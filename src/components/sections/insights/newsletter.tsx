@@ -6,11 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { siteConfig } from "@/config/site";
 import { newsletterCopy } from "@/content/insights";
-import { isPlaceholder } from "@/lib/placeholders";
 
 import { NewsletterForm } from "./newsletter-form";
-
-const dev = process.env.NODE_ENV !== "production";
 
 /**
  * Index newsletter card. Renders only when siteConfig.newsletter.enabled
@@ -18,16 +15,7 @@ const dev = process.env.NODE_ENV !== "production";
  */
 export function JournalNewsletter() {
   if (!siteConfig.newsletter.enabled) return null;
-  const { providerNote, ...copy } = newsletterCopy;
-  return (
-    <NewsletterForm
-      endpoint={siteConfig.newsletter.endpoint}
-      copy={{
-        ...copy,
-        providerNote: dev && isPlaceholder(providerNote) ? providerNote : undefined,
-      }}
-    />
-  );
+  return <NewsletterForm endpoint={siteConfig.newsletter.endpoint} copy={newsletterCopy} />;
 }
 
 /** Article.dc.html navy strip linking to the index form (enabled only). */

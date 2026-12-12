@@ -28,18 +28,6 @@ export const siteConfig = {
   logoLight: "/brand/behinddesk-logo-light.svg",
 
   /**
-   * PLACEHOLDERS pending from the founders (docs/design/PLACEHOLDERS.md).
-   * Bracketed values render as-is until replaced; never fill these in
-   * without founder-provided details.
-   */
-  legal: {
-    entityName: "[Registered entity name]",
-    secRegNo: "[—]",
-  },
-  address: "[Office address, Philippines]",
-  founded: "[Year]",
-
-  /**
    * Insights newsletter. Off until a provider is chosen
    * (docs/design/PLACEHOLDERS.md): while off, no form renders anywhere.
    * `endpoint` receives a JSON POST { email }; a non-2xx reply shows the
@@ -47,19 +35,11 @@ export const siteConfig = {
    */
   newsletter: {
     enabled: false,
-    provider: "[Newsletter provider]",
     endpoint: "",
   },
 
-  /**
-   * /contact. Bracketed values are PLACEHOLDERS (docs/design/PLACEHOLDERS.md):
-   * production hides every sentence or row that would show one.
-   */
+  /** /contact settings. */
   contact: {
-    replyTime: "[one business day]",
-    hours: "[hours]",
-    timezoneLabel: "Philippine time (UTC+8)",
-    city: "[City]",
     /** Only true once the GHL workflow emails the sender a copy. */
     sendsCopyToSender: false,
   },

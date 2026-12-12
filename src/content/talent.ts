@@ -174,7 +174,7 @@ export const talentScreening = {
 export const talentProcess = {
   heading: "From brief to first day.",
   intro:
-    "Seven steps from your first call to an ongoing, well-supported engagement. Select any step to see who does what.",
+    "Five steps from your first call to an ongoing, well-supported engagement. Select any step to see who does what.",
 } as const;
 
 /* ----------------------------- Working together ----------------------------- */
@@ -246,10 +246,6 @@ export const talentFaq = {
     {
       question: "Do I get to interview candidates?",
       answer: "Always. You meet the shortlist and make the final decision.",
-    },
-    {
-      question: "What if the professional is not the right fit?",
-      answer: "[To confirm: replacement terms and any guarantee period in the service agreement.]",
     },
     {
       question: "Who manages the professional day to day?",

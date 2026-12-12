@@ -93,8 +93,6 @@ export const eorOverview = {
     ],
     connectors: ["Service agreement", "Employment contract"],
     bracketLabel: "You direct the daily work, priorities and performance",
-    counselNote:
-      "[Employing entity name and structure to be confirmed by Philippine counsel before publishing.]",
   },
 } as const;
 
@@ -162,10 +160,12 @@ export const eorTwoPaths = {
   ],
 } as const;
 
+/** Founder wording (2026-12-12), verbatim. */
 export const eorProcess = {
-  heading: "Your EOR journey, step by step.",
+  eyebrow: "THE EOR ONBOARDING JOURNEY",
+  heading: "From hiring decision to day one.",
   intro:
-    "Eight steps from first call to ongoing administration. Select any step to see who does what.",
+    "Bring your chosen Filipino professional onboard through a clear, coordinated employment process.",
 } as const;
 
 export type ResponsibilityMark = "yes" | "no";
@@ -315,7 +315,7 @@ export const eorGoodToKnow = {
     {
       icon: FileTextIcon,
       title: "Performance & termination",
-      text: "Handled under the agreement and Philippine law, with due process. [Counsel review pending.]",
+      text: "Handled under the agreement and Philippine law, with due process.",
     },
     {
       icon: LockKeyIcon,
@@ -332,7 +332,7 @@ export const eorFaq = {
   items: [
     {
       question: "Who is the legal employer?",
-      answer: `Under our EOR model, BehindDesk Global ${siteConfig.legal.entityName} employs your professional in the Philippines. Your service agreement sets out the structure in full.`,
+      answer: `Under our EOR model, BehindDesk Global employs your professional in the Philippines. Your service agreement sets out the structure in full.`,
     },
     {
       question: `What does the ${eorFeeDisplay} fee cover?`,
@@ -352,10 +352,6 @@ export const eorFaq = {
       question: "How are leave and public holidays handled?",
       answer:
         "Leave follows Philippine law and the employment contract. You approve requests; we record and administer them.",
-    },
-    {
-      question: "Are there setup fees or minimum terms?",
-      answer: "[To confirm: setup fees, minimum term and notice period.]",
     },
   ],
 } as const;

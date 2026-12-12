@@ -117,6 +117,7 @@ changes from the build brief are listed under Differences.
 6. FAQPage JSON-LD excludes the bracketed replacement-terms answer.
 7. No "Book a discovery call" in the navigation; page CTAs stay.
 - **Founder copy update (2026-12-12):** the hero "Every candidate is" card now lists: Vetted and verified, Skills-screened, Interviewed, Reference-checked, Shortlisted to match your hiring requirements. Engagement-model billing: Project-based "Fixed quote, milestone payments"; Part-time and Full-time "Every 2 weeks"; Team-based "Every 2 weeks, per team". The Working-together billing card and the billing FAQ answer were aligned to the same cadence.
+- **Founder update (2026-12-12), second round:** the process roadmap is now five steps (Discovery & role brief, Sourcing & screening, Interviews & selection, Agreement & onboarding, Service begins); intro says "Five steps". The unanswered "What if the professional is not the right fit?" FAQ was removed with the placeholders.
 
 ## Questions for the founders
 

@@ -21,10 +21,11 @@ export type SeasonalMessage = {
 
 export const seasonalMessages: SeasonalMessage[] = [
   {
-    // Approved wording from the design (Nav.dc.html). [DATES] is a founder
-    // placeholder (docs/design/PLACEHOLDERS.md); fill it and set enabled: true.
+    // Wording from the design (Nav.dc.html), without the "Holiday support
+    // hours: [DATES]" placeholder (removed on founder request, 2026-12-12).
+    // Set enabled: true to show it between start and end.
     id: "holidays-2026",
-    message: "Season's greetings from the BehindDesk Global team. Holiday support hours: [DATES]",
+    message: "Season's greetings from the BehindDesk Global team.",
     start: "2026-12-22",
     end: "2027-01-01",
     enabled: false,

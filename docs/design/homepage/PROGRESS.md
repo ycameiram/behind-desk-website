@@ -167,6 +167,7 @@ deployment, where CDN TTFB and HTTP/2 apply.
 
 - **Focus ring colour on light backgrounds:** the reference uses gold `#C6A15B` everywhere (2.4:1 on white, below WCAG 1.4.11's 3:1 for focus indicators). The scaffold keeps `gold-text #8B6A2B` on light surfaces and gold inside navy surfaces. Ring size/offset (2px, 3px) match the reference.
 - **Founder copy update (2026-12-12):** brand tagline is now "Your Business in the Spotlight. Our Team Behind It." (hero tagline card, footer, About H1, all via `brandTagline` in `src/content/shared/brand.ts`). Tagline card widened from 330px to 380px so the first line fits. The roadmap footer note "Timelines depend on the role and scope; …" is removed. SPEC updated to match.
+- **Roadmap shortened (2026-12-12, founder request):** five steps per pathway, descriptions visible on the stepper, new motion (track draw-in, step stagger, halo, sliding marker, scaleX progress). Mobile shows the pathway's own steps with the detail card opening in place. SPEC Slice H7 updated. Placeholders: the entity name, SEC number and office address are gone from the footer.
 
 ## Questions for the founders
 
