@@ -8,7 +8,7 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | `SEC Reg. No. [—]` | Footer bottom bar; About company details (hidden in production until filled) | `siteConfig.legal.secRegNo` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | `[Office address, Philippines]` | Footer; About company details; Organization JSON-LD `address` (all hidden/omitted in production until filled) | `siteConfig.address` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | Holiday dates in seasonal message | Utility bar | `src/config/seasonal.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
-| Three Insights articles (drafts) | Home → Insights | `content/insights/*.mdx` | Founders | Draft |
+| Three Insights articles (drafts) | Home → Insights | `content/insights/*.mdx` | Founders | Partly done: 2 published 2026-12-12 (case study, introducing post); the rest stay drafts |
 | Interim photo permissions | All photos | `public/images/interim/README.md` | Founders | Open |
 | Calculator / fee verification | Prices everywhere | `src/config/pricing.ts` (`verified`) | Payroll | Pending |
 | Setup fees, minimum term, notice period | EOR FAQ (answer excluded from JSON-LD) | `src/content/eor.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |

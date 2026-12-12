@@ -4,6 +4,14 @@ All seven articles are drafts written for the BehindDesk team to review. Facts w
 
 `legal` = needs a lawyer's review before `draft: false`.
 
+## Published on 2026-12-12 (founder decision)
+
+The founder approved publishing two articles on 2026-12-12; every other article stays `draft: true`.
+
+- `pascua-v-doessel-offshore-contractors.mdx`: the body was replaced with the case study from the old site (`legacy/index.html`, `#case-study`), in the old site's wording, restructured into MDX only. Its sources are now the two decisions the old site linked ([2025] FWCFB 43 and [2025] FWC 1833). The founder approved publishing it without the lawyer review below, overriding the `legal` gate, because the same text was already published on the old site. `reviewedBy` stays empty. The open items in its section below apply to the earlier draft summary, which is no longer in the file.
+- `introducing-behinddesk-global.mdx`: published with the body unchanged. It contained no old tagline and no `[…]` placeholder notes.
+- `featured: true` moved from `eor-outsourcing-or-contractor.mdx` (a draft) to the case study.
+
 ## For every article
 
 - [ ] A founder has read and approved the text
@@ -11,12 +19,12 @@ All seven articles are drafts written for the BehindDesk team to review. Facts w
 - [ ] The photo has written permission (photographer and every person in it), or has been replaced
 - [ ] `reviewedBy` is filled in where `disclaimer: "legal"`
 
-## eor-outsourcing-or-contractor.mdx (`legal`, featured)
+## eor-outsourcing-or-contractor.mdx (`legal`)
 
 - [ ] Wording matches your EOR service agreement and the EOR page
 - [ ] Philippine counsel confirms the description of contractors and misclassification risk
 
-## pascua-v-doessel-offshore-contractors.mdx (`legal`)
+## pascua-v-doessel-offshore-contractors.mdx (`legal`, published 2026-12-12 by founder decision, featured)
 
 - [ ] A lawyer checks the case summary against the three decisions: [2024] FWC 2669, [2025] FWCFB 43, [2025] FWC 1833
 - [ ] Confirm the merits decision date (27 June 2025) and compensation (A$10,800) against the decision itself. Our automated check could not open the FWC PDF; the figures come from L&E Global and Payoneer summaries
@@ -35,7 +43,7 @@ All seven articles are drafts written for the BehindDesk team to review. Facts w
 - [ ] Confirm the Australian Privacy Act ADM obligation (APP 1.7–1.9, from 10 December 2026)
 - [ ] Make sure the "four patterns" match how you actually build workflows
 
-## introducing-behinddesk-global.mdx (`none`)
+## introducing-behinddesk-global.mdx (`none`, published 2026-12-12)
 
 - [ ] Founders approve the story, which is taken from the About page
 - [ ] Decide whether to add the founding year once `siteConfig.founded` is set

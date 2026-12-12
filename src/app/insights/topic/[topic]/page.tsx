@@ -39,7 +39,8 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const topic = topicForSlug((await params).topic);
   if (!topic) return { title: "Not found", robots: { index: false } };
-  const count = topicCounts(await getInsights())[topic.category];
+  // Published only (drafts render in development but never make a topic indexable).
+  const count = topicCounts(await getPublishedInsights())[topic.category];
   return pageMetadata({
     title: `${topic.label} insights`,
     description: topic.seoDescription,
@@ -65,6 +66,7 @@ async function TopicJsonLd({ topic }: { topic: InsightTopic }) {
           description: topic.seoDescription,
           path,
           posts,
+          blogName: insightsSeo.blogName,
         }),
         breadcrumbJsonLd([
           { name: journalHero.breadcrumb.home, url: siteConfig.url },
