@@ -376,3 +376,8 @@ review, see `content/insights/REVIEW.md`).
   uses the same name as the /insights Blog JSON-LD ("The BehindDesk
   Journal", was "Insights"). A content test now checks that at most one
   article is featured and that it is published.
+- **Remaining five articles published (2026-12-15, founder decision,
+  `feature/favicon-theme`).** The two `legal` ones went out without the
+  lawyer's review; `content/insights/REVIEW.md` records that, what was
+  re-checked and two text corrections. All four topics now have articles,
+  so every topic page is indexable and in the sitemap.

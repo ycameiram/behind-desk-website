@@ -1,12 +1,23 @@
 # Insights: review checklist before publishing
 
-All seven articles are drafts written for the BehindDesk team to review. Facts were checked against the sources listed in each file's frontmatter on 11 December 2026. Laws and advisories change, so re-check anything dated before you publish.
+All seven articles are published (see the two founder decisions below). The unticked items are still open: work through them and correct the live articles if anything is wrong. Facts were checked against the sources listed in each file's frontmatter on 11 December 2026. Laws and advisories change, so re-check anything dated before you publish.
 
 `legal` = needs a lawyer's review before `draft: false`.
 
+## Published on 2026-12-15 (founder decision)
+
+The remaining five articles were approved for publishing on 2026-12-15. That includes the two marked `legal` (`13th-month-pay-philippines.mdx`, `eor-outsourcing-or-contractor.mdx`), published without the lawyer's review below: the gate was overridden, not completed. `reviewedBy` stays empty until a lawyer has read them.
+
+Re-checked that day against the sources that could be opened:
+
+- **13th-month pay:** Labor Advisory No. 21, the 24 December deadline, coverage, the formula, what basic salary excludes and the ₱90,000 ceiling match. No law raising the ceiling was found; bills are pending.
+- **First 90 days:** holiday pay (200% / 130%), night shift differential (10%) and Proclamation No. 1427 match. Corrected: Vancouver is 15 hours behind Philippine time all year, because British Columbia stopped changing its clocks in March 2026.
+- **AI with a human in the loop:** the Australian rule matches a law firm's summary. The Philippine advisory itself could not be opened, so "human intervention is required" was softened to "it calls for meaningful human intervention", in line with a secondary summary.
+- **EOR, outsourcing or contractor:** the case reference matches published summaries; the decisions themselves could not be opened.
+
 ## Published on 2026-12-12 (founder decision)
 
-The founder approved publishing two articles on 2026-12-12; every other article stays `draft: true`.
+The founder approved publishing two articles on 2026-12-12.
 
 - `pascua-v-doessel-offshore-contractors.mdx`: the body was replaced with the case study from the old site (`legacy/index.html`, `#case-study`), in the old site's wording, restructured into MDX only. Its sources are now the two decisions the old site linked ([2025] FWCFB 43 and [2025] FWC 1833). The founder approved publishing it without the lawyer review below, overriding the `legal` gate, because the same text was already published on the old site. `reviewedBy` stays empty. The open items in its section below apply to the earlier draft summary, which is no longer in the file.
 - `introducing-behinddesk-global.mdx`: published with the body unchanged. It contained no old tagline and no `[…]` placeholder notes.
