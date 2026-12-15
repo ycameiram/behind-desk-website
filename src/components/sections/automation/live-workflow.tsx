@@ -4,6 +4,7 @@ import { useInView, useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useReducer, useRef, useState } from "react";
 
 import { MotionToggle } from "@/components/ui/motion-toggle";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 import {
   deriveWorkflow,
   INITIAL_TICK,
@@ -47,7 +48,10 @@ export function LiveWorkflow(props: LiveWorkflowProps) {
   const { steps, humanStep, times, states } = props;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
-  const reduced = useReducedMotion();
+  // Reduced motion shows the completed state, which differs from the server
+  // HTML; switch only after hydration so React doesn't throw a mismatch.
+  const prefersReduced = useReducedMotion();
+  const reduced = useHydrated() && prefersReduced === true;
   const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [pageHidden, setPageHidden] = useState(false);

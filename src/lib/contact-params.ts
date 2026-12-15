@@ -2,6 +2,8 @@
  * /contact?topic=… deep links (Home service links, About careers band,
  * Talent enquiry CTA). A valid topic opens the form on step 2, preselected.
  */
+import "@/lib/zod-config";
+
 import { z } from "zod";
 
 import { contactTopicIds, type ContactTopicId } from "@/content/contact";

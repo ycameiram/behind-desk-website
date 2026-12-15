@@ -9,6 +9,7 @@ export type BreadcrumbItem = {
   /**
    * Omit on the current page (the last item). A last item WITH an href is a
    * parent link styled as the trail's end (article pages end on their topic).
+   * A middle item without one is a plain, muted grouping label.
    */
   href?: Route;
 };
@@ -57,9 +58,12 @@ export function Breadcrumb({ items, className, tone = "light" }: BreadcrumbProps
               >
                 {item.label}
               </Link>
+            ) : !last ? (
+              // A grouping label with no page of its own (e.g. "Legal").
+              <span>{item.label}</span>
             ) : (
               <span
-                aria-current={last ? "page" : undefined}
+                aria-current="page"
                 className={cn("font-semibold", navy ? "text-white" : "text-navy")}
               >
                 {item.label}

@@ -5,6 +5,8 @@ import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 import { PUBLISHED_SLUGS_ENV, publishedSlugs } from "./src/lib/insights/visibility";
+import { isIndexableDeployment, noindexHeaders } from "./src/lib/seo/indexing";
+import { securityHeaderRules } from "./src/lib/security-headers";
 
 /**
  * Published (non-draft) insight slugs, read once at build time and inlined
@@ -35,6 +37,10 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   env: { [PUBLISHED_SLUGS_ENV]: readPublishedInsightSlugs() },
+  images: {
+    // AVIF first (about 20% smaller than WebP for photos), WebP as fallback.
+    formats: ["image/avif", "image/webp"],
+  },
   pageExtensions: ["ts", "tsx"],
   poweredByHeader: false,
   turbopack: {
@@ -44,6 +50,22 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [
+      // Security headers on every response (src/lib/security-headers.ts).
+      ...securityHeaderRules(),
+      // Logos change rarely and keep their names: one day in the browser,
+      // then a week of background revalidation.
+      {
+        source: "/brand/:file*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+      // Previews and local builds: X-Robots-Tag noindex on every response.
+      ...noindexHeaders(isIndexableDeployment()),
+    ];
   },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({

@@ -6,6 +6,8 @@
  * automation-finder.test.ts. Labels and recommendation copy are verbatim
  * from the artboard's renderVals(); icons live with the UI (content).
  */
+import "@/lib/zod-config";
+
 import { z } from "zod";
 
 export const finderTaskIds = [

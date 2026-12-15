@@ -1,17 +1,28 @@
-import { Container } from "@/components/layout/Container";
+import { LegalPage } from "@/components/sections/legal/legal-page";
+import { legalMeta, legalUi, termsOfUse } from "@/content/legal";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { legalPageJsonLd } from "@/lib/seo/legal-jsonld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const generateMetadata = pageMetadata({
-  title: "Terms of Use",
-  description: "Terms governing use of the BehindDesk Global website.",
-  path: "/terms",
+  title: legalMeta.terms.title,
+  description: legalMeta.terms.description,
+  path: legalMeta.terms.path,
+});
+
+const jsonLd = legalPageJsonLd({
+  name: termsOfUse.name,
+  description: legalMeta.terms.description,
+  path: termsOfUse.path,
+  updated: termsOfUse.updated,
+  homeLabel: legalUi.breadcrumb.home,
 });
 
 export default function TermsPage() {
   return (
-    <Container className="py-24">
-      <h1 className="text-h1">Terms of Use</h1>
-      <p className="mt-6 lead">TODO: Port content from legacy/terms.html.</p>
-    </Container>
+    <>
+      <JsonLd data={jsonLd} />
+      <LegalPage doc={termsOfUse} />
+    </>
   );
 }

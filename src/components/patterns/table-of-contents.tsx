@@ -9,19 +9,34 @@ import { useScrollSpy } from "@/lib/hooks/use-scroll-spy";
 import { spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-export type TocHeading = { id: string; text: string };
+/** One entry; `number` (e.g. "01") shows in gold before the text. */
+export type TocHeading = { id: string; text: string; number?: string };
 
 type TocProps = { headings: readonly TocHeading[]; heading: string };
 
+/** Gold section number before an entry's text, when given. */
+function TocNumber({ number }: { number?: string }) {
+  if (!number) return null;
+  return <span className="min-w-5 font-semibold text-gold-text">{number}</span>;
+}
+
 /**
- * Sticky "On this page" (lg and up): scroll-spy highlights the section in
- * view with aria-current="location"; the gold left border is a layoutId
- * indicator on the shared spring. Links are plain anchors, so smooth
- * scrolling follows the site's reduced-motion rule (html scroll-behavior).
+ * Sticky "On this page" (lg and up; articles and legal pages): scroll-spy
+ * highlights the section in view with aria-current="location"; the gold
+ * left border is a layoutId indicator on the shared spring. Links are
+ * plain anchors, so smooth scrolling follows the site's reduced-motion
+ * rule (html scroll-behavior).
  */
-export function TableOfContents({ headings, heading }: TocProps) {
+export function TableOfContents({
+  headings,
+  heading,
+  offset = 140,
+}: TocProps & {
+  /** Distance from the viewport top at which a section counts as current. */
+  offset?: number;
+}) {
   const ids = useMemo(() => headings.map((h) => h.id), [headings]);
-  const active = useScrollSpy(ids, 140);
+  const active = useScrollSpy(ids, offset);
   return (
     <nav aria-label={heading}>
       <p className="m-0 border-b border-line-soft pb-3 text-xs font-semibold tracking-[0.14em] text-muted uppercase">
@@ -34,7 +49,7 @@ export function TableOfContents({ headings, heading }: TocProps) {
             <li key={h.id} className="relative">
               {on && (
                 <m.span
-                  layoutId="article-toc-indicator"
+                  layoutId="toc-indicator"
                   transition={spring}
                   aria-hidden="true"
                   className="absolute inset-y-0 left-0 w-0.5 bg-gold"
@@ -44,10 +59,11 @@ export function TableOfContents({ headings, heading }: TocProps) {
                 href={`#${h.id}`}
                 aria-current={on ? "location" : undefined}
                 className={cn(
-                  "block border-l-2 border-line-soft py-2 pl-3.5 text-sm leading-[1.4] no-underline transition-colors duration-200 motion-reduce:transition-none",
+                  "flex gap-2.5 border-l-2 border-line-soft py-2 pl-3.5 text-sm leading-[1.4] no-underline transition-colors duration-200 motion-reduce:transition-none",
                   on ? "font-semibold text-navy" : "text-muted hover:text-navy",
                 )}
               >
+                <TocNumber number={h.number} />
                 {h.text}
               </a>
             </li>
@@ -92,8 +108,9 @@ export function TableOfContentsDisclosure({ headings, heading }: TocProps) {
             <a
               href={`#${h.id}`}
               onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center text-[15px] text-navy no-underline hover:text-gold-text"
+              className="flex min-h-11 items-center gap-2.5 text-[15px] text-navy no-underline hover:text-gold-text"
             >
+              <TocNumber number={h.number} />
               {h.text}
             </a>
           </li>

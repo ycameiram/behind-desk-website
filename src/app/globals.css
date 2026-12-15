@@ -491,3 +491,12 @@
     }
   }
 }
+
+/* Print ("Print or save as PDF" on the legal pages): the layout chrome,
+   tabs, table of contents and cards carry print:hidden; the text keeps
+   its screen styles on comfortable page margins. */
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+}

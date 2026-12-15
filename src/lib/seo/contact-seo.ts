@@ -1,4 +1,4 @@
-import { servedCountries, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { contactMeta } from "@/content/contact";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { faqJsonLd, type FaqItem } from "@/lib/seo/faq-jsonld";
@@ -7,9 +7,10 @@ import { organizationEntity, type JsonLdObject } from "@/lib/seo/json-ld";
 export const META_DESCRIPTION_MAX = 160;
 
 /**
- * ContactPage with the Organization as main entity and its customer-service
- * contact point. No `hoursAvailable`: office hours are not published. Never
- * contains a bracket.
+ * ContactPage with the Organization as main entity, which carries the
+ * customer-service contact point (contactPointEntity in json-ld.tsx, shared
+ * with every page's Organization). No `hoursAvailable`: office hours are
+ * not published. Never contains a bracket.
  */
 export function contactPageJsonLd({
   url,
@@ -24,16 +25,7 @@ export function contactPageJsonLd({
     name: `${contactMeta.title} | ${siteConfig.name}`,
     description,
     url,
-    mainEntity: {
-      ...organizationEntity(),
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "customer service",
-        email: siteConfig.email,
-        areaServed: servedCountries.map((country) => ({ "@type": "Country", name: country.name })),
-        availableLanguage: ["English"],
-      },
-    },
+    mainEntity: organizationEntity(),
   };
 }
 

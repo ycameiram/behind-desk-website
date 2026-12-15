@@ -83,8 +83,9 @@ const articles = (n: number) => (n === 1 ? "1 article" : `${n} articles`);
 
 /** Insights.dc.html hero. */
 /** /insights metadata, JSON-LD and the RSS channel. */
+/** Search title (was "Insights"): needs founder approval (docs/seo-performance/REPORT.md). */
 export const insightsSeo = {
-  title: "Insights",
+  title: "Insights on EOR, Talent and Automation",
   description:
     "Practical guides on Employer of Record, offshore teams and business automation in the Philippines, written by the BehindDesk team.",
   blogName: "The BehindDesk Journal",

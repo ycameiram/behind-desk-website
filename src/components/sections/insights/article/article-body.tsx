@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/layout/Container";
+import { TableOfContents, TableOfContentsDisclosure } from "@/components/patterns/table-of-contents";
 import { articlePage } from "@/content/insights";
 import type { InsightMeta } from "@/lib/insights";
 
 import { ArticleEnd, ArticleRail } from "./article-end";
-import { TableOfContents, TableOfContentsDisclosure } from "./table-of-contents";
 
 /**
  * Article.dc.html body grid. xl: sticky TOC (220) · body (≤680) · sticky

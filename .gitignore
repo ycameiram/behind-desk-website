@@ -49,6 +49,7 @@ next-env.d.ts
 # stay local (unit tests *.test.ts ARE committed; CI runs them)
 /e2e/
 /.artifacts/
+/.lighthouseci/
 docs/**/screenshots/
 *.webm
 *.trace.zip

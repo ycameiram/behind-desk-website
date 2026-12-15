@@ -13,7 +13,7 @@ import { brandTaglineText } from "@/content/shared/brand";
  */
 export function Footer() {
   return (
-    <footer className="bg-navy-deep text-[15px] text-on-navy-muted">
+    <footer className="bg-navy-deep text-[15px] text-on-navy-muted print:hidden">
       <Container className="pt-[72px] pb-9">
         <div className="flex flex-wrap justify-between gap-12">
           <div className="max-w-[380px] flex-[1_1_300px]">

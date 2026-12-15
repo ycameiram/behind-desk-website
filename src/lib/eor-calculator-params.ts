@@ -5,6 +5,8 @@
  * its default without discarding the rest. Defaults are omitted when
  * serializing, so the bare page URL stays clean.
  */
+import "@/lib/zod-config";
+
 import { z } from "zod";
 
 import { pricing } from "@/config/pricing";

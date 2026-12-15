@@ -17,8 +17,9 @@ import {
 
 import { siteConfig } from "@/config/site";
 
+/** Search title (was "About BehindDesk Global"): needs founder approval (docs/seo-performance/REPORT.md). */
 export const aboutMeta = {
-  title: "About BehindDesk Global",
+  title: "About BehindDesk Global, a Philippines-based partner",
   /**
    * Trimmed from the brief's draft to stay ≤160 characters (the full
    * sentence was 190; "delivered with clear arrangements and" removed).

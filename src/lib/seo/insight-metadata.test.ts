@@ -58,4 +58,21 @@ describe("insightArticleMetadata", () => {
     expect(md.openGraph).toMatchObject({ modifiedTime: "2026-12-10T00:00:00.000Z" });
     expect(md.robots).toEqual({ index: false, follow: false });
   });
+
+  it("prefers seoTitle and seoDescription for search results and share cards", async () => {
+    const md = await insightArticleMetadata(
+      {
+        post: { ...post, seoTitle: "Short title", seoDescription: "Longer description." },
+        section: "S",
+      },
+      parent(),
+    );
+    expect(md.title).toBe("Short title");
+    expect(md.description).toBe("Longer description.");
+    expect(md.openGraph).toMatchObject({
+      title: "Short title | BehindDesk Global",
+      description: "Longer description.",
+    });
+    expect(md.twitter).toMatchObject({ description: "Longer description." });
+  });
 });

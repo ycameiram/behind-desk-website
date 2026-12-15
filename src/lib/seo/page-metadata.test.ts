@@ -12,14 +12,15 @@ const parent = (): ResolvingMetadata =>
   } as unknown as ResolvedMetadata);
 
 describe("pageMetadata", () => {
-  it("sets the page's own canonical and og:url with the parent's hashed image", async () => {
+  it("sets the page's own canonical and og:url, leaving the image to the route's file", async () => {
     const md = await pageMetadata({
       title: "Contact",
       description: "Get in touch.",
       path: "/contact",
     })({}, parent());
     expect(md.alternates).toEqual({ canonical: "/contact" });
-    expect(md.openGraph).toMatchObject({ url: "/contact", images: [hashed], type: "website" });
+    expect(md.openGraph).toMatchObject({ url: "/contact", type: "website" });
+    expect(md.openGraph).not.toHaveProperty("images");
     expect(md.twitter).toMatchObject({ card: "summary_large_image" });
     expect(md.twitter).not.toHaveProperty("images");
   });

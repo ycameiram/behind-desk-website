@@ -143,7 +143,10 @@ async function TopicContent({ params }: Pick<PageProps<"/insights/topic/[topic]"
     <>
       <TopicJsonLd topic={topic} />
       <JournalHero {...hero} aside={<JournalSearch {...journalSearch} />} />
-      <JournalListing items={listingItems(posts)} copy={journalListing} />
+      <JournalListing
+        items={listingItems(posts, { prioritiseFirst: true })}
+        copy={journalListing}
+      />
       <BrowseTopics
         headingId="more-topics"
         heading={moreTopics.heading}
