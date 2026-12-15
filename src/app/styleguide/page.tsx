@@ -25,6 +25,7 @@ import { formatUsd } from "@/lib/calculator";
 export const metadata: Metadata = {
   title: "Styleguide",
   robots: { index: false, follow: false },
+  alternates: { canonical: null },
 };
 
 const coreColors = [

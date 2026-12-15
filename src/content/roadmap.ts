@@ -1,9 +1,8 @@
 import { automationStages, phaseIndex, type AutomationStage } from "@/content/automation-process";
 
 /**
- * Roadmap data, verbatim from docs/design/reference/Roadmap.dc.html (step
- * titles, phases, descriptions, lists, outcomes) and Mobile.dc.html (the
- * generic 8-step mobile stepper). The `auto` pathway derives from
+ * Roadmap data: five steps per pathway (shortened from Roadmap.dc.html on
+ * founder request, 2026-12-12). The `auto` pathway derives from
  * content/automation-process.ts, the single source for the automation
  * stages. Unit-tested in roadmap.test.ts.
  */
@@ -39,91 +38,82 @@ function toRoadmapStep(stage: AutomationStage): RoadmapStep {
   };
 }
 
+/** Two consecutive automation stages as one roadmap step (5-step roadmap). */
+function mergeStages(
+  first: AutomationStage,
+  second: AutomationStage,
+  copy: { title: string; description: string; outcome: string },
+): RoadmapStep {
+  const a = toRoadmapStep(first);
+  const b = toRoadmapStep(second);
+  return { ...copy, phase: a.phase, you: [...a.you, ...b.you], we: [...a.we, ...b.we] };
+}
+
+const [discoveryCall, processReview, blueprint, build, test, launch, monitor] = automationStages;
+
+/**
+ * Five steps per pathway (founder request, 2026-12-12). EOR titles and
+ * descriptions are the founder's wording, verbatim; the who-does-what lists
+ * and outcomes are carried over from the earlier eight-step roadmap.
+ */
 export const roadmapPaths: Record<RoadmapPathId, RoadmapStep[]> = {
   eor: [
     {
-      title: "Discovery",
+      title: "Confirm your requirements",
       phase: 0,
-      description: "A 30-minute call about your business, the role and how you want to work.",
-      you: ["Share the role and your goals", "Tell us if you have already chosen someone"],
-      we: ["Explain how our EOR model works", "Answer cost and timing questions"],
-      outcome: "A clear answer on whether EOR fits",
-    },
-    {
-      title: "Scope & responsibilities",
-      phase: 0,
-      description: "We confirm the role, salary, start date and who handles what, in writing.",
-      you: ["Confirm salary, benefits and schedule"],
-      we: ["Document responsibilities", "Prepare a full cost breakdown"],
+      description:
+        "Confirm your selected professional, employment terms, compensation and intended start date.",
+      you: [
+        "Share the role and your goals",
+        "Nominate your candidate, or approve a role brief",
+        "Confirm salary, benefits and schedule",
+      ],
+      we: ["Explain how our EOR model works", "Prepare a full cost breakdown"],
       outcome: "Written scope and a full cost estimate",
     },
     {
-      title: "Agreement",
+      title: "Finalize your agreement",
       phase: 1,
-      description: "You review and sign the EOR service agreement.",
-      you: ["Review the terms", "Sign the agreement"],
+      description:
+        "Review and sign the service agreement and complete the agreed funding requirements.",
+      you: ["Review the terms", "Sign the agreement", "Fund the first payroll as agreed"],
       we: ["Walk you through any clause you ask about"],
       outcome: "Signed agreement and confirmed fees",
     },
     {
-      title: "Your professional",
+      title: "Prepare employment documents",
       phase: 1,
-      description: "Bring the person you have chosen, or ask us to recruit for US$300 one-off.",
-      you: ["Nominate your candidate, or approve a role brief", "Interview shortlisted candidates"],
-      we: [
-        "Confirm the role and employment details",
-        "Source and screen candidates, if requested",
-      ],
+      description:
+        "Coordinate employment documentation, required information and contract signing.",
+      you: ["Share onboarding and system access needs"],
+      we: ["Issue the employment contract", "Collect documents and set up records"],
       outcome: "Your professional confirmed",
     },
     {
-      title: "Documents & onboarding",
+      title: "Set up employment",
       phase: 1,
-      description: "Employment contract, onboarding paperwork and employee records.",
-      you: ["Share onboarding and system access needs"],
-      we: ["Issue the employment contract", "Collect documents and set up records"],
-      outcome: "Professional onboarded",
-    },
-    {
-      title: "Payroll & statutory setup",
-      phase: 1,
-      description: "Payroll and government contributions are put in place.",
-      you: ["Fund the first payroll as agreed"],
+      description: "Coordinate payroll, applicable registrations, onboarding and employee records.",
+      you: ["Provide tools and system access"],
       we: ["Set up payroll", "Register SSS, PhilHealth and Pag-IBIG contributions"],
       outcome: "Ready for the first pay cycle",
     },
     {
-      title: "Employment starts",
+      title: "Welcome your new team member",
       phase: 2,
-      description: "Your professional begins working with your team.",
-      you: ["Direct daily work and priorities", "Provide tools and system access"],
-      we: ["Confirm the start and check in after week one"],
+      description:
+        "Your professional begins work, with ongoing employment administration and support as agreed.",
+      you: ["Direct daily work and priorities", "Approve leave as agreed"],
+      we: ["Confirm the start and check in after week one", "Run payroll and remittances"],
       outcome: "Work begins under your direction",
-    },
-    {
-      title: "Ongoing administration",
-      phase: 2,
-      description: "Monthly payroll, contributions, 13th-month pay and records.",
-      you: ["Manage performance and priorities", "Approve leave as agreed"],
-      we: ["Run payroll and remittances", "Keep records and agreed HR administration"],
-      outcome: "One predictable monthly invoice",
     },
   ],
   talent: [
     {
-      title: "Discovery",
+      title: "Discovery & role brief",
       phase: 0,
       description: "We learn about your team, workload and the skills you need.",
-      you: ["Describe the work and the outcomes you want"],
-      we: ["Recommend an engagement model"],
-      outcome: "A recommended model and next steps",
-    },
-    {
-      title: "Role & scope",
-      phase: 0,
-      description: "Hours, responsibilities, tools, budget and how success is measured.",
-      you: ["Confirm hours, tools and budget"],
-      we: ["Write the role brief", "Confirm pricing"],
+      you: ["Describe the work and the outcomes you want", "Confirm hours, tools and budget"],
+      we: ["Recommend an engagement model", "Write the role brief"],
       outcome: "An approved role brief",
     },
     {
@@ -154,20 +144,27 @@ export const roadmapPaths: Record<RoadmapPathId, RoadmapStep[]> = {
       title: "Service begins",
       phase: 2,
       description: "Your dedicated professional starts working with your team.",
-      you: ["Set priorities for the work"],
-      we: ["Check in closely during the first weeks"],
-      outcome: "Work underway",
-    },
-    {
-      title: "Ongoing coordination",
-      phase: 2,
-      description: "Regular check-ins, billing and support as your needs change.",
-      you: ["Share feedback"],
-      we: ["Coordinate the service", "Help you scale up or down"],
+      you: ["Set priorities for the work", "Share feedback"],
+      we: ["Check in closely during the first weeks", "Help you scale up or down"],
       outcome: "Support that adjusts with you",
     },
   ],
-  auto: automationStages.map(toRoadmapStep),
+  auto: [
+    mergeStages(discoveryCall!, processReview!, {
+      title: "Discovery & process review",
+      description: "A 30-minute call about your goals, then we map one process end to end.",
+      outcome: "A current-state process map",
+    }),
+    toRoadmapStep(blueprint!),
+    toRoadmapStep(build!),
+    toRoadmapStep(test!),
+    mergeStages(launch!, monitor!, {
+      title: "Launch & optimise",
+      description:
+        "The workflow goes live, we train your team, then keep improving it if you want.",
+      outcome: "A live workflow that keeps up",
+    }),
+  ],
 };
 
 export const roadmapTabs: { id: RoadmapPathId; label: string }[] = [
@@ -177,24 +174,11 @@ export const roadmapTabs: { id: RoadmapPathId; label: string }[] = [
 ];
 
 export const roadmapDefaults = {
+  eyebrow: "HOW IT WORKS",
   heading: "From first call to ongoing support.",
   intro: "Choose a service to see exactly what happens at each step, who does what, and what you get.",
-  footerNote:
-    "Timelines depend on the role and scope; we confirm yours in writing. Candidate availability is never guaranteed.",
   footerCta: "Start with step 1: book a discovery call →",
 } as const;
-
-/** Mobile vertical stepper (Mobile.dc.html "HOW IT WORKS"), service-agnostic. */
-export const roadmapGenericSteps: { title: string; text: string }[] = [
-  { title: "Discover", text: "Book a call; we learn your goals." },
-  { title: "Define", text: "Scope, model, timeline and budget." },
-  { title: "Recommend", text: "Proposed solution and pricing." },
-  { title: "Agree", text: "Sign the service agreement." },
-  { title: "Select or plan", text: "Choose your professional or build plan." },
-  { title: "Set up", text: "Documents, access and configuration." },
-  { title: "Launch", text: "Work begins or your solution goes live." },
-  { title: "Ongoing support", text: "Administration or optimisation, as agreed." },
-];
 
 /** Mobile pathway tab labels (Mobile.dc.html "Your pathway"). */
 export const roadmapMobileTabLabels: Record<RoadmapPathId, string> = {

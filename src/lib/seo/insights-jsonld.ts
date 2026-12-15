@@ -1,7 +1,7 @@
 import { siteConfig } from "@/config/site";
 import type { InsightMeta } from "@/lib/insights/queries";
 import { isoDay } from "@/lib/insights/format";
-import type { JsonLdObject } from "@/lib/seo/json-ld";
+import { type JsonLdObject, ORGANIZATION_ID, organizationLogo } from "@/lib/seo/json-ld";
 
 type PostSummary = Pick<InsightMeta, "slug" | "title" | "excerpt" | "image" | "date" | "updated">;
 
@@ -13,9 +13,10 @@ export const insightUrl = (slug: string) => absolute(`/insights/${slug}`);
 export function insightOrganization(): JsonLdObject {
   return {
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: { "@type": "ImageObject", url: absolute(siteConfig.logo) },
+    logo: organizationLogo(),
   };
 }
 
@@ -54,20 +55,24 @@ export function blogJsonLd({ name, description, path, posts }: ListingInput): Js
   };
 }
 
-/** Topic page: CollectionPage whose main entity is the ItemList of articles. */
+/**
+ * Topic page: CollectionPage whose main entity is the ItemList of articles,
+ * part of the Blog that /insights declares (same name, so the two match).
+ */
 export function collectionPageJsonLd({
   name,
   description,
   path,
   posts,
-}: ListingInput): JsonLdObject {
+  blogName,
+}: ListingInput & { blogName: string }): JsonLdObject {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name,
     description,
     url: absolute(path),
-    isPartOf: { "@type": "Blog", name: "Insights", url: absolute("/insights") },
+    isPartOf: { "@type": "Blog", name: blogName, url: absolute("/insights") },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: posts.length,

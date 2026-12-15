@@ -24,6 +24,8 @@ Set `draft: false` only when **all** of these are done:
 | `tag`        | yes      | string                                              | Short label shown as the eyebrow, e.g. "Case law"                        |
 | `category`   | yes      | `eor` \| `talent` \| `automation` \| `company`      | Drives the topic filter on /insights                                     |
 | `excerpt`    | yes      | string, 160 characters or fewer                     | Index card text and meta description                                     |
+| `seoTitle`   | no       | string, 40 characters or fewer                      | Search-result title when `title` is too long (" \| BehindDesk Global" is added) |
+| `seoDescription` | no   | string, 120–160 characters                          | Meta description when the excerpt is too short for search results         |
 | `date`       | yes      | `YYYY-MM-DD`                                        | Publication date, used for sorting and the sitemap                       |
 | `updated`    | no       | `YYYY-MM-DD`                                        | Shown as "Updated" when the text changes materially                      |
 | `image`      | yes      | path under `/public`                                | Card and Open Graph image                                                |

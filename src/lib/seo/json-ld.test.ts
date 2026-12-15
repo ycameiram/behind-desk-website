@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { aboutPageJsonLd, organizationJsonLd, serviceJsonLd } from "./json-ld";
+import { siteConfig } from "@/config/site";
+
+import {
+  aboutPageJsonLd,
+  ORGANIZATION_ID,
+  organizationJsonLd,
+  serviceJsonLd,
+  WEBSITE_ID,
+  websiteJsonLd,
+} from "./json-ld";
 
 describe("organizationJsonLd", () => {
   it("omits foundingDate and address while they are placeholders", () => {
@@ -25,12 +34,65 @@ describe("organizationJsonLd", () => {
     });
   });
 
-  it("always carries name, url, logo, email and areaServed", () => {
+  it("always carries id, name, url, logo, email and areaServed", () => {
     const org = organizationJsonLd();
-    expect(org).toMatchObject({ "@type": "Organization", name: "BehindDesk Global" });
-    expect(org).toHaveProperty("logo");
-    expect(org).toHaveProperty("email");
+    expect(org).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: "BehindDesk Global",
+      alternateName: "BehindDesk",
+      url: siteConfig.url,
+      email: siteConfig.email,
+    });
     expect(Array.isArray(org.areaServed)).toBe(true);
+  });
+
+  it("uses the 512px PNG logo, not the SVG (search engines reject SVG logos)", () => {
+    expect(organizationJsonLd().logo).toEqual({
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/brand/behinddesk-logo-512.png`,
+      width: 512,
+      height: 512,
+    });
+  });
+
+  it("has a customer-service contact point with the public email and no phone", () => {
+    const point = organizationJsonLd().contactPoint as Record<string, unknown>;
+    expect(point).toMatchObject({
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: siteConfig.email,
+      availableLanguage: ["English"],
+    });
+    expect(point).not.toHaveProperty("telephone");
+  });
+
+  it("leaves sameAs out while siteConfig.social is empty", () => {
+    expect(siteConfig.social).toEqual([]);
+    expect(organizationJsonLd()).not.toHaveProperty("sameAs");
+  });
+
+  it("never contains a bracketed placeholder", () => {
+    // A placeholder looks like "[Year]"; JSON arrays (`["English"]`) are fine.
+    expect(JSON.stringify(organizationJsonLd())).not.toMatch(/\[[A-Za-z][^\]"]*\]/);
+  });
+});
+
+describe("websiteJsonLd", () => {
+  it("names the site, its short name and publisher, with no SearchAction", () => {
+    const site = websiteJsonLd();
+    expect(site).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      name: "BehindDesk Global",
+      alternateName: "BehindDesk",
+      url: siteConfig.url,
+      inLanguage: "en",
+      publisher: { "@id": ORGANIZATION_ID },
+    });
+    expect(site).not.toHaveProperty("potentialAction");
   });
 });
 
@@ -83,5 +145,9 @@ describe("serviceJsonLd", () => {
 
   it("has no catalog unless one is given", () => {
     expect(serviceJsonLd(base)).not.toHaveProperty("hasOfferCatalog");
+  });
+
+  it("points its provider at the one Organization entity", () => {
+    expect(serviceJsonLd(base).provider).toMatchObject({ "@id": ORGANIZATION_ID });
   });
 });

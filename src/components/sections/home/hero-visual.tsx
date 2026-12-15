@@ -43,7 +43,7 @@ function CardReveal({ reduced, children }: { reduced: boolean; children: ReactNo
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewportOnce}
       transition={reduced ? { duration: 0 } : { ...tween(0.5), delay: 0.25 }}
-      className="absolute bottom-0 -left-8 hidden max-w-[330px] items-center gap-4 rounded-card-sm bg-navy px-6 py-[22px] shadow-float md:flex"
+      className="absolute bottom-0 -left-8 hidden max-w-[380px] items-center gap-4 rounded-card-sm bg-navy px-6 py-[22px] shadow-float md:flex"
     >
       {children}
     </m.div>

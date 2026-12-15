@@ -1,6 +1,6 @@
 import type { Metadata, ResolvingMetadata } from "next";
 
-import { inheritedOgImages, pageOpenGraph, pageTwitter } from "@/lib/seo/og-image";
+import { pageOpenGraph, pageTwitter } from "@/lib/seo/og-image";
 
 type PageMetadataInput = {
   title: string;
@@ -16,10 +16,11 @@ type PageMetadataInput = {
 
 /**
  * A page's `generateMetadata`: title, description, canonical, plus Open
- * Graph / Twitter with the page's own url, the tab title (root template
- * applied, read from the parent so it is defined once) and the site OG
- * image as Next resolved it, content-hash query included. Awaiting the
- * parent reads no runtime data, so pages still prerender.
+ * Graph / Twitter with the page's own url and the tab title (root template
+ * applied, read from the parent so it is defined once). The share image
+ * comes from the route's own opengraph-image.tsx, which every route using
+ * this must have (src/lib/seo/og-card.test.ts checks). Awaiting the parent
+ * reads no runtime data, so pages still prerender.
  *
  * Usage: `export const generateMetadata = pageMetadata({ ... });`
  */
@@ -43,12 +44,7 @@ export function pageMetadata({
       description,
       alternates: { canonical: path, ...(alternateTypes ? { types: alternateTypes } : {}) },
       ...(robots ? { robots } : {}),
-      openGraph: pageOpenGraph({
-        title: tabTitle,
-        description,
-        path,
-        images: await inheritedOgImages(resolvedParent),
-      }),
+      openGraph: pageOpenGraph({ title: tabTitle, description, path }),
       twitter: pageTwitter({ title: tabTitle, description }),
     };
   };

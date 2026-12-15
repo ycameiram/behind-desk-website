@@ -3,8 +3,8 @@
  * two never drift; the About page uses the same words as its H1 copy.
  */
 export const brandTagline = {
-  lead: "Behind your business.",
-  close: "Beyond expectations.",
+  lead: "Your Business in the Spotlight.",
+  close: "Our Team Behind It.",
 } as const;
 
 export const brandTaglineText = `${brandTagline.lead} ${brandTagline.close}`;

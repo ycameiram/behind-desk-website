@@ -195,6 +195,7 @@ guardrails, engage, people band, FAQ and closing CTA → SEO → QA.
   - Code
   - ListChecks
   - ArrowsClockwise (change log)
+- **Placeholders removed (2026-12-12, founder request):** the "[Security details to confirm.]" and "[Pricing ranges to confirm.]" notes are gone, so all six FAQ answers are now in the FAQPage JSON-LD. The homepage roadmap's automation pathway is condensed to five steps (the process section on this page keeps all seven stages).
 
 ## Differences from the reference
 

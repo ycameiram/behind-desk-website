@@ -46,5 +46,9 @@ describe("content/insights/*.mdx", () => {
     );
     expect(entries.length).toBeGreaterThan(0);
     expect(() => validateCollection(entries)).not.toThrow();
+    // README: one published article at a time is featured (drafts never are).
+    const featured = entries.filter((e) => e.featured);
+    expect(featured.length).toBeLessThanOrEqual(1);
+    for (const entry of featured) expect(entry.draft, entry.slug).toBe(false);
   });
 });

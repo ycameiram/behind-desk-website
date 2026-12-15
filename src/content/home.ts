@@ -400,3 +400,10 @@ export const finalCta = {
 } as const;
 
 export type IconEntry = { icon: PhosphorIcon };
+
+/** Search title and description: proposed in docs/seo-performance/REPORT.md, needs founder approval. */
+export const homeMeta = {
+  /** Was "BehindDesk Global | Employer of Record and talent in the Philippines" (68 characters). */
+  title: "BehindDesk Global | Philippine EOR, Talent and Automation",
+  description: siteConfig.description,
+} as const;

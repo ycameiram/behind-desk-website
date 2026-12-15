@@ -1,17 +1,28 @@
-import { Container } from "@/components/layout/Container";
+import { LegalPage } from "@/components/sections/legal/legal-page";
+import { legalMeta, legalUi, privacyPolicy } from "@/content/legal";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { legalPageJsonLd } from "@/lib/seo/legal-jsonld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const generateMetadata = pageMetadata({
-  title: "Privacy Policy",
-  description: "How BehindDesk Global collects, uses and protects personal information.",
-  path: "/privacy",
+  title: legalMeta.privacy.title,
+  description: legalMeta.privacy.description,
+  path: legalMeta.privacy.path,
+});
+
+const jsonLd = legalPageJsonLd({
+  name: privacyPolicy.name,
+  description: legalMeta.privacy.description,
+  path: privacyPolicy.path,
+  updated: privacyPolicy.updated,
+  homeLabel: legalUi.breadcrumb.home,
 });
 
 export default function PrivacyPage() {
   return (
-    <Container className="py-24">
-      <h1 className="text-h1">Privacy Policy</h1>
-      <p className="mt-6 lead">TODO: Port content from legacy/privacy.html.</p>
-    </Container>
+    <>
+      <JsonLd data={jsonLd} />
+      <LegalPage doc={privacyPolicy} />
+    </>
   );
 }

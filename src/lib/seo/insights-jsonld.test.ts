@@ -52,10 +52,16 @@ describe("collectionPageJsonLd", () => {
       description: "d",
       path: "/insights/topic/eor-and-employment",
       posts: [b, a],
+      blogName: "The BehindDesk Journal",
     });
     expect(data).toMatchObject({
       "@type": "CollectionPage",
       url: `${siteConfig.url}/insights/topic/eor-and-employment`,
+      isPartOf: {
+        "@type": "Blog",
+        name: "The BehindDesk Journal",
+        url: `${siteConfig.url}/insights`,
+      },
       mainEntity: { "@type": "ItemList", numberOfItems: 2 },
     });
     const items = (data.mainEntity as { itemListElement: Record<string, unknown>[] })
@@ -72,7 +78,12 @@ describe("blogPostingJsonLd", () => {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: { "@type": "ImageObject", url: `${siteConfig.url}${siteConfig.logo}` },
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}${siteConfig.logoPng.src}`,
+        width: 512,
+        height: 512,
+      },
     };
     expect(data).toMatchObject({
       "@type": "BlogPosting",

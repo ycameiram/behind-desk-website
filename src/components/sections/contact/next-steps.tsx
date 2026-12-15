@@ -1,26 +1,16 @@
 import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
-import { contactGoodToKnow, contactNextSteps, contactPlaceholderValues } from "@/content/contact";
-import { fillPlaceholders } from "@/lib/placeholders";
+import { contactGoodToKnow, contactNextSteps } from "@/content/contact";
 import { cn } from "@/lib/utils";
-
-const dev = process.env.NODE_ENV !== "production";
 
 /**
  * Beside the form: "What happens next" (numbered steps on a connecting line,
- * staggering in on scroll) and "Good to know". Rows holding a placeholder
- * are dropped in production.
+ * staggering in on scroll) and "Good to know".
  */
 export function ContactAside({ className }: { className?: string }) {
-  const fill = (text: string) => fillPlaceholders(text, contactPlaceholderValues, dev);
-  const steps = contactNextSteps.steps.flatMap((step) => {
-    const title = fill(step.title);
-    return title ? [{ ...step, title }] : [];
-  });
-  const { hours, location, privacy } = contactGoodToKnow;
-  const hoursText = fill(hours.text);
-  const city = fill(location.city) ?? "";
+  const { steps } = contactNextSteps;
+  const { location, privacy } = contactGoodToKnow;
 
   return (
     <aside aria-labelledby="contact-next-heading" className={cn("flex flex-col gap-9", className)}>
@@ -52,14 +42,8 @@ export function ContactAside({ className }: { className?: string }) {
       </div>
       <div className="flex flex-col gap-[18px] border-t border-line-soft pt-7">
         <Eyebrow>{contactGoodToKnow.eyebrow}</Eyebrow>
-        {hoursText && (
-          <Row icon={hours.icon}>
-            <strong className="text-navy">{hours.label}</strong> {hoursText}
-          </Row>
-        )}
         <Row icon={location.icon}>
-          <strong className="text-navy">{location.label}</strong> {city}
-          {location.text}
+          <strong className="text-navy">{location.label}</strong> {location.text}
         </Row>
         <Row icon={privacy.icon}>
           {privacy.before}

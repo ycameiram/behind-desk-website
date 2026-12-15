@@ -3,20 +3,14 @@ import { Reveal } from "@/components/motion/reveal";
 import { DetailList } from "@/components/patterns/detail-list";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { aboutCompanyDetails } from "@/content/about";
-import { resolvePlaceholders } from "@/lib/placeholders";
 
 /**
  * A8 — Company details (About.dc.html #company): heading block beside
- * the bordered definition list. Rows whose value is still a
- * [placeholder] are dropped in production and marked in development,
- * so the live site never shows brackets.
+ * the bordered definition list. Registered name, SEC number and office
+ * were removed on founder request (2026-12-12).
  */
 export function AboutCompanyDetails() {
-  const rows = resolvePlaceholders(
-    aboutCompanyDetails.rows,
-    (row) => row.value,
-    process.env.NODE_ENV !== "production",
-  );
+  const { rows } = aboutCompanyDetails;
   return (
     <section id={aboutCompanyDetails.id} className="bg-paper py-16 md:py-[88px]">
       <Container className="flex flex-wrap items-start gap-x-14 gap-y-10">

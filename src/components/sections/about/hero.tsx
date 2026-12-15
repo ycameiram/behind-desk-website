@@ -22,7 +22,6 @@ export function AboutHero() {
         { label: aboutHero.breadcrumb.home, href: "/" },
         { label: aboutHero.breadcrumb.current },
       ]}
-      eyebrow={aboutHero.eyebrow}
       heading={aboutHero.heading}
       lead={aboutHero.lead}
       primaryCta={aboutHero.primaryCta}

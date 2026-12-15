@@ -8,7 +8,13 @@ import { eorProcess } from "@/content/eor";
 export function EorProcess() {
   return (
     <div id="process" className="scroll-mt-28">
-      <Roadmap path="eor" showTabs={false} heading={eorProcess.heading} intro={eorProcess.intro} />
+      <Roadmap
+        path="eor"
+        showTabs={false}
+        eyebrow={eorProcess.eyebrow}
+        heading={eorProcess.heading}
+        intro={eorProcess.intro}
+      />
     </div>
   );
 }

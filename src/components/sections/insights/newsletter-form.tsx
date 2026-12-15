@@ -18,8 +18,6 @@ export type NewsletterFormCopy = {
   submit: string;
   submitting: string;
   consent: { before: string; link: string; after: string };
-  /** Shown in development only (bracketed placeholder). */
-  providerNote?: string;
   success: { heading: string; text: string };
   error: string;
 };
@@ -121,7 +119,6 @@ export function NewsletterForm({ copy, endpoint }: { copy: NewsletterFormCopy; e
                 {copy.consent.link}
               </Link>
               {copy.consent.after}
-              {copy.providerNote ? ` ${copy.providerNote}` : null}
             </p>
           </form>
         )}

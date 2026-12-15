@@ -1,0 +1,72 @@
+# Keywords
+
+Which search phrases each page is meant to be found for, so pages don't compete with
+each other.
+
+## Terms used here
+
+- **Primary keyword**: the main phrase a page should rank for. Each phrase belongs to
+  one page only. When two pages chase the same phrase, search engines have to pick one
+  and both tend to do worse (this is called *cannibalisation*).
+- **Secondary keywords**: related phrases the page naturally covers.
+- **Search intent**: what the person searching wants. *Commercial* means comparing
+  providers; *informational* means learning about something; *navigational* means
+  looking for us by name.
+- **Title / description**: the blue link and the grey text in search results. Titles
+  should be 30–60 characters and descriptions 120–160 characters, or search engines
+  cut them off.
+
+## How this list was made
+
+The phrases come from what each page actually says and the services it describes,
+phrased the way people search for them. **No keyword tool or search-volume data was
+used.** Once the site is live, Google Search Console (Performance → Queries) shows the
+phrases people really use to find each page; revisit this list after about three months
+of data.
+
+Rule followed everywhere: no keyword stuffing. Keywords appear in the title,
+description and headings only where the visible copy already uses them. Visible copy
+was not changed for SEO.
+
+## Keyword map
+
+| Page | Primary keyword | Secondary keywords | Intent | H1 (unchanged) |
+| --- | --- | --- | --- | --- |
+| `/` | BehindDesk Global | Philippine EOR, Filipino talent, business automation, offshore team Philippines | Navigational, commercial | The people and systems behind growing businesses. |
+| `/employer-of-record` | employer of record Philippines | EOR Philippines, employ Filipino professionals, hire in the Philippines without an entity, EOR cost Philippines | Commercial | Employer of Record in the Philippines. |
+| `/talent-solutions` | Filipino talent outsourcing | outsourcing Philippines, dedicated remote team, Filipino virtual assistant, specialist talent Philippines | Commercial | Specialist talent, carefully selected. |
+| `/ai-automation` | AI automation services | business automation, CRM automation, workflow automation for small business | Commercial | Put your busywork on autopilot. |
+| `/about` | about BehindDesk Global | Philippines-based EOR and talent partner, company values | Navigational | About BehindDesk Global |
+| `/insights` | EOR and offshore team guides | employing in the Philippines, offshore team advice, automation guides | Informational | Insights for hiring, employing and automating in the Philippines. |
+| `/insights/topic/eor-and-employment` | EOR and employment guides | payroll, statutory contributions, Philippine employment basics | Informational | (topic page) |
+| `/insights/topic/company-news` | BehindDesk Global news | company updates | Navigational | (topic page) |
+| `/insights/pascua-v-doessel-offshore-contractors` | Pascua v Doessel | offshore contractor employee status, sham contracting offshore, Fair Work Commission offshore worker | Informational | When an offshore “contractor” relationship is tested. |
+| `/insights/introducing-behinddesk-global` | introducing BehindDesk Global | who we are, Philippines-based partner | Navigational | Introducing BehindDesk Global |
+| `/contact` | contact BehindDesk Global | book a discovery call, EOR enquiry | Navigational | Let's talk about what you need. |
+| `/privacy`, `/terms`, `/security` | (none: legal pages) | | Navigational | Page names |
+
+### Who owns what
+
+- "Employer of record Philippines" belongs to `/employer-of-record` only. The home page
+  title deliberately uses "Philippine EOR, Talent and Automation" instead of repeating
+  "Employer of Record in the Philippines", so the two pages don't compete.
+- "Outsourcing" and "Filipino talent" belong to `/talent-solutions`.
+- Articles target questions (informational searches) and link to the service page that
+  answers the commercial need, never the other way round.
+
+## Titles and descriptions
+
+All proposals are listed in `REPORT.md` under "Titles and descriptions (for founder
+approval)", with the before and after text and character counts.
+
+## Ideas for future articles (not written, not promised)
+
+Phrases the service pages can't answer in depth, which would suit Insights articles
+once the founders decide to write them:
+
+- EOR vs contractor vs own entity in the Philippines (an article slug for this is
+  already referenced as related by the case study).
+- Philippine 13th month pay and statutory contributions explained for overseas
+  employers.
+- Working well with a Filipino professional (also already referenced as related).
+- Choosing your first automation.

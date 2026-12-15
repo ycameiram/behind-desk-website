@@ -8,11 +8,8 @@ import { CallLink } from "@/components/sections/contact/call-link";
 import { MESSAGE_HEADING_ID } from "@/components/sections/contact/ids";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { contactPaths, contactPlaceholderValues, contactSuccess } from "@/content/contact";
+import { contactPaths, contactSuccess } from "@/content/contact";
 import { popVariants } from "@/lib/motion";
-import { fillPlaceholders } from "@/lib/placeholders";
-
-const dev = process.env.NODE_ENV !== "production";
 
 const instantPop: Variants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -26,10 +23,7 @@ const instantPop: Variants = {
 export function FormSuccess({ onReset }: { onReset: () => void }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const reduced = useReducedMotion();
-  const reply = fillPlaceholders(contactSuccess.reply, contactPlaceholderValues, dev);
-  const text = [siteConfig.contact.sendsCopyToSender ? contactSuccess.copySent : null, reply]
-    .filter(Boolean)
-    .join(" ");
+  const text = siteConfig.contact.sendsCopyToSender ? contactSuccess.copySent : null;
 
   useEffect(() => {
     headingRef.current?.focus();
