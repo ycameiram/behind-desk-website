@@ -33,6 +33,9 @@ export function MdxThead(props: ComponentProps<"thead">) {
 }
 
 export function MdxTh({ style, ...props }: ComponentProps<"th">) {
+  // The blank corner of a comparison table heads nothing, so it isn't a
+  // header: screen readers would announce an empty one.
+  if (Children.count(props.children) === 0) return <td className="px-4 py-3" />;
   return (
     <th
       scope="col"

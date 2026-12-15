@@ -68,8 +68,8 @@ Bing's index also feeds Yahoo and DuckDuckGo results.
 ## 5. After launch (weeks 1–4)
 
 - [ ] Week 1: Search Console → Pages. Every sitemap page should move to "Indexed".
-      Pages listed under "Crawled – currently not indexed" usually just need time; pages
-      under "Excluded by noindex" should only be the two empty topic pages.
+      Pages listed under "Crawled – currently not indexed" usually just need time. No
+      sitemap page should be under "Excluded by noindex".
 - [ ] Week 2: Search Console → Core Web Vitals. Once there is enough traffic, every URL
       group should be "Good". Vercel → Speed Insights shows the same from your own
       visitors sooner.
@@ -106,6 +106,9 @@ Other open items are listed in `docs/design/PLACEHOLDERS.md`.
 - [ ] The new search titles and descriptions (`REPORT.md`, "Titles and descriptions").
 - [ ] Removing the serif font's optical-size axis (`REPORT.md`, phase 5): halves the font
       download, with a slight change to how large headings are drawn.
+- [ ] A lawyer's read of the two `legal` Insights articles published on 15 December 2026
+      without one (13th-month pay; EOR, outsourcing or contractor), and the other open
+      checks in `content/insights/REVIEW.md`.
 - [ ] The legal text review with your lawyer, the "At a glance" summaries and the
       section 10 email (`PRIVACY-GAPS.md`).
 - [ ] The 404 page's one-line message (`src/content/not-found.ts`).
