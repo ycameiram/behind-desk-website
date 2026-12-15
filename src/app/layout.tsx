@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { HeaderScrollProvider } from "@/components/layout/header-scroll";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { siteConfig } from "@/config/site";
+import { siteIcons } from "@/lib/seo/icons";
 import { JsonLd, organizationJsonLd } from "@/lib/seo/json-ld";
 
 import "./globals.css";
@@ -44,6 +45,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   alternates: { canonical: "/" },
+  icons: siteIcons,
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
