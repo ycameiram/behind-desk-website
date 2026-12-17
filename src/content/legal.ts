@@ -322,7 +322,7 @@ export const termsOfUse = {
     p("changes", "Changes", [
       "We may update these Terms of Use from time to time. The latest version posted on this page will apply from its stated update date.",
     ]),
-    p("contact", "Contact", ["Questions about these Terms of Use: ", email, "."]),
+    p("terms-contact", "Contact", ["Questions about these Terms of Use: ", email, "."]),
   ],
 } as const satisfies LegalDocument;
 
@@ -383,7 +383,7 @@ export const securityPolicy = {
     p("client-responsibility", "Client responsibility", [
       "No website or technology environment is completely risk-free. Clients are responsible for maintaining appropriate security controls within their own systems, including multi-factor authentication, endpoint security, user access management, backups and secure configuration.",
     ]),
-    p("contact", "Contact", [
+    p("security-contact", "Contact", [
       "For security concerns, contact ",
       email,
       ". If you believe you have discovered a security issue affecting the website, please provide enough information for us to investigate without including unnecessary sensitive data.",

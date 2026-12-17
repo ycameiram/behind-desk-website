@@ -2,6 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { PageTransition } from "@/components/motion/page-transition";
 import { BrowseTopics } from "@/components/sections/insights/browse-topics";
 import { listingItems } from "@/components/sections/insights/cards";
 import { JournalCta } from "@/components/sections/insights/journal-cta";
@@ -85,19 +86,21 @@ async function TopicJsonLd({ topic }: { topic: InsightTopic }) {
  */
 export default function TopicPage({ params }: PageProps<"/insights/topic/[topic]">) {
   return (
-    <Suspense
-      fallback={
-        <JournalHeroShell
-          eyebrow={journalHero.eyebrow}
-          breadcrumb={[
-            { label: journalHero.breadcrumb.home, href: "/" },
-            { label: journalHero.breadcrumb.insights, href: "/insights" },
-          ]}
-        />
-      }
-    >
-      <TopicContent params={params} />
-    </Suspense>
+    <PageTransition>
+      <Suspense
+        fallback={
+          <JournalHeroShell
+            eyebrow={journalHero.eyebrow}
+            breadcrumb={[
+              { label: journalHero.breadcrumb.home, href: "/" },
+              { label: journalHero.breadcrumb.insights, href: "/insights" },
+            ]}
+          />
+        }
+      >
+        <TopicContent params={params} />
+      </Suspense>
+    </PageTransition>
   );
 }
 

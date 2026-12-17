@@ -1,18 +1,14 @@
-import { EorCalculator } from "@/components/sections/eor/calculator";
-import { EorClosingCta } from "@/components/sections/eor/closing-cta";
-import { EorComparison } from "@/components/sections/eor/comparison";
-import { EorFaq } from "@/components/sections/eor/faq";
-import { EorGoodToKnow } from "@/components/sections/eor/good-to-know";
-import { EorHero } from "@/components/sections/eor/hero";
-import { EorIncluded } from "@/components/sections/eor/included";
-import { EorOverview } from "@/components/sections/eor/overview";
-import { EorProcess } from "@/components/sections/eor/process";
-import { EorResponsibilities } from "@/components/sections/eor/responsibilities";
-import { EorSubNav } from "@/components/sections/eor/sub-nav";
-import { EorTwoPaths } from "@/components/sections/eor/two-paths";
-import { pricing } from "@/config/pricing";
+import { PageTransition } from "@/components/motion/page-transition";
+import { ClosingBand } from "@/components/patterns/closing-band";
+import { DataTable } from "@/components/patterns/data-table";
+import { FaqSection } from "@/components/patterns/faq-section";
+import { PhotoHero } from "@/components/patterns/photo-hero";
+import { Section } from "@/components/patterns/section";
+import { SectionIntro } from "@/components/patterns/section-intro";
+import { EorCountry } from "@/components/sections/eor/country";
+import { EorParties } from "@/components/sections/eor/parties";
 import { siteConfig } from "@/config/site";
-import { eorFaq, eorMeta } from "@/content/eor";
+import { eorClosing, eorFaq, eorHero, eorMeta, eorResponsibilities } from "@/content/eor";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { faqJsonLd } from "@/lib/seo/faq-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
@@ -26,7 +22,7 @@ export const generateMetadata = pageMetadata({
 
 const pageUrl = `${siteConfig.url}/employer-of-record`;
 
-/** BreadcrumbList + Service + FAQPage (placeholder answers excluded). */
+/** BreadcrumbList + Service (no price: it depends on the country) + FAQPage. */
 const jsonLd = [
   breadcrumbJsonLd([
     { name: "Home", url: siteConfig.url },
@@ -37,31 +33,29 @@ const jsonLd = [
     serviceType: "Employer of Record",
     description: eorMeta.description,
     url: pageUrl,
-    offer: {
-      price: String(pricing.eorFee.amount),
-      priceCurrency: pricing.currency,
-      description: "Management fee per employee, per month. Employment costs billed at cost.",
-    },
   }),
   faqJsonLd(eorFaq.items),
 ];
 
 export default function EmployerOfRecordPage() {
+  const { heading, lead, ...table } = eorResponsibilities;
   return (
-    <>
+    <PageTransition>
       <JsonLd data={jsonLd} />
-      <EorHero />
-      <EorSubNav />
-      <EorOverview />
-      <EorIncluded />
-      <EorTwoPaths />
-      <EorProcess />
-      <EorResponsibilities />
-      <EorCalculator />
-      <EorComparison />
-      <EorGoodToKnow />
-      <EorFaq />
-      <EorClosingCta />
-    </>
+      <PhotoHero {...eorHero} melt />
+      <EorParties />
+      <EorCountry />
+      <Section id="responsibilities" labelledBy="responsibilities-heading">
+        <SectionIntro
+          id="responsibilities-heading"
+          heading={heading}
+          lead={lead}
+          className="mb-9"
+        />
+        <DataTable {...table} />
+      </Section>
+      <FaqSection id="eor-faq" {...eorFaq} tone="paper" />
+      <ClosingBand id="eor-closing" {...eorClosing} />
+    </PageTransition>
   );
 }

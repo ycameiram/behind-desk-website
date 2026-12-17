@@ -2,6 +2,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 
+import { NAV_BACK } from "@/components/motion/page-transition";
 import { cn } from "@/lib/utils";
 
 export type BreadcrumbItem = {
@@ -44,6 +45,7 @@ export function Breadcrumb({ items, className, tone = "light" }: BreadcrumbProps
             {item.href && last ? (
               <Link
                 href={item.href}
+                transitionTypes={[NAV_BACK]}
                 className={cn("font-semibold no-underline", navy ? "text-white" : "text-navy")}
               >
                 {item.label}
@@ -51,6 +53,7 @@ export function Breadcrumb({ items, className, tone = "light" }: BreadcrumbProps
             ) : item.href ? (
               <Link
                 href={item.href}
+                transitionTypes={[NAV_BACK]}
                 className={cn(
                   "no-underline",
                   navy ? "text-on-navy-muted hover:text-gold" : "text-muted hover:text-gold-text",

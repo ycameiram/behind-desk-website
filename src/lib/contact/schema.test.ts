@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { contactErrors } from "@/content/contact";
+import { contactErrors, contactTopicIds, contactTopics } from "@/content/contact";
 import { contactSchema, type ContactFormValues } from "@/lib/contact/schema";
 
 const valid: ContactFormValues = {
@@ -67,26 +67,22 @@ describe("contactSchema: field rules", () => {
     expect(errorsFor({ ...valid, email: long }).email).toBe(contactErrors.emailTooLong);
   });
 
-  it("company is optional, at most 120 characters", () => {
-    expect(contactSchema.parse({ ...valid, company: "Acme Pty Ltd" }).company).toBe("Acme Pty Ltd");
-    expect(contactSchema.parse({ ...valid, company: undefined }).company).toBeUndefined();
-    expect(errorsFor({ ...valid, company: "C".repeat(121) }).company).toBe(
-      contactErrors.companyTooLong,
-    );
-  });
-
-  it("country is optional: a served code, PH or OTHER", () => {
-    for (const code of ["AU", "US", "CA", "UK", "PH", "OTHER"]) {
-      expect(contactSchema.parse({ ...valid, country: code }).country).toBe(code);
+  it("company and country are optional free text, at most 120 characters", () => {
+    for (const field of ["company", "country"] as const) {
+      expect(contactSchema.parse({ ...valid, [field]: " New Zealand " })[field]).toBe(
+        "New Zealand",
+      );
+      expect(contactSchema.parse({ ...valid, [field]: undefined })[field]).toBeUndefined();
+      expect(errorsFor({ ...valid, [field]: "C".repeat(121) })[field]).toBe(contactErrors.tooLong);
     }
-    expect(errorsFor({ ...valid, country: "FR" }).country).toBe(contactErrors.country);
-    expect(errorsFor({ ...valid, country: "Australia" }).country).toBe(contactErrors.country);
   });
 
-  it("message is 10–2000 characters after trimming", () => {
-    expect(errorsFor({ ...valid, message: "  too short " }).message).toBe(
-      contactErrors.messageTooShort,
-    );
+  it("message is 10–2000 characters after trimming, with the topic's own wording", () => {
+    for (const id of contactTopicIds) {
+      expect(errorsFor({ ...valid, topic: id, message: "  short " }).message).toBe(
+        contactTopics[id].messageError,
+      );
+    }
     expect(errorsFor({ ...valid, message: "M".repeat(2001) }).message).toBe(
       contactErrors.messageTooLong,
     );
@@ -104,6 +100,49 @@ describe("contactSchema: field rules", () => {
 
   it("startedAt must be a number", () => {
     expect(errorsFor({ ...valid, startedAt: "now" }).startedAt).toBeDefined();
+  });
+});
+
+describe("contactSchema: fields that belong to one topic", () => {
+  const everything = {
+    ...valid,
+    field: "Operations",
+    residence: "Philippines",
+    business: "Salon or spa",
+    tools: "A booking app",
+    goal: "Fewer missed calls",
+  };
+  const kept = (topic: ContactFormValues["topic"]) => {
+    const { field, residence, business, tools, goal } = contactSchema.parse({
+      ...everything,
+      topic,
+    });
+    return Object.entries({ field, residence, business, tools, goal })
+      .filter(([, value]) => value)
+      .map(([key]) => key);
+  };
+
+  it("keeps only what the chosen topic asked for", () => {
+    expect(kept("talent")).toEqual(["field"]);
+    expect(kept("eor")).toEqual(["residence"]);
+    expect(kept("automation")).toEqual(["business", "tools", "goal"]);
+    expect(kept("other")).toEqual([]);
+  });
+
+  it("automation needs a type of business; the others don't", () => {
+    expect(errorsFor({ ...valid, topic: "automation" }).business).toBe(contactErrors.business);
+    expect(errorsFor({ ...valid, topic: "talent" }).business).toBeUndefined();
+  });
+
+  it("reports every problem at once", () => {
+    const errors = errorsFor({
+      ...valid,
+      topic: "automation",
+      name: "",
+      message: "",
+      consent: false,
+    });
+    expect(Object.keys(errors).sort()).toEqual(["business", "consent", "message", "name"]);
   });
 });
 
@@ -126,7 +165,7 @@ describe("contactSchema: careers needs a profile link", () => {
     );
   });
 
-  it("accepts an https link and drops company and country", () => {
+  it("accepts an https link, keeps where they live and drops a company", () => {
     const parsed = contactSchema.parse({
       ...careers,
       profileUrl: " https://www.linkedin.com/in/alex ",
@@ -135,7 +174,7 @@ describe("contactSchema: careers needs a profile link", () => {
     });
     expect(parsed.profileUrl).toBe("https://www.linkedin.com/in/alex");
     expect(parsed.company).toBeUndefined();
-    expect(parsed.country).toBeUndefined();
+    expect(parsed.country).toBe("AU");
   });
 
   it("reports the link alongside other field errors", () => {

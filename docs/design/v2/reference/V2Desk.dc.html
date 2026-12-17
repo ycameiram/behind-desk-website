@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared: look behind the desk (demo)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+.v2{container-type:inline-size;width:100%;min-width:0;font-family:'Inter',system-ui,sans-serif;color:#3E4656;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.v2 *{box-sizing:border-box}.v2 h1,.v2 h2,.v2 h3,.v2 p,.v2 ul,.v2 ol,.v2 dl,.v2 dd,.v2 fieldset{margin:0;padding:0;border:0;min-width:0}.v2 ul,.v2 ol{list-style:none}
+.v2 h1,.v2 h2,.v2 h3{text-wrap:balance}.v2 p{text-wrap:pretty}
+.v2 a{color:#0B1F3A}.v2 .on a{color:#fff}
+.v2 a:focus-visible,.v2 button:focus-visible,.v2 input:focus-visible,.v2 select:focus-visible,.v2 textarea:focus-visible{outline:3px solid #C6A15B;outline-offset:3px}
+.v2 button{font:inherit;cursor:pointer}
+.v2 .wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,3.2cqi,40px);padding-right:clamp(20px,3.2cqi,40px)}
+.v2 .b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:6px;font-weight:600;font-size:16px;line-height:1.25;text-align:center;text-decoration:none;border:1.5px solid transparent;transition:background .18s,color .18s,border-color .18s}
+.v2 .b1{background:#0B1F3A;color:#fff}.v2 .b1:hover{background:#17345C;color:#fff}
+.v2 .b2{background:transparent;border-color:#0B1F3A;color:#0B1F3A}.v2 .b2:hover{background:#0B1F3A;color:#fff}
+.v2 .b3{background:#C6A15B;color:#071427}.v2 .b3:hover{background:#D9B978;color:#071427}
+.v2 .on a.b3{color:#071427}.v2 .b4{background:transparent;border-color:#6B7D99;color:#fff}.v2 .b4:hover{border-color:#fff;background:#12294B;color:#fff}
+.v2 .row{transition:background .18s}.v2 .row:hover{background:#F7F5F0}
+.v2 .in{width:100%;min-height:50px;border:1px solid #8A8F9B;border-radius:6px;background:#fff;padding:11px 14px;font:inherit;font-size:16px;color:#0B1F3A}
+.v2 textarea.in{min-height:112px;resize:vertical}
+.v2 .lab{display:block;font-weight:600;font-size:15px;color:#0B1F3A;margin-bottom:7px}
+.v2 .hint{font-size:14px;line-height:1.5;color:#4A5263}.v2 .err{font-size:14px;font-weight:600;color:#A3271B;margin-top:6px}
+.v2 .ck{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;cursor:pointer}.v2 .ck input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#0B1F3A}
+.v2 .sm{display:none}
+@container (max-width:860px){.v2 .lg{display:none!important}.v2 .sm{display:flex}.v2 .stk{flex-direction:column!important;align-items:stretch!important}.v2 .stk>*{flex:0 0 auto!important;width:auto!important}.v2 .jr>li:last-child{grid-column:1/-1}.v2 .b{width:100%}}
+@keyframes v2in{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}.v2 .pop{animation:v2in .32s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.v2 *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="v2">
+
+<div role="group" aria-label="Choose an example" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="min-height: 48px; padding: 0 20px; border-radius: 6px; border: 1.5px solid #0B1F3A; background: {{t.bg}}; color: {{t.c}}; font-weight: 600; font-size: 16px">{{t.t}}</button></sc-for></div>
+<div style="border-radius: 14px; overflow: hidden; border: 1px solid #0B1F3A">
+<div style="background: #fff; padding: clamp(22px, 3cqi, 40px); min-height: 300px; display: flex; flex-wrap: wrap; gap: 24px 48px">
+<div style="flex: 1 1 260px; max-width: 360px"><h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 27px; line-height: 1.18; letter-spacing: -0.01em; color: #0B1F3A; ">In front of the desk</h3><p style="margin-top: 8px">{{front}}</p><p class="hint" style="margin-top: 14px">Illustrative example</p></div>
+<div aria-live="polite" style="flex: 1 1 420px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px"><sc-for list="{{msgs}}" as="m" hint-placeholder-count="2"><div class="pop" style="align-self: {{m.side}}; max-width: 440px; padding: 14px 18px; border-radius: 14px; background: {{m.bg}}; color: {{m.c}}; font-size: 17px; line-height: 1.45">{{m.t}}</div></sc-for></div></div>
+<div style="height: 6px; background: #C6A15B"></div>
+<div class="on" style="background: #0B1F3A; color: #CDD4E1; padding: clamp(22px, 3cqi, 40px)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px"><h3 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; font-size: 27px; color: #fff">Behind the desk</h3><button class="b b3" onClick="{{next}}">{{nextLabel}}</button></div>
+<ol style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 24px 28px; margin-top: 28px"><sc-for list="{{steps}}" as="x" hint-placeholder-count="4"><li style="border-top: 3px solid {{x.line}}; padding-top: 16px; opacity: {{x.o}}; transition: opacity .25s"><div style="font-size: 15px; font-weight: 600; color: #C6A15B">{{x.who}}</div><div style="font-weight: 600; font-size: 18px; line-height: 1.35; color: #fff; margin-top: 4px">{{x.t}}</div><div style="font-size: 16px; line-height: 1.5; margin-top: 6px">{{x.d}}</div></li></sc-for></ol></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"set":{"editor":"enum","options":["home","auto"],"default":"home"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sc: 0, st: 1 }; }
+  
+  renderVals() {
+    const s = this.state;
+    const D = {
+      rest: { t: 'Restaurant reservation', front: 'A guest messages your restaurant during the dinner rush.', m: [['c','Hi! Do you have a table for four this Friday at 7?'],['b','Let me check Friday at 7 for you.'],['b','Is there anything we should know, such as allergies or a celebration?'],['b','You are booked: Friday, 7:00 pm, table for four. Your confirmation is on its way.']],
+        s: [['AI','Reads the request','Picks out the day, time and party size.'],['Your booking system','Checks real availability','It looks up the live calendar. It never guesses.'],['A person','Handles anything unusual','Large groups, allergies and special requests go to your staff.'],['Automation','Confirms and reminds','Sends the confirmation, then a reminder with an easy way to cancel.']] },
+      salon: { t: 'Salon booking', front: 'A client wants an appointment after your salon has closed.', m: [['c','Can I get a cut and color on Saturday morning?'],['b','Saturday has two openings: 9:30 am or 11:00 am. Which suits you?'],['c','11:00, please.'],['b','Confirmed for Saturday at 11:00 am. Reply CHANGE if you need another time.']],
+        s: [['AI','Understands the service','Matches the request to your own service list.'],['Your calendar','Finds verified openings','Only shows times that are really free.'],['Automation','Holds the time','Reserves the slot so it cannot be booked twice.'],['A person','Stays in the loop','Your stylist sees the booking, and can step in at any point.']] },
+      lead: { t: 'New sales lead', front: 'Someone fills in your website form while you are with a client.', m: [['c','I would like help with monthly bookkeeping for my shop.'],['b','Thank you. We have your message and a team member will be in touch.'],['b','Hi, this is your account manager. Would Tuesday or Wednesday suit you for a short call?'],['c','Tuesday works. Thank you!']],
+        s: [['Automation','Adds the lead to your CRM','Name, need and source, with nothing retyped.'],['Automation','Alerts the right person','Your team is notified with the full message.'],['A person','Approves the reply','AI drafts it. Your team checks and sends it.'],['Automation','Follows up with consent','Only people who agreed are contacted, and they can opt out.']] },
+      hire: { t: 'A new team member', front: 'You need a customer support specialist your clients can rely on.', m: [['c','Hi, I have a question about my order.'],['b','Happy to help. Could you share your order number?'],['c','It is on its way, thank you so much!'],['b','You are welcome. Is there anything else I can do?']],
+        s: [['Our recruiters','Agree the role with you','Skills, hours, tools and how success is measured.'],['Seven stages','Select carefully','Interviews, role tests and a final interview with a person.'],['You','Meet and choose','You decide who joins your team.'],['Our team','Support the work','Onboarding, regular check-ins and a person to call.']] } };
+    const keys = (this.props.set ?? 'home') === 'auto' ? ['rest','salon','lead'] : ['rest','hire','lead'];
+    const cur = D[keys[s.sc]] || D.rest, last = s.st >= 3;
+    return { tabs: keys.map((k, i) => ({ t: D[k].t, on: i === s.sc ? 'true' : 'false', bg: i === s.sc ? '#0B1F3A' : '#fff', c: i === s.sc ? '#fff' : '#0B1F3A', pick: () => this.setState({ sc: i, st: 1 }) })), front: cur.front,
+      msgs: cur.m.slice(0, s.st + 1).map(([w, t]) => ({ t, side: w === 'c' ? 'flex-start' : 'flex-end', bg: w === 'c' ? '#EDEAE2' : '#0B1F3A', c: w === 'c' ? '#0B1F3A' : '#fff' })),
+      steps: cur.s.map(([who, t, d], i) => ({ who, t, d, o: i <= s.st ? 1 : 0.8, line: i <= s.st ? '#C6A15B' : '#3A5175' })), nextLabel: last ? 'Start again' : 'Show the next step', next: () => this.setState({ st: last ? 0 : s.st + 1 }) };
+  }
+}
+</script>
+</body>
+</html>

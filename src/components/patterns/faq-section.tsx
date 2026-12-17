@@ -1,52 +1,32 @@
-import { Container } from "@/components/layout/Container";
-import { Reveal } from "@/components/motion/reveal";
+import { Section } from "@/components/patterns/section";
 import { FaqAccordion } from "@/components/sections/shared/faq-accordion";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { siteConfig } from "@/config/site";
 
 type FaqSectionProps = {
-  id?: string;
-  eyebrow: string;
+  /** Unique across pages: the router keeps earlier pages in the DOM, hidden. */
+  id: string;
   heading: string;
-  /**
-   * Text before the mailto link, e.g. "Something we have not covered? Email ".
-   * Omit for no email line (Contact, whose hero already offers the email).
-   */
-  emailLead?: string;
+  tone?: "white" | "paper";
   items: readonly { question: string; answer: string }[];
 };
 
 /**
- * FAQ band on paper (EOR/Talent/Contact): eyebrow + heading + email lead on the
- * left, the shared accordion on the right. FAQPage JSON-LD lives with the
- * page (see lib/seo/faq-jsonld.ts), not here.
+ * Questions: the heading on the left, the accordion beside it (under it on
+ * smaller screens). FAQPage JSON-LD lives with the page (faq-jsonld.ts).
  */
-export function FaqSection({ id = "faq", eyebrow, heading, emailLead, items }: FaqSectionProps) {
+export function FaqSection({ id, heading, tone = "white", items }: FaqSectionProps) {
   return (
-    <section id={id} aria-labelledby="faq-heading" className="scroll-mt-28 bg-paper">
-      <Container className="flex flex-wrap gap-x-14 gap-y-10 section-y">
-        <Reveal className="max-w-[400px] min-w-0 flex-[1_1_320px]">
-          <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
-          <h2 id="faq-heading" className="text-[34px] text-navy md:text-[44px]">
-            {heading}
-          </h2>
-          {emailLead && (
-            <p className="mt-[18px] text-base leading-[1.6] text-body">
-              {emailLead}
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="text-navy underline underline-offset-2 hover:text-gold-text"
-              >
-                {siteConfig.email}
-              </a>
-              .
-            </p>
-          )}
-        </Reveal>
-        <Reveal className="min-w-0 flex-[999_1_560px]">
-          <FaqAccordion items={[...items]} />
-        </Reveal>
-      </Container>
-    </section>
+    <Section
+      id={id}
+      tone={tone}
+      labelledBy={`${id}-heading`}
+      containerClassName="flex flex-col gap-9 lg:flex-row lg:gap-[72px]"
+    >
+      <h2 id={`${id}-heading`} className="text-navy lg:w-[360px] lg:flex-none">
+        {heading}
+      </h2>
+      <div className="min-w-0 flex-1">
+        <FaqAccordion items={[...items]} />
+      </div>
+    </Section>
   );
 }

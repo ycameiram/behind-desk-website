@@ -9,7 +9,7 @@ export const notFoundContent = {
     { label: "Employer of Record", href: "/employer-of-record" },
     { label: "Talent Solutions", href: "/talent-solutions" },
     { label: "AI & Automation", href: "/ai-automation" },
-    { label: "Insights", href: "/insights" },
-    { label: "Contact", href: "/contact" },
+    { label: "Careers", href: "/careers" },
+    { label: "Contact Us", href: "/contact" },
   ],
 } as const;

@@ -15,7 +15,10 @@ export function LegalGlance({ heading, note, items }: LegalGlanceProps) {
     <section aria-labelledby="glance" className="bg-paper pt-10 pb-14 print:hidden">
       <Container>
         <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
-          <h2 id="glance" className="m-0 font-sans text-[13px] font-bold tracking-[0.14em] text-navy">
+          <h2
+            id="glance"
+            className="m-0 font-sans text-[13px] font-bold tracking-[0.14em] text-navy"
+          >
             {heading}
           </h2>
           <span className="text-[13px] text-muted">{note}</span>

@@ -1,31 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  contactCountryOptions,
-  contactTopicIds,
-  contactTopics,
-  getContactTopic,
-} from "@/content/contact";
+import { clientTopicIds, contactTopicIds, contactTopics } from "@/content/contact";
 
 describe("contact topics", () => {
-  it("lists every id exactly once, in id order", () => {
-    expect(contactTopics.map((topic) => topic.id)).toEqual([...contactTopicIds]);
+  it("gives every id its own entry", () => {
+    for (const id of contactTopicIds) expect(contactTopics[id].id).toBe(id);
   });
 
-  it("resolves each id to its own entry", () => {
-    for (const id of contactTopicIds) expect(getContactTopic(id).id).toBe(id);
-  });
-});
-
-describe("contact country options", () => {
-  it("are the served countries, then the Philippines and Other", () => {
-    expect(contactCountryOptions.map((option) => option.value)).toEqual([
-      "AU",
-      "US",
-      "CA",
-      "UK",
-      "PH",
-      "OTHER",
-    ]);
+  it("offers clients every topic except careers, which has its own page", () => {
+    expect([...clientTopicIds, "careers"].sort()).toEqual([...contactTopicIds].sort());
   });
 });

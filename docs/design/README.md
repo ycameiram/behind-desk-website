@@ -1,5 +1,7 @@
 # BehindDesk Global: design handoff
 
+> **v2 is current.** For the home, About, service, Careers and Contact pages, the header and the footer, follow [`v2/README.md`](v2/README.md). Everything below describes v1 and still applies to Insights and the legal pages.
+
 The website redesign was approved by both co-founders. Everything an agent or developer needs to build it is in this folder. **The design is locked**: build what is here, ask about anything that is not.
 
 ## What is here

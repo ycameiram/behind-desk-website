@@ -2,6 +2,7 @@
 
 import { m } from "motion/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -13,69 +14,65 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { mainNav, siteConfig } from "@/config/site";
+import { mainNav, navCta, siteConfig } from "@/config/site";
+import { isActivePath } from "@/lib/active-path";
 import { staggerVariants, revealVariants } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 /**
- * Mobile/tablet menu (SPEC Slice G1, navigation CTA removed): 44px round
- * trigger, Sheet from the right with the same items as the desktop nav.
- * Radix handles focus trap, scroll lock and focus return to the trigger.
- * The links stagger in each time the sheet opens (it mounts on open).
+ * Phone and tablet menu: a "Menu" button and a sheet from the right. Radix
+ * handles the focus trap, scroll lock and focus return. The links stagger in
+ * each time the sheet opens (it mounts on open).
  */
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Open menu"
-          className="rounded-full border border-line bg-white lg:hidden"
-        >
-          {/* Hamburger exactly as drawn in Mobile.dc.html (third line shorter). */}
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
-            className="size-[18px]"
-          >
-            <path d="M4 7h16M4 12h16M4 17h10" />
-          </svg>
+        <Button variant="secondary" className="px-4 nav:hidden">
+          Menu
         </Button>
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-full max-w-sm duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:duration-0"
+        className="w-full max-w-sm overflow-y-auto duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:duration-0"
       >
-        <SheetHeader className="p-6">
+        <SheetHeader className="px-6 pt-6 pb-2">
           <SheetTitle>{siteConfig.name}</SheetTitle>
           <SheetDescription className="sr-only">Site navigation</SheetDescription>
         </SheetHeader>
-        <nav aria-label="Mobile" className="px-6">
-          <m.ul
-            initial="hidden"
-            animate="visible"
-            variants={staggerVariants}
-            className="flex flex-col divide-y divide-line"
-          >
-            {[...mainNav, { label: "Contact", href: "/contact" }].map((item) => (
-              <m.li key={item.href} variants={revealVariants}>
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center rounded-sm py-3.5 text-lg font-medium text-ink"
+        <nav aria-label="Mobile" className="px-6 pb-8">
+          <m.ul initial="hidden" animate="visible" variants={staggerVariants}>
+            {mainNav.map((item) => {
+              const active = isActivePath(pathname, item.href);
+              return (
+                <m.li
+                  key={item.href}
+                  variants={revealVariants}
+                  className="border-b border-line-warm"
                 >
-                  {item.label}
-                </Link>
-              </m.li>
-            ))}
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-14 items-center gap-3 text-lg font-semibold text-navy"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn("h-6 w-1 bg-gold", !active && "hidden")}
+                    />
+                    {item.label}
+                  </Link>
+                </m.li>
+              );
+            })}
+            <m.li variants={revealVariants} className="mt-6">
+              <Button asChild size="lg" className="w-full">
+                <a href={siteConfig.calendlyUrl}>{navCta.label}</a>
+              </Button>
+            </m.li>
           </m.ul>
         </nav>
       </SheetContent>

@@ -42,8 +42,8 @@ First e2e run: `pnpm exec playwright install chromium`.
 
 ## Where things live
 
-- `src/config/`: site details, pricing (all rates **pending payroll verification**), seasonal banner messages (Asia/Manila time)
-- `src/lib/calculator.ts`: EOR cost calculator (pure functions, tested)
+- `src/config/`: site details, pricing (not shown on the site since v2; all rates **pending payroll verification**), seasonal banner messages (Asia/Manila time)
+- `src/lib/calculator.ts`: EOR cost calculator (pure functions, tested; not used by a page since v2)
 - `src/app/globals.css`: design tokens (Tailwind v4 `@theme`); preview them at `/styleguide`
 - `content/insights/`: MDX articles with typed frontmatter (see its README)
 - `legacy/`: the previous static site, kept as content reference only (not built or served)

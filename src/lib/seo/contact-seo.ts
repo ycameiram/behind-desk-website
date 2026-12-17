@@ -1,7 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { contactMeta } from "@/content/contact";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
-import { faqJsonLd, type FaqItem } from "@/lib/seo/faq-jsonld";
 import { organizationEntity, type JsonLdObject } from "@/lib/seo/json-ld";
 
 export const META_DESCRIPTION_MAX = 160;
@@ -29,21 +28,14 @@ export function contactPageJsonLd({
   };
 }
 
-/** Everything /contact emits: ContactPage, BreadcrumbList, FAQPage. */
-export function contactJsonLd({
-  description,
-  faqItems,
-}: {
-  description: string;
-  faqItems: readonly FaqItem[];
-}): JsonLdObject[] {
+/** Everything /contact emits: ContactPage and BreadcrumbList. */
+export function contactJsonLd({ description }: { description: string }): JsonLdObject[] {
   const url = `${siteConfig.url}/contact`;
   return [
     contactPageJsonLd({ url, description }),
     breadcrumbJsonLd([
-      { name: contactMeta.breadcrumb.home, url: siteConfig.url },
-      { name: contactMeta.breadcrumb.current, url },
+      { name: "Home", url: siteConfig.url },
+      { name: "Contact Us", url },
     ]),
-    faqJsonLd(faqItems),
   ];
 }

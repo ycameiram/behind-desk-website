@@ -2,6 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { PageTransition } from "@/components/motion/page-transition";
 import { ArticleShell } from "@/components/sections/insights/article/article-body";
 import { ArticleView } from "@/components/sections/insights/article/article-view";
 import { siteConfig } from "@/config/site";
@@ -62,8 +63,10 @@ async function Article({ params }: Pick<PageProps<"/insights/[slug]">, "params">
 
 export default function InsightPage({ params }: PageProps<"/insights/[slug]">) {
   return (
-    <Suspense fallback={<ArticleShell />}>
-      <Article params={params} />
-    </Suspense>
+    <PageTransition>
+      <Suspense fallback={<ArticleShell />}>
+        <Article params={params} />
+      </Suspense>
+    </PageTransition>
   );
 }

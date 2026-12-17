@@ -1,12 +1,9 @@
-import { AboutClosingCta } from "@/components/sections/about/closing-cta";
-import { AboutCompanyDetails } from "@/components/sections/about/company-details";
-import { AboutFacts } from "@/components/sections/about/facts";
+import { PageTransition } from "@/components/motion/page-transition";
+import { AboutApproach } from "@/components/sections/about/approach";
+import { AboutFounders } from "@/components/sections/about/founders";
 import { AboutHero } from "@/components/sections/about/hero";
-import { AboutMissionVision } from "@/components/sections/about/mission-vision";
-import { AboutStandards } from "@/components/sections/about/standards";
+import { AboutPurpose } from "@/components/sections/about/purpose";
 import { AboutStory } from "@/components/sections/about/story";
-import { AboutTalentBand } from "@/components/sections/about/talent-band";
-import { AboutValues } from "@/components/sections/about/values";
 import { siteConfig } from "@/config/site";
 import { aboutMeta } from "@/content/about";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
@@ -25,14 +22,13 @@ export const generateMetadata = pageMetadata({
 const pageUrl = `${siteConfig.url}${aboutMeta.path}`;
 
 /**
- * BreadcrumbList + AboutPage with the Organization as mainEntity
- * (foundingDate/address omitted while placeholders; no Person entries,
- * no sameAs until real profiles exist).
+ * BreadcrumbList + AboutPage with the Organization as mainEntity (no Person
+ * entries until the second founder's profile is approved).
  */
 const jsonLd = [
   breadcrumbJsonLd([
     { name: "Home", url: siteConfig.url },
-    { name: "About", url: pageUrl },
+    { name: "About Us", url: pageUrl },
   ]),
   aboutPageJsonLd({
     name: aboutMeta.title,
@@ -43,17 +39,13 @@ const jsonLd = [
 
 export default function AboutPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={jsonLd} />
       <AboutHero />
-      <AboutFacts />
-      <AboutMissionVision />
       <AboutStory />
-      <AboutValues />
-      <AboutStandards />
-      <AboutTalentBand />
-      <AboutCompanyDetails />
-      <AboutClosingCta />
-    </>
+      <AboutPurpose />
+      <AboutFounders />
+      <AboutApproach />
+    </PageTransition>
   );
 }

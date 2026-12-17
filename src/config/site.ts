@@ -7,6 +7,7 @@ export const servedCountries = [
   { code: "US", name: "United States" },
   { code: "CA", name: "Canada" },
   { code: "UK", name: "United Kingdom" },
+  { code: "PH", name: "Philippines" },
 ] as const;
 
 export type ServedCountryCode = (typeof servedCountries)[number]["code"];
@@ -18,11 +19,14 @@ export const siteConfig = {
   name: "BehindDesk Global",
   shortName: "BehindDesk",
   description:
-    "Philippines-based Employer of Record and talent solutions for businesses in Australia, the United States, Canada and the United Kingdom.",
+    "Skilled professionals, AI and automation, and Employer of Record support for growing businesses in Australia, the US, Canada, the UK, the Philippines and worldwide.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, ""),
   email: "hello@behinddeskglobal.com",
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || DEFAULT_CALENDLY_URL,
   servedCountries,
+  /** The approved service-area line (v2): places we serve, not offices. */
+  coverageLine:
+    "Proudly serving clients in Australia, the United States, Canada, the United Kingdom, the Philippines, and worldwide.",
   logo: "/brand/behinddesk-logo.svg",
   /** Light variant for navy backgrounds (footer). */
   logoLight: "/brand/behinddesk-logo-light.svg",
@@ -50,12 +54,6 @@ export const siteConfig = {
     endpoint: "",
   },
 
-  /** /contact settings. */
-  contact: {
-    /** Only true once the GHL workflow emails the sender a copy. */
-    sendsCopyToSender: false,
-  },
-
   /** /privacy, /terms, /security. */
   legal: {
     /**
@@ -64,64 +62,61 @@ export const siteConfig = {
      */
     showSummaries: false,
   },
-
-  about: {
-    /**
-     * The centred faith statement under the values grid on /about.
-     * One switch for the founders: set to false to remove it site-wide.
-     */
-    showFaithStatement: true,
-  },
 } as const;
 
 /**
- * Platforms named on /ai-automation (tool marquee, shown with their marks:
- * sections/automation/tool-logos.tsx).
- * Founders to confirm: list only tools we actually build with.
+ * Tools named on /ai-automation ("Tools we can work with").
+ * Founders to confirm: list only tools we actually work with.
  */
 export const automationPlatforms = [
   "GoHighLevel",
-  "n8n",
   "Make",
   "Zapier",
-  "HubSpot",
-  "Salesforce",
-  "Xero",
-  "QuickBooks",
+  "n8n",
+  "OpenAI",
   "Google Workspace",
   "Microsoft 365",
-  "Slack",
+  "Meta",
   "Calendly",
-  "OpenAI",
-  "Claude",
-  "Twilio",
-  "REST APIs & webhooks",
+  "Shopify",
+  "WordPress",
+  "Power BI",
+  "Looker Studio",
 ] as const;
-
-export type AutomationPlatform = (typeof automationPlatforms)[number];
 
 export const mainNav = [
-  { label: "Employer of Record", href: "/employer-of-record" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
   { label: "Talent Solutions", href: "/talent-solutions" },
   { label: "AI & Automation", href: "/ai-automation" },
-  { label: "About", href: "/about" },
-  { label: "Insights", href: "/insights" },
+  { label: "Employer of Record", href: "/employer-of-record" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact Us", href: "/contact" },
 ] as const;
 
-/** Footer link columns (SPEC Slice G2). */
+/** The header's one button. */
+export const navCta = { label: "Book a call" } as const;
+
+/** Footer link columns (v2). */
 export const footerNav = {
-  services: [
-    { label: "Employer of Record", href: "/employer-of-record" },
-    { label: "Talent Solutions", href: "/talent-solutions" },
-    { label: "AI & Automation", href: "/ai-automation" },
-    { label: "EOR cost calculator", href: "/employer-of-record#calculator" },
-  ],
-  company: [
-    { label: "About us", href: "/about" },
-    { label: "How it works", href: "/#how" },
-    { label: "Insights", href: "/insights" },
-    { label: "Contact", href: "/contact" },
-  ],
+  services: {
+    title: "Services",
+    links: [
+      { label: "Talent Solutions", href: "/talent-solutions" },
+      { label: "AI & Automation", href: "/ai-automation" },
+      { label: "Employer of Record", href: "/employer-of-record" },
+    ],
+  },
+  company: {
+    title: "Company",
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Careers", href: "/careers" },
+      { label: "Insights", href: "/insights" },
+      { label: "Contact Us", href: "/contact" },
+    ],
+  },
+  talk: { title: "Talk to us", inquiry: "Send an inquiry", call: "Book a discovery call" },
 } as const;
 
 export const legalNav = [
