@@ -31,14 +31,13 @@ export default function CareersPage() {
       <JsonLd data={jsonLd} />
       <PhotoHero
         {...hero}
-        tone="navy"
         heading={headingLines.map((line) => (
           <span key={line} className="block">
             {line}{" "}
           </span>
         ))}
         headingClassName="text-[clamp(2.125rem,4.7vw,4.125rem)] leading-[1.04]"
-        photoClassName="lg:h-auto lg:max-h-[640px] lg:min-h-[480px] lg:self-stretch"
+        photoClassName="lg:mt-10 lg:h-auto lg:max-h-[600px] lg:min-h-[460px] lg:self-stretch"
       />
       <Section id="careers-fields" labelledBy="careers-fields-heading">
         <SectionIntro id="careers-fields-heading" heading={heading} lead={lead} className="mb-11" />

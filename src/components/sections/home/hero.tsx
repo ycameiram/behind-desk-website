@@ -32,7 +32,7 @@ export function HomeHero() {
               <CtaLink {...homeHero.secondary} variant="secondary" />
             </Rise>
           </div>
-          <div className="relative h-[clamp(18.75rem,48vw,23.25rem)] w-full max-w-[560px] self-center photo-melt lg:h-[clamp(18.75rem,33vw,29.375rem)] lg:max-w-none lg:flex-1 lg:self-auto">
+          <div className="relative h-[clamp(19rem,62vw,26rem)] w-full max-w-[560px] self-center lg:h-[clamp(20rem,35vw,31.5rem)] lg:max-w-none lg:flex-1 lg:self-auto">
             <Image
               src={photo.src}
               alt={photo.alt}
@@ -40,7 +40,7 @@ export function HomeHero() {
               preload
               fetchPriority="high"
               sizes="(min-width: 1024px) 705px, (min-width: 640px) 560px, 450px"
-              className="object-cover"
+              className="object-contain"
               style={{ objectPosition: photo.position }}
             />
           </div>

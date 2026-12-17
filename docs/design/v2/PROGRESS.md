@@ -43,6 +43,10 @@ and in-page motion.
 - **Phone photos** are a little shorter than on the boards, so the next section
   shows sooner.
 - **Article photos** now sit higher in their frames; heads were cut off.
+- **Hero cutouts (2026-12-18, user request):** Home shows the team of four
+  (shoot frame 6841) and Careers one professional (6767), both with the
+  background removed on this computer. Careers moved from navy to white so
+  the navy blazer stays visible, matching Home.
 
 ## Questions for the founders
 
