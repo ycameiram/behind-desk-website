@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/layout/Container";
-import { TableOfContents, TableOfContentsDisclosure } from "@/components/patterns/table-of-contents";
+import {
+  TableOfContents,
+  TableOfContentsDisclosure,
+} from "@/components/patterns/table-of-contents";
 import { articlePage } from "@/content/insights";
 import type { InsightMeta } from "@/lib/insights";
 

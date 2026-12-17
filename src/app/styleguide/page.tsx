@@ -19,7 +19,6 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { IconBadge } from "@/components/ui/icon-badge";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { pricing } from "@/config/pricing";
 import { formatUsd } from "@/lib/calculator";
 
 export const metadata: Metadata = {
@@ -34,7 +33,7 @@ const coreColors = [
   { name: "gold", hex: "#C6A15B", className: "bg-gold", note: "Only on navy" },
   {
     name: "gold-text",
-    hex: "#8B6A2B",
+    hex: "#7A5C22",
     className: "bg-gold-text",
     note: "Only on light backgrounds",
   },
@@ -77,7 +76,7 @@ const navyColors = [
 ];
 
 const radii = [
-  { name: "button", px: "8px", className: "rounded-button" },
+  { name: "button", px: "6px", className: "rounded-button" },
   { name: "panel", px: "10px", className: "rounded-panel" },
   { name: "tile", px: "12px", className: "rounded-tile" },
   { name: "card-sm", px: "14px", className: "rounded-card-sm" },
@@ -147,39 +146,38 @@ export default function StyleguidePage() {
       <Section id="type" title="Type scale">
         <div className="space-y-8">
           <div>
-            <p className="eyebrow text-gold-text">H1 · Serif 500 · 66/1.04 (mobile 42)</p>
+            <p className="eyebrow text-gold-text">H1 · Serif 500 · 78/1.02 (mobile 42)</p>
             <p className="mt-2 font-serif text-h1 text-ink">
               The people and systems behind growing businesses.
             </p>
           </div>
           <div>
-            <p className="eyebrow text-gold-text">H2 · Serif 500 · 48/1.08 (mobile 32)</p>
+            <p className="eyebrow text-gold-text">H2 · Serif 500 · 52/1.07 (mobile 33)</p>
             <p className="mt-2 font-serif text-h2 text-ink">
               One partner for people, employment and systems.
             </p>
           </div>
           <div>
-            <p className="eyebrow text-gold-text">H3 · Serif 500 · 26–30/1.15</p>
+            <p className="eyebrow text-gold-text">H3 · Serif 500 · 27/1.18</p>
             <p className="mt-2 font-serif text-h3 text-ink">Employer of Record</p>
           </div>
           <div>
-            <p className="eyebrow text-gold-text">Lead · Inter 19/1.6</p>
+            <p className="eyebrow text-gold-text">Lead · Inter 18–21/1.55</p>
             <p className="mt-2 max-w-2xl lead">
               We help international businesses employ Filipino professionals, build dedicated remote
               teams, and automate the work that slows them down.
             </p>
           </div>
           <div>
-            <p className="eyebrow text-gold-text">Body · Inter 16–17/1.6</p>
+            <p className="eyebrow text-gold-text">Body · Inter 17/1.6</p>
             <p className="mt-2 max-w-2xl">
-              Body copy is set in Inter at 16px on mobile and 17px from tablet up, with a 1.6 line
-              height for comfortable reading.
+              Body copy is set in Inter at 17px with a 1.6 line height for comfortable reading.
             </p>
           </div>
           <div>
             <p className="eyebrow text-gold-text">Prices · tabular numbers</p>
             <p className="mt-2 font-serif text-h3 text-ink price">
-              {formatUsd(pricing.eorFee.amount)}
+              {formatUsd(1234.5)}
               <span className="ml-2 font-sans text-base text-muted">per employee / month</span>
             </p>
             <p className="text-ink price">
@@ -187,7 +185,6 @@ export default function StyleguidePage() {
               <br />
               {formatUsd(9999.99)}
             </p>
-            <p className="mt-2 text-sm text-muted">Status: {pricing.eorFee.status}</p>
           </div>
         </div>
       </Section>
@@ -197,7 +194,7 @@ export default function StyleguidePage() {
           <div className="rounded-card border border-line p-6">
             <Eyebrow>Behinddesk at a glance</Eyebrow>
             <Eyebrow rule className="mt-4">
-              Philippine EOR · Specialist talent · Automation
+              Talent · Automation · Employment
             </Eyebrow>
             <p className="mt-3 text-sm text-muted">
               tone=&quot;light&quot; · with and without the 28×1px gold rule
@@ -315,10 +312,8 @@ export default function StyleguidePage() {
           <div className="flex w-64 items-center gap-4 rounded-card-sm bg-white p-6 shadow-float">
             <IconBadge icon={ReceiptIcon} variant="circle-navy" />
             <div>
-              <p className="eyebrow text-muted">EOR from</p>
-              <p className="font-serif text-h3 text-ink price">
-                {formatUsd(pricing.eorFee.amount)}
-              </p>
+              <p className="eyebrow text-muted">Sample figure</p>
+              <p className="font-serif text-h3 text-ink price">{formatUsd(1234.5)}</p>
             </div>
           </div>
         </div>
@@ -341,7 +336,7 @@ export default function StyleguidePage() {
       <Section id="focus" title="Focus states">
         <p className="mb-6 max-w-2xl">
           All interactive elements show a 2px ring with a 3px offset when focused by keyboard. On
-          light backgrounds the ring uses gold-text (#8B6A2B); inside navy surfaces it uses gold
+          light backgrounds the ring uses gold-text (#7A5C22); inside navy surfaces it uses gold
           (#C6A15B), so it always meets the 3:1 non-text contrast requirement.
         </p>
         <div className="grid gap-6 md:grid-cols-2">

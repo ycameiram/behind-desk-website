@@ -1,6 +1,5 @@
 import {
   ArticleIcon,
-  CalculatorIcon,
   CompassIcon,
   InfoIcon,
   SparkleIcon,
@@ -65,7 +64,6 @@ export function Callout({
 }
 
 function ctaIcon(href: string) {
-  if (href.includes("calculator")) return CalculatorIcon;
   if (href.startsWith("/insights/")) return ArticleIcon;
   return CompassIcon;
 }

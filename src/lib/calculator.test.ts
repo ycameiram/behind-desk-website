@@ -147,7 +147,9 @@ describe("calculateEorCostFromPhp (PHP inputs)", () => {
   });
 
   it("passes the recruitment flag through", () => {
-    expect(calculateEorCostFromPhp({ salaryPhp: 50_000, includeRecruitment: true }).oneOffRecruitment).toBe(300);
+    expect(
+      calculateEorCostFromPhp({ salaryPhp: 50_000, includeRecruitment: true }).oneOffRecruitment,
+    ).toBe(300);
     expect(calculateEorCostFromPhp({ salaryPhp: 50_000 }).oneOffRecruitment).toBe(0);
   });
 

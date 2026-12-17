@@ -69,3 +69,38 @@ export const drawDownVariants: Variants = {
   hidden: { scaleY: 0, originY: 0 },
   visible: { scaleY: 1, originY: 0, transition: tween(0.4) },
 };
+
+/** The same draw, in a row: `custom` is the delay in seconds (DrawRule). */
+export const drawInTurnVariants: Variants = {
+  hidden: { scaleX: 0, originX: 0 },
+  visible: (delay: number = 0) => ({
+    scaleX: 1,
+    originX: 0,
+    transition: { ...tween(0.6), delay },
+  }),
+};
+
+const PANEL_SHIFT = 20;
+
+/**
+ * Panel swap (TransitionPanel): the new panel arrives from the side the
+ * visitor moved towards (`custom` is 1 or -1), the old one leaves the other way.
+ */
+export const panelVariants = {
+  x: {
+    enter: (direction: number) => ({ opacity: 0, x: PANEL_SHIFT * direction }),
+    center: { opacity: 1, x: 0 },
+    exit: (direction: number) => ({ opacity: 0, x: -PANEL_SHIFT * direction }),
+  },
+  y: {
+    enter: (direction: number) => ({ opacity: 0, y: PANEL_SHIFT * direction }),
+    center: { opacity: 1, y: 0 },
+    exit: (direction: number) => ({ opacity: 0, y: -PANEL_SHIFT * direction }),
+  },
+} satisfies Record<"x" | "y", Variants>;
+
+/** A chat message landing (desk demo): up 10px and in. */
+export const messageVariants: Variants = {
+  hidden: { opacity: 0, y: 10, scale: 0.98 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: spring },
+};

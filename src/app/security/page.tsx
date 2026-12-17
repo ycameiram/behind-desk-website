@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/page-transition";
 import { LegalPage } from "@/components/sections/legal/legal-page";
 import { legalMeta, legalUi, securityPolicy } from "@/content/legal";
 import { JsonLd } from "@/lib/seo/json-ld";
@@ -20,9 +21,9 @@ const jsonLd = legalPageJsonLd({
 
 export default function SecurityPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={jsonLd} />
       <LegalPage doc={securityPolicy} />
-    </>
+    </PageTransition>
   );
 }

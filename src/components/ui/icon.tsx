@@ -29,7 +29,13 @@ type IconProps = {
  * surfaces, gold on navy surfaces — set via text colour on the parent or
  * `className`.
  */
-export function Icon({ icon: Glyph, size = "md", weight = "regular", label, className }: IconProps) {
+export function Icon({
+  icon: Glyph,
+  size = "md",
+  weight = "regular",
+  label,
+  className,
+}: IconProps) {
   return (
     <Glyph
       size={sizes[size]}

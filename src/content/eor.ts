@@ -1,374 +1,139 @@
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { BuildingsIcon, StorefrontIcon, UserIcon } from "@phosphor-icons/react/dist/ssr";
+
+import { servedCountries } from "@/config/site";
+import { cta } from "@/content/shared/cta";
+import { photos } from "@/content/shared/photos";
+
 /**
- * Employer of Record page copy and data. Copy is VERBATIM from
- * docs/design/reference/EOR.dc.html (the approved canvas artboard), with the
- * approved changes applied: Phosphor icons, "Email us this estimate", and
- * fees/placeholders interpolated from config so they update in one place.
+ * Employer of Record copy: docs/design/v2 (V2EOR). No prices: the cost
+ * depends on the country and is sent in writing. Legal wording is pending
+ * validation (docs/design/PLACEHOLDERS.md).
  */
-import {
-  BankIcon,
-  BriefcaseIcon,
-  BuildingsIcon,
-  CalendarBlankIcon,
-  ChatCircleTextIcon,
-  CheckIcon,
-  ClipboardTextIcon,
-  FileTextIcon,
-  FolderIcon,
-  LockKeyIcon,
-  MagnifyingGlassIcon,
-  MinusIcon,
-  UsersThreeIcon,
-  WalletIcon,
-} from "@phosphor-icons/react/dist/ssr";
 
-import { pricing } from "@/config/pricing";
-import { siteConfig } from "@/config/site";
-
-const usd = (amount: number) => `US$${amount}`;
-
-/** "US$190" — always from config, never hardcoded in copy. */
-export const eorFeeDisplay = usd(pricing.eorFee.amount);
-/** "US$300" */
-export const recruitmentFeeDisplay = usd(pricing.recruitmentFee.amount);
+export const eorMeta = {
+  title: "Employer of Record Services",
+  description:
+    "Found the right person in another country? We handle the contract, payroll and records while you direct the work. Availability confirmed country by country.",
+} as const;
 
 export const eorHero = {
-  breadcrumb: { home: "Home", current: "Employer of Record" },
-  eyebrow: "01 · EMPLOY",
-  eyebrowIcon: BuildingsIcon,
-  heading: "Employer of Record in the Philippines.",
-  lead: "Employ a Filipino professional without setting up a local entity. We handle the employment administration; you direct the work. Every cost is shown before you sign.",
-  primaryCta: { label: "Book a discovery call", href: siteConfig.calendlyUrl },
-  secondaryCta: { label: "Estimate your cost", href: "#calculator" },
-  image: {
-    src: "/images/interim/service-employ.jpg",
-    alt: "Professional in a navy blazer, arms crossed",
-    width: 1365,
-    height: 2048,
+  heading: "You found the right person. We handle the employment.",
+  lead: "Employer of Record lets you work with a professional in another country while the local contract, payroll and records are taken care of.",
+  primary: cta.eor,
+  secondary: { label: "Check a country", href: "#country" },
+  photo: photos.eorHero,
+} as const;
+
+export const eorParties: {
+  heading: string;
+  items: readonly { icon: PhosphorIcon; title: string; text: string; agreement: string }[];
+} = {
+  heading: "Three parties. One clear arrangement.",
+  items: [
+    {
+      icon: StorefrontIcon,
+      title: "Your business",
+      text: "Directs the daily work, sets priorities and manages performance.",
+      agreement: "Service agreement with BehindDesk",
+    },
+    {
+      icon: BuildingsIcon,
+      title: "BehindDesk Global",
+      text: "Arranges the employment and looks after contracts, payroll administration and records.",
+      agreement: "Links the two agreements",
+    },
+    {
+      icon: UserIcon,
+      title: "Your professional",
+      text: "Works with your team every day, with a proper employment contract.",
+      agreement: "Employment contract",
+    },
+  ],
+};
+
+/** The Philippines first, then the other countries we serve, A to Z. */
+const others = servedCountries
+  .filter((country) => country.code !== "PH")
+  .map((country) => country.name)
+  .sort();
+
+export const eorCountry = {
+  heading: "Where does your professional live?",
+  lead: "Employment law is local, so our answer depends on the country. Choose one to see what happens next.",
+  label: "Country",
+  prompt: "Choose a country",
+  home: "Philippines",
+  options: ["Philippines", ...others, "Another country"],
+  answers: {
+    none: {
+      title: "We confirm availability country by country, in writing.",
+      text: "You will know who the employer is and what we are responsible for before you commit.",
+    },
+    home: {
+      title: "This is where our team is based.",
+      text: "Tell us about the role and the person. We confirm the employing entity, contract terms and timing in writing before you commit.",
+    },
+    other: {
+      title: "Let us check that country for you.",
+      text: "Availability depends on local employment law and on a suitable arrangement being in place. We tell you clearly if we can help, and if we cannot.",
+    },
   },
-  priceCard: {
-    label: "EOR MANAGEMENT FEE",
-    amount: eorFeeDisplay,
-    per: "per employee, per month",
-    includes: [
-      "Employment contract",
-      "Onboarding administration",
-      "Payroll coordination",
-      "SSS, PhilHealth, Pag-IBIG",
-      "13th-month administration",
-      "Records & agreed HR admin",
-    ],
-    noteLabel: "Optional recruitment:",
-    noteText: `${recruitmentFeeDisplay} one-off per placement`,
-  },
+  action: { label: "Ask about this country", href: cta.eor.href },
 } as const;
-
-export const eorSubNav = {
-  ariaLabel: "On this page",
-  links: [
-    { label: "Overview", href: "#overview", id: "overview" },
-    { label: "What's included", href: "#included", id: "included" },
-    { label: "How it works", href: "#process", id: "process" },
-    { label: "Responsibilities", href: "#responsibilities", id: "responsibilities" },
-    { label: "Pricing & calculator", href: "#calculator", id: "calculator" },
-    { label: "Good to know", href: "#good-to-know", id: "good-to-know" },
-    { label: "FAQ", href: "#faq", id: "faq" },
-  ],
-} as const;
-
-export const eorOverview = {
-  eyebrow: "IN PLAIN LANGUAGE",
-  heading: "What is an Employer of Record?",
-  paragraphs: [
-    "An Employer of Record employs a professional on your behalf in another country. It holds the local employment contract and handles payroll, contributions and records, so you can build your team without opening a company there.",
-    "The professional works with your team every day. You decide their priorities and manage their performance.",
-  ],
-  diagram: {
-    label: "HOW THE ARRANGEMENT WORKS",
-    figureLabel:
-      "Diagram: your business signs a service agreement with BehindDesk Global, which holds the employment contract with your professional in the Philippines. You direct the daily work, priorities and performance.",
-    nodes: [
-      { icon: BriefcaseIcon, title: "Your business", sub: "Anywhere we serve" },
-      { logo: true, title: "BehindDesk Global", sub: "Employer in the Philippines" },
-      { icon: UsersThreeIcon, title: "Your professional", sub: "Based in the Philippines" },
-    ],
-    connectors: ["Service agreement", "Employment contract"],
-    bracketLabel: "You direct the daily work, priorities and performance",
-  },
-} as const;
-
-export const eorIncluded = {
-  eyebrow: "WHAT'S INCLUDED",
-  heading: "Local employment administration, handled.",
-  intro: `All covered by the ${eorFeeDisplay} monthly management fee.`,
-  cards: [
-    {
-      icon: FileTextIcon,
-      title: "Contracts & documentation",
-      text: "Employment contract issued and kept up to date under Philippine requirements.",
-    },
-    {
-      icon: ClipboardTextIcon,
-      title: "Onboarding administration",
-      text: "Documents collected, records created and start date confirmed.",
-    },
-    {
-      icon: WalletIcon,
-      title: "Payroll coordination",
-      text: "Salary processed on schedule with payslips for your professional.",
-    },
-    {
-      icon: BankIcon,
-      title: "Statutory contributions",
-      text: "SSS, PhilHealth and Pag-IBIG registrations and remittances.",
-    },
-    {
-      icon: CalendarBlankIcon,
-      title: "13th-month pay",
-      text: "Calculated and paid as required, funded within employment costs.",
-    },
-    {
-      icon: FolderIcon,
-      title: "Records & HR administration",
-      text: "Employee records and the HR administration agreed in your contract.",
-    },
-  ],
-} as const;
-
-export const eorTwoPaths = {
-  eyebrow: "TWO WAYS TO START",
-  heading: "Already have the person, or need us to find them?",
-  cards: [
-    {
-      tone: "light" as const,
-      icon: CheckIcon,
-      title: "You've chosen someone",
-      text: "Tell us who they are and the role. We confirm the details and handle their employment.",
-      price: [{ strong: eorFeeDisplay }, { text: " per month · no recruitment fee" }],
-    },
-    {
-      tone: "navy" as const,
-      icon: MagnifyingGlassIcon,
-      title: "You need us to find them",
-      text: "We source, screen and shortlist candidates against your brief. You interview and choose.",
-      price: [
-        { strong: eorFeeDisplay },
-        { text: " per month + " },
-        { strong: recruitmentFeeDisplay },
-        { text: " one-off per placement" },
-      ],
-    },
-  ],
-} as const;
-
-/** Founder wording (2026-12-12), verbatim. */
-export const eorProcess = {
-  eyebrow: "THE EOR ONBOARDING JOURNEY",
-  heading: "From hiring decision to day one.",
-  intro:
-    "Bring your chosen Filipino professional onboard through a clear, coordinated employment process.",
-} as const;
-
-export type ResponsibilityMark = "yes" | "no";
 
 export const eorResponsibilities = {
-  eyebrow: "RESPONSIBILITIES",
-  heading: "Who does what, side by side.",
-  intro: "This mirrors the responsibilities in your EOR service agreement.",
-  columns: { area: "AREA", behinddesk: "BEHINDDESK", client: "YOUR BUSINESS" },
-  markIcons: { yes: CheckIcon, no: MinusIcon },
+  heading: "Who does what.",
+  lead: "Your agreement sets out the same responsibilities, so nobody has to guess.",
+  caption: "Responsibilities under Employer of Record",
+  head: ["Area", "BehindDesk", "Your business"],
   rows: [
-    ["Employment contract & documents", "Issues and maintains", "yes", "Provides role details", "no"],
-    ["Onboarding administration", "Handles", "yes", "Shares access needs", "no"],
-    ["Payroll processing & payslips", "Handles", "yes", "Funds payroll as agreed", "no"],
-    ["SSS, PhilHealth & Pag-IBIG", "Registers and remits", "yes", "Funded in employment cost", "no"],
-    ["13th-month pay", "Calculates and pays", "yes", "Funded in employment cost", "no"],
-    ["Employee records", "Maintains", "yes", "Not required", "no"],
-    ["Daily work direction & priorities", "Not involved", "no", "Directs", "yes"],
-    ["Systems, tools & access", "Not involved", "no", "Provides", "yes"],
-    ["Supervision & performance", "Not involved", "no", "Manages", "yes"],
-    ["Leave requests", "Records and administers", "yes", "Approves", "yes"],
-    ["Disciplinary & termination", "Administers per law", "yes", "Raises and decides with us", "yes"],
-  ] as [string, string, ResponsibilityMark, string, ResponsibilityMark][],
-} as const;
-
-export const eorCalculatorCopy = {
-  eyebrow: "PRICING & COST CALCULATOR",
-  heading: "See the full monthly cost before you commit.",
-  intro:
-    "Our fee is fixed. Employment costs are passed through at cost, with nothing hidden inside them.",
-  salary: {
-    legend: "1. Monthly base salary",
-    hint: "Gross salary in Philippine pesos",
-    presetsPhp: [25_000, 35_000, 50_000, 70_000, 100_000, 150_000],
-    defaultPhp: 50_000,
-    customLabel: "Custom amount (₱ per month)",
-    customPlaceholder: "e.g. 60,000",
-  },
-  recruit: {
-    legend: "2. Do you need us to recruit?",
-    options: [
-      { value: false, label: "No, I have someone" },
-      { value: true, label: "Yes, recruit for me" },
-    ],
-  },
-  moreOptions: {
-    toggle: "More options",
-    hmoLabel: "HMO / health cover (₱ per month)",
-    allowancesLabel: "Allowances (₱ per month)",
-    fxLabel: "Exchange rate (₱ per US$1)",
-    periodLabel: "Show costs",
-    periods: [
-      { value: "monthly", label: "Monthly" },
-      { value: "annual", label: "Annual" },
-    ],
-  },
-  assumptions: {
-    title: "Assumptions (illustrative)",
-    badge: "Pending payroll verification",
-    rowLabels: {
-      fx: "Exchange rate",
-      thirteenthMonth: "13th month",
-      sss: "SSS employer share",
-      philHealth: "PhilHealth employer share",
-      pagIbig: "Pag-IBIG employer share",
-    },
-    excludesWithExtras: "Excludes equipment and leave cover.",
-    excludesDefault: "Excludes HMO, allowances, equipment and leave cover.",
-  },
-  result: {
-    totalLabelMonthly: "ESTIMATED MONTHLY TOTAL",
-    totalLabelAnnual: "ESTIMATED ANNUAL TOTAL",
-    salaryPrefix: "for a ₱",
-    salarySuffix: " salary",
-    barAriaLabel: "Cost breakdown bar",
-    rowLabels: {
-      baseSalary: "Base salary",
-      thirteenthMonth: "13th-month accrual",
-      sss: "SSS (employer share)",
-      philHealth: "PhilHealth (employer share)",
-      pagIbig: "Pag-IBIG (employer share)",
-      hmo: "HMO / health cover",
-      bonus: "Allowances",
-    },
-    eorFeeLabel: "BehindDesk EOR fee",
-    recruitmentLabel: "One-off recruitment fee (first month only)",
-    phpEquivalentLabel: "≈",
-    discussCta: { label: "Discuss my EOR setup", href: siteConfig.calendlyUrl },
-    emailCta: { label: "Email us this estimate" },
-    disclaimer: "Estimate only, not a quote. Your proposal confirms exact figures.",
-  },
-} as const;
-
-export const eorComparison = {
-  eyebrow: "GOOD TO KNOW",
-  heading: "EOR, dedicated outsourcing or an independent contractor?",
-  lead: "They are not interchangeable. Choosing the wrong one can create classification and compliance risk.",
-  models: ["Employer of Record", "Dedicated outsourcing", "Independent contractor"],
-  rows: [
-    {
-      k: "Who employs the professional",
-      cells: [
-        "BehindDesk, in the Philippines",
-        "BehindDesk, as service provider",
-        "No one; they are self-employed",
-      ],
-    },
-    {
-      k: "Who directs daily work",
-      cells: ["You", "You set priorities; we coordinate", "The contractor controls how work is done"],
-    },
-    {
-      k: "Payroll & contributions",
-      cells: ["Handled by BehindDesk", "Handled by BehindDesk", "Contractor handles their own"],
-    },
-    {
-      k: "Best for",
-      cells: [
-        "Employing a specific person long term",
-        "Ongoing capacity without employment admin",
-        "Genuinely independent, defined work",
-      ],
-    },
-    {
-      k: "Main thing to watch",
-      cells: [
-        "Clear written responsibilities",
-        "A well-defined scope",
-        "Misclassification if treated like staff",
-      ],
-    },
-  ],
-} as const;
-
-export const eorGoodToKnow = {
-  cards: [
-    {
-      icon: CalendarBlankIcon,
-      title: "Leave & holidays",
-      text: "Statutory leave and Philippine public holidays apply. You approve leave; we administer it.",
-    },
-    {
-      icon: ChatCircleTextIcon,
-      title: "Employee concerns",
-      text: "Your professional can raise employment questions with us directly and confidentially.",
-    },
-    {
-      icon: FileTextIcon,
-      title: "Performance & termination",
-      text: "Handled under the agreement and Philippine law, with due process.",
-    },
-    {
-      icon: LockKeyIcon,
-      title: "Equipment & data",
-      text: "Agree equipment and data access up front. Equipment costs are separate.",
-    },
+    ["Employment contract", "Prepares and maintains", "Confirms role details"],
+    ["Onboarding paperwork", "Handles", "Shares access needs"],
+    ["Payroll and payslips", "Coordinates", "Funds payroll as agreed"],
+    ["Statutory contributions", "Administers", "Funds as agreed"],
+    ["Employee records", "Maintains", "Provides updates"],
+    ["Daily work and priorities", "Not involved", "Directs"],
+    ["Tools and access", "Not involved", "Provides"],
+    ["Performance", "Supports the process", "Manages"],
+    ["Leave requests", "Records", "Approves"],
   ],
 } as const;
 
 export const eorFaq = {
-  eyebrow: "EOR FAQ",
-  heading: "Common EOR questions.",
-  emailLead: "Still unsure? Email ",
+  heading: "Before you decide.",
   items: [
     {
       question: "Who is the legal employer?",
-      answer: `Under our EOR model, BehindDesk Global employs your professional in the Philippines. Your service agreement sets out the structure in full.`,
-    },
-    {
-      question: `What does the ${eorFeeDisplay} fee cover?`,
       answer:
-        "Employment contract, onboarding administration, payroll coordination, statutory contributions, 13th-month administration, records and agreed HR administration. Salary and employment costs are billed at cost.",
+        "It depends on the country and the arrangement available there. We name the employing entity in your proposal, before you sign anything.",
     },
     {
       question: "Can I bring someone I have already found?",
-      answer: "Yes. There is no recruitment fee when you nominate your own professional.",
+      answer:
+        "Yes. Tell us who they are, where they live and the role. We confirm whether we can support their employment.",
     },
     {
-      question: "Who manages the employee day to day?",
+      question: "Who manages the person day to day?",
       answer:
-        "You do: daily direction, priorities, systems, supervision and performance. We handle the employment administration.",
+        "You do. You set priorities, provide tools and manage performance. We handle the employment administration.",
     },
     {
-      question: "How are leave and public holidays handled?",
+      question: "How much does it cost?",
       answer:
-        "Leave follows Philippine law and the employment contract. You approve requests; we record and administer them.",
+        "The cost depends on the country, the salary and local requirements. We send a written breakdown for your situation.",
+    },
+    {
+      question: "How is this different from Talent Solutions?",
+      answer:
+        "With Talent Solutions, we find and support the professional. With Employer of Record, you have usually chosen the person, and need a compliant way to employ them.",
     },
   ],
 } as const;
 
-export const eorClosingCta = {
-  heading: "Ready to employ in the Philippines?",
-  lead: "Tell us about the role. We'll confirm the costs and responsibilities in writing.",
-  primaryCta: { label: "Book a discovery call", href: siteConfig.calendlyUrl },
-  secondaryCta: { label: "Compare talent solutions", href: "/talent-solutions" },
-} as const;
-
-/**
- * Search description: the hero lead (164 characters) trimmed to fit search
- * results. Needs founder approval (docs/seo-performance/REPORT.md).
- */
-export const eorMeta = {
-  title: "Employer of Record in the Philippines",
-  description:
-    "Employ a Filipino professional without setting up a local entity. We handle the employment administration; you direct the work. Every cost shown upfront.",
+export const eorClosing = {
+  heading: "Tell us who you want to employ, and where.",
+  text: "We will check what is possible and reply with the responsibilities and costs in writing.",
+  primary: cta.eor,
+  secondary: cta.call,
 } as const;

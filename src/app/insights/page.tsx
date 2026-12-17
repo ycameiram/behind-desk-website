@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/page-transition";
 import { BrowseTopics } from "@/components/sections/insights/browse-topics";
 import { featuredItem, listingItems } from "@/components/sections/insights/cards";
 import { JournalCta } from "@/components/sections/insights/journal-cta";
@@ -69,7 +70,7 @@ export default async function InsightsPage() {
 
   if (posts.length === 0) {
     return (
-      <>
+      <PageTransition>
         <InsightsJsonLd />
         <JournalHero breadcrumb={breadcrumb} {...heroCopy} />
         <JournalEmpty
@@ -78,13 +79,13 @@ export default async function InsightsPage() {
           links={journalEmpty.links}
         />
         <JournalCta />
-      </>
+      </PageTransition>
     );
   }
 
   const counts = topicCounts(posts);
   return (
-    <>
+    <PageTransition>
       <InsightsJsonLd />
       <JournalHero
         breadcrumb={breadcrumb}
@@ -105,6 +106,6 @@ export default async function InsightsPage() {
       />
       <JournalNewsletter />
       <JournalCta />
-    </>
+    </PageTransition>
   );
 }

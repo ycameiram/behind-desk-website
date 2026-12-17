@@ -50,7 +50,7 @@ function Block({ block }: { block: LegalBlock }) {
               className="flex flex-wrap justify-between gap-x-5 gap-y-1.5 border-t border-line-soft py-3.5"
             >
               <dt className="text-[15px] text-muted">{row.term}</dt>
-              <dd className="m-0 text-base">
+              <dd className="m-0 min-w-0 text-base wrap-anywhere">
                 <a href={`mailto:${row.email}`} className="font-semibold">
                   {row.email}
                 </a>

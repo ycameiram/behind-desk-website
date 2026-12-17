@@ -6,7 +6,7 @@
  */
 import "server-only";
 
-import { getContactTopic } from "@/content/contact";
+import { contactTopics } from "@/content/contact";
 import type { ContactSubmission } from "@/lib/contact/schema";
 
 export type DeliveryResult = { ok: boolean };
@@ -79,6 +79,11 @@ export type GhlPayload = {
   email: string;
   company: string;
   country: string;
+  field: string;
+  businessType: string;
+  tools: string;
+  goal: string;
+  professionalCountry: string;
   profileUrl: string;
   message: string;
   pageUrl: string;
@@ -116,12 +121,17 @@ export function buildPayload(
   return {
     source: "website-contact",
     topic: submission.topic,
-    topicLabel: getContactTopic(submission.topic).label,
+    topicLabel: contactTopics[submission.topic].label,
     name: submission.name,
     ...splitName(submission.name),
     email: submission.email,
     company: submission.company ?? "",
     country: submission.country ?? "",
+    field: submission.field ?? "",
+    businessType: submission.business ?? "",
+    tools: submission.tools ?? "",
+    goal: submission.goal ?? "",
+    professionalCountry: submission.residence ?? "",
     profileUrl: submission.profileUrl ?? "",
     message: submission.message,
     pageUrl: pageUrl ?? "",

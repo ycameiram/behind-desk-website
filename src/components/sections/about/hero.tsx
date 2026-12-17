@@ -1,77 +1,32 @@
-import Image from "next/image";
-import Link from "next/link";
-
-import { ParallaxImage } from "@/components/motion/parallax-image";
-import { Reveal } from "@/components/motion/reveal";
-import { PageHero } from "@/components/patterns/page-hero";
+import { Container } from "@/components/layout/Container";
+import { DeskLine } from "@/components/motion/desk-line";
+import { Rise } from "@/components/motion/rise";
+import { AboutLabel } from "@/components/sections/about/label";
 import { aboutHero } from "@/content/about";
-import { cn } from "@/lib/utils";
 
-/**
- * A1 — About hero (About.dc.html): white band, rule eyebrow, photo with
- * the 160px top-left corner and gentle desktop parallax, and the navy
- * WHAT WE DO card overlapping its bottom-right corner. Under lg the card
- * sits below the image, full width.
- */
+/** The promise as one very large line, then the two brand lines on navy. */
 export function AboutHero() {
-  const { whatWeDo } = aboutHero;
   return (
-    <PageHero
-      tone="white"
-      breadcrumb={[
-        { label: aboutHero.breadcrumb.home, href: "/" },
-        { label: aboutHero.breadcrumb.current },
-      ]}
-      heading={aboutHero.heading}
-      lead={aboutHero.lead}
-      primaryCta={aboutHero.primaryCta}
-      secondaryCta={aboutHero.secondaryCta}
-      mediaClassName="relative lg:pr-6 lg:pb-8"
-      media={
-        <>
-          <div className="image-reveal">
-            <ParallaxImage className="relative h-[320px] rounded-card md:h-[560px] md:rounded-[160px_16px_16px_16px]">
-              <Image
-                src={aboutHero.image.src}
-                alt={aboutHero.image.alt}
-                fill
-                // LCP: preload in <head> and fetch ahead of other images (Next 16:
-                // `priority` is deprecated and no longer raises fetch priority).
-                preload
-                fetchPriority="high"
-                // The frame is taller than the 3:2 photo, so object-cover
-                // scales by height: ~560px tall spans ~840 CSS px of width
-                // (plus the 1.04 parallax scale). Hint that, not the slot.
-                sizes="(min-width: 768px) 1024px, 100vw"
-                className="object-cover"
-              />
-            </ParallaxImage>
-          </div>
-          <Reveal
-            delay={0.25}
-            className="mt-4 rounded-card-sm bg-navy px-6 py-[22px] text-white shadow-card-overlay [--focus-ring:var(--color-gold)] lg:absolute lg:right-0 lg:bottom-0 lg:mt-0 lg:w-[300px]"
-          >
-            <div className="text-xs font-semibold tracking-[0.14em] text-gold">
-              {whatWeDo.label}
-            </div>
-            <div className="mt-3.5 flex flex-col gap-2.5">
-              {whatWeDo.rows.map((row, i) => (
-                <Link
-                  key={row.title}
-                  href={row.href}
-                  className={cn(
-                    "flex min-h-11 items-center justify-between gap-3 font-serif text-[22px] text-white transition-colors hover:text-gold motion-reduce:transition-none",
-                    i > 0 && "border-t border-navy-line pt-2.5",
-                  )}
-                >
-                  {row.title}
-                  <span className="font-sans text-[13px] text-on-navy-muted">{row.tag} →</span>
-                </Link>
-              ))}
-            </div>
-          </Reveal>
-        </>
-      }
-    />
+    <>
+      <section className="bg-white">
+        <Container className="pt-[clamp(3rem,5.4vw,5.25rem)] pb-[clamp(2.5rem,4.4vw,4rem)]">
+          <Rise index={0}>
+            <AboutLabel as="p">{aboutHero.label}</AboutLabel>
+          </Rise>
+          <Rise index={1}>
+            <h1 className="mt-4.5 max-w-[1080px] text-[clamp(2.625rem,7.4vw,6.5rem)] leading-[0.97] text-navy">
+              {aboutHero.heading}
+            </h1>
+          </Rise>
+        </Container>
+      </section>
+      <DeskLine />
+      <section aria-label={aboutHero.tagline} className="surface-navy">
+        <Container className="flex flex-col justify-between gap-x-12 gap-y-2.5 py-7.5 font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.3] lg:flex-row">
+          <p>{aboutHero.tagline}</p>
+          <p>{aboutHero.values}</p>
+        </Container>
+      </section>
+    </>
   );
 }

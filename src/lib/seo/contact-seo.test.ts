@@ -2,7 +2,7 @@ import type { ResolvedMetadata, ResolvingMetadata } from "next";
 import { describe, expect, it } from "vitest";
 
 import { siteConfig } from "@/config/site";
-import { contactFaq, contactMeta } from "@/content/contact";
+import { contactMeta } from "@/content/contact";
 import { contactJsonLd, contactPageJsonLd, META_DESCRIPTION_MAX } from "@/lib/seo/contact-seo";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
@@ -22,20 +22,17 @@ describe("contact meta description", () => {
     expect(description).not.toMatch(/\[|\{\w+\}/);
   });
 
-  it("names the call, the message and the three services", () => {
+  it("names the call and the three kinds of help", () => {
     expect(description).toMatch(/discovery call/);
-    expect(description).toMatch(/Employer of Record, Filipino talent or automation/);
+    expect(description).toMatch(/role to fill, a task to automate or someone to employ/);
   });
 });
 
 describe("contactJsonLd", () => {
-  const data = contactJsonLd({
-    description: contactMeta.description,
-    faqItems: contactFaq.items,
-  });
+  const data = contactJsonLd({ description: contactMeta.description });
 
-  it("emits ContactPage, BreadcrumbList and FAQPage", () => {
-    expect(data.map((item) => item["@type"])).toEqual(["ContactPage", "BreadcrumbList", "FAQPage"]);
+  it("emits ContactPage and BreadcrumbList", () => {
+    expect(data.map((item) => item["@type"])).toEqual(["ContactPage", "BreadcrumbList"]);
   });
 
   it("has a customer-service contact point for the served countries, without hours", () => {
@@ -51,16 +48,17 @@ describe("contactJsonLd", () => {
         { "@type": "Country", name: "United States" },
         { "@type": "Country", name: "Canada" },
         { "@type": "Country", name: "United Kingdom" },
+        { "@type": "Country", name: "Philippines" },
       ],
       availableLanguage: ["English"],
     });
     expect(JSON.stringify(page)).not.toContain("hoursAvailable");
   });
 
-  it("breadcrumbs Home / Contact with absolute URLs", () => {
+  it("breadcrumbs Home / Contact Us with absolute URLs", () => {
     expect(data[1]?.itemListElement).toEqual([
       { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-      { "@type": "ListItem", position: 2, name: "Contact", item: `${siteConfig.url}/contact` },
+      { "@type": "ListItem", position: 2, name: "Contact Us", item: `${siteConfig.url}/contact` },
     ]);
   });
 

@@ -68,11 +68,20 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return legacyRedirects.map(([source, destination]) => ({
-      source,
-      destination,
-      statusCode: 301 as const,
-    }));
+    return [
+      // Applicants have their own page since v2; old links keep working.
+      {
+        source: "/contact",
+        has: [{ type: "query" as const, key: "topic", value: "careers" }],
+        destination: "/careers#apply",
+        permanent: false,
+      },
+      ...legacyRedirects.map(([source, destination]) => ({
+        source,
+        destination,
+        statusCode: 301 as const,
+      })),
+    ];
   },
 };
 

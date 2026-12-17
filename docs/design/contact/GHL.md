@@ -31,13 +31,18 @@ The payload is flat, so each key maps straight to a GHL contact field:
 | --- | --- | --- |
 | `source` | `website-contact` | Always this value. |
 | `topic` | `eor` | One of `eor`, `talent`, `automation`, `careers`, `other`. |
-| `topicLabel` | `Employ someone in the Philippines` | The label the visitor chose. |
+| `topicLabel` | `Employ someone` | The label the visitor chose. |
 | `name` | `Alex van der Berg` | As typed, trimmed. |
 | `firstName` | `Alex` | Text before the first space. |
 | `lastName` | `van der Berg` | Text after the first space (empty if none). |
 | `email` | `alex@example.com` | Lower-cased. |
 | `company` | `Acme Pty Ltd` | Optional; empty for careers. |
-| `country` | `AU` | `AU`, `US`, `CA`, `UK`, `PH`, `OTHER` or empty. Empty for careers. |
+| `country` | `Australia` | Optional free text. For careers: where the person lives. |
+| `field` | `Digital & Creative` | Talent and careers only; optional. |
+| `businessType` | `Salon or spa` | Automation only (required there). |
+| `tools` | `A booking app` | Automation only; optional. |
+| `goal` | `Fewer missed calls` | Automation only; optional. |
+| `professionalCountry` | `Philippines` | Employer of Record only; optional. |
 | `profileUrl` | `https://www.linkedin.com/in/alex` | Careers only (required there); empty otherwise. |
 | `message` | … | 10–2000 characters. |
 | `pageUrl` | `https://behinddeskglobal.com/contact?topic=eor` | The page the form was sent from, without `#…`. |
@@ -69,14 +74,9 @@ Add a **Send Internal Notification** (email) step to the team inbox, e.g.
 
 ## 5. Optional: auto-reply to the sender
 
-If the founders want visitors to receive a copy:
-
-1. Add a **Send Email** step to `{{email}}` with their message.
-2. Then set `siteConfig.contact.sendsCopyToSender` to `true` in
-   `src/config/site.ts`.
-   - Only then does the success screen say "We've sent a copy to your
-     inbox."
-   - Never turn it on before the email exists.
+If the founders want visitors to receive a copy, add a **Send Email** step to
+`{{email}}` with their message. The success screen does not promise a copy; add
+that sentence only once the email exists.
 
 ## 6. What the website already handles
 
