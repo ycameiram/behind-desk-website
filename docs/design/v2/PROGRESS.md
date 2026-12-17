@@ -46,10 +46,9 @@ and in-page motion.
 
 ## Questions for the founders
 
-1. Photo permissions: the nine `v2-*.jpg` photos are not in the repository. They
-   need written permission from the photographer and everyone in them (see
-   `public/images/interim/README.md`). Without the files, the v2 pages show
-   missing photos on a preview.
+1. Photo permissions: confirmed on file on 2026-12-18 for the nine `v2-*.jpg`
+   photos, which are now in the repository. They stay interim until the official
+   photo shoot.
 2. Approve wording written during the build: the Careers form and its warning,
    page titles and descriptions, the two article links, and form messages.
 3. Latest logo file, and the approved portrait of Macy Marie (About shows a

@@ -9,7 +9,7 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | `[Office address, Philippines]` | Footer; About company details; Organization JSON-LD `address` (all hidden/omitted in production until filled) | `siteConfig.address` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | Holiday dates in seasonal message | Utility bar | `src/config/seasonal.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | Insights articles | Home → Insights | `content/insights/*.mdx` | Founders | All 7 published (2 on 2026-12-12, 5 on 2026-12-15). Lawyer and payroll review still open, see `content/insights/REVIEW.md` |
-| Interim photo permissions | All photos | `public/images/interim/README.md` | Founders | Open |
+| Interim photo permissions | All photos | `public/images/interim/README.md` | Founders | Confirmed 2026-12-18 for the v2 photos (`v2-*.jpg`); others open |
 | Calculator / fee verification | Nowhere: v2 shows no prices | `src/config/pricing.ts` (`verified`), kept but unused | Payroll | On hold |
 | Setup fees, minimum term, notice period | EOR FAQ (answer excluded from JSON-LD) | `src/content/eor.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | EOR legal wording | EOR copy, FAQ | n/a | Philippine counsel | Pending |
