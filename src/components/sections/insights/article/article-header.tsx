@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { ParallaxImage } from "@/components/motion/parallax-image";
@@ -8,6 +9,7 @@ import { siteConfig } from "@/config/site";
 import { articlePage, insightCardCopy, journalHero } from "@/content/insights";
 import { type InsightMeta, topicForCategory } from "@/lib/insights";
 import { formatInsightDate, isoDay } from "@/lib/insights/format";
+import { insightImageName } from "@/lib/insights/transition";
 import { cn } from "@/lib/utils";
 
 import { ShareButtons } from "./share-buttons";
@@ -98,7 +100,7 @@ export function ArticleHeader({ post }: { post: InsightMeta }) {
           )}
         </Rise>
         <Rise index={2}>
-          <h1 className="m-0 mt-4 text-[clamp(2.125rem,1.5rem+2.7vw,3.5rem)] leading-[1.06] tracking-[-0.02em] text-navy">
+          <h1 className="m-0 mt-4 text-[clamp(2rem,1.6rem+1.7vw,3rem)] leading-[1.08] tracking-[-0.02em] text-navy">
             {post.title}
           </h1>
         </Rise>
@@ -126,24 +128,28 @@ export function ArticleHeader({ post }: { post: InsightMeta }) {
 }
 
 /**
- * 520px hero image (20px radius), gentle desktop parallax; the page's LCP.
+ * 520px hero image, gentle desktop parallax; the page's LCP.
  * Next 16: `priority` is deprecated and only preloads; `preload` plus
  * `fetchPriority="high"` also puts the request ahead of other images.
  */
 export function ArticleHeroImage({ post }: { post: InsightMeta }) {
   return (
     <Container>
-      <ParallaxImage className="relative h-[clamp(15rem,48vw,32.5rem)] rounded-[20px]">
-        <Image
-          src={post.image}
-          alt={post.imageAlt}
-          fill
-          preload
-          fetchPriority="high"
-          sizes="(min-width: 1320px) 1240px, calc(100vw - 40px)"
-          className="object-cover object-[50%_30%]"
-        />
-      </ParallaxImage>
+      <ViewTransition name={insightImageName(post.slug)} share="insight-image" default="none">
+        <div>
+          <ParallaxImage className="relative h-[clamp(15rem,48vw,32.5rem)] rounded-panel">
+            <Image
+              src={post.image}
+              alt={post.imageAlt}
+              fill
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 1240px) 1160px, calc(100vw - 40px)"
+              className="object-cover object-[50%_10%]"
+            />
+          </ParallaxImage>
+        </div>
+      </ViewTransition>
     </Container>
   );
 }

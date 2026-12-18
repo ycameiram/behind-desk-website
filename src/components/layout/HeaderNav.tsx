@@ -5,30 +5,31 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { mainNav } from "@/config/site";
+import { isActivePath } from "@/lib/active-path";
 import { spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const links = [...mainNav, { label: "Contact", href: "/contact" }] as const;
-
 /**
- * Desktop header navigation (SPEC Slice G1). Client leaf only for the
- * active-page state; active = navy text + 2px gold bottom border. The gold
- * underline shares a layoutId so it slides between links on navigation.
+ * Desktop navigation. Client leaf only for the current page: its gold
+ * underline shares a layoutId, so it slides to the next link on navigation.
  */
 export function HeaderNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main" className="hidden lg:block">
-      <ul className="flex flex-wrap items-center gap-x-[26px] text-[15px] font-medium">
-        {links.map((link) => {
-          const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+    <nav aria-label="Main" className="hidden nav:block">
+      <ul className="flex items-center gap-x-[clamp(0.875rem,1.5vw,1.25rem)] text-[15px] font-medium">
+        {mainNav.map((link) => {
+          const active = isActivePath(pathname, link.href);
           return (
             <li key={link.href} className="relative">
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={cn("block py-2", active ? "text-navy" : "text-body hover:text-gold-text")}
+                className={cn(
+                  "block py-3 whitespace-nowrap transition-colors duration-200",
+                  active ? "text-navy" : "text-body hover:text-navy",
+                )}
               >
                 {link.label}
               </Link>

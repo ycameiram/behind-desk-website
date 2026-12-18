@@ -1,239 +1,120 @@
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { HandHeartIcon, TargetIcon, TrendUpIcon } from "@phosphor-icons/react/dist/ssr";
+
+import { brandPromise, brandTagline, brandTaglineText, brandValues } from "@/content/shared/brand";
+import { cta } from "@/content/shared/cta";
+import { photos } from "@/content/shared/photos";
+
 /**
- * About page copy (About.dc.html) — verbatim from the artboard. The
- * leadership/founders section is intentionally absent. [Placeholders]
- * come from src/config/site.ts and are never shown on the live site
- * (docs/design/PLACEHOLDERS.md).
+ * About Us: the founder's Appendix A, word for word and in order. Do not
+ * merge, shorten or rewrite any of it (about.test.ts guards the key lines).
  */
 
-import {
-  CheckIcon,
-  HandHeartIcon,
-  MapPinIcon,
-  SquaresFourIcon,
-  TargetIcon,
-  TrendUpIcon,
-  UsersThreeIcon,
-} from "@phosphor-icons/react/dist/ssr";
-
-import { siteConfig } from "@/config/site";
-
-/** Search title (was "About BehindDesk Global"): needs founder approval (docs/seo-performance/REPORT.md). */
 export const aboutMeta = {
-  title: "About BehindDesk Global, a Philippines-based partner",
-  /**
-   * Trimmed from the brief's draft to stay ≤160 characters (the full
-   * sentence was 190; "delivered with clear arrangements and" removed).
-   */
+  title: "About BehindDesk Global",
   description:
-    "BehindDesk Global is a Philippines-based partner for international businesses: Employer of Record, specialist talent and AI automation, with care for people.",
+    "BehindDesk Global helps businesses grow by connecting them with skilled professionals and dependable outsourcing support. Meet the people and purpose behind it.",
   path: "/about",
 } as const;
 
-/* ---------------------------------- Hero ---------------------------------- */
-
+/** About hero in the Home v1 style (user request, 2026-12-18). */
 export const aboutHero = {
-  breadcrumb: { home: "Home", current: "About" },
-  heading: "About BehindDesk Global",
-  lead: "BehindDesk Global is a Philippines-based partner for international businesses. We employ, source and support Filipino professionals, and build the systems they work in, with clear arrangements and real care for the people involved.",
-  primaryCta: { label: "Book a discovery call", href: siteConfig.calendlyUrl },
-  secondaryCta: { label: "Read our story", href: "#story" },
-  image: {
-    src: "/images/interim/why.jpg",
-    width: 2048,
-    height: 1365,
-    alt: "Team laughing together while working on laptops",
-  },
-  whatWeDo: {
-    label: "WHAT WE DO",
-    rows: [
-      { title: "Employ", tag: "EOR", href: "/employer-of-record" },
-      { title: "Empower", tag: "Talent", href: "/talent-solutions" },
-      { title: "Automate", tag: "Systems", href: "/ai-automation" },
-    ],
-  },
+  label: "BEHINDDESK GLOBAL",
+  heading: brandPromise,
+  tagline: brandTagline,
+  values: brandValues,
+  /** The values on the navy card, one per line. */
+  valueLines: brandValues.split(/(?<=\.)\s+/),
+  photo: photos.aboutHero,
 } as const;
-
-/* ------------------------------- Facts strip ------------------------------ */
-
-export const aboutFacts = {
-  ariaLabel: "At a glance",
-  items: [
-    { icon: MapPinIcon, title: "BASED IN", text: "The Philippines" },
-    {
-      icon: UsersThreeIcon,
-      title: "SERVING",
-      text: siteConfig.servedCountries.map((c) => c.code).join(" · "),
-    },
-    { icon: SquaresFourIcon, title: "SERVICES", text: "Employ · Empower · Automate" },
-  ],
-} as const;
-
-/* ----------------------------- Mission / vision ---------------------------- */
-
-/** Founder-supplied wording (2026-12-12), verbatim. */
-export const aboutMissionVision = {
-  ariaLabel: "Our vision, mission and purpose",
-  vision: {
-    eyebrow: "OUR VISION",
-    icon: TrendUpIcon,
-    statement: "Empowering people. Transforming businesses. Creating opportunities worldwide.",
-    detail:
-      "To accelerate business growth and unlock human potential by combining the power of AI, innovative technology, and the human touch.",
-  },
-  mission: {
-    eyebrow: "OUR MISSION",
-    icon: TargetIcon,
-    statement:
-      "To help businesses thrive through exceptional talent, intelligent technology, and reliable solutions that simplify operations, accelerate growth, and deliver lasting impact with integrity and excellence.",
-  },
-  purpose: {
-    eyebrow: "OUR PURPOSE",
-    icon: HandHeartIcon,
-    statement:
-      "To honor God by leveraging our talents and technology to serve others, empower people through meaningful opportunities, and create lasting value through ethical leadership, responsible innovation, and sustainable growth.",
-  },
-} as const;
-
-/* ---------------------------------- Story --------------------------------- */
 
 export const aboutStory = {
-  id: "story",
-  eyebrow: "OUR STORY",
-  heading: "Built by an operator and an engineer.",
+  label: "ABOUT US",
+  opening:
+    "BehindDesk Global helps businesses grow by connecting them with skilled professionals and dependable outsourcing support.",
   paragraphs: [
-    "BehindDesk Global started with a simple observation: international businesses want access to skilled Filipino professionals, but they also want clear arrangements, reliable systems and someone accountable on the ground.",
-    "Our founders bring both halves together. One leads technology: the systems and automation behind the work. The other leads operations: making sure people, clients and delivery run smoothly.",
-    "Today we focus on three connected services, Employer of Record, specialist talent and automation, each with its own clear agreement, responsibilities and pricing.",
+    "We bring together business understanding, technology, and people-centered operations to help companies build capable teams, streamline their processes, and focus on what matters most: growing their business.",
+    "We believe outsourcing should be more than simply delegating tasks or filling positions. It should be about building dependable partnerships, creating meaningful opportunities, and bringing the right people and resources together to move businesses forward.",
+    "Our approach combines human expertise with intelligent technology to deliver practical solutions, efficient operations, and meaningful business outcomes.",
   ],
-  image: {
-    src: "/images/interim/insight-eor-models.jpg",
-    width: 2048,
-    height: 1444,
-    alt: "Professional working at a desk",
+  photo: photos.team,
+} as const;
+
+export const aboutOutcomes = {
+  statement: "We focus on outcomes, not just output.",
+  paragraphs: [
+    "Because completing tasks is only part of the equation. What truly matters is the value created, the progress achieved, and the impact we make along the way.",
+    "At BehindDesk Global, your business takes the spotlight. We're the people and partners working behind the scenes to help you get there.",
+  ],
+} as const;
+
+export const aboutPurpose: {
+  label: string;
+  items: readonly { icon: PhosphorIcon; title: string; lines: readonly string[] }[];
+} = {
+  label: "OUR VISION, MISSION & PURPOSE",
+  items: [
+    {
+      icon: TrendUpIcon,
+      title: "Our Vision",
+      lines: [
+        "Empowering people. Transforming businesses. Creating opportunities worldwide.",
+        "To accelerate business growth and unlock human potential by combining the power of AI, innovative technology, and the human touch.",
+      ],
+    },
+    {
+      icon: TargetIcon,
+      title: "Our Mission",
+      lines: [
+        "To help businesses thrive through exceptional talent, intelligent technology, and reliable solutions that simplify operations, accelerate growth, and deliver lasting impact with integrity and excellence.",
+      ],
+    },
+    {
+      icon: HandHeartIcon,
+      title: "Our Purpose",
+      lines: [
+        "To honor God by leveraging our talents and technology to serve others, empower people through meaningful opportunities, and create lasting value through ethical leadership, responsible innovation, and sustainable growth.",
+      ],
+    },
+  ],
+};
+
+export const aboutFounders = {
+  label: "MEET THE FOUNDERS",
+  statement: "Complementary Experience. Shared Direction.",
+  /** Shown until the approved portrait arrives (docs/design/PLACEHOLDERS.md). */
+  portraitPending: "Approved portrait of Macy Marie",
+  name: "Macy Marie",
+  role: "CEO Co-Founder | Business Strategy, Operations, People, Partnerships, and Business Development.",
+  paragraphs: [
+    "Macy Marie comes from the world of business and operations. With a background in Business Management and experience as an entrepreneur, business leader, and Chief Operating Officer (COO), she brings a strong understanding of business operations, strategic planning, team development, and process improvement.",
+    "She is passionate about building businesses, empowering people, creating meaningful opportunities, and turning ideas into something impactful. She believes that behind every successful business are people, purpose, and the right opportunities to grow.",
+  ],
+  outside: {
+    heading: "Outside of Work",
+    text: "Macy loves travelling and exploring the city, beaches, and mountains. She's drawn to island life, slow living, and appreciating the little things that make life beautiful. A creative soul, she loves music, writing songs and poetry, and spending time in the kitchen cooking. Above all, she loves spending time with her son, Baby Marcus, her greatest joy and ultimate happy pill.",
   },
 } as const;
 
-/* --------------------------------- Values --------------------------------- */
-
-export const aboutValues = {
-  id: "values",
-  eyebrow: "OUR VALUES",
-  heading: { pre: "Six values that spell ", highlight: "IMPACT", post: "." },
-  intro: "They shape which work we take on, how we treat people and how we make decisions.",
-  items: [
-    {
-      letter: "I",
-      title: "Integrity",
-      text: "Do what is right, act transparently, and never trade our principles for profit.",
-    },
-    {
-      letter: "M",
-      title: "Meaningful service",
-      text: "Serve with humility, solve real problems and treat everyone with dignity and fairness.",
-    },
-    {
-      letter: "P",
-      title: "Purposeful innovation",
-      text: "Use technology and human expertise responsibly to create lasting value.",
-    },
-    {
-      letter: "A",
-      title: "Accountability",
-      text: "Own our decisions, honour our commitments and correct our mistakes.",
-    },
-    {
-      letter: "C",
-      title: "Commitment to excellence",
-      text: "Give our best, deliver quality and keep learning.",
-    },
-    {
-      letter: "T",
-      title: "Trustworthy stewardship",
-      text: "Manage resources wisely, pay people fairly and grow sustainably.",
-    },
+export const aboutApproach = {
+  label: "OUR APPROACH",
+  statement:
+    "We believe ethical, structured, and people-centered outsourcing is the foundation of sustainable business growth.",
+  paragraphs: [
+    "For us, it goes beyond fair compensation. It's about creating a stable and supportive environment where businesses can grow with confidence and professionals can build meaningful, long-term careers.",
+    "We bring together exceptional talent, intelligent technology, and dependable operational support to create solutions that deliver real business value.",
+    "We don't simply measure success by the number of tasks completed or positions filled. We measure it by the outcomes we help create.",
+    "Our commitment is to build genuine partnerships founded on trust, accountability, integrity, and shared growth.",
   ],
-  faithStatement:
-    "Our Christian faith informs how we lead and serve. We welcome clients and professionals of every background, and we never impose our beliefs.",
-} as const;
-
-/**
- * The faith statement renders only while the founders keep
- * siteConfig.about.showFaithStatement switched on.
- */
-export function faithStatementFor(show: boolean): string | null {
-  return show ? aboutValues.faithStatement : null;
-}
-
-/* -------------------------------- Standards -------------------------------- */
-
-export const aboutStandards = {
-  id: "standards",
-  eyebrow: "OUR STANDARDS",
-  heading: "Promises we keep.",
-  intro:
-    "Trust is earned in the details. These commitments apply to every client, every professional and every project.",
-  icon: CheckIcon,
-  items: [
-    {
-      title: "No invented claims",
-      text: "No fake testimonials, statistics or case studies. Ever.",
-    },
-    {
-      title: "Clear pricing, fair contracts",
-      text: "Published fees, every cost line shown, and no hidden charges.",
-    },
-    {
-      title: "Fair pay, on time",
-      text: "Every professional we employ is paid fairly and on schedule.",
-    },
-    {
-      title: "Information protected",
-      text: "Client and worker information is handled with care and kept confidential.",
-    },
-    {
-      title: "Only work we can do well",
-      text: "We take on work we can deliver lawfully, competently and ethically, and say no when we cannot.",
-    },
-  ],
-} as const;
-
-/* ------------------------------- Talent band ------------------------------- */
-
-export const aboutTalentBand = {
-  eyebrow: "FOR FILIPINO PROFESSIONALS",
-  eyebrowIcon: UsersThreeIcon,
-  heading: "Build your career with international teams.",
-  text: "We work with skilled professionals in technology, healthcare administration, finance, creative, sales, education and operations, with fair pay, proper employment and people who have your back.",
-  cta: { label: "Join our talent network", href: "/contact?topic=careers" },
-  image: {
-    src: "/images/interim/cta-team.jpg",
-    width: 2048,
-    height: 1365,
-    alt: "Three professionals with laptops, smiling",
+  closing: {
+    lead: "Because real success isn't just about growing a business.",
+    statement:
+      "It's about growing with purpose, creating lasting opportunities, and making a meaningful difference.",
   },
 } as const;
 
-/* ----------------------------- Company details ----------------------------- */
-
-export const aboutCompanyDetails = {
-  id: "company",
-  eyebrow: "COMPANY DETAILS",
-  heading: "Who you are working with.",
-  intro: "The details you would want to check before signing anything.",
-  rows: [
-    { label: "Email", value: siteConfig.email },
-    {
-      label: "Markets served",
-      value: siteConfig.servedCountries.map((c) => c.name).join(", "),
-    },
-  ],
-} as const;
-
-/* -------------------------------- Closing CTA ------------------------------ */
-
-export const aboutClosingCta = {
-  heading: "Let's build what's behind your business.",
-  lead: "Talk to the founders directly. We'll tell you honestly whether we're the right fit.",
-  primaryCta: { label: "Book a discovery call", href: siteConfig.calendlyUrl },
-  secondaryCta: { label: siteConfig.email, externalHref: `mailto:${siteConfig.email}` },
+export const aboutClosing = {
+  label: aboutHero.label,
+  lines: [brandPromise, brandTaglineText, brandValues],
+  action: cta.call,
 } as const;

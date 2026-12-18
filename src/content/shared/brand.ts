@@ -1,10 +1,10 @@
-/**
- * The brand tagline (footer and the home hero card). One string so the
- * two never drift; the About page uses the same words as its H1 copy.
- */
+/** Brand lines used on more than one page. One place, so they never drift. */
 export const brandTagline = {
   lead: "Your Business in the Spotlight.",
   close: "Our Team Behind It.",
 } as const;
 
 export const brandTaglineText = `${brandTagline.lead} ${brandTagline.close}`;
+
+export const brandPromise = "Built by Experience. Inspired by Purpose.";
+export const brandValues = "Human-centered. AI-powered. Purpose-driven.";

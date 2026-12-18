@@ -32,7 +32,7 @@ export function BrowseTopics({
     <section aria-labelledby={headingId} className={cn("bg-paper py-20 md:py-24", className)}>
       <Container>
         {eyebrow && <p className="mt-0 mb-4 text-eyebrow text-gold-text uppercase">{eyebrow}</p>}
-        <h2 id={headingId} className="m-0 text-[32px] leading-[1.1] text-navy md:text-[40px]">
+        <h2 id={headingId} className="m-0 text-[30px] leading-[1.1] text-navy md:text-[38px]">
           {heading}
         </h2>
         <Stagger

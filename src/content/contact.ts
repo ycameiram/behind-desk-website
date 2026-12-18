@@ -1,277 +1,182 @@
 /**
- * Contact page copy and data. Copy is VERBATIM from the approved canvas board
- * Contact.dc.html ("Contact — v2 (simplified)"). The reply-time, hours and
- * city placeholders were removed on founder request (2026-12-12), with the
- * sentences, step, row and FAQ that held them.
+ * Contact copy and the inquiry form (docs/design/v2: V2Contact, V2Inquiry).
+ * The same form serves Contact (choose a topic), AI & Automation (that topic
+ * only) and Careers (the talent network, until the application system exists).
  */
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import {
   BriefcaseIcon,
   BuildingsIcon,
-  ChatCircleIcon,
-  MapPinIcon,
-  ShieldCheckIcon,
-  SparkleIcon,
+  ChatCircleDotsIcon,
+  LightningIcon,
   UsersThreeIcon,
-  VideoCameraIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
-import { servedCountries } from "@/config/site";
+import { siteConfig } from "@/config/site";
+import { cta } from "@/content/shared/cta";
+import { talentFields } from "@/content/shared/talent-fields";
 
-/* ----------------------------------------------------------------------------
- * Topics: one list, ids match the existing deep links (/contact?topic=…).
- * -------------------------------------------------------------------------- */
+/* ---------------------------------- Topics --------------------------------- */
 
-export const contactTopicIds = ["eor", "talent", "automation", "careers", "other"] as const;
+export const contactTopicIds = ["talent", "automation", "eor", "other", "careers"] as const;
 export type ContactTopicId = (typeof contactTopicIds)[number];
 
-type TopicShape = {
+export type ContactTopic = {
   id: ContactTopicId;
+  /** Card label on the form, and what our CRM receives. */
   label: string;
   icon: PhosphorIcon;
-  hint: string;
   messageLabel: string;
-  placeholder: string;
-  tip: string;
+  messageHint?: string;
+  messageError: string;
+  submit: string;
 };
 
-export const contactTopics = [
-  {
-    id: "eor",
-    label: "Employ someone in the Philippines",
-    icon: BuildingsIcon,
-    hint: "Employer of Record: we employ them, you direct their work.",
-    messageLabel: "Tell us about the role",
-    placeholder: "e.g. We’d like to employ a bookkeeper we’ve already found, starting next month.",
-    tip: "Helpful to include: the role, how many people, and whether you have already chosen someone.",
-  },
-  {
-    id: "talent",
-    label: "Find a professional or team",
-    icon: UsersThreeIcon,
-    hint: "We source and screen Filipino talent for your business.",
-    messageLabel: "What kind of help do you need?",
-    placeholder: "e.g. A full-time customer support specialist for our Australian clients.",
-    tip: "Helpful to include: the role or skills, full-time or part-time, and when you would like them to start.",
-  },
-  {
+const NEED = {
+  messageLabel: "What do you need?",
+  messageHint: "The role or task, hours, and when you would like to start.",
+  messageError: "Tell us a little about what you need.",
+  submit: "Send inquiry",
+} as const;
+
+export const contactTopics: Readonly<Record<ContactTopicId, ContactTopic>> = {
+  talent: { id: "talent", label: "Hire talent", icon: UsersThreeIcon, ...NEED },
+  automation: {
     id: "automation",
-    label: "Automate a process",
-    icon: SparkleIcon,
-    hint: "AI and automation for repetitive work in your tools.",
-    messageLabel: "Which process slows you down?",
-    placeholder: "e.g. We copy new enquiries from our website into our CRM by hand.",
-    tip: "Helpful to include: the task, roughly how often it happens, and the tools you use.",
+    label: "Automate work",
+    icon: LightningIcon,
+    messageLabel: "What takes too much time today?",
+    messageError: "Tell us what takes too much time.",
+    submit: "Request my consultation",
   },
-  {
+  eor: { id: "eor", label: "Employ someone", icon: BuildingsIcon, ...NEED },
+  other: { id: "other", label: "Something else", icon: ChatCircleDotsIcon, ...NEED },
+  careers: {
     id: "careers",
-    label: "Work with BehindDesk",
+    label: "Join the talent network",
     icon: BriefcaseIcon,
-    hint: "For Filipino professionals looking for a role.",
-    messageLabel: "Tell us about yourself",
-    placeholder: "e.g. I’m a full-stack developer with five years of experience in React and Node.",
-    tip: "Helpful to include: your area of expertise, years of experience and the kind of role you want.",
+    messageLabel: "What work are you looking for?",
+    messageHint: "Your experience, the hours you want and when you could start.",
+    messageError: "Tell us a little about the work you want.",
+    submit: "Send my details",
   },
-  {
-    id: "other",
-    label: "Something else",
-    icon: ChatCircleIcon,
-    hint: "Partnerships, media or any other question.",
-    messageLabel: "How can we help?",
-    placeholder: "Write your question here.",
-    tip: "A few sentences is plenty. We will ask if we need more.",
-  },
-] as const satisfies readonly TopicShape[];
+};
 
-export type ContactTopic = (typeof contactTopics)[number];
+/** The topics a client chooses from. Careers has its own page. */
+export const clientTopicIds = ["talent", "automation", "eor", "other"] as const;
 
-export function getContactTopic(id: ContactTopicId): ContactTopic {
-  // contactTopics covers every id (checked in contact.test.ts).
-  return contactTopics.find((topic) => topic.id === id) as ContactTopic;
-}
+/* ----------------------------------- Page ---------------------------------- */
 
-/* ----------------------------------------------------------------------------
- * Country select: served countries, then the Philippines and Other.
- * -------------------------------------------------------------------------- */
-
-export const contactCountryOptions = [
-  ...servedCountries.map(({ code, name }) => ({ value: code, label: name })),
-  { value: "PH", label: "Philippines" },
-  { value: "OTHER", label: "Other" },
-] as const;
-
-export const contactCountryCodes = contactCountryOptions.map((option) => option.value);
-export type ContactCountryCode = (typeof contactCountryOptions)[number]["value"];
-
-/** SEO. */
-/** Search title (was "Contact"): needs founder approval (docs/seo-performance/REPORT.md). */
 export const contactMeta = {
   title: "Contact Us or Book a Discovery Call",
   description:
-    "Book a free 30-minute discovery call or message BehindDesk Global about Employer of Record, Filipino talent or automation.",
-  breadcrumb: { home: "Home", current: "Contact" },
+    "Tell us about a role to fill, a task to automate or someone to employ. Send an inquiry or book a 30-minute discovery call with BehindDesk Global.",
 } as const;
-
-/* ----------------------------------------------------------------------------
- * Hero + the two paths
- * -------------------------------------------------------------------------- */
 
 export const contactHero = {
-  breadcrumb: { home: "Home", current: "Contact" },
-  eyebrow: "CONTACT",
-  heading: "Let's talk about what you need.",
-  lead: "Choose whichever is easier for you.",
+  heading: "Tell us what’s on your desk.",
+  lead: "A role to fill, a task to automate or someone to employ. Send the details and a person on our team will reply by email.",
+  ways: [
+    {
+      term: "Prefer to talk?",
+      link: { label: "Book a 30-minute discovery call", href: siteConfig.calendlyUrl },
+    },
+    { term: "Email us", link: { label: siteConfig.email, href: `mailto:${siteConfig.email}` } },
+    { term: "Looking for work?", link: { label: "Apply through Careers", href: "/careers" } },
+  ],
+  serve: { term: "Who we serve", text: siteConfig.coverageLine },
 } as const;
 
-export const contactPaths = {
-  call: {
-    icon: VideoCameraIcon,
-    badge: "RECOMMENDED",
-    title: "Book a discovery call",
-    text: "A free 30-minute video call. Talk it through, and we'll recommend the right next step.",
-    pills: ["30 minutes", "No obligation", "Pick a time that suits you"],
-    action: "Choose a time",
-    newTab: "(opens in a new tab)",
-  },
-  message: {
-    icon: ChatCircleIcon,
-    title: "Send us a message",
-    text: "Prefer to write? Tell us what you need in two short steps and we'll reply by email.",
-    pills: ["About 2 minutes", "Reply by email"],
-    action: "Write a message",
-  },
-  emailLead: "Or email us directly at ",
-} as const;
-
-/* ----------------------------------------------------------------------------
- * Aside: what happens next + good to know
- * -------------------------------------------------------------------------- */
-
-export const contactNextSteps = {
-  eyebrow: "WHAT HAPPENS NEXT",
+export const contactNext = {
+  heading: "What happens after you send it.",
   steps: [
     {
-      title: "A person reads your message",
-      text: "Not a bot. It goes straight to our team.",
+      title: "We read it",
+      text: "Your inquiry goes to the people who handle that service, not a shared inbox full of job applications.",
     },
+    { title: "We reply", text: "You get answers, or a few short questions, from a person." },
     {
-      title: "A call, if it helps",
-      text: "We’ll suggest a 30-minute call when talking is faster.",
+      title: "We propose",
+      text: "If we are a good fit, you receive the scope and cost in writing before you commit.",
     },
   ],
 } as const;
 
-export const contactGoodToKnow = {
-  eyebrow: "GOOD TO KNOW",
-  location: {
-    icon: MapPinIcon,
-    label: "Based in:",
-    text: "Philippines. Serving Australia, the US, Canada and the UK.",
+/* ----------------------------------- Form ---------------------------------- */
+
+export const inquiryForm = {
+  topicLegend: "What can we help with?",
+  optional: "(optional)",
+  choose: "Choose one",
+  name: "Your name",
+  email: "Work email",
+  emailCareers: "Email",
+  company: "Company",
+  country: "Country",
+  countryCareers: "Where do you live?",
+  field: { label: "Field", options: [...talentFields.map((f) => f.title), "Not sure yet"] },
+  residence: {
+    label: "Where does the professional live?",
+    hint: "Availability depends on the country.",
   },
-  privacy: {
-    icon: ShieldCheckIcon,
-    before: "Your details are used only to reply to you. See our ",
+  business: {
+    label: "Type of business",
+    options: [
+      "Restaurant or café",
+      "Salon or spa",
+      "Healthcare practice",
+      "Real estate",
+      "Retail or e-commerce",
+      "Professional services",
+      "Other",
+    ],
+  },
+  tools: "Tools you use now",
+  goal: "What would a good result look like?",
+  profileUrl: {
+    label: "Link to your CV or LinkedIn profile",
+    hint: "It starts with https:// and opens without a password.",
+  },
+  honeypot: "Leave this field empty",
+  consent: {
+    before: "BehindDesk Global may contact me about this inquiry, as described in the ",
     link: { label: "Privacy Policy", href: "/privacy" },
     after: ".",
   },
-} as const;
-
-/* ----------------------------------------------------------------------------
- * The form
- * -------------------------------------------------------------------------- */
-
-export const contactForm = {
-  heading: "Send us a message",
-  stepOf: "Step {step} of 2",
-  step1: {
-    legend: "What can we help you with?",
-    sub: "Choose the closest one. You can add details in the next step.",
-    hintEmpty: "Select an option to continue.",
-    hintChosen: "Next: your details and message.",
-    continue: "Continue",
-  },
-  step2: {
-    legend: "Your details and message",
-    about: "About:",
-    change: "Change",
-    fields: {
-      name: "Full name",
-      email: "Work email",
-      emailCareers: "Email",
-      company: "Company",
-      country: "Country",
-      countryPrompt: "Select…",
-      profileUrl: "LinkedIn profile or CV link",
-      profileUrlPlaceholder: "https://",
-      optional: "(optional)",
-      honeypot: "Leave this field empty",
-    },
-    counter: "{count} / 2000",
-    consent: {
-      before:
-        "I agree that BehindDesk Global can contact me about this message, as described in the ",
-      link: { label: "Privacy Policy", href: "/privacy" },
-      after: ".",
-    },
-    back: "Back",
-    submit: "Send message",
-    sending: "Sending…",
-    requiredNote: "All fields are required unless marked optional.",
-  },
-  errorSummary: "Please check the following:",
-  errorBanner: {
-    before: "We couldn't send your message. Please try again, or email us at ",
+  sending: "Sending…",
+  /** Beside the button after a failed check. */
+  checkFields: (count: number) =>
+    `Please check ${count} ${count === 1 ? "field" : "fields"} above.`,
+  failed: {
+    before: "We couldn’t send this. Nothing you typed is lost. Please try again, or email us at ",
     after: ".",
   },
 } as const;
+
+/** A "Type of business" choice in the automation form. */
+export type BusinessType = (typeof inquiryForm.business.options)[number];
 
 /** Plain-language validation messages, shared by the client and the server. */
 export const contactErrors = {
   topic: "Choose an option to continue.",
-  name: "Enter your full name.",
+  name: "Enter your name.",
   nameTooLong: "Enter a name under 100 characters.",
-  /** Neutral wording: careers labels the field "Email", not "Work email". */
-  email: "Enter your email, like name@company.com",
+  email: "Enter an email address, like name@company.com.",
   emailTooLong: "Enter an email address under 254 characters.",
-  companyTooLong: "Enter a company name under 120 characters.",
-  country: "Choose a country from the list.",
+  tooLong: "Please shorten this.",
+  business: "Choose your type of business.",
   profileUrl: "Enter a link that starts with https://, like your LinkedIn profile.",
-  messageTooShort: "Tell us a little more: at least 10 characters.",
   messageTooLong: "Keep your message under 2,000 characters.",
-  consent: "Tick the box so we can reply to you.",
+  consent: "Please confirm so we can reply to you.",
 } as const;
 
-export const contactSuccess = {
-  heading: "Thanks. Your message is on its way.",
-  /** Only when siteConfig.contact.sendsCopyToSender is true. */
-  copySent: "We've sent a copy to your inbox.",
-  talk: "Would you rather talk it through?",
-  talkCta: "Book a discovery call",
-  again: "Send another message",
-} as const;
-
-/* ----------------------------------------------------------------------------
- * FAQ
- * -------------------------------------------------------------------------- */
-
-export const contactFaq = {
-  eyebrow: "QUESTIONS",
-  heading: "Before you get in touch.",
-  items: [
-    {
-      question: "Is the discovery call free?",
-      answer:
-        "Yes. It is a no-obligation 30-minute video call to understand what you need and recommend the right next step.",
-    },
-    {
-      question: "Do I need to know which service I need?",
-      answer:
-        'No. Choose the closest option or "Something else" and describe your situation. We will point you to the right fit.',
-    },
-    {
-      question: "I am a Filipino professional. Can I apply?",
-      answer:
-        'Yes. Choose "Work with BehindDesk" in the form and share your LinkedIn profile or CV link.',
-    },
-  ],
+export const inquirySuccess = {
+  heading: "Your inquiry has been sent.",
+  text: "A person on our team will read it and reply by email. If you would rather talk now, choose a time that suits you.",
+  call: cta.call,
+  again: "Send another inquiry",
+  careers: {
+    heading: "Your details have been sent.",
+    text: "Our recruitment team will read them. We contact you if your qualifications match an opportunity.",
+  },
 } as const;

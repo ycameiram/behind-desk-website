@@ -19,7 +19,9 @@
   --color-navy: #0b1f3a;
   --color-navy-deep: #071427;
   --color-gold: #c6a15b; /* ONLY on navy backgrounds */
-  --color-gold-text: #8b6a2b; /* ONLY on light backgrounds */
+  --color-gold-text: #7a5c22; /* ONLY on light backgrounds */
+  --color-gold-hover: #d9b978; /* gold button hover, on navy */
+  --color-navy-hover: #17345c; /* navy button hover */
   --color-ink: #111214;
   --color-body: #3e4656;
   --color-muted: #4a5263;
@@ -37,7 +39,8 @@
   --color-navy-panel: #0e2240; /* segmented control background */
   --color-navy-line: #22385a; /* dividers / inactive track on navy */
   --color-navy-border: #1e3354; /* borders on navy */
-  --color-navy-border-strong: #3a4e6e; /* outline buttons / inactive rings on navy */
+  --color-navy-border-strong: #3a4e6e;
+  --color-navy-outline: #6b7d99;
   --color-on-navy-body: #cdd4e1; /* body text on navy */
   --color-on-navy-muted: #b9c2d3; /* secondary text on navy */
   --color-on-navy-dim: #8d98ae; /* fine print on navy */
@@ -56,9 +59,16 @@
   /* Insights: article body text, and the dashed Draft badge border. */
   --color-prose: #2b3342;
   --color-line-draft: #b9b2a3;
+  /* v2 (docs/design/v2/README.md) */
+  --color-sand: #e9e2d2; /* middle package step */
+  --color-bubble: #edeae2; /* customer chat bubble, working-hours track */
+  --color-line-sand: #d5cfc0; /* dividers on paper */
+  --color-control: #8a8f9b; /* form control borders: 3.2:1 on white */
+  --color-navy-slot: #1b3358; /* empty portrait slot on navy */
+  --color-funnel: #7f93b3; /* people in the selection funnel */
 
-  /* Radius: 8 buttons / 10 small panels / 12 icon tiles / 14 small cards / 16 cards */
-  --radius-button: 8px;
+  /* Radius: 6 buttons / 10 small panels / 12 icon tiles / 14 small cards / 16 cards */
+  --radius-button: 6px;
   --radius-panel: 10px;
   --radius-tile: 12px;
   --radius-card-sm: 14px;
@@ -118,24 +128,32 @@
   }
 
   /* Layout */
-  --container-site: 1240px;
+  --breakpoint-nav: 1240px; /* the seven-link menu fits from here (with the tagline under the name) */
+  --container-site: 1160px;
 
   /* Type scale. Fluid between 375px and 1240px viewports. */
-  --text-h1: clamp(2.625rem, 1.975rem + 2.775vw, 4.125rem); /* 42 → 66 */
-  --text-h1--line-height: 1.04;
+  /* Headings made quieter on request (2026-12-18): heroes 36 → 56, sections 30 → 42. */
+  --text-display: clamp(2.25rem, 1.8rem + 1.9vw, 3.5rem); /* 36 → 56, the home headline */
+  --text-display--line-height: 1.06;
+  --text-display--font-weight: 500;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-h1: clamp(2.25rem, 1.8rem + 1.9vw, 3.5rem); /* 36 → 56 */
+  --text-h1--line-height: 1.06;
   --text-h1--font-weight: 500;
-  --text-h1--letter-spacing: -0.015em;
+  --text-h1--letter-spacing: -0.02em;
 
-  --text-h2: clamp(2rem, 1.566rem + 1.85vw, 3rem); /* 32 → 48 */
-  --text-h2--line-height: 1.08;
+  --text-h2: clamp(1.875rem, 1.6rem + 1.25vw, 2.625rem); /* 30 → 42 */
+  --text-h2--line-height: 1.1;
   --text-h2--font-weight: 500;
-  --text-h2--letter-spacing: -0.01em;
+  --text-h2--letter-spacing: -0.02em;
 
-  --text-h3: clamp(1.625rem, 1.517rem + 0.462vw, 1.875rem); /* 26 → 30 */
-  --text-h3--line-height: 1.15;
+  --text-h3: 1.6875rem; /* 27 */
+  --text-h3--line-height: 1.18;
   --text-h3--font-weight: 500;
+  --text-h3--letter-spacing: -0.01em;
 
-  --text-lead: 1.1875rem; /* 19 */
+  --text-lead: clamp(1.0625rem, 0.97rem + 0.45vw, 1.1875rem); /* 17 → 19 */
   --text-lead--line-height: 1.6;
 
   --text-eyebrow: 0.75rem; /* 12 */
@@ -164,7 +182,7 @@
   --border: var(--color-line);
   --input: var(--color-line);
   --ring: var(--color-gold-text);
-  --radius: 0.5rem; /* 8px: shadcn's rounded-lg == button radius */
+  --radius: 0.5rem;
 
   /* Focus ring colour: gold-text on light surfaces, gold on navy (.surface-navy). */
   --focus-ring: var(--color-gold-text);
@@ -210,20 +228,14 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Body copy: Inter 16/1.6, 17/1.6 from md. */
+  /* Body copy: Inter 17/1.6. */
   body {
     background-color: var(--background);
     color: var(--color-body);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  @media (width >= 48rem) {
-    body {
-      font-size: 1.0625rem; /* 17 */
-    }
   }
 
   h1,
@@ -233,6 +245,11 @@
     font-optical-sizing: auto;
     color: var(--color-ink);
     text-wrap: balance;
+  }
+
+  /* No single word left alone on a last line. */
+  p {
+    text-wrap: pretty;
   }
 
   h1 {
@@ -321,14 +338,32 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Section rhythm: 64–72px vertical on mobile, 104–112px on desktop. Sections
-   that need the asymmetric reference padding (112 top / 96 bottom) override
-   one side with pt-/pb- utilities. */
+/* Section rhythm: 64px on phones, easing up to 112px on wide screens. */
 @utility section-y {
-  padding-block: 64px;
+  padding-block: clamp(4rem, 7.6vw, 7rem);
+}
 
-  @media (width >= 48rem) {
-    padding-block: 104px;
+/* Photo edges that melt into a white hero (Home, Employer of Record). The
+   photo has a pale background, so multiply drops it onto the page. */
+@utility photo-melt {
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 91%, transparent);
+}
+
+/* The desk line on first load: the gold rule draws in from the left. Not
+   while a page transition runs, when the line travels instead (below). */
+@utility desk-line-draw {
+  transform-origin: left;
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(:active-view-transition) & {
+      transform: scaleX(1);
+      transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+
+      @starting-style {
+        transform: scaleX(0);
+      }
+    }
   }
 }
 
@@ -498,5 +533,118 @@
 @media print {
   @page {
     margin: 18mm 16mm;
+  }
+}
+
+/* ==========================================================================
+   Page transitions (React <ViewTransition>, see components/motion)
+   - page-fade: between sections of the site (menu links)
+   - page-forward / page-back: into and out of something (list ↔ article)
+   - desk-line: the gold line travels to its place on the next page
+   The old page stays put underneath while the new one arrives on top, so
+   there is never a white flash between a light and a navy page.
+   ========================================================================== */
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-shift {
+  from {
+    transform: translate3d(var(--page-x, 0), var(--page-y, 0), 0);
+  }
+}
+@keyframes page-drift {
+  to {
+    transform: translate3d(var(--page-x, 0), 0, 0);
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(.page-fade) {
+  animation: page-drift 320ms both;
+}
+::view-transition-new(.page-fade) {
+  --page-y: 10px;
+  animation:
+    page-in 260ms ease-out both,
+    page-shift 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+::view-transition-old(.page-forward) {
+  --page-x: -32px;
+  animation: page-drift 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+::view-transition-new(.page-forward) {
+  --page-x: 64px;
+  animation:
+    page-in 260ms ease-out both,
+    page-shift 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+::view-transition-old(.page-back) {
+  --page-x: 32px;
+  animation: page-drift 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+::view-transition-new(.page-back) {
+  --page-x: -64px;
+  animation:
+    page-in 260ms ease-out both,
+    page-shift 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+::view-transition-group(.desk-line) {
+  z-index: 50;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-old(.desk-line),
+::view-transition-new(.desk-line) {
+  height: 100%;
+  animation: none;
+}
+
+/* An article's image grows from its card into the article, and back. */
+::view-transition-group(.insight-image) {
+  z-index: 60;
+  overflow: clip;
+  border-radius: var(--radius-panel);
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-old(.insight-image),
+::view-transition-new(.insight-image) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The header never moves. Its old picture is dropped: it may be blurred. */
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

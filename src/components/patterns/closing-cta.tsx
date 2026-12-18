@@ -78,8 +78,7 @@ export function ClosingCta({
               className={cn(
                 "text-balance",
                 light ? "text-[28px] leading-[1.15] text-navy md:text-[34px]" : "text-white",
-                dark && "md:text-[50px] md:leading-[1.06] md:tracking-[-0.015em]",
-                tone === "navy" && "md:text-[46px]",
+                dark && "md:text-[42px] md:leading-[1.1] md:tracking-[-0.015em]",
               )}
             >
               {heading}

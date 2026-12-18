@@ -11,13 +11,14 @@
  * src/config/routes.test.ts fails if a static page is missing from it.
  */
 export const PUBLIC_ROUTES = [
-  { path: "/", lastModified: "2026-12-11" },
-  { path: "/employer-of-record", lastModified: "2026-12-11" },
-  { path: "/talent-solutions", lastModified: "2026-12-11" },
-  { path: "/ai-automation", lastModified: "2026-12-11" },
-  { path: "/about", lastModified: "2026-12-11" },
+  { path: "/", lastModified: "2026-12-17" },
+  { path: "/employer-of-record", lastModified: "2026-12-17" },
+  { path: "/talent-solutions", lastModified: "2026-12-17" },
+  { path: "/ai-automation", lastModified: "2026-12-17" },
+  { path: "/about", lastModified: "2026-12-17" },
+  { path: "/careers", lastModified: "2026-12-17" },
   { path: "/insights", lastModified: "2026-12-10" },
-  { path: "/contact", lastModified: "2026-12-11" },
+  { path: "/contact", lastModified: "2026-12-17" },
   { path: "/privacy", lastModified: "2026-08-13" },
   { path: "/security", lastModified: "2026-08-13" },
   { path: "/terms", lastModified: "2026-08-13" },

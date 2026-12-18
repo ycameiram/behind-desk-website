@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { aboutMeta } from "@/content/about";
 import { automationMeta } from "@/content/automation";
+import { careersMeta } from "@/content/careers";
 import { contactMeta } from "@/content/contact";
 import { eorMeta } from "@/content/eor";
 import { insightsSeo } from "@/content/insights";
@@ -14,11 +15,11 @@ import { talentMeta } from "@/content/talent";
  */
 export const ogCards = {
   home: {
-    eyebrow: "Employ · Empower · Automate",
+    eyebrow: "Talent, AI & Automation, Employer of Record",
     title: siteConfig.name,
     description: siteConfig.description,
   },
-  about: { eyebrow: "About", title: aboutMeta.title, description: aboutMeta.description },
+  about: { eyebrow: "About Us", title: aboutMeta.title, description: aboutMeta.description },
   eor: { eyebrow: "Employer of Record", title: eorMeta.title, description: eorMeta.description },
   talent: {
     eyebrow: "Talent Solutions",
@@ -30,8 +31,13 @@ export const ogCards = {
     title: automationMeta.title,
     description: automationMeta.description,
   },
+  careers: { eyebrow: "Careers", title: careersMeta.title, description: careersMeta.description },
   insights: { eyebrow: "Insights", title: insightsSeo.title, description: insightsSeo.description },
-  contact: { eyebrow: "Contact", title: contactMeta.title, description: contactMeta.description },
+  contact: {
+    eyebrow: "Contact Us",
+    title: contactMeta.title,
+    description: contactMeta.description,
+  },
   privacy: {
     eyebrow: "Legal",
     title: legalMeta.privacy.title,

@@ -1,17 +1,19 @@
-import { TalentAutomationBand } from "@/components/sections/talent/automation-band";
-import { TalentClosingCta } from "@/components/sections/talent/closing-cta";
-import { TalentExpertise } from "@/components/sections/talent/expertise";
-import { TalentFaq } from "@/components/sections/talent/faq";
-import { TalentHero } from "@/components/sections/talent/hero";
-import { TalentModels } from "@/components/sections/talent/models";
-import { TalentProcess } from "@/components/sections/talent/process";
-import { TalentScreening } from "@/components/sections/talent/screening";
-import { TalentSubNav } from "@/components/sections/talent/sub-nav";
-import { TalentTogether } from "@/components/sections/talent/together";
+import { PageTransition } from "@/components/motion/page-transition";
+import { ClosingBand } from "@/components/patterns/closing-band";
+import { PhotoHero } from "@/components/patterns/photo-hero";
+import { SelectionSection } from "@/components/sections/shared/selection/selection-section";
+import { TalentFields } from "@/components/sections/talent/fields";
+import { TalentWorkingTogether } from "@/components/sections/talent/working-together";
 import { siteConfig } from "@/config/site";
-import { talentFaq, talentMeta } from "@/content/talent";
+import { talentFields } from "@/content/shared/talent-fields";
+import {
+  talentClosing,
+  talentExplorer,
+  talentHero,
+  talentHeroChips,
+  talentMeta,
+} from "@/content/talent";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
-import { faqJsonLd } from "@/lib/seo/faq-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
@@ -23,7 +25,7 @@ export const generateMetadata = pageMetadata({
 
 const pageUrl = `${siteConfig.url}/talent-solutions`;
 
-/** BreadcrumbList + Service + FAQPage (placeholder answers excluded). */
+/** BreadcrumbList + Service (the eight fields as a catalog, no prices). */
 const jsonLd = [
   breadcrumbJsonLd([
     { name: "Home", url: siteConfig.url },
@@ -34,24 +36,29 @@ const jsonLd = [
     serviceType: "Outsourcing & specialist talent",
     description: talentMeta.description,
     url: pageUrl,
+    catalog: {
+      name: talentExplorer.label,
+      items: talentFields.map(({ title, text }) => ({ name: title, description: text })),
+    },
   }),
-  faqJsonLd(talentFaq.items),
 ];
 
 export default function TalentSolutionsPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={jsonLd} />
-      <TalentHero />
-      <TalentSubNav />
-      <TalentModels />
-      <TalentExpertise />
-      <TalentScreening />
-      <TalentProcess />
-      <TalentTogether />
-      <TalentAutomationBand />
-      <TalentFaq />
-      <TalentClosingCta />
-    </>
+      <PhotoHero
+        {...talentHero}
+        tone="paper"
+        chips={talentHeroChips}
+        // A wide group cutout: more room than the standing portraits.
+        photoClassName="h-[clamp(20rem,88vw,36rem)] lg:flex-[1.15]"
+        sizes="(min-width: 1024px) 680px, 100vw"
+      />
+      <SelectionSection id="selection" />
+      <TalentFields />
+      <TalentWorkingTogether />
+      <ClosingBand id="talent-closing" {...talentClosing} />
+    </PageTransition>
   );
 }

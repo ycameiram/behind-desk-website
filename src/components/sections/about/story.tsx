@@ -1,53 +1,51 @@
 import Image from "next/image";
 
-import { Container } from "@/components/layout/Container";
-import { Reveal, RevealItem, Stagger } from "@/components/motion/reveal";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { aboutStory } from "@/content/about";
+import { Section } from "@/components/patterns/section";
+import { AboutLabel } from "@/components/sections/about/label";
+import { aboutOutcomes, aboutStory } from "@/content/about";
 
-/**
- * A4 — Our story (About.dc.html): photo with the 160px bottom-right
- * corner beside the three story paragraphs. The founders' review note
- * from the artboard is a placeholder and is not rendered
- * (docs/design/PLACEHOLDERS.md).
- */
+/** Who we are, beside the team; then the outcomes statement on paper. */
 export function AboutStory() {
+  const { photo } = aboutStory;
   return (
-    <section id={aboutStory.id} className="bg-paper section-y">
-      <Container className="flex flex-wrap items-center gap-x-16 gap-y-10">
-        <Reveal className="min-w-0 flex-[1_1_440px]">
-          <div className="image-reveal">
-            <Image
-              src={aboutStory.image.src}
-              alt={aboutStory.image.alt}
-              width={aboutStory.image.width}
-              height={aboutStory.image.height}
-              // Taller frame than the photo's aspect from md: object-cover
-              // scales by height (~520px tall spans ~740 CSS px), so hint
-              // the effective width.
-              sizes="(min-width: 768px) 768px, 100vw"
-              className="block h-[320px] w-full rounded-card object-cover object-[50%_30%] md:h-[520px] md:rounded-[16px_16px_160px_16px]"
-            />
+    <>
+      <Section
+        labelledBy="about-us"
+        containerClassName="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-20"
+      >
+        <div className="lg:flex-1">
+          <AboutLabel id="about-us">{aboutStory.label}</AboutLabel>
+          <p className="mt-4.5 font-serif text-[clamp(1.6875rem,2.75vw,2.375rem)] leading-[1.22] text-navy">
+            {aboutStory.opening}
+          </p>
+          <div className="mt-8 grid max-w-[620px] gap-5 text-lg">
+            {aboutStory.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           </div>
-        </Reveal>
-        <Stagger className="min-w-0 flex-[1_1_480px]">
-          <RevealItem as="div">
-            <Eyebrow className="mb-4">{aboutStory.eyebrow}</Eyebrow>
-          </RevealItem>
-          <RevealItem as="div">
-            <h2 className="text-balance text-navy md:text-[46px]">{aboutStory.heading}</h2>
-          </RevealItem>
-          {aboutStory.paragraphs.map((paragraph, i) => (
-            <RevealItem
-              key={paragraph.slice(0, 24)}
-              as="p"
-              className={`${i === 0 ? "mt-6" : "mt-4"} mb-0 text-[17px] leading-[1.7] text-pretty text-body`}
-            >
-              {paragraph}
-            </RevealItem>
+        </div>
+        <div className="relative h-[clamp(20rem,46vw,40rem)] w-full overflow-hidden rounded-panel lg:flex-[0.8]">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            // The landscape photo is cropped to a tall frame, so it is drawn
+            // about twice as wide as the frame: ask for that width.
+            sizes="(min-width: 1024px) 960px, (min-width: 520px) 100vw, 480px"
+            className="object-cover object-[45%_30%]"
+          />
+        </div>
+      </Section>
+      <Section tone="paper">
+        <p className="max-w-[960px] font-serif text-[clamp(1.875rem,1.5rem+1.6vw,3rem)] leading-[1.1] tracking-[-0.02em] text-balance text-navy">
+          {aboutOutcomes.statement}
+        </p>
+        <div className="mt-9 grid gap-x-[72px] gap-y-5 text-[19px] lg:grid-cols-2">
+          {aboutOutcomes.paragraphs.map((text) => (
+            <p key={text}>{text}</p>
           ))}
-        </Stagger>
-      </Container>
-    </section>
+        </div>
+      </Section>
+    </>
   );
 }

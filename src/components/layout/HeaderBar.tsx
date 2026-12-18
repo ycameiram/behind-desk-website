@@ -35,6 +35,7 @@ export function HeaderBar({ children }: { children: ReactNode }) {
       data-scrolled={scrolled || undefined}
       animate={{ y: hidden ? "-100%" : "0%" }}
       transition={reduced ? { duration: 0 } : spring}
+      style={{ viewTransitionName: "site-header" }}
       className="group/header sticky top-0 z-40 border-b border-transparent bg-white transition-[background-color,border-color] duration-200 data-scrolled:border-line data-scrolled:bg-white/90 data-scrolled:backdrop-blur-md print:hidden"
     >
       {children}

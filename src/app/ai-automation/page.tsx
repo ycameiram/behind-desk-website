@@ -1,19 +1,13 @@
-import { AutomationCapabilities } from "@/components/sections/automation/capabilities";
-import { AutomationClosingCta } from "@/components/sections/automation/closing-cta";
-import { AutomationEngage } from "@/components/sections/automation/engage";
-import { AutomationFaq } from "@/components/sections/automation/faq";
-import { AutomationFinder } from "@/components/sections/automation/finder/finder";
-import { AutomationGuardrails } from "@/components/sections/automation/guardrails";
+import { PageTransition } from "@/components/motion/page-transition";
+import { AutomationConsult } from "@/components/sections/automation/consult";
 import { AutomationHero } from "@/components/sections/automation/hero";
-import { AutomationOutcomes } from "@/components/sections/automation/outcomes";
-import { AutomationPeopleBand } from "@/components/sections/automation/people-band";
-import { AutomationProcess } from "@/components/sections/automation/process/process";
-import { AutomationSubNav } from "@/components/sections/automation/sub-nav";
-import { AutomationUseCases } from "@/components/sections/automation/use-cases";
+import { AutomationPackages } from "@/components/sections/automation/packages";
+import { AutomationRules } from "@/components/sections/automation/rules";
+import { AutomationIndustries } from "@/components/sections/automation/industries";
+import { AutomationServices } from "@/components/sections/automation/services";
 import { siteConfig } from "@/config/site";
-import { automationBento, automationFaq, automationMeta } from "@/content/automation";
+import { automationMeta, automationServices } from "@/content/automation";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
-import { faqJsonLd } from "@/lib/seo/faq-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
@@ -25,10 +19,8 @@ export const generateMetadata = pageMetadata({
 });
 
 const pageUrl = `${siteConfig.url}${automationMeta.path}`;
-const { assistants, workflow, crm, integrations, reporting, documents, monitoring } =
-  automationBento;
 
-/** BreadcrumbList + Service (capabilities as an offer catalog, no prices) + FAQPage. */
+/** BreadcrumbList + Service (the eight services as a catalog, no prices). */
 const jsonLd = [
   breadcrumbJsonLd([
     { name: "Home", url: siteConfig.url },
@@ -40,31 +32,25 @@ const jsonLd = [
     description: automationMeta.description,
     url: pageUrl,
     catalog: {
-      name: automationBento.heading,
-      items: [assistants, workflow, crm, integrations, reporting, documents, monitoring].map(
-        (tile) => ({ name: tile.title, description: tile.text }),
-      ),
+      name: automationServices.heading,
+      items: automationServices.items.map(({ title, text }) => ({
+        name: title,
+        description: text,
+      })),
     },
   }),
-  faqJsonLd(automationFaq.items),
 ];
 
 export default function AiAutomationPage() {
   return (
-    <>
+    <PageTransition>
       <JsonLd data={jsonLd} />
       <AutomationHero />
-      <AutomationSubNav />
-      <AutomationOutcomes />
-      <AutomationCapabilities />
-      <AutomationFinder />
-      <AutomationUseCases />
-      <AutomationProcess />
-      <AutomationGuardrails />
-      <AutomationEngage />
-      <AutomationPeopleBand />
-      <AutomationFaq />
-      <AutomationClosingCta />
-    </>
+      <AutomationServices />
+      <AutomationIndustries />
+      <AutomationPackages />
+      <AutomationRules />
+      <AutomationConsult />
+    </PageTransition>
   );
 }

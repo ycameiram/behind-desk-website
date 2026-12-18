@@ -107,7 +107,11 @@ export function Stagger({ children, className, as = "div" }: Omit<RevealProps, "
 }
 
 /** Transform-only variants; under reduced motion they jump to rest (duration 0). */
-const shapeVariants = { grow: growVariants, draw: drawVariants, "draw-down": drawDownVariants } as const;
+const shapeVariants = {
+  grow: growVariants,
+  draw: drawVariants,
+  "draw-down": drawDownVariants,
+} as const;
 
 function instantly(variants: Variants): Variants {
   const visible = variants.visible;
@@ -137,12 +141,12 @@ export function RevealItem({ children, className, as = "div", variant = "rise" }
         ? instantly(shapeVariants[variant as keyof typeof shapeVariants])
         : shapeVariants[variant as keyof typeof shapeVariants]
       : variant === "pop"
-      ? reduced
-        ? instantPop
-        : popVariants
-      : reduced
-        ? instantVariants
-        : revealVariants;
+        ? reduced
+          ? instantPop
+          : popVariants
+        : reduced
+          ? instantVariants
+          : revealVariants;
   return (
     <Tag className={className} variants={variants}>
       {children}

@@ -1,6 +1,6 @@
 /**
- * /contact?topic=… deep links (Home service links, About careers band,
- * Talent enquiry CTA). A valid topic opens the form on step 2, preselected.
+ * /contact?topic=… deep links from the service pages: the form opens on that
+ * topic. ?topic=careers never reaches it (next.config.ts sends it to Careers).
  */
 import "@/lib/zod-config";
 

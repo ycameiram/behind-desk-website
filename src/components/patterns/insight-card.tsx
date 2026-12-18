@@ -1,9 +1,11 @@
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 
+import { NAV_FORWARD } from "@/components/motion/page-transition";
 import { ArrowLabel } from "@/components/ui/arrow-label";
+import { insightImageName } from "@/lib/insights/transition";
 import { formatInsightDate, isoDay } from "@/lib/insights/format";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +49,7 @@ const imageHeight = {
  * Journal card: the whole card is one link (card-lift hover, gentle image
  * zoom, arrow nudge). Image is decorative (alt="") because the title names
  * the link. Featured lays out side by side from md; default and compact
- * stack. All motion is off under reduced motion (utilities).
+ * stack. Opening an article carries the image into the article's hero. All motion is off under reduced motion (utilities).
  */
 export function InsightCard({
   href,
@@ -78,27 +80,30 @@ export function InsightCard({
   return (
     <Link
       href={href}
+      transitionTypes={[NAV_FORWARD]}
       className={cn(
         "group group/arrow flex h-full card-lift overflow-hidden border border-line bg-white text-ink no-underline",
         featured ? "flex-col rounded-[20px] md:flex-row" : "flex-col rounded-card",
       )}
     >
-      <span
-        className={cn(
-          "relative block shrink-0 overflow-hidden bg-line-soft",
-          imageHeight[variant],
-          featured && "md:min-w-0 md:flex-[1.15_1_0%]",
-        )}
-      >
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes={featured ? "(min-width: 768px) 55vw, 100vw" : sizes}
-          {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
-          className="object-cover object-[50%_30%] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
-      </span>
+      <ViewTransition name={insightImageName(href)} share="insight-image" default="none">
+        <span
+          className={cn(
+            "relative block shrink-0 overflow-hidden bg-line-soft",
+            imageHeight[variant],
+            featured && "md:min-w-0 md:flex-[1.15_1_0%]",
+          )}
+        >
+          <Image
+            src={image}
+            alt=""
+            fill
+            sizes={featured ? "(min-width: 768px) 55vw, 100vw" : sizes}
+            {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+            className="object-cover object-[50%_10%] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </span>
+      </ViewTransition>
       <span
         className={cn(
           "flex min-w-0 flex-1 flex-col",
