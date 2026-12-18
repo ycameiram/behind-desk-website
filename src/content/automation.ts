@@ -17,6 +17,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 
 import type { BusinessType } from "@/content/contact";
+import { photos } from "@/content/shared/photos";
 
 /** AI & Automation copy: docs/design/v2 (V2Automation). */
 
@@ -33,6 +34,7 @@ export const automationHero = {
   heading: "Less Manual Work. Faster Responses. Smarter Business Operations.",
   lead: "For small and growing businesses that want to reply sooner, miss less and stop retyping. We build it around the tools you use, with your team in control.",
   action: { label: "Request an Automation Consultation", href: "#consult" },
+  photo: photos.automationHero,
 } as const;
 
 export const automationDesk = { heading: "Watch one request move through the desk." } as const;
@@ -268,7 +270,6 @@ export const automationRules: { heading: string; text: string; items: readonly I
 
 export const automationTools = {
   heading: "Tools we can work with",
-  note: "Product names belong to their owners. Listing them does not mean a partnership. Each integration depends on your plan, permissions and the provider’s API, which we check during discovery.",
 } as const;
 
 export const automationConsult = {

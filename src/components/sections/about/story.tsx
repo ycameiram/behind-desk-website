@@ -29,13 +29,15 @@ export function AboutStory() {
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes="(min-width: 1024px) 480px, 100vw"
+            // The landscape photo is cropped to a tall frame, so it is drawn
+            // about twice as wide as the frame: ask for that width.
+            sizes="(min-width: 1024px) 960px, (min-width: 520px) 100vw, 480px"
             className="object-cover object-[45%_30%]"
           />
         </div>
       </Section>
       <Section tone="paper">
-        <p className="max-w-[960px] font-serif text-[clamp(2.375rem,5.4vw,4.75rem)] leading-[1.02] tracking-[-0.025em] text-balance text-navy">
+        <p className="max-w-[960px] font-serif text-[clamp(1.875rem,1.5rem+1.6vw,3rem)] leading-[1.1] tracking-[-0.02em] text-balance text-navy">
           {aboutOutcomes.statement}
         </p>
         <div className="mt-9 grid gap-x-[72px] gap-y-5 text-[19px] lg:grid-cols-2">

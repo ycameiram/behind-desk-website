@@ -1,9 +1,10 @@
 import { Container } from "@/components/layout/Container";
+import { LogoWall } from "@/components/patterns/logo-wall";
 import { Section } from "@/components/patterns/section";
 import { automationPlatforms } from "@/config/site";
 import { automationRules, automationTools } from "@/content/automation";
 
-/** What the AI may not do, and the tools we can connect (names only). */
+/** What the AI may not do, and the tools we can connect, as a wall of logos. */
 export function AutomationRules() {
   return (
     <>
@@ -37,12 +38,7 @@ export function AutomationRules() {
           >
             {automationTools.heading}
           </h2>
-          <ul className="mt-5 flex flex-wrap gap-x-8.5 gap-y-2 font-serif text-[clamp(1.4375rem,2.2vw,1.875rem)] leading-[1.4] text-navy">
-            {automationPlatforms.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-          <p className="mt-5 max-w-[760px] text-sm text-muted">{automationTools.note}</p>
+          <LogoWall items={automationPlatforms} className="mt-6" />
         </Container>
       </section>
     </>

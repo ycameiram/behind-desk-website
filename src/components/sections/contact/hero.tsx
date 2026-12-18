@@ -19,7 +19,7 @@ export function ContactHero() {
         <Container className="grid gap-x-20 gap-y-9 pt-[clamp(3rem,5.4vw,5.25rem)] pb-[clamp(4rem,7vw,6.5rem)] lg:grid-cols-[0.72fr_1fr] lg:grid-rows-[auto_1fr]">
           <div>
             <Rise index={0}>
-              <h1 className="text-[clamp(2.625rem,4.9vw,4.25rem)] text-navy">
+              <h1 className="text-navy">
                 {contactHero.heading}
               </h1>
             </Rise>

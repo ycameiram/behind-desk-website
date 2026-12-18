@@ -6,7 +6,13 @@ import { TalentFields } from "@/components/sections/talent/fields";
 import { TalentWorkingTogether } from "@/components/sections/talent/working-together";
 import { siteConfig } from "@/config/site";
 import { talentFields } from "@/content/shared/talent-fields";
-import { talentClosing, talentExplorer, talentHero, talentMeta } from "@/content/talent";
+import {
+  talentClosing,
+  talentExplorer,
+  talentHero,
+  talentHeroChips,
+  talentMeta,
+} from "@/content/talent";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -41,7 +47,14 @@ export default function TalentSolutionsPage() {
   return (
     <PageTransition>
       <JsonLd data={jsonLd} />
-      <PhotoHero {...talentHero} tone="paper" />
+      <PhotoHero
+        {...talentHero}
+        tone="paper"
+        chips={talentHeroChips}
+        // A wide group cutout: more room than the standing portraits.
+        photoClassName="h-[clamp(20rem,88vw,36rem)] lg:flex-[1.15]"
+        sizes="(min-width: 1024px) 680px, 100vw"
+      />
       <SelectionSection id="selection" />
       <TalentFields />
       <TalentWorkingTogether />

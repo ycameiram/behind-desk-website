@@ -17,7 +17,7 @@ export function AboutFounders() {
           {aboutFounders.portraitPending}
         </div>
         <div className="lg:flex-1">
-          <h3 className="text-[clamp(2.25rem,3.6vw,3.125rem)] leading-[1.05]">
+          <h3 className="text-[clamp(1.875rem,2.6vw,2.5rem)] leading-[1.08]">
             {aboutFounders.name}
           </h3>
           <p className="mt-3 font-semibold text-gold">{aboutFounders.role}</p>

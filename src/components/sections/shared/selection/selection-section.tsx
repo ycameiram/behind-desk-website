@@ -6,29 +6,28 @@ import { selection, selectionBenefits, selectionStages } from "@/content/shared/
 
 /**
  * How we choose people, on navy (Home and Talent Solutions): the promise,
- * the seven stages to explore, what the client gains and the one action.
+ * the seven stages playing as a narrowing funnel (each step led by what it
+ * means for the client), the gains as a compact row and the one action.
  * `id` must be unique across pages: the router keeps earlier pages in the DOM,
  * hidden. Stage panels are rendered here, on the server, and passed to the journey.
  */
 export function SelectionSection({ id }: { id: string }) {
-  const panels = selectionStages.map((stage) => (
-    <div key={stage.title} className="flex flex-col gap-6 md:flex-row md:gap-14">
-      <div className="md:flex-[2]">
-        <h3 className="text-[26px] leading-[1.15] md:text-3xl">{stage.title}</h3>
-        <p className="mt-3 max-w-[620px] text-lg">{stage.text}</p>
-      </div>
-      <dl className="grid content-start gap-3.5 md:flex-1">
-        <div>
-          <dt className="text-[15px] font-semibold text-gold">{selection.leads}</dt>
-          <dd className="text-white">{stage.leads}</dd>
-        </div>
-        <div>
-          <dt className="text-[15px] font-semibold text-gold">{selection.means}</dt>
-          <dd className="text-white">{stage.means}</dd>
-        </div>
-      </dl>
+  const panels = selectionStages.map((stage, i) => (
+    <div key={stage.title}>
+      <h3 className="font-sans text-lg leading-[1.3] font-semibold tracking-normal text-gold">
+        {i + 1}. {stage.title}
+      </h3>
+      <p className="mt-3 max-w-[720px] font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.125rem)] leading-[1.2] text-white">
+        {stage.means}
+      </p>
+      <p className="mt-3.5 max-w-[620px]">{stage.text}</p>
+      <p className="mt-4 text-sm">
+        <span className="font-semibold text-gold">{selection.leads}:</span>{" "}
+        <span className="text-white">{stage.leads}</span>
+      </p>
     </div>
   ));
+
 
   return (
     <Section id={id} tone="navy" labelledBy={`${id}-heading`}>
@@ -40,25 +39,18 @@ export function SelectionSection({ id }: { id: string }) {
       </div>
       <SelectionJourney
         stages={selectionStages.map(({ title, people }) => ({ title, people }))}
-        icons={selectionStages.map((stage) => (
-          <stage.icon key={stage.title} aria-hidden="true" size={28} weight="duotone" />
-        ))}
         panels={panels}
+        labels={{ pause: selection.pause, play: selection.play }}
       />
       <p className="pt-3.5 text-sm max-lg:hidden">{selection.illustration}</p>
       <p className="pt-3.5 text-sm lg:hidden">{selection.illustrationShort}</p>
-      <ul className="mt-11 grid gap-x-7 gap-y-4.5 sm:grid-cols-2 lg:grid-cols-5">
+      <ul className="mt-9 flex flex-wrap gap-2.5">
         {selectionBenefits.map(({ icon: BenefitIcon, label }) => (
           <li
             key={label}
-            className="flex items-center gap-3 leading-[1.35] font-semibold text-white"
+            className="flex items-center gap-2 rounded-full border border-navy-border-strong px-3.5 py-2 text-sm leading-tight font-semibold text-white"
           >
-            <BenefitIcon
-              aria-hidden="true"
-              size={30}
-              weight="duotone"
-              className="flex-none text-gold"
-            />
+            <BenefitIcon aria-hidden="true" size={18} weight="duotone" className="flex-none text-gold" />
             {label}
           </li>
         ))}

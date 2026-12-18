@@ -100,7 +100,7 @@ export function ArticleHeader({ post }: { post: InsightMeta }) {
           )}
         </Rise>
         <Rise index={2}>
-          <h1 className="m-0 mt-4 text-[clamp(2.125rem,1.5rem+2.7vw,3.5rem)] leading-[1.06] tracking-[-0.02em] text-navy">
+          <h1 className="m-0 mt-4 text-[clamp(2rem,1.6rem+1.7vw,3rem)] leading-[1.08] tracking-[-0.02em] text-navy">
             {post.title}
           </h1>
         </Rise>

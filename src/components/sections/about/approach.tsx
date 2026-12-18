@@ -26,7 +26,7 @@ export function AboutApproach() {
         <div className="mt-[72px]">
           <DrawRule />
           <p className="pt-11 text-xl">{closing.lead}</p>
-          <p className="mt-3.5 max-w-[1060px] font-serif text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.06] tracking-[-0.02em] text-balance text-navy">
+          <p className="mt-3.5 max-w-[1060px] font-serif text-[clamp(1.75rem,1.4rem+1.5vw,2.75rem)] leading-[1.1] tracking-[-0.02em] text-balance text-navy">
             {closing.statement}
           </p>
         </div>
