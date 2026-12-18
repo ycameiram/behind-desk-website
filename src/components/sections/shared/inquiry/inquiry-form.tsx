@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { useEffect } from "react";
 
 import { ConsentField } from "@/components/sections/shared/inquiry/consent-field";
 import { InquirySuccess } from "@/components/sections/shared/inquiry/inquiry-success";
@@ -11,6 +12,7 @@ import { TopicFields } from "@/components/sections/shared/inquiry/topic-fields";
 import type { InquiryMode } from "@/components/sections/shared/inquiry/types";
 import { useInquiryForm } from "@/components/sections/shared/inquiry/use-inquiry-form";
 import { contactTopics, type ContactTopicId } from "@/content/contact";
+import { onBusinessRequest } from "@/lib/consult-prefill";
 import { tween } from "@/lib/motion";
 
 type InquiryFormProps = {
@@ -28,6 +30,16 @@ export function InquiryForm({ mode = "all", initialTopic }: InquiryFormProps) {
   const topic = contactTopics[state.topic];
   const fade = reduced ? { duration: 0 } : tween(0.35);
   const fields = { idPrefix, register: form.register, errors };
+  const { setValue, clearErrors } = form;
+
+  // "Ask about my business" on the industries desk chooses the type of business.
+  useEffect(() => {
+    if (mode !== "automation") return;
+    return onBusinessRequest((business) => {
+      setValue("business", business, { shouldDirty: true });
+      clearErrors("business");
+    });
+  }, [mode, setValue, clearErrors]);
 
   return (
     <div className="border border-t-6 border-line-warm border-t-gold bg-white p-5.5 sm:p-10">

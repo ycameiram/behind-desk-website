@@ -153,6 +153,9 @@ export const inquiryForm = {
   },
 } as const;
 
+/** A "Type of business" choice in the automation form. */
+export type BusinessType = (typeof inquiryForm.business.options)[number];
+
 /** Plain-language validation messages, shared by the client and the server. */
 export const contactErrors = {
   topic: "Choose an option to continue.",

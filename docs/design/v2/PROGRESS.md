@@ -47,6 +47,14 @@ and in-page motion.
   (shoot frame 6841) and Careers one professional (6767), both with the
   background removed on this computer. Careers moved from navy to white so
   the navy blazer stays visible, matching Home.
+- **Careers cutout** cleaned of one leftover speck (2026-12-18).
+- **"What it looks like in your business." as a desk (2026-12-18, user
+  request):** each industry now shows a customer message in front of the desk
+  and who handles it behind the desk (AI, automation, the client's own system,
+  or a person), drawn as three steps. "Ask about my business" jumps to the
+  consult form with the business type already chosen. Each message is marked
+  "Illustrative example". The section is now its own block after the services
+  list.
 
 ## Questions for the founders
 
@@ -65,3 +73,6 @@ and in-page motion.
 9. `GHL_WEBHOOK_URL`: forms cannot deliver in production until it is set.
 10. Philippine counsel: EOR wording. Recruitment privacy notice: wording, how long
     details are kept, and who processes them.
+11. Approve the new AI & Automation industry wording: the six customer messages,
+    the "who handles it" labels, "In front of the desk", "Behind the desk" and
+    "Ask about my business". The step titles are the previous bullet points.
