@@ -3,6 +3,7 @@ import { AutomationConsult } from "@/components/sections/automation/consult";
 import { AutomationHero } from "@/components/sections/automation/hero";
 import { AutomationPackages } from "@/components/sections/automation/packages";
 import { AutomationRules } from "@/components/sections/automation/rules";
+import { AutomationIndustries } from "@/components/sections/automation/industries";
 import { AutomationServices } from "@/components/sections/automation/services";
 import { siteConfig } from "@/config/site";
 import { automationMeta, automationServices } from "@/content/automation";
@@ -46,6 +47,7 @@ export default function AiAutomationPage() {
       <JsonLd data={jsonLd} />
       <AutomationHero />
       <AutomationServices />
+      <AutomationIndustries />
       <AutomationPackages />
       <AutomationRules />
       <AutomationConsult />

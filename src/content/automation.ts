@@ -16,6 +16,8 @@ import {
   UserSwitchIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
+import type { BusinessType } from "@/content/contact";
+
 /** AI & Automation copy: docs/design/v2 (V2Automation). */
 
 type IconItem = { icon: PhosphorIcon; title: string; text: string };
@@ -81,66 +83,109 @@ export const automationServices: { heading: string; items: readonly IconItem[] }
   ],
 };
 
-export const automationIndustries = {
+/**
+ * "What it looks like in your business": each industry drawn as a desk. The
+ * customer's message sits above the line; below it, who does each piece of
+ * work. The messages and the who labels were written during the build and
+ * await founder approval (docs/design/v2/PROGRESS.md).
+ */
+export type IndustryDesk = {
+  title: string;
+  /** The matching "Type of business" in the consultation form. */
+  business: BusinessType;
+  text: string;
+  message: string;
+  steps: readonly { who: string; title: string }[];
+};
+
+const AI = "AI";
+const AUTOMATION = "Automation";
+const PERSON = "A person";
+
+export const automationIndustries: {
+  heading: string;
+  label: string;
+  front: string;
+  behind: string;
+  note: string;
+  action: string;
+  items: readonly IndustryDesk[];
+} = {
   heading: "What it looks like in your business.",
   label: "Industries",
+  front: "In front of the desk",
+  behind: "Behind the desk",
+  note: "Illustrative example",
+  action: "Ask about my business",
   items: [
     {
       title: "Restaurants and cafés",
+      business: "Restaurant or café",
       text: "Menu questions and reservation inquiries answered while your staff look after the guests in front of them.",
-      points: [
-        "Answers menu and opening-hours questions",
-        "Checks real table availability",
-        "Passes allergies and large groups to staff",
+      message: "Are you open Saturday? We’d like a table for six, and one of us has a nut allergy.",
+      steps: [
+        { who: AI, title: "Answers menu and opening-hours questions" },
+        { who: "Your booking system", title: "Checks real table availability" },
+        { who: PERSON, title: "Passes allergies and large groups to staff" },
       ],
     },
     {
       title: "Salons and spas",
+      business: "Salon or spa",
       text: "Appointments booked, changed and confirmed, even when every chair is full.",
-      points: [
-        "Matches the service to the right time",
-        "Confirms and reminds",
-        "Offers open times after a cancellation",
+      message: "I’m stuck at work and can’t make my 2 pm cut. Could I come Thursday instead?",
+      steps: [
+        { who: "Your booking system", title: "Matches the service to the right time" },
+        { who: AUTOMATION, title: "Confirms and reminds" },
+        { who: AUTOMATION, title: "Offers open times after a cancellation" },
       ],
     },
     {
       title: "Healthcare practices",
+      business: "Healthcare practice",
       text: "Nonclinical administration only: fewer phone calls for your front desk.",
-      points: [
-        "Appointment reminders",
-        "Intake forms before the visit",
-        "Anything clinical goes straight to your team",
+      message: "I’m booked for Tuesday. Is there anything I need to do before my first visit?",
+      steps: [
+        { who: AUTOMATION, title: "Appointment reminders" },
+        { who: AUTOMATION, title: "Intake forms before the visit" },
+        { who: PERSON, title: "Anything clinical goes straight to your team" },
       ],
     },
     {
       title: "Real estate",
+      business: "Real estate",
       text: "New leads answered, and viewings arranged around your calendar.",
-      points: [
-        "Captures inquiries from every listing",
-        "Schedules viewings",
-        "Reminds agents to follow up",
+      message: "Is the three-bedroom on your website still available? Could I see it this week?",
+      steps: [
+        { who: AI, title: "Captures inquiries from every listing" },
+        { who: "Your calendar", title: "Schedules viewings" },
+        { who: AUTOMATION, title: "Reminds agents to follow up" },
       ],
     },
     {
       title: "Retail and e-commerce",
+      business: "Retail or e-commerce",
       text: "Order questions answered from your store’s own data.",
-      points: [
-        "Looks up live order status",
-        "Routes returns to the right person",
-        "Flags problems for your team",
+      message: "My order was meant to arrive yesterday. Where is it?",
+      steps: [
+        { who: "Your store system", title: "Looks up live order status" },
+        { who: AUTOMATION, title: "Routes returns to the right person" },
+        { who: AI, title: "Flags problems for your team" },
       ],
     },
     {
       title: "Professional services",
+      business: "Professional services",
       text: "From first consultation to final invoice, with less admin between.",
-      points: [
-        "Books consultations",
-        "Starts client onboarding",
-        "Prepares invoices and reminders",
+      message: "Could I book a call about setting up bookkeeping for my company?",
+      steps: [
+        { who: "Your calendar", title: "Books consultations" },
+        { who: AUTOMATION, title: "Starts client onboarding" },
+        { who: AUTOMATION, title: "Prepares invoices and reminders" },
       ],
     },
   ],
-} as const;
+};
 
 export const automationPackages = {
   heading: "Start small, or connect everything.",
