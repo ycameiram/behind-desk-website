@@ -132,6 +132,9 @@ and in-page motion.
   - The Home hero quick links (Empower, Automate, Employ) are now cards with
     an icon, the service name and a new one-line description, written for
     the cards (question 16).
+  - The cards then moved out of the text column into their own full-width
+    row under the text and photo, so they are no longer squeezed (desktop
+    and tablet; phones keep the two buttons).
 
 ## Questions for the founders
 
