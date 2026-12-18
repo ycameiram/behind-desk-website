@@ -1,4 +1,3 @@
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import { BuildingsIcon, LightningIcon, UsersThreeIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { siteConfig } from "@/config/site";
@@ -14,45 +13,73 @@ export const homeMeta = {
     "Skilled professionals selected with care, AI and automation that removes repetitive work, and Employer of Record support. For growing businesses worldwide.",
 } as const;
 
-export const homeHero = {
-  heading: brandTagline.lead,
-  /** The second half of the headline sits behind the desk, on navy. */
-  headingBehind: brandTagline.close,
-  lead: "We find and support skilled professionals for your business, automate the work that slows it down, and handle employment where you need it. For clients worldwide.",
-  primary: cta.inquiry,
-  secondary: { label: "Automate your work", href: "/ai-automation" },
-  photo: photos.homeHero,
+/**
+ * Home hero: the v1 design from `main` (two columns, image with the floating
+ * tagline card, quick links), restored on request on 2026-12-18. Ordered
+ * Talent Solutions, AI & Automation, then EOR: the founder's priorities.
+ */
+export const hero = {
+  eyebrow: "SPECIALIST TALENT · AUTOMATION · PHILIPPINE EOR",
+  /** Mobile.dc.html uses the tagline as the hero eyebrow. */
+  eyebrowMobile: "EMPOWER · AUTOMATE · EMPLOY",
+  heading: "The people and systems behind growing businesses.",
+  lead: "We help international businesses build dedicated remote teams, automate the work that slows them down, and employ Filipino professionals, with clear pricing and responsibilities from day one.",
+  leadMobile:
+    "Dedicated specialist talent, AI and automation, and Philippine Employer of Record for international businesses.",
+  primaryCta: { label: "Book a discovery call", href: siteConfig.calendlyUrl },
+  secondaryCta: { label: "Explore Talent Solutions", href: "/talent-solutions" },
+  mobileSecondaryCtas: [
+    { label: "Talent Solutions", href: "/talent-solutions" },
+    { label: "AI & Automation", href: "/ai-automation" },
+  ],
+  /** Service cards; titles and lines are v2's approved service copy. */
+  quickLinks: [
+    {
+      icon: UsersThreeIcon,
+      label: "Empower",
+      title: "Talent Solutions",
+      text: "Skilled professionals, selected through seven stages.",
+      href: "/talent-solutions",
+    },
+    {
+      icon: LightningIcon,
+      label: "Automate",
+      title: "AI & Automation",
+      text: "Faster replies and less manual work, with people in control.",
+      href: "/ai-automation",
+    },
+    {
+      icon: BuildingsIcon,
+      label: "Employ",
+      title: "Employer of Record",
+      text: "Employment paperwork and payroll, handled for you.",
+      href: "/employer-of-record",
+    },
+  ],
+  image: {
+    desktop: {
+      src: "/images/interim/home-hero.jpg",
+      width: 2048,
+      height: 1365,
+      alt: "Four professionals collaborating around laptops",
+      objectPosition: "50% 30%",
+    },
+    /** Phones show the same team photo, cropped to the shorter frame. */
+    mobile: {
+      src: "/images/interim/home-hero.jpg",
+      width: 2048,
+      height: 1365,
+      alt: "Four professionals collaborating around laptops",
+      objectPosition: "50% 30%",
+    },
+  },
+  /** Floating card on the hero image: the brand tagline (was the EOR price). */
+  taglineCard: brandTagline,
 } as const;
-
-export const homeServices: readonly {
-  icon: PhosphorIcon;
-  title: string;
-  text: string;
-  href: string;
-}[] = [
-  {
-    icon: UsersThreeIcon,
-    title: "Talent Solutions",
-    text: "Skilled professionals, selected through seven stages.",
-    href: "/talent-solutions",
-  },
-  {
-    icon: LightningIcon,
-    title: "AI & Automation",
-    text: "Faster replies and less manual work, with people in control.",
-    href: "/ai-automation",
-  },
-  {
-    icon: BuildingsIcon,
-    title: "Employer of Record",
-    text: "Employment paperwork and payroll, handled for you.",
-    href: "/employer-of-record",
-  },
-];
 
 export const homeDesk = {
   heading: "Your customers see a great answer. We run what’s behind it.",
-  lead: "Pick an everyday situation and step through it. This is how people, AI and automation work together at BehindDesk.",
+  lead: "Watch an everyday situation play out, or pick another. This is how people, AI and automation work together at BehindDesk.",
 } as const;
 
 export const homeDivisions = {
@@ -80,7 +107,8 @@ export const divisions: readonly Division[] = [
       "Onboarding and regular check-ins",
     ],
     action: { label: "Explore Talent Solutions", href: "/talent-solutions" },
-    photo: photos.team,
+    // Not photos.team: the restored v1 hero above already shows that shot.
+    photo: photos.aboutHero,
   },
   {
     title: "AI & Automation",

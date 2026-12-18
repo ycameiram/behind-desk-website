@@ -1,5 +1,6 @@
 import { cta } from "@/content/shared/cta";
 import { photos } from "@/content/shared/photos";
+import { talentFields } from "@/content/shared/talent-fields";
 
 /** Talent Solutions copy: docs/design/v2 (V2Talent). */
 
@@ -22,6 +23,22 @@ export const talentExplorer = {
   label: "Talent categories",
   action: { label: "Ask about this field", href: "/contact?topic=talent" },
 } as const;
+
+/** Four of the eight fields, floating around the hero photo (user request, 2026-12-18). */
+const heroFieldTitles = [
+  "Software Engineering & IT",
+  "Healthcare Administration & Support",
+  "Sales & Business Development",
+  "Digital & Creative",
+];
+
+export const talentHeroChips = {
+  label: talentExplorer.label,
+  items: heroFieldTitles.flatMap((title) => {
+    const field = talentFields.find((f) => f.title === title);
+    return field ? [{ label: field.title, icon: field.icon }] : [];
+  }),
+};
 
 export const talentAfter = {
   heading: "After the match, we stay behind you.",

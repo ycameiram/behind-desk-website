@@ -1,7 +1,7 @@
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import { HandHeartIcon, TargetIcon, TrendUpIcon } from "@phosphor-icons/react/dist/ssr";
 
-import { brandPromise, brandTaglineText, brandValues } from "@/content/shared/brand";
+import { brandPromise, brandTagline, brandTaglineText, brandValues } from "@/content/shared/brand";
 import { cta } from "@/content/shared/cta";
 import { photos } from "@/content/shared/photos";
 
@@ -17,11 +17,15 @@ export const aboutMeta = {
   path: "/about",
 } as const;
 
+/** About hero in the Home v1 style (user request, 2026-12-18). */
 export const aboutHero = {
   label: "BEHINDDESK GLOBAL",
   heading: brandPromise,
-  tagline: brandTaglineText,
+  tagline: brandTagline,
   values: brandValues,
+  /** The values on the navy card, one per line. */
+  valueLines: brandValues.split(/(?<=\.)\s+/),
+  photo: photos.aboutHero,
 } as const;
 
 export const aboutStory = {

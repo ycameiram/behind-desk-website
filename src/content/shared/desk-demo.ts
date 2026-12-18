@@ -164,6 +164,6 @@ export const deskDemoCopy = {
   front: "In front of the desk",
   behind: "Behind the desk",
   note: "Illustrative example",
-  next: "Show the next step",
-  restart: "Start again",
+  pause: "Pause",
+  play: "Play",
 } as const;

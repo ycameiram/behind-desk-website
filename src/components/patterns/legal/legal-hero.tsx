@@ -44,7 +44,7 @@ export function LegalHero({
             <span aria-hidden="true" className="h-px w-7 bg-gold" />
             {eyebrow}
           </p>
-          <h1 className="m-0 font-serif text-[40px] leading-[1.05] font-medium tracking-[-0.02em] text-navy md:text-[56px]">
+          <h1 className="m-0 font-serif text-[36px] leading-[1.06] font-medium tracking-[-0.02em] text-navy md:text-[48px]">
             {title}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-x-[22px] gap-y-2.5 text-sm text-muted">

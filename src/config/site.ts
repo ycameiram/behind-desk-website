@@ -1,3 +1,5 @@
+import { siCalendly, siMake, siMeta, siN8n, siShopify, siWordpress, siZapier } from "simple-icons";
+
 /**
  * Site-wide configuration. Public values only: never put secrets here.
  */
@@ -67,22 +69,24 @@ export const siteConfig = {
 /**
  * Tools named on /ai-automation ("Tools we can work with").
  * Founders to confirm: list only tools we actually work with.
+ * `logo` is a 24×24 single-colour mark from Simple Icons (CC0), only for
+ * brands that publish one there; the others are shown by name alone.
  */
-export const automationPlatforms = [
-  "GoHighLevel",
-  "Make",
-  "Zapier",
-  "n8n",
-  "OpenAI",
-  "Google Workspace",
-  "Microsoft 365",
-  "Meta",
-  "Calendly",
-  "Shopify",
-  "WordPress",
-  "Power BI",
-  "Looker Studio",
-] as const;
+export const automationPlatforms: readonly { name: string; logo?: string }[] = [
+  { name: "GoHighLevel" },
+  { name: "Make", logo: siMake.path },
+  { name: "Zapier", logo: siZapier.path },
+  { name: "n8n", logo: siN8n.path },
+  { name: "OpenAI" },
+  { name: "Google Workspace" },
+  { name: "Microsoft 365" },
+  { name: "Meta", logo: siMeta.path },
+  { name: "Calendly", logo: siCalendly.path },
+  { name: "Shopify", logo: siShopify.path },
+  { name: "WordPress", logo: siWordpress.path },
+  { name: "Power BI" },
+  { name: "Looker Studio" },
+];
 
 export const mainNav = [
   { label: "Home", href: "/" },

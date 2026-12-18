@@ -44,7 +44,7 @@ export function JournalHero({
               </p>
             </Rise>
             <Rise index={2}>
-              <h1 className="m-0 text-[clamp(2.5rem,1.9rem+2.6vw,3.625rem)] leading-[1.05] tracking-[-0.02em] text-navy">
+              <h1 className="m-0 text-navy">
                 {heading}
               </h1>
             </Rise>

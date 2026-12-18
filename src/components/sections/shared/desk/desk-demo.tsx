@@ -1,33 +1,54 @@
 "use client";
 
-import { m } from "motion/react";
-import { useRef, useState } from "react";
+import { PauseIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
+import { m, useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 import { Beam } from "@/components/motion/beam";
 import { DeskMessages } from "@/components/sections/shared/desk/desk-messages";
 import { DeskSteps } from "@/components/sections/shared/desk/desk-steps";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { deskDemoCopy, deskScenarios } from "@/content/shared/desk-demo";
+import { deskDelay, nextDeskPosition, type DeskPosition } from "@/lib/desk-autoplay";
 import { panelVariants, tween } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
- * "Look behind the desk": pick an everyday situation, then step through it.
- * Each step lights up one piece of work below the gold line and the message
- * the customer sees because of it above; a gold light links the two.
+ * "Look behind the desk": everyday situations that play by themselves while
+ * the demo is on screen. Each step lights up one piece of work below the gold
+ * line and the message the customer sees because of it above; a gold light
+ * links the two, and the next step's line fills while it waits. Pause stops
+ * it (WCAG 2.2.2); with reduced motion it starts paused.
  */
 export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
   const scenarios = deskScenarios[set];
-  const [scenarioIndex, setScenarioIndex] = useState(0);
-  const [step, setStep] = useState(1);
-  /** Counts presses: the light only travels when the visitor asks for a step. */
-  const [presses, setPresses] = useState(0);
+  const stepCounts = scenarios.map((s) => s.steps.length);
+  const [position, setPosition] = useState<DeskPosition>({ scenario: 0, step: 1 });
+  /** Steps taken so far: the light only travels after the first one. */
+  const [moves, setMoves] = useState(0);
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const reduced = useReducedMotion();
   const frameRef = useRef<HTMLDivElement>(null);
   const messageRef = useRef<HTMLDivElement>(null);
   const stepRef = useRef<HTMLLIElement>(null);
+  const inView = useInView(frameRef, { amount: 0.35 });
 
-  const scenario = scenarios[scenarioIndex] ?? scenarios[0];
-  const last = step >= scenario.steps.length - 1;
+  const playing = choice ?? !reduced;
+  const running = playing && inView;
+  const scenario = scenarios[position.scenario] ?? scenarios[0];
+  const { step } = position;
+  const delay = deskDelay(position, stepCounts);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setTimeout(() => {
+      const counts = deskScenarios[set].map((s) => s.steps.length);
+      setPosition((current) => nextDeskPosition(current, counts));
+      setMoves((n) => n + 1);
+    }, delay);
+    return () => window.clearTimeout(id);
+  }, [running, delay, position, set]);
 
   return (
     <div>
@@ -36,15 +57,11 @@ export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
           <button
             key={item.label}
             type="button"
-            aria-pressed={i === scenarioIndex}
-            onClick={() => {
-              setScenarioIndex(i);
-              setStep(1);
-              setPresses(0);
-            }}
+            aria-pressed={i === position.scenario}
+            onClick={() => setPosition({ scenario: i, step: 0 })}
             className={cn(
               "min-h-12 rounded-button border-[1.5px] border-navy px-5 text-base font-semibold transition-colors duration-200",
-              i === scenarioIndex ? "bg-navy text-white" : "bg-white text-navy hover:bg-sand",
+              i === position.scenario ? "bg-navy text-white" : "bg-white text-navy hover:bg-sand",
             )}
           >
             {item.label}
@@ -61,7 +78,7 @@ export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
             key={scenario.label}
             custom={1}
             variants={panelVariants.x}
-            initial={presses === 0 && scenarioIndex === 0 ? false : "enter"}
+            initial={moves === 0 && position.scenario === 0 ? false : "enter"}
             animate="center"
             transition={tween(0.35)}
             className="flex flex-col gap-6 p-5.5 md:flex-row md:gap-12 md:p-10"
@@ -71,14 +88,19 @@ export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
               <p className="mt-2">{scenario.front}</p>
               <p className="mt-3.5 text-sm text-muted">{deskDemoCopy.note}</p>
             </div>
-            <DeskMessages messages={scenario.messages} shown={step + 1} lastRef={messageRef} />
+            <DeskMessages
+              messages={scenario.messages}
+              shown={step + 1}
+              lastRef={messageRef}
+              announce={!playing}
+            />
           </m.div>
         </div>
 
         {/* Below lg a new message makes room for itself: the desk slides down. */}
         <m.div
           layout="position"
-          layoutDependency={`${scenarioIndex}-${step}`}
+          layoutDependency={`${position.scenario}-${step}`}
           transition={tween(0.35)}
         >
           <div aria-hidden="true" className="h-1.5 bg-gold" />
@@ -88,15 +110,12 @@ export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
               <h3>{deskDemoCopy.behind}</h3>
               <Button
                 type="button"
-                variant="gold"
-                size="lg"
+                variant="onNavyOutline"
                 className="max-sm:w-full"
-                onClick={() => {
-                  setStep(last ? 0 : step + 1);
-                  setPresses(presses + 1);
-                }}
+                onClick={() => setChoice(!playing)}
               >
-                {last ? deskDemoCopy.restart : deskDemoCopy.next}
+                <Icon icon={playing ? PauseIcon : PlayIcon} size="md" weight="bold" />
+                {playing ? deskDemoCopy.pause : deskDemoCopy.play}
               </Button>
             </div>
             <DeskSteps
@@ -104,16 +123,17 @@ export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
               steps={scenario.steps}
               current={step}
               currentRef={stepRef}
+              filling={running && !reduced ? { index: step + 1, ms: delay } : null}
             />
           </div>
         </m.div>
 
-        {presses > 0 && (
+        {moves > 0 && (
           <Beam
             containerRef={frameRef}
             fromRef={messageRef}
             toRef={stepRef}
-            runKey={presses}
+            runKey={moves}
             className="hidden lg:block"
           />
         )}

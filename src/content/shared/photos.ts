@@ -14,16 +14,21 @@ export type Photo = {
 const dir = "/images/interim";
 
 export const photos = {
-  homeHero: {
-    src: `${dir}/v2-home-group.webp`,
-    alt: "Four smiling BehindDesk professionals, two in white coats and two in suits, one holding a laptop",
+  aboutHero: {
+    src: `${dir}/v2-about-discussion.jpg`,
+    alt: "Four BehindDesk professionals laughing together over a laptop",
+    position: "50% 35%",
+  },
+  automationHero: {
+    src: `${dir}/v2-automation-cutout.webp`,
+    alt: "Smiling professional in a navy polo shirt typing on a laptop",
     position: "50% 100%",
     cutout: true,
   },
   team: {
-    src: `${dir}/v2-team.jpg`,
-    alt: "Four colleagues reviewing work on laptops",
-    position: "50% 25%",
+    src: `${dir}/v2-team-laptops.jpg`,
+    alt: "Four smiling BehindDesk professionals in navy polo shirts, two holding laptops",
+    position: "50% 30%",
   },
   automation: {
     src: `${dir}/v2-automation.jpg`,
@@ -36,14 +41,15 @@ export const photos = {
     position: "50% 40%",
   },
   network: {
-    src: `${dir}/v2-network.jpg`,
-    alt: "Professional smiling at a laptop surrounded by plants",
-    position: "50% 60%",
+    src: `${dir}/v2-network-laptop.jpg`,
+    alt: "Smiling professional with glasses typing on a laptop at a café table",
+    position: "50% 22%",
   },
   talentHero: {
-    src: `${dir}/v2-talent-hero.jpg`,
-    alt: "Professional in a navy polo shirt working on a laptop",
-    position: "50% 12%",
+    src: `${dir}/v2-talent-group.webp`,
+    alt: "Four professionals, two in white coats and two in suits holding laptops",
+    position: "50% 100%",
+    cutout: true,
   },
   eorHero: {
     src: `${dir}/v2-eor-hero.jpg`,

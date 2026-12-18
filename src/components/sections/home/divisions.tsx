@@ -37,7 +37,9 @@ function DivisionRow({ division, flip }: { division: Division; flip: boolean }) 
           src={photo.src}
           alt={photo.alt}
           fill
-          sizes="(min-width: 1024px) 544px, 100vw"
+          // On phones the frame is nearly square, so the photo is drawn
+          // wider than the screen.
+          sizes="(min-width: 1024px) 544px, (min-width: 640px) 100vw, 130vw"
           className="object-cover"
           style={{ objectPosition: photo.position }}
         />

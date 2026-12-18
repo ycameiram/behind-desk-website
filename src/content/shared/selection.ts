@@ -21,6 +21,9 @@ export const selection = {
   illustration:
     "The figures above the line are an illustration. Actual numbers vary by role. AI and test scores inform our recruiters; people make every hiring decision.",
   illustrationShort: "AI and test scores inform our recruiters; people make every hiring decision.",
+  /** The journey plays by itself; these stop and restart it. */
+  pause: "Pause",
+  play: "Play",
 } as const;
 
 export type SelectionStage = {

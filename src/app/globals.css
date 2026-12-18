@@ -128,22 +128,23 @@
   }
 
   /* Layout */
-  --breakpoint-nav: 1120px; /* the seven-link menu fits from here */
+  --breakpoint-nav: 1240px; /* the seven-link menu fits from here (with the tagline under the name) */
   --container-site: 1160px;
 
   /* Type scale. Fluid between 375px and 1240px viewports. */
-  --text-display: clamp(2.5rem, 6.1vw, 5.375rem); /* 40 → 86, the home headline */
-  --text-display--line-height: 0.99;
+  /* Headings made quieter on request (2026-12-18): heroes 36 → 56, sections 30 → 42. */
+  --text-display: clamp(2.25rem, 1.8rem + 1.9vw, 3.5rem); /* 36 → 56, the home headline */
+  --text-display--line-height: 1.06;
   --text-display--font-weight: 500;
-  --text-display--letter-spacing: -0.03em;
+  --text-display--letter-spacing: -0.02em;
 
-  --text-h1: clamp(2.625rem, 5.6vw, 4.875rem); /* 42 → 78 */
-  --text-h1--line-height: 1.02;
+  --text-h1: clamp(2.25rem, 1.8rem + 1.9vw, 3.5rem); /* 36 → 56 */
+  --text-h1--line-height: 1.06;
   --text-h1--font-weight: 500;
-  --text-h1--letter-spacing: -0.025em;
+  --text-h1--letter-spacing: -0.02em;
 
-  --text-h2: clamp(2.0625rem, 3.7vw, 3.25rem); /* 33 → 52 */
-  --text-h2--line-height: 1.07;
+  --text-h2: clamp(1.875rem, 1.6rem + 1.25vw, 2.625rem); /* 30 → 42 */
+  --text-h2--line-height: 1.1;
   --text-h2--font-weight: 500;
   --text-h2--letter-spacing: -0.02em;
 
@@ -152,8 +153,8 @@
   --text-h3--font-weight: 500;
   --text-h3--letter-spacing: -0.01em;
 
-  --text-lead: clamp(1.125rem, 1.5vw, 1.3125rem); /* 18 → 21 */
-  --text-lead--line-height: 1.55;
+  --text-lead: clamp(1.0625rem, 0.97rem + 0.45vw, 1.1875rem); /* 17 → 19 */
+  --text-lead--line-height: 1.6;
 
   --text-eyebrow: 0.75rem; /* 12 */
   --text-eyebrow--line-height: 1.4;

@@ -8,7 +8,7 @@ and in-page motion.
 ### Checks (production build)
 
 - Lint, types, 252 unit tests and build pass.
-- 13 page types at 320, 390, 768, 1024, 1120, 1440 and 1920px: no sideways
+- 13 page types at 320, 390, 768, 1024, 1120, 1240, 1440 and 1920px: no sideways
   scrolling. axe finds nothing at 390 and 1440.
 - Every menu link changes page with a transition, starts at the top and is
   instant with reduced motion.
@@ -48,6 +48,71 @@ and in-page motion.
   background removed on this computer. Careers moved from navy to white so
   the navy blazer stays visible, matching Home.
 - **Careers cutout** cleaned of one leftover speck (2026-12-18).
+- **Talent Solutions hero cutout (2026-12-18, user request):** one
+  professional in a navy polo (shoot frame 6172), background removed the same
+  way as Home and Careers.
+- **Second round of user requests (2026-12-18):**
+  - Hero headings and leads are back at the v1 sizes: 42 → 66px headings,
+    17 → 19px leads (tokens in `globals.css`; About and Contact no longer
+    override them).
+  - The brand tagline "Your Business in the Spotlight. Our Team Behind It."
+    sits under "BehindDesk Global" in the header, on two lines. The full menu
+    now starts at 1240px instead of 1120px, so the links never run into it;
+    below that the Menu button shows.
+  - "Tools we can work with" is a wall of tiles. Make, Zapier, n8n, Meta,
+    Calendly, Shopify and WordPress show their single-colour mark from Simple
+    Icons (CC0); GoHighLevel, OpenAI, Google Workspace, Microsoft 365, Power BI
+    and Looker Studio show their name only (no free mark, and Microsoft only
+    licenses its logos). The line "Product names belong to their owners…" was
+    removed on request.
+  - New, sharper laptop photos: the Home talent-network band (shoot frame
+    7068) and the team photo on About and Home (7198). The old photos looked
+    soft because the page asked for images narrower than they are drawn when
+    cropped; `sizes` now matches the drawn width.
+- **Third round of user requests (2026-12-18):**
+  - The "Look behind the desk" demo (Home and AI & Automation) plays by
+    itself while it is on screen: a step about every 3 seconds, a longer hold
+    on the last step, then the next example. The next step's gold line fills
+    as a countdown. A Pause/Play button replaces "Show the next step"
+    (WCAG 2.2.2); with reduced motion it starts paused, and screen readers
+    are not interrupted while it plays.
+  - Headings are quieter: hero headings 36 → 56px, section headings
+    30 → 42px; "Our Team Behind It." on Home now uses the section size. The
+    large About statements, closing bands, legal and article titles were
+    brought down to match.
+  - Home hero: briefly four professionals with laptops (frame 6805), then
+    replaced (below).
+  - About hero: the team laughing over a laptop (frame 7232) beside the
+    heading. AI & Automation hero: a professional typing on a laptop (frame
+    6342, cutout, cropped at the waist so he sits behind the desk line).
+- **Home hero back to the v1 design (2026-12-18, user request):** the hero
+  from `main` is restored as it was (two columns, the rounded photo with the
+  navy tagline card, gold-rule eyebrow, "The people and systems behind
+  growing businesses.", Employ / Empower / Automate quick links; portrait
+  photo first on phones). Only the heading size follows the new, smaller
+  scale (56px, not v1's 66px). The v2 "Our Team Behind It." navy band is
+  gone with it. The rest of Home stays v2. Its Talent Solutions row now shows
+  the team-discussion photo, because the v1 hero uses the team photo.
+  - Follow-up (same day): phones show the same team photo as desktop
+    (frame 7198, already on `main`) instead of the solo portrait; the unused
+    `home-hero-mobile.jpg` is removed. Talent Solutions and AI & Automation
+    now come first: "Explore Employer of Record" became "Explore Talent
+    Solutions", the phone buttons "Explore EOR" / "Talent solutions" became
+    "Talent Solutions" / "AI & Automation", and the quick links, both
+    eyebrows and both leads were reordered (talent, then AI, then EOR) with
+    no new words.
+- **About and Talent Solutions heroes (2026-12-18, user request):**
+  - About now uses the Home v1 layout: label, "Built by Experience. Inspired
+    by Purpose." and the brand tagline beside the team-discussion photo
+    (frame 7232) with v1's big rounded corner, and the values on the floating
+    navy card (as text on phones). The navy band under the old hero is gone;
+    its two lines now live in the hero. v1's photo-and-card column is now a
+    shared pattern (`patterns/hero-visual.tsx`) used by Home and About.
+  - Talent Solutions shows four professionals, two in white coats and two in
+    suits with laptops (frame 6811, cutout), with four of the eight field
+    names popping in around them (Software Engineering & IT, Healthcare
+    Administration & Support, Sales & Business Development, Digital &
+    Creative). The folded-arms portrait (6172) is no longer used.
 - **"What it looks like in your business." as a desk (2026-12-18, user
   request):** each industry now shows a customer message in front of the desk
   and who handles it behind the desk (AI, automation, the client's own system,
@@ -55,6 +120,18 @@ and in-page motion.
   consult form with the business type already chosen. Each message is marked
   "Illustrative example". The section is now its own block after the services
   list.
+- **Lighter selection section and richer Home links (2026-12-18, user
+  request):**
+  - "Exceptional Talent. Carefully Selected." (Home and Talent Solutions) now
+    plays by itself: the crowd narrows stage by stage, a numbered line fills
+    as a countdown, and one panel shows the current stage: its "What it means
+    for you" line large, then the stage text and who leads it. Any number can
+    be chosen; Pause stops it (it starts paused when reduced motion is on).
+    On phones the crowd is one row of figures for the current stage.
+  - The five benefits are now short chips under the funnel instead of a list.
+  - The Home hero quick links (Empower, Automate, Employ) are now cards with
+    an icon, the service name and a new one-line description, written for
+    the cards (question 16).
 
 ## Questions for the founders
 
@@ -76,3 +153,22 @@ and in-page motion.
 11. Approve the new AI & Automation industry wording: the six customer messages,
     the "who handles it" labels, "In front of the desk", "Behind the desk" and
     "Ask about my business". The step titles are the previous bullet points.
+12. Photo permission for shoot frames 6811 (Talent Solutions hero), 7068 (Home
+    talent-network band), 7232 (About hero and the Home Talent Solutions row)
+    and 6342 (AI & Automation hero). Frame 7198 is v1's `home-hero.jpg`,
+    already on `main`.
+13. Tool logos: the brief asks not to imply partnerships, and the line saying
+    listing a tool is not a partnership was removed on request. Confirm the
+    logo wall is fine as it is, and that every listed tool is one we use.
+14. Approve the demo wording: "Pause", "Play", and the Home lead now starting
+    "Watch an everyday situation play out, or pick another." (it said "step
+    through it", which no longer matches).
+15. Approve the Home hero reordering that puts Talent Solutions and AI &
+    Automation before EOR: buttons, quick links, the eyebrows ("SPECIALIST
+    TALENT · AUTOMATION · PHILIPPINE EOR", "EMPOWER · AUTOMATE · EMPLOY") and
+    the two leads.
+16. Approve "Pause" and "Play" on the selection section, and the three
+    one-line descriptions written for the Home hero cards: "Skilled
+    professionals, selected through seven stages.", "Faster replies and less
+    manual work, with people in control." and "Employment paperwork and
+    payroll, handled for you."

@@ -20,7 +20,6 @@ Process (Phase 0):
 | Target file (`public/images/interim/`) | Source file | Used in | Focal point (`object-position`) |
 | --- | --- | --- | --- |
 | `home-hero.jpg` | `CGQ_7198.jpg` | Home hero (desktop) | 50% 30% |
-| `home-hero-mobile.jpg` | `CGQ_7123.jpg` | Home hero (mobile, portrait) | 50% 25% |
 | `service-employ.jpg` | `CGQ_6415.jpg` | Services card 01, EOR page hero | 50% 18% |
 | `service-empower.jpg` | `CGQ_6841.jpg` | Services card 02, Talent page hero | 50% 25% |
 | `service-automate.jpg` | `CGQ_7100.jpg` | Services card 03, Insights card 3 | 50% 35% |

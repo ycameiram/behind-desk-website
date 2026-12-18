@@ -12,13 +12,15 @@ type DeskMessagesProps = {
   /** How many have been sent so far. */
   shown: number;
   lastRef: RefObject<HTMLDivElement | null>;
+  /** Off while the demo plays by itself, so screen readers are not talked over. */
+  announce?: boolean;
 };
 
 /**
  * The customer's chat. On wide screens, messages still to come keep their
- * space, so nothing moves when one lands; on narrow ones the chat grows. Screen readers hear the newest one.
+ * space, so nothing moves when one lands; on narrow ones the chat grows. Screen readers hear the newest one while it is paused.
  */
-export function DeskMessages({ messages, shown, lastRef }: DeskMessagesProps) {
+export function DeskMessages({ messages, shown, lastRef, announce = true }: DeskMessagesProps) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-2.5">
       {messages.map((message, i) => {
@@ -44,7 +46,7 @@ export function DeskMessages({ messages, shown, lastRef }: DeskMessagesProps) {
           </m.div>
         );
       })}
-      <p aria-live="polite" className="sr-only">
+      <p aria-live={announce ? "polite" : "off"} className="sr-only">
         {messages[shown - 1]?.text}
       </p>
     </div>
