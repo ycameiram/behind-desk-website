@@ -3,15 +3,22 @@
  * point. The files are interim: see public/images/interim/README.md for the
  * permissions each one needs before it may be published.
  */
-export type Photo = { src: string; alt: string; position: string };
+export type Photo = {
+  src: string;
+  alt: string;
+  position: string;
+  /** Background removed: shown whole, standing on the bottom edge. */
+  cutout?: boolean;
+};
 
 const dir = "/images/interim";
 
 export const photos = {
   homeHero: {
-    src: `${dir}/v2-home-hero.jpg`,
-    alt: "Professional in a navy blazer working on a laptop",
-    position: "78% 100%",
+    src: `${dir}/v2-home-group.webp`,
+    alt: "Four smiling BehindDesk professionals, two in white coats and two in suits, one holding a laptop",
+    position: "50% 100%",
+    cutout: true,
   },
   team: {
     src: `${dir}/v2-team.jpg`,
@@ -44,9 +51,10 @@ export const photos = {
     position: "50% 10%",
   },
   careersHero: {
-    src: `${dir}/v2-careers-hero.jpg`,
-    alt: "Professional smiling behind a laptop at a round wooden table",
-    position: "50% 30%",
+    src: `${dir}/v2-careers-cutout.webp`,
+    alt: "Smiling professional in a navy blazer holding a laptop",
+    position: "50% 100%",
+    cutout: true,
   },
   interview: {
     src: `${dir}/v2-interview.jpg`,

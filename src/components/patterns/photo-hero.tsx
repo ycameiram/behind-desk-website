@@ -14,7 +14,7 @@ type PhotoHeroProps = {
   lead: string;
   primary: Action;
   secondary: Action;
-  photo: { src: string; alt: string; position: string };
+  photo: { src: string; alt: string; position: string; cutout?: boolean };
   tone?: "white" | "paper" | "navy";
   /** Edges that melt into a white page, for photos on a pale background. */
   melt?: boolean;
@@ -30,7 +30,8 @@ const tones = {
 
 /**
  * Page opening: headline, one sentence and two actions beside a tall photo
- * that stands on the gold desk line. Text first on phones.
+ * that stands on the gold desk line (a cutout stands on it whole). Text first
+ * on phones.
  */
 export function PhotoHero({
   heading,
@@ -63,7 +64,7 @@ export function PhotoHero({
           <div
             className={cn(
               "relative h-[clamp(26rem,100vw,36rem)] w-full lg:h-[clamp(21rem,40vw,36rem)] lg:flex-[0.9] lg:self-end",
-              melt && "photo-melt",
+              melt && !photo.cutout && "photo-melt",
               photoClassName,
             )}
           >
@@ -73,8 +74,12 @@ export function PhotoHero({
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 1024px) 500px, 100vw"
-              className="object-cover"
+              sizes={
+                photo.cutout
+                  ? "(min-width: 1024px) 420px, 280px"
+                  : "(min-width: 1024px) 500px, 100vw"
+              }
+              className={photo.cutout ? "object-contain" : "object-cover"}
               style={{ objectPosition: photo.position }}
             />
           </div>
