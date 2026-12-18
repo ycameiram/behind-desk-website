@@ -2,7 +2,7 @@ import { getImageProps } from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
-import { RevealItem, Stagger } from "@/components/motion/reveal";
+import { Reveal, RevealItem, Stagger } from "@/components/motion/reveal";
 import { HeroVisual } from "@/components/patterns/hero-visual";
 import { HomeHeroLinks } from "@/components/sections/home/hero-links";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,8 @@ import { hero } from "@/content/home";
 /**
  * Slice H1 — Hero. Desktop two columns (Main.dc.html); mobile follows
  * Mobile.dc.html: the team photo first, tagline eyebrow, shorter lead,
- * full-width primary + two secondary buttons. The quick-link box and the
- * floating price card are desktop-only. One <picture> art-directs the image
+ * full-width primary + two secondary buttons. The service cards (a full-width
+ * row under both columns) and the floating tagline card are desktop-only. One <picture> art-directs the image
  * so each viewport downloads only its own file.
  */
 export function HomeHero() {
@@ -42,7 +42,10 @@ export function HomeHero() {
   });
 
   return (
-    <Container as="section" className="flex flex-wrap items-center gap-x-14 gap-y-7 pt-7 pb-10 md:pt-[72px] md:pb-20">
+    <Container
+      as="section"
+      className="flex flex-wrap items-center gap-x-14 gap-y-7 pt-7 pb-10 md:pt-[72px] md:pb-20"
+    >
       {/* LCP: preload exactly the variant the viewport will use (React hoists
           these to <head>; the media attributes keep the other one unloaded). */}
       <link
@@ -122,11 +125,13 @@ export function HomeHero() {
               ))}
             </div>
           </RevealItem>
-          <RevealItem as="div" className="max-md:hidden">
-            <HomeHeroLinks />
-          </RevealItem>
         </Stagger>
       </div>
+
+      {/* The three services get the full width under both columns. */}
+      <Reveal className="w-full max-md:hidden md:order-last">
+        <HomeHeroLinks />
+      </Reveal>
     </Container>
   );
 }
