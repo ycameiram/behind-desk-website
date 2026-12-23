@@ -147,6 +147,13 @@ and in-page motion.
   tablets). The band uses the three-person studio photo (`cta-team.jpg`,
   already in the repository), cropped from the top so no face is cut;
   `v2-team-laptops.jpg` is no longer shown on About. Copy unchanged.
+- Footer (2026-12-23), every page: redesigned on request. The brand now sits
+  beside the three link columns on desktop (before, a class clash kept it on
+  its own row, leaving the right side empty). Column titles are small gold
+  capitals, links are muted until hovered, "Talk to us" has small icons, and
+  the bottom bar is a thin line with the service area, the © line and smaller
+  legal links. The logo links to Home. "Our Team Behind It." is gold italic,
+  as in the About hero. Same copy and links; nothing added.
 - Logo (2026-12-23): the latest logo file replaces the old one everywhere it
   appears: header, footer, article bylines, share images, search-engine logo,
   and the browser tab and home-screen icons. The supplied file was a flat
