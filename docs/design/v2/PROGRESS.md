@@ -153,7 +153,13 @@ and in-page motion.
   Headings and text stagger, photos and demos fade up, and the selection
   benefit chips pop in. The section intro, FAQ, closing band and selection
   section are shared, so Careers, Talent Solutions and Employer of Record
-  get the same motion there. Next: the rest of each page.
+  get the same motion there.
+- Scroll motion, Talent Solutions (2026-12-23): the fields explorer fades
+  up, the "after the match" steps rise in one by one under their drawing
+  rules, the ways-to-work table rows rise in one by one, and the Careers
+  strip's text and button follow. These parts are shared, so Careers (fields
+  explorer), Contact and AI & Automation (steps) and Employer of Record
+  (table) get the same motion. Next: the rest of each page.
 - Fixed: with reduced motion, the desk demo and the selection funnel
   caused a React hydration error ("Play" vs "Pause"). Both now read reduced
   motion only after hydration (`useHydrated`).

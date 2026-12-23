@@ -1,4 +1,5 @@
 import { DrawRule } from "@/components/motion/draw-rule";
+import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 type RuledStepsProps = {
@@ -12,13 +13,15 @@ type RuledStepsProps = {
 
 /**
  * Numbered steps in a row, each under a rule that draws in as the row comes
- * into view. Three wide steps stack on phones; narrow ones pair up.
+ * into view while its text rises in, one step after another. Three wide
+ * steps stack on phones; narrow ones pair up.
  */
 export function RuledSteps({ steps, size = "serif", tone = "navy", className }: RuledStepsProps) {
   const light = tone === "light";
   const compact = size === "compact";
   return (
-    <ol
+    <Stagger
+      as="ol"
       className={cn(
         "grid gap-x-10 gap-y-8",
         compact
@@ -28,7 +31,7 @@ export function RuledSteps({ steps, size = "serif", tone = "navy", className }: 
       )}
     >
       {steps.map((step, i) => (
-        <li key={step.title}>
+        <RevealItem as="li" key={step.title}>
           <DrawRule index={i} className={light && i < steps.length - 1 ? "bg-navy" : undefined} />
           <h3
             className={cn(
@@ -40,8 +43,8 @@ export function RuledSteps({ steps, size = "serif", tone = "navy", className }: 
             {i + 1}. {step.title}
           </h3>
           <p className={cn("mt-2", compact && "text-base leading-normal")}>{step.text}</p>
-        </li>
+        </RevealItem>
       ))}
-    </ol>
+    </Stagger>
   );
 }
