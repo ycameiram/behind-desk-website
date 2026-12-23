@@ -1,4 +1,4 @@
-import type { FieldErrors, UseFormRegister } from "react-hook-form";
+import type { Control, FieldErrors, UseFormRegister } from "react-hook-form";
 
 import type { ApplicationFormValues, Availability } from "@/lib/careers/schema";
 
@@ -17,5 +17,6 @@ export type ApplicationFieldsProps = {
   /** Unique per form, so ids never clash. */
   idPrefix: string;
   register: UseFormRegister<ApplicationValues>;
+  control: Control<ApplicationValues, unknown, unknown>;
   errors: FieldErrors<ApplicationValues>;
 };

@@ -1,7 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { careersApplication } from "@/content/careers";
-import { applicationSchema, type ApplicationFormValues } from "@/lib/careers/schema";
+import { OTHER_POSITION, positionGroups } from "@/lib/careers/positions";
+import {
+  APPLICATION_FIELD_ORDER,
+  APPLICATION_STEPS,
+  applicationSchema,
+  stepOf,
+  type ApplicationFormValues,
+} from "@/lib/careers/schema";
 
 const { errors } = careersApplication;
 const NOW = Date.parse("2026-12-23T10:00:00Z");
@@ -9,8 +16,8 @@ const NOW = Date.parse("2026-12-23T10:00:00Z");
 const valid: ApplicationFormValues = {
   name: "Maria Santos",
   email: "Maria@Example.com",
-  phone: "+63 917 123 4567",
-  position: "Virtual assistant",
+  phone: { country: "PH", number: "0917 123 4567" },
+  position: { key: positionGroups[0].options[0].key, other: "" },
   experience: "Five years as an executive assistant, using Google Workspace and HubSpot.",
   resumeUrl: "https://drive.google.com/file/d/abc/view",
   portfolioUrl: "",
@@ -43,6 +50,25 @@ describe("applicationSchema", () => {
     const parsed = applicationSchema.parse(valid);
     expect(parsed.email).toBe("maria@example.com");
     expect(parsed.portfolioUrl).toBeUndefined();
+    expect(parsed.phone).toBe("+63 917 123 4567");
+    expect(parsed.position).toEqual({
+      field: positionGroups[0].field,
+      role: positionGroups[0].options[0].role,
+    });
+  });
+
+  it("takes Other with the applicant's own words", () => {
+    const other = { key: OTHER_POSITION, other: "  Video editor " };
+    expect(applicationSchema.parse({ ...valid, position: other }).position).toEqual({
+      field: "",
+      role: "Video editor",
+    });
+    expect(errorsFor({ ...valid, position: { key: OTHER_POSITION, other: " " } }).position).toBe(
+      errors.positionOther,
+    );
+    expect(errorsFor({ ...valid, position: { key: "Made up / Role", other: "" } }).position).toBe(
+      errors.position,
+    );
   });
 
   it("keeps a portfolio link when one is given", () => {
@@ -74,10 +100,14 @@ describe("applicationSchema", () => {
     expect(errorsFor({ ...valid, portfolioUrl: "ftp://x.com" }).portfolioUrl).toBe(errors.link);
   });
 
-  it("checks the phone number has 7 to 20 digits", () => {
-    expect(errorsFor({ ...valid, phone: "12345" }).phone).toBe(errors.phone);
-    expect(errorsFor({ ...valid, phone: "call me" }).phone).toBe(errors.phone);
-    expect(errorsFor({ ...valid, phone: "(02) 8123-4567" }).phone).toBeUndefined();
+  it("checks the phone number is valid for the chosen country", () => {
+    const phone = (country: string, number: string) =>
+      errorsFor({ ...valid, phone: { country, number } }).phone;
+    expect(phone("PH", "12345")).toBe(errors.phone);
+    expect(phone("PH", "call me")).toBe(errors.phone);
+    expect(phone("ZZ", "0917 123 4567")).toBe(errors.phone);
+    expect(phone("PH", "(02) 8123-4567")).toBeUndefined();
+    expect(phone("AU", "0412 345 678")).toBeUndefined();
   });
 
   it("takes a start date from today up to about two years ahead", () => {
@@ -97,5 +127,16 @@ describe("applicationSchema", () => {
     const out = errorsFor({ ...valid, website: "spam", consent: false });
     expect(out.website).toBeDefined();
     expect(out.consent).toBeDefined();
+  });
+});
+
+describe("APPLICATION_STEPS", () => {
+  it("puts every field on exactly one step, in screen order", () => {
+    expect(APPLICATION_FIELD_ORDER).toHaveLength(13);
+    expect(new Set(APPLICATION_FIELD_ORDER).size).toBe(13);
+    expect(APPLICATION_STEPS).toHaveLength(3);
+    expect(stepOf("phone")).toBe(0);
+    expect(stepOf("introUrl")).toBe(1);
+    expect(stepOf("consent")).toBe(2);
   });
 });

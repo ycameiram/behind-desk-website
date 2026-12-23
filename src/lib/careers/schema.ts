@@ -9,6 +9,8 @@ import { z } from "zod";
 
 import { careersApplication } from "@/content/careers";
 import { contactErrors } from "@/content/contact";
+import { findPosition, OTHER_POSITION } from "@/lib/careers/positions";
+import { formatPhone } from "@/lib/phone";
 
 const { errors } = careersApplication;
 
@@ -35,16 +37,45 @@ const httpsUrl = z
   .max(URL_MAX, errors.tooLong)
   .pipe(z.url({ protocol: /^https$/, hostname: z.regexes.domain, error: errors.link }));
 
-/** 7 to 20 digits, with the usual separators and an optional leading +. */
+/**
+ * The country picked beside the number, and the number as typed. Valid only
+ * when it is a real number for that country; delivered in international
+ * format ("+63 917 123 4567").
+ */
 const phone = z
-  .string({ error: errors.phone })
-  .trim()
-  .max(40, errors.tooLong)
-  .refine((value) => /^\+?[\d\s().-]+$/.test(value), errors.phone)
-  .refine((value) => {
-    const digits = value.replace(/\D/g, "").length;
-    return digits >= 7 && digits <= 20;
-  }, errors.phone);
+  .object({ country: z.string(), number: z.string() }, { error: errors.phone })
+  .transform((value, ctx) => {
+    if (value.number.length > 40) {
+      ctx.addIssue({ code: "custom", message: errors.tooLong });
+      return z.NEVER;
+    }
+    const formatted = formatPhone(value.country, value.number);
+    if (!formatted) {
+      ctx.addIssue({ code: "custom", message: errors.phone });
+      return z.NEVER;
+    }
+    return formatted;
+  });
+
+/** A role from the list, or "Other" with the applicant's own words. */
+const position = z
+  .object({ key: z.string(), other: z.string() }, { error: errors.position })
+  .transform((value, ctx) => {
+    if (value.key === OTHER_POSITION) {
+      const other = value.other.trim();
+      if (!other || other.length > SHORT_MAX) {
+        ctx.addIssue({ code: "custom", message: other ? errors.tooLong : errors.positionOther });
+        return z.NEVER;
+      }
+      return { field: "", role: other };
+    }
+    const option = findPosition(value.key);
+    if (!option) {
+      ctx.addIssue({ code: "custom", message: errors.position });
+      return z.NEVER;
+    }
+    return { field: option.field, role: option.role };
+  });
 
 /**
  * YYYY-MM-DD from a date input, from yesterday (UTC, so no time zone turns
@@ -70,7 +101,7 @@ export const applicationSchema = z.object({
     .pipe(z.email(errors.email))
     .transform((value) => value.toLowerCase()),
   phone,
-  position: requiredText(SHORT_MAX, errors.position),
+  position,
   experience: z
     .string({ error: errors.experience })
     .trim()
@@ -96,19 +127,17 @@ export type ApplicationFormValues = z.input<typeof applicationSchema>;
 export type ApplicationSubmission = z.output<typeof applicationSchema>;
 export type ApplicationField = keyof ApplicationFormValues;
 
+/** The three steps of the form and the fields on each, in screen order. */
+export const APPLICATION_STEPS = [
+  ["name", "email", "phone", "position"],
+  ["experience", "resumeUrl", "portfolioUrl", "introUrl"],
+  ["rate", "startDate", "hours", "availability", "consent"],
+] as const satisfies readonly (readonly ApplicationField[])[];
+
 /** Field order on screen, for focusing the first invalid one. */
-export const APPLICATION_FIELD_ORDER = [
-  "name",
-  "email",
-  "phone",
-  "position",
-  "experience",
-  "resumeUrl",
-  "portfolioUrl",
-  "rate",
-  "startDate",
-  "hours",
-  "availability",
-  "introUrl",
-  "consent",
-] as const satisfies readonly ApplicationField[];
+export const APPLICATION_FIELD_ORDER: readonly ApplicationField[] = APPLICATION_STEPS.flat();
+
+/** The step (0-based) a field is on. */
+export function stepOf(field: ApplicationField): number {
+  return APPLICATION_STEPS.findIndex((fields) => (fields as readonly string[]).includes(field));
+}

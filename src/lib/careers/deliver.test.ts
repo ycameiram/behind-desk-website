@@ -15,7 +15,7 @@ const submission: ApplicationSubmission = {
   name: "Maria Santos",
   email: "maria@example.com",
   phone: "+63 917 123 4567",
-  position: "Virtual assistant",
+  position: { field: "Business Operations & Administrative", role: "Virtual assistant" },
   experience: "Five years as an executive assistant.\nGoogle Workspace and HubSpot.",
   resumeUrl: "https://drive.google.com/file/d/abc/view",
   portfolioUrl: undefined,
@@ -78,6 +78,8 @@ describe("record and sheet row", () => {
     expect(record["Submitted at"]).toBe("2026-12-23T08:00:00.000Z");
     expect(record.Availability).toBe("Full-time");
     expect(record.Portfolio).toBe("");
+    expect(record.Position).toBe("Virtual assistant");
+    expect(record.Field).toBe("Business Operations & Administrative");
   });
 
   it("keeps formulas out of the sheet", () => {
@@ -103,7 +105,11 @@ describe("email", () => {
   });
 
   it("keeps the subject on one line", () => {
-    const record = buildRecord({ ...submission, position: "VA\r\nBcc: x@y.z" }, pageUrl, NOW);
+    const record = buildRecord(
+      { ...submission, position: { field: "", role: "VA\r\nBcc: x@y.z" } },
+      pageUrl,
+      NOW,
+    );
     expect(buildEmail(record, false).subject).toBe("New application: VA Bcc: x@y.z (Maria Santos)");
     expect(buildEmail(record, false).text).toContain("could NOT be added");
   });

@@ -1,12 +1,18 @@
 import { Reveal } from "@/components/motion/reveal";
 import { ChoicePanel } from "@/components/patterns/choice-panel";
+import { ApplyForFieldLink } from "@/components/sections/careers/apply-for-field-link";
 import { CtaLink } from "@/components/ui/cta-link";
 import { talentFields } from "@/content/shared/talent-fields";
 
-type FieldsExplorerProps = { label: string; action: { label: string; href: string } };
+type FieldsExplorerProps = {
+  label: string;
+  action: { label: string; href: string };
+  /** Careers: the action also tells the application which field was open. */
+  prefillApplication?: boolean;
+};
 
 /** The eight fields and the roles in each (Talent Solutions and Careers). */
-export function FieldsExplorer({ label, action }: FieldsExplorerProps) {
+export function FieldsExplorer({ label, action, prefillApplication }: FieldsExplorerProps) {
   return (
     <Reveal delay={0.1}>
       <ChoicePanel
@@ -31,7 +37,7 @@ export function FieldsExplorer({ label, action }: FieldsExplorerProps) {
         ))}
         footer={
           <div className="mt-7.5 flex">
-            <CtaLink {...action} />
+            {prefillApplication ? <ApplyForFieldLink {...action} /> : <CtaLink {...action} />}
           </div>
         }
       />

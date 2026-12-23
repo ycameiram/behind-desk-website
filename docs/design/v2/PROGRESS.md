@@ -209,6 +209,17 @@ and in-page motion.
   with Resend (the user's choice, as the domain is already set up); either
   one confirming counts as received. Setup: `docs/careers/APPLICATIONS.md`.
   The Contact page's careers topic was already hidden and is unchanged.
+  Then, on request, the form became three steps ("About you", "Your
+  experience", "Your availability"), each checked before Continue; Back keeps
+  everything typed. The phone has a country-code picker with flags (all
+  countries, Philippines first selected), and the number is checked for that
+  country. "Position applying for" is a searchable list of every role in the
+  eight fields, grouped by field, plus Other with a box for their own words;
+  "Apply for this field" lists that field's roles first. The start date has a
+  date picker (type it or choose it on a calendar; month first, as in the
+  Philippines). Libraries: react-aria-components (pickers, date and
+  accessibility), libphonenumber-js (numbers) and country-flag-icons (flags,
+  served from `public/flags`). The date picker loads only from step 2.
 
 ## Questions for the founders
 
@@ -252,6 +263,10 @@ and in-page motion.
     manual work, with people in control." and "Employment paperwork and
     payroll, handled for you."
 17. Approve the careers application wording written during the build: the
-    field hints and examples (e.g. "With your country code, like +63.", the
-    rate and hours examples, where to host a résumé or introduction), the
-    error messages, "Send my application", and the new line beside the form.
+    field hints and examples (the position hint, the rate and hours examples,
+    where to host a résumé or introduction), the step names "About you",
+    "Your experience" and "Your availability", "Step 1 of 3", "Continue",
+    "Back", "Other", "Something else", "Which position?", the search and
+    "no match" lines, the error messages, "Send my application", and the new
+    line beside the form. The consent line still says "about this inquiry",
+    shared with the Contact form.

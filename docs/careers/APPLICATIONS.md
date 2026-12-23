@@ -129,13 +129,16 @@ function reply(result) {
 
 The first row is created on the first application:
 
-Submitted at, Full name, Email, Phone, Position, Skills and experience,
+Submitted at, Full name, Email, Phone, Position, Field, Skills and experience,
 Résumé/CV, Portfolio, Expected rate, Earliest start, Hours and time zone,
 Availability, Introduction, Page.
 
 "Submitted at" is in UTC (ISO 8601). Values that start with `=`, `+`, `-` or
 `@` are stored as plain text, so nothing an applicant types runs as a
-formula. Phone numbers starting with `+` therefore keep their `+`.
+formula. Phone numbers starting with `+` therefore keep their `+`. Phone
+numbers are checked for the chosen country and stored in international
+format. "Field" is the talent field of the chosen role; it is empty when the
+applicant chose Other and typed their own position.
 
 ## 5. Test it
 

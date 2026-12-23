@@ -45,6 +45,14 @@ Replaced on 2026-12-23 with the latest logo file from the founders (open questio
 
 Every page takes the logo from these files through `src/config/site.ts` and `src/lib/seo/icons.ts`. Do not redraw or restyle the mark.
 
+## Flags
+
+`public/flags/<CODE>.svg`: 3:2 country flags for the careers phone field,
+copied from the country-flag-icons package (MIT; the flags are public domain)
+by `node scripts/generate-phone-countries.mjs`, which also writes the country
+list `src/lib/phone-countries.ts`. Run it again after upgrading
+libphonenumber-js or country-flag-icons.
+
 ## Icons
 
 lucide-react, stroke width **1.6**, decorative (`aria-hidden`). The reference files write icons as `lucide:Name(colour)`. Verify each name exists in the installed lucide version; if renamed, use the current equivalent and note it in `PROGRESS.md`.
