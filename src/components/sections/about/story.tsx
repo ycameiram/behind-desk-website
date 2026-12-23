@@ -4,36 +4,37 @@ import { Section } from "@/components/patterns/section";
 import { AboutLabel } from "@/components/sections/about/label";
 import { aboutOutcomes, aboutStory } from "@/content/about";
 
-/** Who we are, beside the team; then the outcomes statement on paper. */
+/**
+ * Who we are: the opening line as a statement, the team as a wide band (the
+ * hero's photo is tall, so the two never look alike), then the three
+ * paragraphs side by side. The outcomes statement follows on paper.
+ */
 export function AboutStory() {
   const { photo } = aboutStory;
   return (
     <>
-      <Section
-        labelledBy="about-us"
-        containerClassName="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-20"
-      >
-        <div className="lg:flex-1">
-          <AboutLabel id="about-us">{aboutStory.label}</AboutLabel>
-          <p className="mt-4.5 font-serif text-[clamp(1.6875rem,2.75vw,2.375rem)] leading-[1.22] text-navy">
-            {aboutStory.opening}
-          </p>
-          <div className="mt-8 grid max-w-[620px] gap-5 text-lg">
-            {aboutStory.paragraphs.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-          </div>
-        </div>
-        <div className="relative h-[clamp(20rem,46vw,40rem)] w-full overflow-hidden rounded-panel lg:flex-[0.8]">
+      <Section labelledBy="about-us">
+        <AboutLabel id="about-us">{aboutStory.label}</AboutLabel>
+        <p className="mt-4.5 max-w-[1000px] font-serif text-[clamp(1.75rem,1.3rem+1.9vw,3rem)] leading-[1.15] tracking-[-0.01em] text-balance text-navy">
+          {aboutStory.opening}
+        </p>
+        <div className="relative mt-12 h-[clamp(15rem,34vw,30rem)] overflow-hidden rounded-panel lg:mt-14">
           <Image
             src={photo.src}
             alt={photo.alt}
             fill
-            // The landscape photo is cropped to a tall frame, so it is drawn
-            // about twice as wide as the frame: ask for that width.
-            sizes="(min-width: 1024px) 960px, (min-width: 520px) 100vw, 480px"
-            className="object-cover object-[45%_30%]"
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            className="object-cover"
+            style={{ objectPosition: photo.position }}
           />
+        </div>
+        <div className="mt-12 grid max-w-[640px] gap-9 text-lg lg:mt-14 lg:max-w-none lg:grid-cols-3 lg:gap-x-14">
+          {aboutStory.paragraphs.map((text) => (
+            <div key={text}>
+              <span aria-hidden="true" className="block h-0.5 w-10 bg-gold-text" />
+              <p className="mt-5">{text}</p>
+            </div>
+          ))}
         </div>
       </Section>
       <Section tone="paper">

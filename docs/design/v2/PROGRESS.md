@@ -140,6 +140,13 @@ and in-page motion.
     without its metadata to `public/images/team/macy-marie.jpg`.
   - "Outside of Work" is no longer a separate block with its own heading.
     Its text, unchanged, is now the last paragraph of her profile.
+- About, About Us (2026-12-23): redesigned because its photo repeated the
+  hero (same four people, same room, same side). The opening line is now a
+  full-width statement, then a wide photo band, then the three paragraphs in
+  three columns, each under a short gold rule (stacked on phones and
+  tablets). The band uses the three-person studio photo (`cta-team.jpg`,
+  already in the repository), cropped from the top so no face is cut;
+  `v2-team-laptops.jpg` is no longer shown on About. Copy unchanged.
 - Logo (2026-12-23): the latest logo file replaces the old one everywhere it
   appears: header, footer, article bylines, share images, search-engine logo,
   and the browser tab and home-screen icons. The supplied file was a flat

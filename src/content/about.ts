@@ -37,7 +37,7 @@ export const aboutStory = {
     "We believe outsourcing should be more than simply delegating tasks or filling positions. It should be about building dependable partnerships, creating meaningful opportunities, and bringing the right people and resources together to move businesses forward.",
     "Our approach combines human expertise with intelligent technology to deliver practical solutions, efficient operations, and meaningful business outcomes.",
   ],
-  photo: photos.team,
+  photo: photos.aboutStory,
 } as const;
 
 export const aboutOutcomes = {

@@ -25,6 +25,11 @@ export const photos = {
     position: "50% 100%",
     cutout: true,
   },
+  aboutStory: {
+    src: `${dir}/cta-team.jpg`,
+    alt: "Three smiling professionals in navy polo shirts holding laptops",
+    position: "50% 0%",
+  },
   team: {
     src: `${dir}/v2-team-laptops.jpg`,
     alt: "Four smiling BehindDesk professionals in navy polo shirts, two holding laptops",
