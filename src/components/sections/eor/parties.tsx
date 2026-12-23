@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/patterns/section";
 import { PartiesDiagram } from "@/components/sections/eor/parties-diagram";
 import { eorParties } from "@/content/eor";
@@ -7,9 +8,9 @@ import { cn } from "@/lib/utils";
 export function EorParties() {
   return (
     <Section tone="navy" labelledBy="parties-heading">
-      <h2 id="parties-heading" className="max-w-[760px]">
-        {eorParties.heading}
-      </h2>
+      <Reveal className="max-w-[760px]">
+        <h2 id="parties-heading">{eorParties.heading}</h2>
+      </Reveal>
       <PartiesDiagram
         cards={eorParties.items.map(({ icon: PartyIcon, title, text, agreement }, i) => {
           const middle = i === 1;

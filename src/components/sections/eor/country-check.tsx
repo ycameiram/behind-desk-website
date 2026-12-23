@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 
+import { Reveal } from "@/components/motion/reveal";
 import { TransitionPanel } from "@/components/motion/transition-panel";
 import { controlClass } from "@/components/ui/field";
 import { useShowPanel } from "@/lib/hooks/use-show-panel";
@@ -27,7 +28,7 @@ export function CountryCheck({ intro, label, prompt, options, home, panels }: Co
     <div className="flex flex-col gap-10 lg:flex-row lg:gap-20">
       <div className="lg:flex-1">
         {intro}
-        <div className="mt-7 max-w-[420px]">
+        <Reveal delay={0.15} className="mt-7 max-w-[420px]">
           <label
             htmlFor="eor-country"
             className="mb-[7px] block text-[15px] font-semibold text-navy"
@@ -48,15 +49,17 @@ export function CountryCheck({ intro, label, prompt, options, home, panels }: Co
               <option key={option}>{option}</option>
             ))}
           </select>
+        </Reveal>
+      </div>
+      <Reveal delay={0.1} className="lg:flex-1">
+        <div
+          ref={ref}
+          aria-live="polite"
+          className="min-h-[290px] scroll-mt-20 scroll-mb-6 overflow-hidden border-t-6 border-gold bg-white p-6 sm:p-8 lg:p-11"
+        >
+          <TransitionPanel axis="x" panels={panels} activeIndex={active} />
         </div>
-      </div>
-      <div
-        ref={ref}
-        aria-live="polite"
-        className="min-h-[290px] scroll-mt-20 scroll-mb-6 overflow-hidden border-t-6 border-gold bg-white p-6 sm:p-8 lg:flex-1 lg:p-11"
-      >
-        <TransitionPanel axis="x" panels={panels} activeIndex={active} />
-      </div>
+      </Reveal>
     </div>
   );
 }

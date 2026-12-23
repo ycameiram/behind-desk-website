@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { Reveal, RevealItem, Stagger } from "@/components/motion/reveal";
 import { CheckList } from "@/components/patterns/check-list";
 import { Section } from "@/components/patterns/section";
 import { CtaLink } from "@/components/ui/cta-link";
@@ -17,15 +18,21 @@ export function CareersStages() {
       >
         <div className="lg:w-[380px] lg:flex-none">
           <div className="lg:sticky lg:top-28">
-            <h2 id="stages-heading" className="text-navy">
-              {careersStages.heading}
-            </h2>
-            <p className="mt-4.5">{careersStages.text}</p>
+            <Stagger>
+              <RevealItem>
+                <h2 id="stages-heading" className="text-navy">
+                  {careersStages.heading}
+                </h2>
+              </RevealItem>
+              <RevealItem as="p" className="mt-4.5">
+                {careersStages.text}
+              </RevealItem>
+            </Stagger>
           </div>
         </div>
-        <ol className="flex-1">
+        <Stagger as="ol" className="flex-1">
           {careersStages.items.map(({ title, text }, i) => (
-            <li key={title} className="flex gap-6 border-t border-line-sand py-5.5">
+            <RevealItem as="li" key={title} className="flex gap-6 border-t border-line-sand py-5.5">
               <span
                 aria-hidden="true"
                 className="w-8.5 flex-none font-serif text-[34px] leading-none text-gold-text"
@@ -38,16 +45,16 @@ export function CareersStages() {
                 </h3>
                 <p className="mt-1">{text}</p>
               </div>
-            </li>
+            </RevealItem>
           ))}
-        </ol>
+        </Stagger>
       </Section>
       <Section
         id="interview"
         labelledBy="interview-heading"
         containerClassName="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-22"
       >
-        <div className="relative h-[clamp(22.5rem,40vw,33.75rem)] w-full overflow-hidden rounded-panel lg:flex-1">
+        <Reveal className="relative h-[clamp(22.5rem,40vw,33.75rem)] w-full overflow-hidden rounded-panel lg:flex-1">
           <Image
             src={photo.src}
             alt={photo.alt}
@@ -56,18 +63,26 @@ export function CareersStages() {
             className="object-cover"
             style={{ objectPosition: photo.position }}
           />
-        </div>
-        <div className="lg:flex-1">
-          <h2 id="interview-heading" className="text-navy">
-            {careersInterview.heading}
-          </h2>
-          <p className="mt-4.5 text-lg">{careersInterview.text}</p>
-          <CheckList items={careersInterview.tips} className="mt-5.5 gap-2.5" />
-          <div className="mt-7 flex">
+        </Reveal>
+        <Stagger className="lg:flex-1">
+          <RevealItem>
+            <h2 id="interview-heading" className="text-navy">
+              {careersInterview.heading}
+            </h2>
+          </RevealItem>
+          <RevealItem as="p" className="mt-4.5 text-lg">
+            {careersInterview.text}
+          </RevealItem>
+          <RevealItem>
+            <CheckList items={careersInterview.tips} className="mt-5.5 gap-2.5" />
+          </RevealItem>
+          <RevealItem className="mt-7 flex">
             <CtaLink {...careersInterview.action} />
-          </div>
-          <p className="mt-3 text-sm text-muted">{careersInterview.note}</p>
-        </div>
+          </RevealItem>
+          <RevealItem as="p" className="mt-3 text-sm text-muted">
+            {careersInterview.note}
+          </RevealItem>
+        </Stagger>
       </Section>
     </>
   );

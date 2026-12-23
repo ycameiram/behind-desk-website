@@ -159,7 +159,23 @@ and in-page motion.
   rules, the ways-to-work table rows rise in one by one, and the Careers
   strip's text and button follow. These parts are shared, so Careers (fields
   explorer), Contact and AI & Automation (steps) and Employer of Record
-  (table) get the same motion. Next: the rest of each page.
+  (table) get the same motion.
+- Scroll motion, every other page (2026-12-23):
+  - About: story, outcomes, purpose (icons pop in), founders, approach and
+    sign-off.
+  - AI & Automation: desk demo, services, industries, packages (they rise
+    left to right), rules (icons pop in), tools, consultation.
+  - Employer of Record: the three parties (cards in turn, then their
+    connectors), country check.
+  - Careers: stages, interview tips, promises, application.
+  - Contact: the "what happens next" heading.
+  - Insights: the article author box and side card. The listing, topics and
+    article header already moved.
+  - Legal pages: the hero rises in (CSS only, like the other heroes), and
+    the "at a glance" cards, contact card and "also read" links stagger in.
+  - The long reading text of articles and legal pages does not animate: it
+    is there to be read, and printed.
+  - In print, everything shows as it does once it has arrived.
 - Fixed: with reduced motion, the desk demo and the selection funnel
   caused a React hydration error ("Play" vs "Pause"). Both now read reduced
   motion only after hydration (`useHydrated`).

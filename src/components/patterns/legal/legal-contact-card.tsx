@@ -1,5 +1,6 @@
 import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 
+import { Reveal } from "@/components/motion/reveal";
 import { Icon } from "@/components/ui/icon";
 
 type LegalContactCardProps = { heading: string; body: string; email: string; cta: string };
@@ -7,7 +8,7 @@ type LegalContactCardProps = { heading: string; body: string; email: string; cta
 /** Navy card closing the legal text: a question, one line, and a gold email button. */
 export function LegalContactCard({ heading, body, email, cta }: LegalContactCardProps) {
   return (
-    <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-[18px] bg-navy p-[30px] text-white print:hidden">
+    <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-[18px] bg-navy p-[30px] text-white print:hidden">
       <div className="flex flex-[1_1_340px] items-start gap-4">
         <span className="flex size-12 flex-none items-center justify-center rounded-tile bg-navy-raised text-gold">
           <Icon icon={EnvelopeSimpleIcon} size="lg" weight="duotone" />
@@ -23,6 +24,6 @@ export function LegalContactCard({ heading, body, email, cta }: LegalContactCard
       >
         {cta}
       </a>
-    </div>
+    </Reveal>
   );
 }

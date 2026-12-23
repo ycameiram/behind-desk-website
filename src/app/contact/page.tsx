@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { PageTransition } from "@/components/motion/page-transition";
 import { RuledSteps } from "@/components/patterns/ruled-steps";
 import { Section } from "@/components/patterns/section";
@@ -22,7 +23,9 @@ export default function ContactPage() {
       <JsonLd data={jsonLd} />
       <ContactHero />
       <Section tone="navy" labelledBy="next-heading">
-        <h2 id="next-heading">{contactNext.heading}</h2>
+        <Reveal>
+          <h2 id="next-heading">{contactNext.heading}</h2>
+        </Reveal>
         <RuledSteps steps={contactNext.steps} className="mt-11" />
       </Section>
     </PageTransition>

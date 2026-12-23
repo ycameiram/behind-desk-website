@@ -1,3 +1,4 @@
+import { Reveal, RevealItem, Stagger } from "@/components/motion/reveal";
 import { CheckList } from "@/components/patterns/check-list";
 import { RuledSteps } from "@/components/patterns/ruled-steps";
 import { Section } from "@/components/patterns/section";
@@ -22,11 +23,12 @@ export function AutomationPackages() {
           heading={automationPackages.heading}
           lead={automationPackages.lead}
         />
-        <div className="mt-13 grid items-end lg:grid-cols-3">
+        <Stagger className="mt-13 grid items-end lg:grid-cols-3">
           {automationPackages.items.map((item, i) => {
             const navy = i === steps.length - 1;
             return (
-              <article
+              <RevealItem
+                as="article"
                 key={item.title}
                 className={cn(
                   "flex h-full flex-col border-t-6 border-gold px-6 py-8.5 sm:px-8 lg:h-auto",
@@ -37,15 +39,15 @@ export function AutomationPackages() {
                 <p className="mt-3.5 text-lg">{item.text}</p>
                 <p className="mt-3">{item.fit}</p>
                 <CheckList items={item.includes} className="mt-auto pt-6.5 font-medium" />
-              </article>
+              </RevealItem>
             );
           })}
-        </div>
+        </Stagger>
       </Section>
       <Section tone="navy" labelledBy="steps-heading">
-        <h2 id="steps-heading" className="max-w-[700px]">
-          {automationSteps.heading}
-        </h2>
+        <Reveal className="max-w-[700px]">
+          <h2 id="steps-heading">{automationSteps.heading}</h2>
+        </Reveal>
         <RuledSteps steps={automationSteps.steps} size="compact" className="mt-12" />
       </Section>
     </>
