@@ -1,4 +1,8 @@
-import { CalendarBlankIcon, ChatTextIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  CalendarBlankIcon,
+  ChatTextIcon,
+  EnvelopeSimpleIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,7 +35,9 @@ export function Footer() {
                 height={48}
                 className="h-12 w-auto"
               />
-              <span className="font-serif text-2xl font-semibold text-white">{siteConfig.name}</span>
+              <span className="font-serif text-2xl font-semibold text-white">
+                {siteConfig.name}
+              </span>
             </Link>
             <p className="mt-7 font-serif text-[1.625rem] leading-[1.2] text-white">
               <span className="block">{brandTagline.lead}</span>{" "}
@@ -85,12 +91,12 @@ export function Footer() {
           <p className="max-w-[720px]">{siteConfig.coverageLine}</p>
           <div className="mt-4 flex flex-col-reverse gap-y-2 sm:flex-row sm:items-center sm:justify-between">
             <CopyrightLine />
-            <nav aria-label="Legal" className="-ml-3 flex flex-wrap sm:ml-0 sm:-mr-3">
+            <nav aria-label="Legal" className="-ml-3 flex flex-wrap sm:-mr-3 sm:ml-0">
               {legalNav.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="flex min-h-11 items-center px-3 transition-colors duration-200 hover:text-white hover:underline hover:decoration-gold hover:underline-offset-4 nav:min-h-8 motion-reduce:transition-none"
+                  className="flex min-h-11 items-center px-3 transition-colors duration-200 hover:text-white hover:underline hover:decoration-gold hover:underline-offset-4 motion-reduce:transition-none nav:min-h-8"
                 >
                   {link.label}
                 </Link>

@@ -4,7 +4,6 @@ import { PauseIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import { m, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { Beam } from "@/components/motion/beam";
 import { DeskMessages } from "@/components/sections/shared/desk/desk-messages";
 import { DeskSteps } from "@/components/sections/shared/desk/desk-steps";
 import { Button } from "@/components/ui/button";
@@ -17,21 +16,20 @@ import { cn } from "@/lib/utils";
 /**
  * "Look behind the desk": everyday situations that play by themselves while
  * the demo is on screen. Each step lights up one piece of work below the gold
- * line and the message the customer sees because of it above; a gold light
- * links the two, and the next step's line fills while it waits. Pause stops
- * it (WCAG 2.2.2); with reduced motion it starts paused.
+ * line and the message the customer sees because of it above, labelled with
+ * who answered; replies show typing dots first, and each example ends on what
+ * the business gained. Pause stops it (WCAG 2.2.2); with reduced motion it
+ * starts paused, with no dots.
  */
 export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
   const scenarios = deskScenarios[set];
   const stepCounts = scenarios.map((s) => s.steps.length);
   const [position, setPosition] = useState<DeskPosition>({ scenario: 0, step: 1 });
-  /** Steps taken so far: the light only travels after the first one. */
+  /** Steps taken so far: the first panel does not slide in. */
   const [moves, setMoves] = useState(0);
   const [choice, setChoice] = useState<boolean | null>(null);
   const reduced = useReducedMotion();
   const frameRef = useRef<HTMLDivElement>(null);
-  const messageRef = useRef<HTMLDivElement>(null);
-  const stepRef = useRef<HTMLLIElement>(null);
   const inView = useInView(frameRef, { amount: 0.35 });
 
   const playing = choice ?? !reduced;
@@ -60,10 +58,16 @@ export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
             aria-pressed={i === position.scenario}
             onClick={() => setPosition({ scenario: i, step: 0 })}
             className={cn(
-              "min-h-12 rounded-button border-[1.5px] border-navy px-5 text-base font-semibold transition-colors duration-200",
+              "inline-flex min-h-12 items-center gap-2.5 rounded-button border-[1.5px] border-navy px-5 text-base font-semibold transition-colors duration-200",
               i === position.scenario ? "bg-navy text-white" : "bg-white text-navy hover:bg-sand",
             )}
           >
+            <Icon
+              icon={item.icon}
+              size="md"
+              weight="duotone"
+              className={i === position.scenario ? "text-gold" : "text-navy"}
+            />
             {item.label}
           </button>
         ))}
@@ -91,7 +95,8 @@ export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
             <DeskMessages
               messages={scenario.messages}
               shown={step + 1}
-              lastRef={messageRef}
+              typing={running && !reduced}
+              result={scenario.result}
               announce={!playing}
             />
           </m.div>
@@ -122,21 +127,10 @@ export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
               key={scenario.label}
               steps={scenario.steps}
               current={step}
-              currentRef={stepRef}
               filling={running && !reduced ? { index: step + 1, ms: delay } : null}
             />
           </div>
         </m.div>
-
-        {moves > 0 && (
-          <Beam
-            containerRef={frameRef}
-            fromRef={messageRef}
-            toRef={stepRef}
-            runKey={moves}
-            className="hidden lg:block"
-          />
-        )}
       </div>
     </div>
   );

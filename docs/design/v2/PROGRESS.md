@@ -147,6 +147,14 @@ and in-page motion.
   tablets). The band uses the three-person studio photo (`cta-team.jpg`,
   already in the repository), cropped from the top so no face is cut;
   `v2-team-laptops.jpg` is no longer shown on About. Copy unchanged.
+- "Look behind the desk" demo (2026-12-23), Home and AI & Automation: new
+  conversations for all four examples (restaurant, salon, sales lead, new
+  team member), written to show a client's pain point and payoff, and
+  approved by the user. The gold line linking a message to its step is gone.
+  Each reply now says who answered it (AI, automation, your team or your
+  specialist); replies show typing dots first; each example ends on a
+  result line; each tab has an icon. Steps are slightly longer (3.4 s, and
+  5.5 s on the last) to leave time to read. The step cards are unchanged.
 - Footer (2026-12-23), every page: redesigned on request. The brand now sits
   beside the three link columns on desktop (before, a class clash kept it on
   its own row, leaving the right side empty). Column titles are small gold

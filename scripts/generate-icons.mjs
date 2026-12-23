@@ -37,7 +37,13 @@ function subpaths(d) {
       const nums = part.match(/-?\d+(\.\d+)?/g).map(Number);
       const xs = nums.filter((_, i) => i % 2 === 0);
       const ys = nums.filter((_, i) => i % 2 === 1);
-      return { part, minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+      return {
+        part,
+        minX: Math.min(...xs),
+        maxX: Math.max(...xs),
+        minY: Math.min(...ys),
+        maxY: Math.max(...ys),
+      };
     });
 }
 
@@ -69,7 +75,10 @@ async function markSvg(file) {
 /** The mark centred on a tile. `radius` 0 gives an opaque square. */
 async function tile({ mark, size, background, radius, inset }) {
   const inner = Math.round(size * (1 - inset * 2));
-  const art = await sharp(Buffer.from(mark), { density: 300 }).resize(inner, inner).png().toBuffer();
+  const art = await sharp(Buffer.from(mark), { density: 300 })
+    .resize(inner, inner)
+    .png()
+    .toBuffer();
   const shape = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="${background}"/></svg>`;
   const offset = Math.round((size - inner) / 2);
   const image = sharp(Buffer.from(shape)).composite([{ input: art, left: offset, top: offset }]);
@@ -97,7 +106,8 @@ function ico(images) {
 
 const light = await markSvg("behinddesk-logo.svg");
 const dark = await markSvg("behinddesk-logo-light.svg");
-const lightTile = (size) => tile({ mark: light, size, background: "#FFFFFF", radius: size * 0.2, inset: 0.1 });
+const lightTile = (size) =>
+  tile({ mark: light, size, background: "#FFFFFF", radius: size * 0.2, inset: 0.1 });
 
 await writeFile(path.join(brand, "icon-light.png"), await lightTile(192));
 await writeFile(
@@ -108,7 +118,9 @@ await writeFile(
   path.join(brand, "apple-icon.png"),
   await tile({ mark: light, size: 180, background: "#FFFFFF", radius: 0, inset: 0.12 }),
 );
-const small = await Promise.all([16, 32, 48].map(async (size) => ({ size, png: await lightTile(size) })));
+const small = await Promise.all(
+  [16, 32, 48].map(async (size) => ({ size, png: await lightTile(size) })),
+);
 await writeFile(path.join(root, "public", "favicon.ico"), ico(small));
 
 console.log("Wrote icon-light.png, icon-dark.png, apple-icon.png and favicon.ico");
