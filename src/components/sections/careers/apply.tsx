@@ -1,9 +1,9 @@
 import { Reveal, RevealItem, Stagger } from "@/components/motion/reveal";
 import { Section } from "@/components/patterns/section";
-import { InquiryForm } from "@/components/sections/shared/inquiry/inquiry-form";
+import { ApplicationForm } from "@/components/sections/careers/application/application-form";
 import { careersApply, careersPromises } from "@/content/careers";
 
-/** What we promise applicants, then the form (interim: a link, no upload). */
+/** What we promise applicants, then the application (links, no uploads). */
 export function CareersApply() {
   return (
     <>
@@ -43,7 +43,7 @@ export function CareersApply() {
           </RevealItem>
         </Stagger>
         <Reveal delay={0.1} className="min-w-0 flex-1">
-          <InquiryForm mode="careers" />
+          <ApplicationForm />
         </Reveal>
       </Section>
     </>

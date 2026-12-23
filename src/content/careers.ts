@@ -5,9 +5,10 @@ import { cta } from "@/content/shared/cta";
 import { photos } from "@/content/shared/photos";
 
 /**
- * Careers copy: docs/design/v2 (V2Careers). `careersApply` is interim: the
- * full application (CV upload, AI interview link) needs the recruitment
- * system, so for now people send a link through the inquiry form.
+ * Careers copy: docs/design/v2 (V2Careers). The application asks for the
+ * nine items the founders listed on 2026-12-23 (labels verbatim); files are
+ * shared as links. Hints and error messages were written for the build and
+ * await approval (docs/design/v2/PROGRESS.md).
  */
 
 export const careersMeta = {
@@ -96,6 +97,65 @@ export const careersPromises: readonly { icon: PhosphorIcon; title: string; text
 
 export const careersApply = {
   heading: cta.apply.label,
-  text: "Tell us what you do best and share a link to your CV or LinkedIn profile. Our recruitment team will read it.",
+  text: "Tell us about yourself and share links to your résumé, portfolio and a short introduction. Our recruitment team reads every application.",
   warning: "Please don’t send ID numbers, bank details or health information here.",
+} as const;
+
+/** The application form: labels, hints and plain-language errors. */
+export const careersApplication = {
+  optional: "(optional)",
+  name: { label: "Full name" },
+  email: { label: "Email" },
+  phone: { label: "Phone or WhatsApp number", hint: "With your country code, like +63." },
+  position: {
+    label: "Position applying for",
+    hint: "For example: virtual assistant, bookkeeper or customer support specialist.",
+  },
+  experience: {
+    label: "Skills and work experience",
+    hint: "Your main skills, the tools you use, and where you have worked.",
+  },
+  resumeUrl: {
+    label: "Résumé/CV",
+    hint: "A link to your résumé on Google Drive, Dropbox or OneDrive, or your LinkedIn profile. Make sure anyone with the link can view it.",
+  },
+  portfolioUrl: {
+    label: "Portfolio",
+    hint: "A link to your website, samples folder, Behance or GitHub.",
+  },
+  rate: {
+    label: "Expected hourly or monthly rate (negotiable)",
+    hint: "For example: US$8 per hour, or ₱45,000 per month.",
+  },
+  startDate: { label: "Earliest start date" },
+  hours: {
+    label: "Preferred working hours and time zone",
+    hint: "For example: 9 am to 6 pm, Philippine time (UTC+8).",
+  },
+  availability: {
+    label: "Full-time or part-time availability",
+    options: [
+      { value: "full-time", label: "Full-time" },
+      { value: "part-time", label: "Part-time" },
+      { value: "either", label: "Either" },
+    ],
+  },
+  introUrl: {
+    label: "1–2 minute video or voice introduction",
+    hint: "Record a short introduction and share the link: an unlisted YouTube video, Loom, or a file on Google Drive.",
+  },
+  submit: "Send my application",
+  errors: {
+    name: "Please enter your full name.",
+    email: "Enter an email address like name@example.com.",
+    phone: "Please enter a phone number we can reach you on.",
+    position: "Please tell us which position you are applying for.",
+    experience: "Please tell us a little more about your skills and experience.",
+    link: "Enter a link that starts with https://.",
+    rate: "Please enter the rate you expect.",
+    startDate: "Please choose a date from today onwards.",
+    hours: "Please tell us your preferred hours and time zone.",
+    availability: "Please choose full-time, part-time or either.",
+    tooLong: "Please shorten this.",
+  },
 } as const;

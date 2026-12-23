@@ -198,6 +198,17 @@ and in-page motion.
   appears: header, footer, article bylines, share images, search-engine logo,
   and the browser tab and home-screen icons. The supplied file was a flat
   image, so it was traced into vectors (see `docs/design/ASSETS.md`).
+- Careers application (2026-12-23): "Be a Part of Our Talent Network" now
+  asks for the nine items the user listed: full name and contact details
+  (email, phone or WhatsApp), position, skills and work experience, résumé/CV
+  and portfolio, expected rate (negotiable), earliest start date, preferred
+  hours and time zone, full-time or part-time availability, and a 1–2 minute
+  video or voice introduction. Files are pasted as links (the user's
+  choice), so nothing is uploaded to the site. Each application is added to
+  the Applications Google Sheet and emailed to hello@behinddeskglobal.com
+  with Resend (the user's choice, as the domain is already set up); either
+  one confirming counts as received. Setup: `docs/careers/APPLICATIONS.md`.
+  The Contact page's careers topic was already hidden and is unchanged.
 
 ## Questions for the founders
 
@@ -213,8 +224,11 @@ and in-page motion.
 7. Name for stage 5, "Workplace wellbeing and behavioral assessment".
 8. AI interview provider and TestGorilla account.
 9. `GHL_WEBHOOK_URL`: forms cannot deliver in production until it is set.
+   The careers application needs its own four settings (Resend and the
+   Google Sheet, `docs/careers/APPLICATIONS.md`).
 10. Philippine counsel: EOR wording. Recruitment privacy notice: wording, how long
-    details are kept, and who processes them.
+    details are kept, and who processes them (now also Google Sheets and
+    Resend for careers applications).
 11. Approve the new AI & Automation industry wording: the six customer messages,
     the "who handles it" labels, "In front of the desk", "Behind the desk" and
     "Ask about my business". The step titles are the previous bullet points.
@@ -237,3 +251,7 @@ and in-page motion.
     professionals, selected through seven stages.", "Faster replies and less
     manual work, with people in control." and "Employment paperwork and
     payroll, handled for you."
+17. Approve the careers application wording written during the build: the
+    field hints and examples (e.g. "With your country code, like +63.", the
+    rate and hours examples, where to host a résumé or introduction), the
+    error messages, "Send my application", and the new line beside the form.
