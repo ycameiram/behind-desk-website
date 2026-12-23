@@ -65,7 +65,12 @@ export function InquiryForm({ mode = "all", initialTopic }: InquiryFormProps) {
             {mode === "all" && <TopicCards selected={topic.id} onSelect={state.chooseTopic} />}
             <PersonFields {...fields} careers={topic.id === "careers"} />
             <TopicFields {...fields} topic={topic} />
-            <ConsentField {...fields} />
+            <ConsentField
+              idPrefix={idPrefix}
+              error={errors.consent?.message}
+              consent={form.register("consent")}
+              website={form.register("website")}
+            />
             <SubmitRow
               label={topic.submit}
               sending={status === "sending"}

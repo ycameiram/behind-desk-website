@@ -1,5 +1,6 @@
 import { CompassIcon, InfoIcon } from "@phosphor-icons/react/dist/ssr";
 
+import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { siteConfig } from "@/config/site";
@@ -54,7 +55,7 @@ export function ArticleEnd({ post }: { post: InsightMeta }) {
         </p>
       )}
       <ArticleFeedback slug={post.slug} copy={articlePage.feedback} />
-      <div className="mt-8 flex items-start gap-4 border-t border-line-soft pt-7">
+      <Reveal className="mt-8 flex items-start gap-4 border-t border-line-soft pt-7">
         <BrandMark size="lg" />
         <div>
           <p className="m-0 text-xs font-semibold tracking-[0.14em] text-muted uppercase">
@@ -63,7 +64,7 @@ export function ArticleEnd({ post }: { post: InsightMeta }) {
           <p className="m-0 mt-1 text-[17px] font-bold text-navy">{articlePage.author.name}</p>
           <p className="m-0 mt-1 text-[15px] leading-[1.6] text-body">{articlePage.author.text}</p>
         </div>
-      </div>
+      </Reveal>
     </>
   );
 }
@@ -72,7 +73,7 @@ export function ArticleEnd({ post }: { post: InsightMeta }) {
 export function ArticleRail() {
   const { rail } = articlePage;
   return (
-    <div className="flex flex-col gap-3 rounded-card border border-line p-[22px]">
+    <Reveal className="flex flex-col gap-3 rounded-card border border-line p-[22px]">
       <Icon icon={CompassIcon} weight="duotone" className="size-[26px] text-navy" />
       <p className="m-0 font-serif text-[21px] leading-[1.25] font-medium text-navy">
         {rail.heading}
@@ -81,6 +82,6 @@ export function ArticleRail() {
       <Button asChild size="sm" className="h-11 w-full text-sm">
         <a href={siteConfig.calendlyUrl}>{rail.cta}</a>
       </Button>
-    </div>
+    </Reveal>
   );
 }

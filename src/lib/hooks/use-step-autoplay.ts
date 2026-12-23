@@ -3,6 +3,8 @@
 import { useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
+import { useHydrated } from "@/lib/hooks/use-hydrated";
+
 type StepAutoplayOptions = {
   count: number;
   /** Time on each step, and the longer hold on the last one. */
@@ -18,7 +20,11 @@ type StepAutoplayOptions = {
 export function useStepAutoplay<T extends Element>({ count, stepMs, holdMs }: StepAutoplayOptions) {
   const ref = useRef<T>(null);
   const inView = useInView(ref, { amount: 0.35 });
-  const reduced = useReducedMotion();
+  // Reduced motion is only known in the browser: read it after hydration,
+  // or the first render ("Play") would not match the server's ("Pause").
+  const hydrated = useHydrated();
+  const prefersReduced = useReducedMotion();
+  const reduced = hydrated && prefersReduced === true;
   const [choice, setChoice] = useState<boolean | null>(null);
   const [active, setActive] = useState(0);
 

@@ -1,4 +1,4 @@
-import type { Transition, Variants } from "motion/react";
+import type { TargetAndTransition, Transition, Variants } from "motion/react";
 
 /**
  * Shared motion presets. These are the ONLY transitions used on the site so
@@ -104,3 +104,14 @@ export const messageVariants: Variants = {
   hidden: { opacity: 0, y: 10, scale: 0.98 },
   visible: { opacity: 1, y: 0, scale: 1, transition: spring },
 };
+
+/** One of the three "typing…" dots: a soft pulse, staggered by `index`. */
+export function typingDot(index: number) {
+  return {
+    animate: { opacity: [0.35, 1, 0.35] },
+    transition: { duration: 1, repeat: Infinity, ease: "easeInOut", delay: index * 0.18 },
+  } satisfies { animate: TargetAndTransition; transition: Transition };
+}
+
+/** How long a reply shows the typing dots before it appears. */
+export const TYPING_MS = 900;

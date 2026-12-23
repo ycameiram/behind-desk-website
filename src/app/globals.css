@@ -534,6 +534,13 @@
   @page {
     margin: 18mm 16mm;
   }
+
+  /* Scroll reveals start invisible until they scroll into view: print every
+     part of the page as it looks once it has arrived. */
+  main * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* ==========================================================================

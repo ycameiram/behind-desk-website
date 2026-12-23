@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/patterns/section";
 import { SectionIntro } from "@/components/patterns/section-intro";
 import { DeskDemo } from "@/components/sections/shared/desk/desk-demo";
@@ -8,7 +9,9 @@ export function HomeDesk() {
   return (
     <Section tone="paper" labelledBy="desk-heading">
       <SectionIntro id="desk-heading" {...homeDesk} className="mb-10" />
-      <DeskDemo set="home" />
+      <Reveal delay={0.1}>
+        <DeskDemo set="home" />
+      </Reveal>
     </Section>
   );
 }

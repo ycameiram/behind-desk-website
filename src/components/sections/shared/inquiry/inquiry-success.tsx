@@ -10,7 +10,7 @@ import { inquirySuccess as text } from "@/content/contact";
 import { popVariants } from "@/lib/motion";
 
 /** Shown only after the server confirmed delivery. Focus moves here. */
-export function InquirySuccess({ careers, onAgain }: { careers: boolean; onAgain: () => void }) {
+export function InquirySuccess({ careers, onAgain }: { careers: boolean; onAgain?: () => void }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const copy = careers ? text.careers : text;
 
@@ -29,7 +29,7 @@ export function InquirySuccess({ careers, onAgain }: { careers: boolean; onAgain
         {copy.heading}
       </h2>
       <p className="mt-3 max-w-[520px] text-lg">{copy.text}</p>
-      {!careers && (
+      {!careers && onAgain && (
         <div className="mt-8 flex flex-wrap gap-3">
           <CtaLink {...text.call} />
           <Button variant="secondary" size="lg" onClick={onAgain} className="max-sm:w-full">

@@ -1,3 +1,4 @@
+import { Reveal, RevealItem, Stagger } from "@/components/motion/reveal";
 import { Section } from "@/components/patterns/section";
 import { automationServices } from "@/content/automation";
 
@@ -8,12 +9,14 @@ export function AutomationServices() {
       labelledBy="services-heading"
       containerClassName="flex flex-col gap-9 lg:flex-row lg:gap-20"
     >
-      <h2 id="services-heading" className="text-navy lg:w-[340px] lg:flex-none">
-        {automationServices.heading}
-      </h2>
-      <ul className="grid flex-1 content-start gap-x-12 sm:grid-cols-2">
+      <Reveal className="lg:w-[340px] lg:flex-none">
+        <h2 id="services-heading" className="text-navy">
+          {automationServices.heading}
+        </h2>
+      </Reveal>
+      <Stagger as="ul" className="grid flex-1 content-start gap-x-12 sm:grid-cols-2">
         {automationServices.items.map(({ icon: ServiceIcon, title, text }) => (
-          <li key={title} className="flex gap-4.5 border-t border-line-warm py-5.5">
+          <RevealItem as="li" key={title} className="flex gap-4.5 border-t border-line-warm py-5.5">
             <ServiceIcon
               aria-hidden="true"
               size={34}
@@ -26,9 +29,9 @@ export function AutomationServices() {
               </h3>
               <p className="mt-1">{text}</p>
             </div>
-          </li>
+          </RevealItem>
         ))}
-      </ul>
+      </Stagger>
     </Section>
   );
 }

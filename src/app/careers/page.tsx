@@ -40,7 +40,7 @@ export default function CareersPage() {
       />
       <Section id="careers-fields" labelledBy="careers-fields-heading">
         <SectionIntro id="careers-fields-heading" heading={heading} lead={lead} className="mb-11" />
-        <FieldsExplorer label={label} action={action} />
+        <FieldsExplorer label={label} action={action} prefillApplication />
       </Section>
       <CareersStages />
       <CareersApply />

@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/patterns/section";
 import { FaqAccordion } from "@/components/sections/shared/faq-accordion";
 
@@ -21,12 +22,14 @@ export function FaqSection({ id, heading, tone = "white", items }: FaqSectionPro
       labelledBy={`${id}-heading`}
       containerClassName="flex flex-col gap-9 lg:flex-row lg:gap-[72px]"
     >
-      <h2 id={`${id}-heading`} className="text-navy lg:w-[360px] lg:flex-none">
-        {heading}
-      </h2>
-      <div className="min-w-0 flex-1">
+      <Reveal className="lg:w-[360px] lg:flex-none">
+        <h2 id={`${id}-heading`} className="text-navy">
+          {heading}
+        </h2>
+      </Reveal>
+      <Reveal delay={0.1} className="min-w-0 flex-1">
         <FaqAccordion items={[...items]} />
-      </div>
+      </Reveal>
     </Section>
   );
 }

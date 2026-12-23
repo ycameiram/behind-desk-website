@@ -1,30 +1,53 @@
+import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import {
+  ForkKnifeIcon,
+  ScissorsIcon,
+  TrayIcon,
+  UserPlusIcon,
+} from "@phosphor-icons/react/dist/ssr";
+
 /**
  * "Look behind the desk": everyday situations, what the customer sees and
  * who does what behind it. Illustrative only, and labelled so on screen.
+ * Wording approved by the user on 2026-12-23.
  */
-export type DeskMessage = { from: "customer" | "business"; text: string };
+export type DeskMessage = {
+  from: "customer" | "business";
+  text: string;
+  /** Business replies: who answered, shown under the message. */
+  by?: string;
+};
 export type DeskStep = { who: string; title: string; text: string };
 export type DeskScenario = {
   label: string;
+  icon: PhosphorIcon;
   front: string;
-  /** Message n+1 answers step n, so both lists reveal together. */
+  /** Message n and step n reveal together. */
   messages: readonly DeskMessage[];
   steps: readonly DeskStep[];
+  /** What the business gained, shown once the example has played. */
+  result: string;
 };
 
 const restaurant: DeskScenario = {
   label: "Restaurant reservation",
-  front: "A guest messages your restaurant during the dinner rush.",
+  icon: ForkKnifeIcon,
+  front: "Friday, 8:40 pm. Your kitchen is full when a guest messages to book.",
   messages: [
-    { from: "customer", text: "Hi! Do you have a table for four this Friday at 7?" },
-    { from: "business", text: "Let me check Friday at 7 for you." },
+    {
+      from: "customer",
+      text: "Hi! Do you have a table for four this Saturday at 7? It’s my mum’s 60th.",
+    },
+    { from: "business", text: "Happy birthday to her! Let me check Saturday at 7.", by: "AI" },
     {
       from: "business",
-      text: "Is there anything we should know, such as allergies or a celebration?",
+      text: "Good news: a table for four is free. Any allergies we should know about?",
+      by: "AI, checking your booking system",
     },
     {
       from: "business",
-      text: "You are booked: Friday, 7:00 pm, table for four. Your confirmation is on its way.",
+      text: "You’re booked for Saturday, 7:00 pm. Our team has noted the birthday, and your confirmation is on its way.",
+      by: "Automation, with the birthday passed to your team",
     },
   ],
   steps: [
@@ -45,21 +68,25 @@ const restaurant: DeskScenario = {
       text: "Sends the confirmation, then a reminder with an easy way to cancel.",
     },
   ],
+  result: "Booked during the rush, without pulling anyone off the floor.",
 };
 
 const salon: DeskScenario = {
   label: "Salon booking",
-  front: "A client wants an appointment after your salon has closed.",
+  icon: ScissorsIcon,
+  front: "10:15 pm. Your salon closed hours ago, and a client wants to book.",
   messages: [
-    { from: "customer", text: "Can I get a cut and color on Saturday morning?" },
+    { from: "customer", text: "Hi, can I get a cut and color on Saturday morning?" },
     {
       from: "business",
-      text: "Saturday has two openings: 9:30 am or 11:00 am. Which suits you?",
+      text: "Of course! Saturday has 9:30 am or 11:00 am. Which suits you?",
+      by: "AI, checking your calendar",
     },
-    { from: "customer", text: "11:00, please." },
+    { from: "customer", text: "11, please!" },
     {
       from: "business",
-      text: "Confirmed for Saturday at 11:00 am. Reply CHANGE if you need another time.",
+      text: "Booked: Saturday, 11:00 am, cut and color. We’ll remind you on Friday. Reply CHANGE anytime.",
+      by: "Automation, with your stylist notified",
     },
   ],
   steps: [
@@ -84,22 +111,29 @@ const salon: DeskScenario = {
       text: "Your stylist sees the booking, and can step in at any point.",
     },
   ],
+  result: "Booked while you were closed, with no back-and-forth.",
 };
 
 const lead: DeskScenario = {
   label: "New sales lead",
-  front: "Someone fills in your website form while you are with a client.",
+  icon: TrayIcon,
+  front: "A potential client fills in your website form while you’re with another client.",
   messages: [
-    { from: "customer", text: "I would like help with monthly bookkeeping for my shop." },
     {
-      from: "business",
-      text: "Thank you. We have your message and a team member will be in touch.",
+      from: "customer",
+      text: "Hi, I run two cafés and I’m drowning in bookkeeping. Can you help?",
     },
     {
       from: "business",
-      text: "Hi, this is your account manager. Would Tuesday or Wednesday suit you for a short call?",
+      text: "Thanks for reaching out! We have your message, and a specialist will reply shortly.",
+      by: "Automation",
     },
-    { from: "customer", text: "Tuesday works. Thank you!" },
+    {
+      from: "business",
+      text: "Hi, this is your account manager. Two cafés is right up our street. Would Tuesday 10 am or Wednesday 2 pm suit a 15-minute call?",
+      by: "Your team, from an AI draft",
+    },
+    { from: "customer", text: "Tuesday at 10 works. Thank you for getting back so quickly!" },
   ],
   steps: [
     {
@@ -123,16 +157,29 @@ const lead: DeskScenario = {
       text: "Only people who agreed are contacted, and they can opt out.",
     },
   ],
+  result: "Answered and booked for a call while you stayed with your client.",
 };
 
 const hire: DeskScenario = {
   label: "A new team member",
-  front: "You need a customer support specialist your clients can rely on.",
+  icon: UserPlusIcon,
+  front: "Your customer support specialist, on your hours, helping a worried customer.",
   messages: [
-    { from: "customer", text: "Hi, I have a question about my order." },
-    { from: "business", text: "Happy to help. Could you share your order number?" },
-    { from: "customer", text: "It is on its way, thank you so much!" },
-    { from: "business", text: "You are welcome. Is there anything else I can do?" },
+    {
+      from: "customer",
+      text: "Hi, my order hasn’t arrived and it’s a gift for tomorrow. Can you help?",
+    },
+    {
+      from: "business",
+      text: "I’m sorry for the worry! Let me check that for you right now.",
+      by: "Your specialist",
+    },
+    {
+      from: "business",
+      text: "Good news: it’s with the courier and due tomorrow before noon. I’ll message you the moment it’s delivered.",
+      by: "Your specialist",
+    },
+    { from: "customer", text: "You’re a lifesaver. Thank you so much!" },
   ],
   steps: [
     {
@@ -152,6 +199,7 @@ const hire: DeskScenario = {
       text: "Onboarding, regular check-ins and a person to call.",
     },
   ],
+  result: "Your customers get a calm, capable reply, and you get your time back.",
 };
 
 export const deskScenarios = {
@@ -166,4 +214,7 @@ export const deskDemoCopy = {
   note: "Illustrative example",
   pause: "Pause",
   play: "Play",
+  /** Screen-reader text for the typing dots. */
+  typing: "Typing",
+  result: "The result",
 } as const;

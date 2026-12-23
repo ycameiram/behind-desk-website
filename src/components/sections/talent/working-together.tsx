@@ -1,3 +1,4 @@
+import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { Container } from "@/components/layout/Container";
 import { DataTable } from "@/components/patterns/data-table";
 import { RuledSteps } from "@/components/patterns/ruled-steps";
@@ -20,12 +21,16 @@ export function TalentWorkingTogether() {
         <DataTable {...table} />
       </Section>
       <section aria-label={talentCareers.question} className="border-t border-line-warm bg-white">
-        <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3.5 py-7.5">
-          <p className="text-lg">
-            <strong className="font-semibold text-navy">{talentCareers.question}</strong>{" "}
-            {talentCareers.text}
-          </p>
-          <CtaLink {...talentCareers.action} variant="secondary" />
+        <Container>
+          <Stagger className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3.5 py-7.5">
+            <RevealItem as="p" className="text-lg">
+              <strong className="font-semibold text-navy">{talentCareers.question}</strong>{" "}
+              {talentCareers.text}
+            </RevealItem>
+            <RevealItem>
+              <CtaLink {...talentCareers.action} variant="secondary" />
+            </RevealItem>
+          </Stagger>
         </Container>
       </section>
     </>
