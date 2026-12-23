@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { Reveal, RevealItem, Stagger } from "@/components/motion/reveal";
 import { CheckList } from "@/components/patterns/check-list";
 import { Section } from "@/components/patterns/section";
 import { SectionIntro } from "@/components/patterns/section-intro";
@@ -32,7 +33,7 @@ function DivisionRow({ division, flip }: { division: Division; flip: boolean }) 
         flip ? "lg:flex-row-reverse" : "lg:flex-row",
       )}
     >
-      <div className="relative h-[clamp(18rem,88vw,21.25rem)] w-full overflow-hidden rounded-panel lg:flex-1">
+      <Reveal className="relative h-[clamp(18rem,88vw,21.25rem)] w-full overflow-hidden rounded-panel lg:flex-1">
         <Image
           src={photo.src}
           alt={photo.alt}
@@ -43,16 +44,24 @@ function DivisionRow({ division, flip }: { division: Division; flip: boolean }) 
           className="object-cover"
           style={{ objectPosition: photo.position }}
         />
-      </div>
-      <div className="lg:flex-1">
-        <h3 className="text-[clamp(1.875rem,2.9vw,2.5rem)] text-navy">{title}</h3>
-        <p className="mt-3 text-[19px] font-medium text-navy">{who}</p>
-        <p className="mt-2.5">{text}</p>
-        <CheckList items={points} className="mt-4.5" />
-        <div className="mt-6 flex">
+      </Reveal>
+      <Stagger className="lg:flex-1">
+        <RevealItem>
+          <h3 className="text-[clamp(1.875rem,2.9vw,2.5rem)] text-navy">{title}</h3>
+        </RevealItem>
+        <RevealItem as="p" className="mt-3 text-[19px] font-medium text-navy">
+          {who}
+        </RevealItem>
+        <RevealItem as="p" className="mt-2.5">
+          {text}
+        </RevealItem>
+        <RevealItem>
+          <CheckList items={points} className="mt-4.5" />
+        </RevealItem>
+        <RevealItem className="mt-6 flex">
           <CtaLink {...action} variant="secondary" />
-        </div>
-      </div>
+        </RevealItem>
+      </Stagger>
     </article>
   );
 }

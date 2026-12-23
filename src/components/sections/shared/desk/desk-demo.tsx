@@ -8,6 +8,7 @@ import { DeskMessages } from "@/components/sections/shared/desk/desk-messages";
 import { DeskSteps } from "@/components/sections/shared/desk/desk-steps";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { deskDemoCopy, deskScenarios } from "@/content/shared/desk-demo";
 import { deskDelay, nextDeskPosition, type DeskPosition } from "@/lib/desk-autoplay";
 import { panelVariants, tween } from "@/lib/motion";
@@ -28,7 +29,11 @@ export function DeskDemo({ set }: { set: keyof typeof deskScenarios }) {
   /** Steps taken so far: the first panel does not slide in. */
   const [moves, setMoves] = useState(0);
   const [choice, setChoice] = useState<boolean | null>(null);
-  const reduced = useReducedMotion();
+  // Reduced motion is only known in the browser: read it after hydration,
+  // or the first render ("Play") would not match the server's ("Pause").
+  const hydrated = useHydrated();
+  const prefersReduced = useReducedMotion();
+  const reduced = hydrated && prefersReduced === true;
   const frameRef = useRef<HTMLDivElement>(null);
   const inView = useInView(frameRef, { amount: 0.35 });
 

@@ -147,6 +147,16 @@ and in-page motion.
   tablets). The band uses the three-person studio photo (`cta-team.jpg`,
   already in the repository), cropped from the top so no face is cut;
   `v2-team-laptops.jpg` is no longer shown on About. Copy unchanged.
+- Scroll motion, Home (2026-12-23): every section below the hero now rises
+  in once as it scrolls into view, with the shared Reveal/Stagger presets
+  (fade and a 16 px rise, lines 0.06 s apart; instant with reduced motion).
+  Headings and text stagger, photos and demos fade up, and the selection
+  benefit chips pop in. The section intro, FAQ, closing band and selection
+  section are shared, so Careers, Talent Solutions and Employer of Record
+  get the same motion there. Next: the rest of each page.
+- Fixed: with reduced motion, the desk demo and the selection funnel
+  caused a React hydration error ("Play" vs "Pause"). Both now read reduced
+  motion only after hydration (`useHydrated`).
 - "Look behind the desk" demo (2026-12-23), Home and AI & Automation: new
   conversations for all four examples (restaurant, salon, sales lead, new
   team member), written to show a client's pain point and payoff, and

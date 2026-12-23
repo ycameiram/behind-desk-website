@@ -1,3 +1,4 @@
+import { Reveal, RevealItem, Stagger } from "@/components/motion/reveal";
 import { Section } from "@/components/patterns/section";
 import { SelectionJourney } from "@/components/sections/shared/selection/selection-journey";
 import { CtaLink } from "@/components/ui/cta-link";
@@ -28,36 +29,46 @@ export function SelectionSection({ id }: { id: string }) {
     </div>
   ));
 
-
   return (
     <Section id={id} tone="navy" labelledBy={`${id}-heading`}>
-      <div className="mb-13 flex flex-col gap-8 lg:flex-row lg:items-end lg:gap-[72px]">
-        <h2 id={`${id}-heading`} className="lg:flex-1">
-          {selection.heading}
-        </h2>
-        <p className="text-lg lg:flex-1">{selection.text}</p>
-      </div>
-      <SelectionJourney
-        stages={selectionStages.map(({ title, people }) => ({ title, people }))}
-        panels={panels}
-        labels={{ pause: selection.pause, play: selection.play }}
-      />
+      <Stagger className="mb-13 flex flex-col gap-8 lg:flex-row lg:items-end lg:gap-[72px]">
+        <RevealItem className="lg:flex-1">
+          <h2 id={`${id}-heading`}>{selection.heading}</h2>
+        </RevealItem>
+        <RevealItem as="p" className="text-lg lg:flex-1">
+          {selection.text}
+        </RevealItem>
+      </Stagger>
+      <Reveal delay={0.1}>
+        <SelectionJourney
+          stages={selectionStages.map(({ title, people }) => ({ title, people }))}
+          panels={panels}
+          labels={{ pause: selection.pause, play: selection.play }}
+        />
+      </Reveal>
       <p className="pt-3.5 text-sm max-lg:hidden">{selection.illustration}</p>
       <p className="pt-3.5 text-sm lg:hidden">{selection.illustrationShort}</p>
-      <ul className="mt-9 flex flex-wrap gap-2.5">
+      <Stagger as="ul" className="mt-9 flex flex-wrap gap-2.5">
         {selectionBenefits.map(({ icon: BenefitIcon, label }) => (
-          <li
+          <RevealItem
+            as="li"
+            variant="pop"
             key={label}
             className="flex items-center gap-2 rounded-full border border-navy-border-strong px-3.5 py-2 text-sm leading-tight font-semibold text-white"
           >
-            <BenefitIcon aria-hidden="true" size={18} weight="duotone" className="flex-none text-gold" />
+            <BenefitIcon
+              aria-hidden="true"
+              size={18}
+              weight="duotone"
+              className="flex-none text-gold"
+            />
             {label}
-          </li>
+          </RevealItem>
         ))}
-      </ul>
-      <div className="mt-11 flex">
+      </Stagger>
+      <Reveal className="mt-11 flex">
         <CtaLink {...cta.talent} variant="gold" />
-      </div>
+      </Reveal>
     </Section>
   );
 }
