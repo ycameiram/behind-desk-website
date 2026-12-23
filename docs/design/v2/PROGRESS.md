@@ -135,6 +135,11 @@ and in-page motion.
   - The cards then moved out of the text column into their own full-width
     row under the text and photo, so they are no longer squeezed (desktop
     and tablet; phones keep the two buttons).
+- About, Meet the Founders (2026-12-23):
+  - Macy Marie's approved portrait fills the frame. The file was saved
+    without its metadata to `public/images/team/macy-marie.jpg`.
+  - "Outside of Work" is no longer a separate block with its own heading.
+    Its text, unchanged, is now the last paragraph of her profile.
 
 ## Questions for the founders
 
@@ -143,8 +148,7 @@ and in-page motion.
    photo shoot.
 2. Approve wording written during the build: the Careers form and its warning,
    page titles and descriptions, the two article links, and form messages.
-3. Latest logo file, and the approved portrait of Macy Marie (About shows a
-   labelled empty frame).
+3. Latest logo file. (Macy Marie's portrait: done 2026-12-23.)
 4. Is there a second founder to add to "Meet the Founders"?
 5. Should EOR prices return?
 6. Confirm the list of tools on AI & Automation.
