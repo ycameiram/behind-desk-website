@@ -37,7 +37,7 @@ export const aboutStory = {
     "We believe outsourcing should be more than simply delegating tasks or filling positions. It should be about building dependable partnerships, creating meaningful opportunities, and bringing the right people and resources together to move businesses forward.",
     "Our approach combines human expertise with intelligent technology to deliver practical solutions, efficient operations, and meaningful business outcomes.",
   ],
-  photo: photos.team,
+  photo: photos.aboutStory,
 } as const;
 
 export const aboutOutcomes = {
@@ -82,18 +82,19 @@ export const aboutPurpose: {
 export const aboutFounders = {
   label: "MEET THE FOUNDERS",
   statement: "Complementary Experience. Shared Direction.",
-  /** Shown until the approved portrait arrives (docs/design/PLACEHOLDERS.md). */
-  portraitPending: "Approved portrait of Macy Marie",
+  /** Approved on 2026-12-23. */
+  portrait: {
+    src: "/images/team/macy-marie.jpg",
+    alt: "Macy Marie holding a mug at a Christmas market",
+    position: "50% 45%",
+  },
   name: "Macy Marie",
   role: "CEO Co-Founder | Business Strategy, Operations, People, Partnerships, and Business Development.",
   paragraphs: [
     "Macy Marie comes from the world of business and operations. With a background in Business Management and experience as an entrepreneur, business leader, and Chief Operating Officer (COO), she brings a strong understanding of business operations, strategic planning, team development, and process improvement.",
     "She is passionate about building businesses, empowering people, creating meaningful opportunities, and turning ideas into something impactful. She believes that behind every successful business are people, purpose, and the right opportunities to grow.",
+    "Macy loves travelling and exploring the city, beaches, and mountains. She's drawn to island life, slow living, and appreciating the little things that make life beautiful. A creative soul, she loves music, writing songs and poetry, and spending time in the kitchen cooking. Above all, she loves spending time with her son, Baby Marcus, her greatest joy and ultimate happy pill.",
   ],
-  outside: {
-    heading: "Outside of Work",
-    text: "Macy loves travelling and exploring the city, beaches, and mountains. She's drawn to island life, slow living, and appreciating the little things that make life beautiful. A creative soul, she loves music, writing songs and poetry, and spending time in the kitchen cooking. Above all, she loves spending time with her son, Baby Marcus, her greatest joy and ultimate happy pill.",
-  },
 } as const;
 
 export const aboutApproach = {

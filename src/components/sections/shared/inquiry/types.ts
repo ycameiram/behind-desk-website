@@ -9,8 +9,11 @@ import type { ContactFormValues } from "@/lib/contact/schema";
 export type InquiryValues = Omit<ContactFormValues, "consent"> & { consent: boolean };
 export type InquiryStatus = "idle" | "sending" | "error" | "success";
 
-/** all: choose a topic. Otherwise the form is for that topic only. */
-export type InquiryMode = "all" | "automation" | "careers";
+/**
+ * all: choose a topic. automation: that topic only. (Careers has its own
+ * application form: components/sections/careers/application.)
+ */
+export type InquiryMode = "all" | "automation";
 
 export type InquiryFieldsProps = {
   /** Unique per form, so ids never clash with a page kept in the background. */

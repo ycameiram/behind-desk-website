@@ -21,18 +21,22 @@ type RevealProps = {
   /** Extra delay in seconds (e.g. the hero price card rises 0.25s later). */
   delay?: number;
   /** Render as a different element for valid HTML (defaults to div). */
-  as?: "div" | "section" | "ul" | "ol" | "li" | "span" | "p" | "figure";
+  as?:
+    "div" | "section" | "article" | "ul" | "ol" | "li" | "span" | "p" | "figure" | "tbody" | "tr";
 };
 
 const tags = {
   div: m.div,
   section: m.section,
+  article: m.article,
   ul: m.ul,
   ol: m.ol,
   li: m.li,
   span: m.span,
   p: m.p,
   figure: m.figure,
+  tbody: m.tbody,
+  tr: m.tr,
 } as const;
 
 /* The server renders the "hidden" style inline, so the client must render the

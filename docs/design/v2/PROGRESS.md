@@ -135,6 +135,91 @@ and in-page motion.
   - The cards then moved out of the text column into their own full-width
     row under the text and photo, so they are no longer squeezed (desktop
     and tablet; phones keep the two buttons).
+- About, Meet the Founders (2026-12-23):
+  - Macy Marie's approved portrait fills the frame. The file was saved
+    without its metadata to `public/images/team/macy-marie.jpg`.
+  - "Outside of Work" is no longer a separate block with its own heading.
+    Its text, unchanged, is now the last paragraph of her profile.
+- About, About Us (2026-12-23): redesigned because its photo repeated the
+  hero (same four people, same room, same side). The opening line is now a
+  full-width statement, then a wide photo band, then the three paragraphs in
+  three columns, each under a short gold rule (stacked on phones and
+  tablets). The band uses the three-person studio photo (`cta-team.jpg`,
+  already in the repository), cropped from the top so no face is cut;
+  `v2-team-laptops.jpg` is no longer shown on About. Copy unchanged.
+- Scroll motion, Home (2026-12-23): every section below the hero now rises
+  in once as it scrolls into view, with the shared Reveal/Stagger presets
+  (fade and a 16 px rise, lines 0.06 s apart; instant with reduced motion).
+  Headings and text stagger, photos and demos fade up, and the selection
+  benefit chips pop in. The section intro, FAQ, closing band and selection
+  section are shared, so Careers, Talent Solutions and Employer of Record
+  get the same motion there.
+- Scroll motion, Talent Solutions (2026-12-23): the fields explorer fades
+  up, the "after the match" steps rise in one by one under their drawing
+  rules, the ways-to-work table rows rise in one by one, and the Careers
+  strip's text and button follow. These parts are shared, so Careers (fields
+  explorer), Contact and AI & Automation (steps) and Employer of Record
+  (table) get the same motion.
+- Scroll motion, every other page (2026-12-23):
+  - About: story, outcomes, purpose (icons pop in), founders, approach and
+    sign-off.
+  - AI & Automation: desk demo, services, industries, packages (they rise
+    left to right), rules (icons pop in), tools, consultation.
+  - Employer of Record: the three parties (cards in turn, then their
+    connectors), country check.
+  - Careers: stages, interview tips, promises, application.
+  - Contact: the "what happens next" heading.
+  - Insights: the article author box and side card. The listing, topics and
+    article header already moved.
+  - Legal pages: the hero rises in (CSS only, like the other heroes), and
+    the "at a glance" cards, contact card and "also read" links stagger in.
+  - The long reading text of articles and legal pages does not animate: it
+    is there to be read, and printed.
+  - In print, everything shows as it does once it has arrived.
+- Fixed: with reduced motion, the desk demo and the selection funnel
+  caused a React hydration error ("Play" vs "Pause"). Both now read reduced
+  motion only after hydration (`useHydrated`).
+- "Look behind the desk" demo (2026-12-23), Home and AI & Automation: new
+  conversations for all four examples (restaurant, salon, sales lead, new
+  team member), written to show a client's pain point and payoff, and
+  approved by the user. The gold line linking a message to its step is gone.
+  Each reply now says who answered it (AI, automation, your team or your
+  specialist); replies show typing dots first; each example ends on a
+  result line; each tab has an icon. Steps are slightly longer (3.4 s, and
+  5.5 s on the last) to leave time to read. The step cards are unchanged.
+- Footer (2026-12-23), every page: redesigned on request. The brand now sits
+  beside the three link columns on desktop (before, a class clash kept it on
+  its own row, leaving the right side empty). Column titles are small gold
+  capitals, links are muted until hovered, "Talk to us" has small icons, and
+  the bottom bar is a thin line with the service area, the © line and smaller
+  legal links. The logo links to Home. "Our Team Behind It." is gold italic,
+  as in the About hero. Same copy and links; nothing added.
+- Logo (2026-12-23): the latest logo file replaces the old one everywhere it
+  appears: header, footer, article bylines, share images, search-engine logo,
+  and the browser tab and home-screen icons. The supplied file was a flat
+  image, so it was traced into vectors (see `docs/design/ASSETS.md`).
+- Careers application (2026-12-23): "Be a Part of Our Talent Network" now
+  asks for the nine items the user listed: full name and contact details
+  (email, phone or WhatsApp), position, skills and work experience, résumé/CV
+  and portfolio, expected rate (negotiable), earliest start date, preferred
+  hours and time zone, full-time or part-time availability, and a 1–2 minute
+  video or voice introduction. Files are pasted as links (the user's
+  choice), so nothing is uploaded to the site. Each application is added to
+  the Applications Google Sheet and emailed to hello@behinddeskglobal.com
+  with Resend (the user's choice, as the domain is already set up); either
+  one confirming counts as received. Setup: `docs/careers/APPLICATIONS.md`.
+  The Contact page's careers topic was already hidden and is unchanged.
+  Then, on request, the form became three steps ("About you", "Your
+  experience", "Your availability"), each checked before Continue; Back keeps
+  everything typed. The phone has a country-code picker with flags (all
+  countries, Philippines first selected), and the number is checked for that
+  country. "Position applying for" is a searchable list of every role in the
+  eight fields, grouped by field, plus Other with a box for their own words;
+  "Apply for this field" lists that field's roles first. The start date has a
+  date picker (type it or choose it on a calendar; month first, as in the
+  Philippines). Libraries: react-aria-components (pickers, date and
+  accessibility), libphonenumber-js (numbers) and country-flag-icons (flags,
+  served from `public/flags`). The date picker loads only from step 2.
 
 ## Questions for the founders
 
@@ -143,16 +228,18 @@ and in-page motion.
    photo shoot.
 2. Approve wording written during the build: the Careers form and its warning,
    page titles and descriptions, the two article links, and form messages.
-3. Latest logo file, and the approved portrait of Macy Marie (About shows a
-   labelled empty frame).
+3. Done 2026-12-23: Macy Marie's portrait and the latest logo file.
 4. Is there a second founder to add to "Meet the Founders"?
 5. Should EOR prices return?
 6. Confirm the list of tools on AI & Automation.
 7. Name for stage 5, "Workplace wellbeing and behavioral assessment".
 8. AI interview provider and TestGorilla account.
 9. `GHL_WEBHOOK_URL`: forms cannot deliver in production until it is set.
+   The careers application needs its own four settings (Resend and the
+   Google Sheet, `docs/careers/APPLICATIONS.md`).
 10. Philippine counsel: EOR wording. Recruitment privacy notice: wording, how long
-    details are kept, and who processes them.
+    details are kept, and who processes them (now also Google Sheets and
+    Resend for careers applications).
 11. Approve the new AI & Automation industry wording: the six customer messages,
     the "who handles it" labels, "In front of the desk", "Behind the desk" and
     "Ask about my business". The step titles are the previous bullet points.
@@ -175,3 +262,11 @@ and in-page motion.
     professionals, selected through seven stages.", "Faster replies and less
     manual work, with people in control." and "Employment paperwork and
     payroll, handled for you."
+17. Approve the careers application wording written during the build: the
+    field hints and examples (the position hint, the rate and hours examples,
+    where to host a résumé or introduction), the step names "About you",
+    "Your experience" and "Your availability", "Step 1 of 3", "Continue",
+    "Back", "Other", "Something else", "Which position?", the search and
+    "no match" lines, the error messages, "Send my application", and the new
+    line beside the form. The consent line still says "about this inquiry",
+    shared with the Contact form.

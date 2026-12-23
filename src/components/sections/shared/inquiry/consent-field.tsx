@@ -1,19 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import type { UseFormRegisterReturn } from "react-hook-form";
 
-import type { InquiryFieldsProps } from "@/components/sections/shared/inquiry/types";
 import { FieldError } from "@/components/ui/field";
 import { inquiryForm as text } from "@/content/contact";
+
+type ConsentFieldProps = {
+  idPrefix: string;
+  error?: string;
+  consent: UseFormRegisterReturn;
+  website: UseFormRegisterReturn;
+};
 
 /**
  * The consent box (links the Privacy Policy) and the honeypot `website`
  * field, which sits off-screen, out of the tab order and hidden from
- * assistive tech: people never fill it, bots often do.
+ * assistive tech: people never fill it, bots often do. Shared by the
+ * inquiry form and the careers application.
  */
-export function ConsentField({ idPrefix, register, errors }: InquiryFieldsProps) {
+export function ConsentField({ idPrefix, error, consent, website }: ConsentFieldProps) {
   const id = `${idPrefix}-consent`;
-  const error = errors.consent?.message;
   return (
     <>
       <div>
@@ -24,7 +31,7 @@ export function ConsentField({ idPrefix, register, errors }: InquiryFieldsProps)
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${id}-error` : undefined}
             className="mt-px size-[22px] flex-none cursor-pointer accent-navy"
-            {...register("consent")}
+            {...consent}
           />
           <span>
             {text.consent.before}
@@ -38,12 +45,7 @@ export function ConsentField({ idPrefix, register, errors }: InquiryFieldsProps)
       </div>
       <div aria-hidden="true" className="absolute top-auto -left-[10000px] size-px overflow-hidden">
         <label htmlFor={`${idPrefix}-website`}>{text.honeypot}</label>
-        <input
-          id={`${idPrefix}-website`}
-          tabIndex={-1}
-          autoComplete="off"
-          {...register("website")}
-        />
+        <input id={`${idPrefix}-website`} tabIndex={-1} autoComplete="off" {...website} />
       </div>
     </>
   );

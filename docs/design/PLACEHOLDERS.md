@@ -15,7 +15,7 @@ Anything in `[square brackets]` in the design. Keep each value in config (`src/c
 | EOR legal wording | EOR copy, FAQ | n/a | Philippine counsel | Pending |
 | Replacement terms and guarantee period | Talent FAQ (answer excluded from JSON-LD) | `src/content/talent.ts` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
 | `[Year]` (founded) | About facts strip; Organization JSON-LD `foundingDate` (hidden/omitted in production until filled) | `siteConfig.founded` | Founders | Removed 2026-12-12 (founder request; copy, row or FAQ deleted) |
-| About story and founder profile | About. The story is the founder's text; the portrait frame is empty | `src/content/about.ts` | Founders | Portrait open |
+| About story and founder profile | About. The story is the founder's text, with the approved portrait | `src/content/about.ts` | Founders | Done 2026-12-23 |
 | `[Careers page to be built]` | About talent band (note not rendered; button → `/contact?topic=careers` meanwhile) | future `/careers` route | Founders | Done 2026-12-18: `/careers` (applications use the contact form for now) |
 | Faith statement | About → Our Purpose, as supplied by the founder. The on/off switch is gone | `src/content/about.ts` | Founders | Done 2026-12-18 |
 | Social profiles (`sameAs`) | Organization JSON-LD on every page (omitted while the list is empty). Add full URLs of official profiles only, e.g. the LinkedIn company page | `siteConfig.social` | Founders | Open |

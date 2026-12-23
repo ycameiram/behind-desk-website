@@ -3,7 +3,7 @@
 import { m } from "motion/react";
 import type { ReactNode } from "react";
 
-import { drawInTurnVariants, viewportOnce } from "@/lib/motion";
+import { drawInTurnVariants, revealVariants, staggerVariants, viewportOnce } from "@/lib/motion";
 
 /**
  * The three cards with gold links drawn between them: across on wide
@@ -15,10 +15,13 @@ export function PartiesDiagram({ cards }: { cards: readonly ReactNode[] }) {
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
+      variants={staggerVariants}
       className="mt-12 grid gap-6 lg:grid-cols-3"
     >
       {cards.map((card, i) => (
-        <li key={i} className="relative">
+        // Each card rises in a moment after the one before; the connector
+        // after it draws once it has landed.
+        <m.li key={i} variants={revealVariants} className="relative">
           {card}
           {i < cards.length - 1 && (
             <>
@@ -34,7 +37,7 @@ export function PartiesDiagram({ cards }: { cards: readonly ReactNode[] }) {
               />
             </>
           )}
-        </li>
+        </m.li>
       ))}
     </m.ul>
   );

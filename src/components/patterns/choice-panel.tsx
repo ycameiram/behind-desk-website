@@ -32,6 +32,7 @@ export function ChoicePanel({ label, choices, panels, footer, look = "framed" }:
 
   return (
     <div
+      data-active-choice={choices[active]}
       className={cn(
         "flex flex-col lg:flex-row",
         framed ? "overflow-hidden rounded-tile border border-navy" : "gap-7 lg:gap-16",

@@ -1,3 +1,5 @@
+import { RevealItem, Stagger } from "@/components/motion/reveal";
+
 type DataTableProps = {
   caption: string;
   head: readonly string[];
@@ -5,8 +7,9 @@ type DataTableProps = {
 };
 
 /**
- * A comparison table. On phones it scrolls sideways inside its own frame,
- * which can be focused and scrolled with the keyboard.
+ * A comparison table; its rows rise in one after another as it scrolls into
+ * view. On phones it scrolls sideways inside its own frame, which can be
+ * focused and scrolled with the keyboard.
  */
 export function DataTable({ caption, head, rows }: DataTableProps) {
   return (
@@ -22,9 +25,10 @@ export function DataTable({ caption, head, rows }: DataTableProps) {
             ))}
           </tr>
         </thead>
-        <tbody>
+        <Stagger as="tbody">
           {rows.map(([name, ...cells]) => (
-            <tr
+            <RevealItem
+              as="tr"
               key={name}
               className="border-b border-line-warm transition-colors duration-200 hover:bg-paper"
             >
@@ -36,9 +40,9 @@ export function DataTable({ caption, head, rows }: DataTableProps) {
                   {cell}
                 </td>
               ))}
-            </tr>
+            </RevealItem>
           ))}
-        </tbody>
+        </Stagger>
       </table>
     </div>
   );

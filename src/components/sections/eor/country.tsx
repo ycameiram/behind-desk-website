@@ -1,5 +1,6 @@
 import { GlobeHemisphereEastIcon } from "@phosphor-icons/react/dist/ssr";
 
+import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { CountryCheck } from "@/components/sections/eor/country-check";
 import { Section } from "@/components/patterns/section";
 import { CtaLink } from "@/components/ui/cta-link";
@@ -12,12 +13,16 @@ export function EorCountry() {
     <Section id="country" tone="paper" labelledBy="country-heading">
       <CountryCheck
         intro={
-          <>
-            <h2 id="country-heading" className="text-navy">
-              {eorCountry.heading}
-            </h2>
-            <p className="mt-4 max-w-[620px] lead">{eorCountry.lead}</p>
-          </>
+          <Stagger>
+            <RevealItem>
+              <h2 id="country-heading" className="text-navy">
+                {eorCountry.heading}
+              </h2>
+            </RevealItem>
+            <RevealItem as="p" className="mt-4 max-w-[620px] lead">
+              {eorCountry.lead}
+            </RevealItem>
+          </Stagger>
         }
         label={eorCountry.label}
         prompt={eorCountry.prompt}

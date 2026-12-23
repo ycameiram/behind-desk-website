@@ -1,9 +1,12 @@
 /** Where the desk demo is: which example, and which step of it. */
 export type DeskPosition = { scenario: number; step: number };
 
-/** Time on each step, and the longer hold on an example's last step. */
-export const DESK_STEP_MS = 2800;
-export const DESK_HOLD_MS = 4500;
+/**
+ * Time on each step (including the typing dots before a reply), and the
+ * longer hold on an example's last step, while its result shows.
+ */
+export const DESK_STEP_MS = 3400;
+export const DESK_HOLD_MS = 5500;
 
 /**
  * The next position when the demo plays by itself: the next step, or after

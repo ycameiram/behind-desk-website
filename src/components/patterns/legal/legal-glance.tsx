@@ -1,5 +1,6 @@
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 
+import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { Container } from "@/components/layout/Container";
 import { Icon } from "@/components/ui/icon";
 
@@ -23,9 +24,13 @@ export function LegalGlance({ heading, note, items }: LegalGlanceProps) {
           </h2>
           <span className="text-[13px] text-muted">{note}</span>
         </div>
-        <ul className="m-0 mt-[18px] grid list-none grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3.5 p-0">
+        <Stagger
+          as="ul"
+          className="m-0 mt-[18px] grid list-none grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-3.5 p-0"
+        >
           {items.map((item) => (
-            <li
+            <RevealItem
+              as="li"
               key={item.title}
               className="flex flex-col gap-2.5 rounded-card border border-line bg-white p-[22px]"
             >
@@ -34,9 +39,9 @@ export function LegalGlance({ heading, note, items }: LegalGlanceProps) {
               </span>
               <span className="text-base leading-[1.35] font-bold text-navy">{item.title}</span>
               <span className="text-sm leading-[1.55] text-body">{item.text}</span>
-            </li>
+            </RevealItem>
           ))}
-        </ul>
+        </Stagger>
       </Container>
     </section>
   );
