@@ -23,8 +23,9 @@ const source = path.join(root, "public", "brand", "behinddesk-logo.svg");
 const target = path.join(root, "public", "brand", "behinddesk-logo-512.png");
 
 const inner = SIZE - PADDING * 2;
-// Render the SVG large (density) so downscaling stays crisp.
-const mark = await sharp(source, { density: 600 })
+// The viewBox is already ~3700px wide, so the default density renders it
+// large enough to downscale crisply.
+const mark = await sharp(source)
   .resize(inner, inner, { fit: "contain", background: { r: 255, g: 255, b: 255, alpha: 1 } })
   .flatten({ background: "#ffffff" })
   .png()

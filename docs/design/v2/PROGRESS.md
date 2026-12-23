@@ -140,6 +140,10 @@ and in-page motion.
     without its metadata to `public/images/team/macy-marie.jpg`.
   - "Outside of Work" is no longer a separate block with its own heading.
     Its text, unchanged, is now the last paragraph of her profile.
+- Logo (2026-12-23): the latest logo file replaces the old one everywhere it
+  appears: header, footer, article bylines, share images, search-engine logo,
+  and the browser tab and home-screen icons. The supplied file was a flat
+  image, so it was traced into vectors (see `docs/design/ASSETS.md`).
 
 ## Questions for the founders
 
@@ -148,7 +152,7 @@ and in-page motion.
    photo shoot.
 2. Approve wording written during the build: the Careers form and its warning,
    page titles and descriptions, the two article links, and form messages.
-3. Latest logo file. (Macy Marie's portrait: done 2026-12-23.)
+3. Done 2026-12-23: Macy Marie's portrait and the latest logo file.
 4. Is there a second founder to add to "Meet the Founders"?
 5. Should EOR prices return?
 6. Confirm the list of tools on AI & Automation.

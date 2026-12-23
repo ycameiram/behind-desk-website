@@ -36,12 +36,14 @@ These photos are **interim**: they need written permission from the photographer
 
 ## Logo
 
-`public/brand/behinddesk-logo.svg` has a white `<rect>` background. In Phase 0 create:
+Replaced on 2026-12-23 with the latest logo file from the founders (open question 3). The file was a flat image on white, so it was traced into vectors, keeping its shapes and colours:
 
-- `behinddesk-logo.svg`: same artwork, **remove the white background rect** (keep the inner white fill of the small rectangle).
-- `behinddesk-logo-light.svg`: for navy backgrounds: navy strokes (`#0B1F33`) → `#FFFFFF`, gold strokes unchanged, inner fill → transparent/navy.
+- `behinddesk-logo.svg`: navy `#021D39` and the logo's gold shading, transparent background. Used in the header and the article byline.
+- `behinddesk-logo-light.svg`: the same, with navy → white, for navy backgrounds (footer, share images).
+- `behinddesk-logo-512.png`: for search engines; regenerate with `node scripts/generate-logo-png.mjs`.
+- Tab and home-screen icons (`icon-light.png`, `icon-dark.png`, `apple-icon.png`, `public/favicon.ico`): the D-and-B mark without the laptop and desk; regenerate with `node scripts/generate-icons.mjs`.
 
-Do not redraw or restyle the mark.
+Every page takes the logo from these files through `src/config/site.ts` and `src/lib/seo/icons.ts`. Do not redraw or restyle the mark.
 
 ## Icons
 
