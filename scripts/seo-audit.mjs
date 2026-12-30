@@ -17,9 +17,9 @@
  * Checks per page: HTTP 200, one <title> (≤60 characters) and one meta
  * description (≤160), neither shared with another page, a canonical equal
  * to the page's sitemap URL, not noindex (tag or header), exactly one <h1>, an alt
- * attribute on every <img>, valid JSON-LD with @context, the page's text in
- * <main> before any JavaScript runs, every image file present, and every internal link resolving to a
- * 200 page.
+ * attribute on every <img>, valid JSON-LD with @context, the page's text and
+ * every FAQPage answer in <main> before any JavaScript runs, every image file
+ * present, and every internal link resolving to a 200 page.
  */
 import process from "node:process";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -151,14 +151,31 @@ async function sitemapUrls() {
  * Search and AI crawlers often read the HTML without running it. Content behind
  * <Suspense> arrives in a hidden block after <main>, so <main> has only a skeleton.
  */
-function checkReadableWithoutJavaScript(path, html) {
+function readableText(html) {
   const main = parse(html).querySelector("main");
-  if (!main) return fail(path, "no <main>");
+  if (!main) return null;
   for (const node of main.querySelectorAll("[hidden], script, style, template")) node.remove();
-  if (!main.querySelector("h1")) fail(path, "the <h1> is not in <main> without JavaScript");
-  const words = main.structuredText.split(/\s+/).filter(Boolean).length;
+  return {
+    hasHeading: main.querySelector("h1") !== null,
+    text: main.structuredText.replace(/\s+/g, " ").trim(),
+  };
+}
+
+function checkReadableWithoutJavaScript(path, readable) {
+  if (!readable) return fail(path, "no <main>");
+  if (!readable.hasHeading) fail(path, "the <h1> is not in <main> without JavaScript");
+  const words = readable.text.split(" ").filter(Boolean).length;
   if (words < MAIN_WORDS_MIN) {
     fail(path, `only ${words} words in <main> without JavaScript (min ${MAIN_WORDS_MIN})`);
+  }
+}
+
+/** Answers offered to search engines (FAQPage) must be on the page itself too. */
+function checkAnswersOnPage(path, readable, item) {
+  if (item["@type"] !== "FAQPage") return;
+  for (const { name, acceptedAnswer } of item.mainEntity) {
+    if (!readable?.text.includes(acceptedAnswer.text.replace(/\s+/g, " ").trim()))
+      fail(path, `the answer to "${name}" is missing without JavaScript`);
   }
 }
 
@@ -204,7 +221,8 @@ async function checkPage(url) {
   const h1s = root.querySelectorAll("h1");
   if (h1s.length !== 1) fail(path, `${h1s.length} <h1> elements`);
 
-  checkReadableWithoutJavaScript(path, text);
+  const readable = readableText(text);
+  checkReadableWithoutJavaScript(path, readable);
 
   for (const img of root.querySelectorAll("img")) {
     if (img.getAttribute("alt") === undefined) {
@@ -219,6 +237,7 @@ async function checkPage(url) {
         if (item["@context"] !== "https://schema.org")
           fail(path, `JSON-LD ${item["@type"]} has no @context`);
         if (!item["@type"]) fail(path, "JSON-LD block without @type");
+        checkAnswersOnPage(path, readable, item);
       }
     } catch (error) {
       fail(path, `invalid JSON-LD (${error.message})`);

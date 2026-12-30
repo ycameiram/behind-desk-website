@@ -1,5 +1,6 @@
 import { cta } from "@/content/shared/cta";
 import { photos } from "@/content/shared/photos";
+import { talentOrEor } from "@/content/shared/service-answers";
 import { talentFields } from "@/content/shared/talent-fields";
 
 /** Talent Solutions copy: docs/design/v2 (V2Talent). */
@@ -85,6 +86,44 @@ export const talentCareers = {
   question: "Looking for work?",
   text: "Candidate applications have their own page.",
   action: { label: "Go to Careers", href: "/careers" },
+} as const;
+
+/**
+ * Questions buyers ask before they enquire (SEO plan task 16). The heading and
+ * the answers on time, interviews and daily management are the approved v1 copy,
+ * word for word. "What does it include?" and "What affects the cost?" are put
+ * together from this page and Home, and need founder approval
+ * (docs/design/v2/PROGRESS.md).
+ */
+export const talentFaq = {
+  heading: "Common questions.",
+  items: [
+    {
+      question: "What does Talent Solutions include?",
+      answer:
+        "Selection, matching, onboarding and support. We select candidates through seven stages and recommend people who fit your role, hours and tools. We agree access, working hours and first-week priorities before day one. After that, you get regular check-ins and one contact for questions, feedback and changes.",
+    },
+    {
+      question: "What affects the cost?",
+      answer:
+        "The role, the hours and the scope. Part-time is 10 to 30 hours a week, full-time is typically 40 hours a week, a project has a defined scope, and a team is custom. Tell us what you need and we will send a written proposal before you commit to anything.",
+    },
+    {
+      question: "How long does it take to find someone?",
+      answer:
+        "It depends on the role and how specialised it is. We give you an expected timeline when we agree the brief, and keep you updated as candidates come through.",
+    },
+    {
+      question: "Do I get to interview candidates?",
+      answer: "Always. You meet the shortlist and make the final decision.",
+    },
+    {
+      question: "Who manages the professional day to day?",
+      answer:
+        "You set priorities for the work. We coordinate the service, handle the employment side and check in regularly.",
+    },
+    { question: "How is this different from Employer of Record?", answer: talentOrEor },
+  ],
 } as const;
 
 export const talentClosing = {

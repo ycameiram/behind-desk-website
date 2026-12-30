@@ -223,6 +223,20 @@ and in-page motion.
   Philippines). Libraries: react-aria-components (pickers, date and
   accessibility), libphonenumber-js (numbers) and country-flag-icons (flags,
   served from `public/flags`). The date picker loads only from step 2.
+- **Talent Solutions questions (2026-12-30, SEO plan task 16).** The v2 board
+  has no questions section; the plan asks the page to say what's included, what
+  affects cost and how long matching takes. It reuses the Employer of Record
+  layout, after "Looking for work?". The heading and the answers on time,
+  interviews and daily management are the approved v1 copy
+  (`../reference/Talent.dc.html`), word for word. The Employer of Record
+  comparison is that page's own answer. "What does it include?" and "What
+  affects the cost?" are put together from this page and Home. v1's billing
+  answer stays out: v2 shows no payment terms.
+- **Every answer is in the page (2026-12-30).** Closed answers were added only
+  when opened, so a crawler without JavaScript missed 10 of the 13 answers on
+  Home, Employer of Record and the calculator. Every answer is now always in
+  the HTML and hidden until opened. It looks and works as before.
+  `pnpm seo:audit` fails if an answer goes missing again.
 
 ## Questions for the founders
 
@@ -273,3 +287,8 @@ and in-page motion.
     "no match" lines, the error messages, "Send my application", and the new
     line beside the form. The consent line still says "about this inquiry",
     shared with the Contact form.
+18. Approve the Talent Solutions questions, above all "What does Talent
+    Solutions include?" and "What affects the cost?", and confirm that the older
+    answers are still true, including that we "handle the employment side".
+19. How long does matching usually take, from an agreed brief to a shortlist? The
+    page says it depends on the role. A real range would answer it better.
