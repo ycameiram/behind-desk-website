@@ -12,9 +12,9 @@
  */
 export const PUBLIC_ROUTES = [
   { path: "/", lastModified: "2026-12-17" },
-  { path: "/employer-of-record", lastModified: "2026-12-17" },
-  { path: "/talent-solutions", lastModified: "2026-12-17" },
-  { path: "/ai-automation", lastModified: "2026-12-17" },
+  { path: "/employer-of-record", lastModified: "2026-12-30" },
+  { path: "/talent-solutions", lastModified: "2026-12-30" },
+  { path: "/ai-automation", lastModified: "2026-12-30" },
   { path: "/about", lastModified: "2026-12-17" },
   { path: "/careers", lastModified: "2026-12-17" },
   { path: "/insights", lastModified: "2026-12-10" },
