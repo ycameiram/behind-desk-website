@@ -6,6 +6,7 @@ import {
   featuredInsight,
   insightsBySlugs,
   insightsByTopic,
+  isTopicSearchable,
   relatedInsights,
   searchInsights,
   topicCounts,
@@ -52,6 +53,10 @@ describe("visibility", () => {
       automation: 1,
       company: 0,
     });
+  });
+
+  it("shows a topic to search engines from its second article", () => {
+    expect([0, 1, 2, 3].map(isTopicSearchable)).toEqual([false, false, true, true]);
   });
 
   it("filters by topic, newest first", () => {

@@ -1,5 +1,6 @@
 import { PageTransition } from "@/components/motion/page-transition";
 import { ClosingBand } from "@/components/patterns/closing-band";
+import { FaqSection } from "@/components/patterns/faq-section";
 import { PhotoHero } from "@/components/patterns/photo-hero";
 import { SelectionSection } from "@/components/sections/shared/selection/selection-section";
 import { TalentFields } from "@/components/sections/talent/fields";
@@ -10,11 +11,13 @@ import { talentFields } from "@/content/shared/talent-fields";
 import {
   talentClosing,
   talentExplorer,
+  talentFaq,
   talentHero,
   talentHeroChips,
   talentMeta,
 } from "@/content/talent";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
+import { faqJsonLd } from "@/lib/seo/faq-jsonld";
 import { JsonLd, serviceJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
@@ -26,7 +29,7 @@ export const generateMetadata = pageMetadata({
 
 const pageUrl = `${siteConfig.url}/talent-solutions`;
 
-/** BreadcrumbList + Service (the eight fields as a catalog, no prices). */
+/** BreadcrumbList + Service (the eight fields as a catalog, no prices) + FAQPage. */
 const jsonLd = [
   breadcrumbJsonLd([
     { name: "Home", url: siteConfig.url },
@@ -42,6 +45,7 @@ const jsonLd = [
       items: talentFields.map(({ title, text }) => ({ name: title, description: text })),
     },
   }),
+  faqJsonLd(talentFaq.items),
 ];
 
 export default function TalentSolutionsPage() {
@@ -59,6 +63,7 @@ export default function TalentSolutionsPage() {
       <SelectionSection id="selection" />
       <TalentFields />
       <TalentWorkingTogether />
+      <FaqSection id="talent-faq" {...talentFaq} tone="paper" />
       <ServiceGuides service="talent" />
       <ClosingBand id="talent-closing" {...talentClosing} />
     </PageTransition>

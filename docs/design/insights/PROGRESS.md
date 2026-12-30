@@ -395,3 +395,9 @@ review, see `content/insights/REVIEW.md`).
   In four articles, words already in the text became links to the matching
   service page; no wording changed. A unit test checks that every listed guide
   is published and links back.
+- **Topic pages with one article stay out of search (2026-12-30, SEO plan, page
+  audit).** "Outsourcing & talent" and "Company news" only repeat one article's
+  card, so they are `noindex, follow` and not in the sitemap. Visitors still
+  open them as before, and the articles themselves stay in search. Each page
+  comes back by itself when its topic has a second article
+  (`isTopicSearchable` in `src/lib/insights/queries.ts`).
