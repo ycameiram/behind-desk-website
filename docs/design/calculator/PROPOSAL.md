@@ -1,6 +1,6 @@
 # Missed-call calculator: proposal
 
-Status: **waiting for approval** (written 2026-12-30). Nothing is built. SEO plan task 25.
+Status: **approved and built** (written 2026-12-30). See `PROGRESS.md`. SEO plan task 25.
 
 ## Why
 

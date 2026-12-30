@@ -51,10 +51,11 @@ This is not legal advice. Each item says what the site does and what to decide.
 
 ## 4. Analytics events
 
-- **What happens**: three anonymous events are counted: a contact-form submission (with
-  the chosen topic only), a click on a "book a call" link, and the "Was this helpful?"
-  answer on articles (article name and yes/no). No names, emails or message text are
-  sent.
+- **What happens**: anonymous events are counted: a contact-form submission (with the
+  chosen topic only), a completed careers application, the "Was this helpful?" answer on
+  articles (article name and yes/no), and that someone got an answer from the missed-call
+  calculator (`missed_calls_answer`, once per visit, without any of their numbers). No
+  names, emails or message text are sent.
 - **To decide**: nothing required; listed so the lawyer has the full picture.
 
 ## 5. No cookie banner
