@@ -55,7 +55,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-[1fr_1fr_auto]">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[1fr_1fr_auto] lg:col-span-7">
             <Column title={services.title}>
               {services.links.map((link) => (
                 <Link key={link.href} href={link.href} className={linkClass}>

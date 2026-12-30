@@ -454,6 +454,7 @@ sees it. It reads `robots.txt` and the sitemap, then for every page in the sitem
 - exactly one H1, and every image has an `alt` attribute;
 - every JSON-LD block parses and has `@context` and `@type`;
 - every internal link on the page resolves to a 200 page (a warning if it redirects);
+- the page's text and H1 are in `<main>` before any JavaScript runs;
 - and an unknown address answers 404 with `noindex`.
 
 It exits with an error if anything fails, so CI stops. Run it locally with
@@ -463,7 +464,7 @@ terminal. Result on the final build: **14 pages, 20 internal link targets, passe
 ### Lighthouse CI (`pnpm lhci`)
 
 `lighthouserc.json` runs Lighthouse 3 times on each main page (home, the three
-services, About, Insights, Contact) on the mobile profile, and judges the median run:
+services, About, Careers, Insights, one article, Contact) on the mobile profile, and judges the median run:
 
 | Category | Rule |
 | --- | --- |
@@ -482,6 +483,27 @@ start the production build on port 3000, then `pnpm lhci`; reports go to
 A second job, **SEO audit and Lighthouse**, runs after the existing checks pass
 (`needs: verify`). It builds with `VERCEL_ENV=production`, starts the site, then runs
 the SEO audit and Lighthouse CI. The existing job is unchanged.
+
+### After each release (added 2026-12-30)
+
+`.github/workflows/live-site.yml` starts when Vercel reports a finished production
+release. It works once the file is on `main`.
+
+1. **Check the live site.** Every response names its commit in an `X-Release` header
+   (`src/lib/release-header.ts`). The job waits up to three minutes for the released
+   commit, then runs the SEO audit on the live pages. It also warns if the addresses in
+   the sitemap redirect. They do today: the sitemap has no `www` and the site adds it.
+   When the founders have chosen the address (SEO plan tasks 1 and 7), turn that
+   warning into an error in `checkSitemapAddresses`.
+2. **Tell IndexNow what changed.** *IndexNow* is a free way to tell Bing and some other
+   search engines about changed pages; Google doesn't take part.
+   `scripts/indexnow.mjs` compares the live sitemap with the one saved by the last run
+   and sends only the pages that are new, have a new date or are gone. It sends nothing
+   while the sitemap's addresses redirect, and says so in the log. The key in
+   `public/` is meant to be public.
+
+To check the live site at any time: `pnpm seo:audit https://behinddeskglobal.com --live`,
+or **Run workflow** on the Actions tab.
 
 ### Fixed along the way
 

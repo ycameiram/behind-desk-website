@@ -1,0 +1,88 @@
+# After each production release: check the live site, then tell IndexNow what changed.
+# Works once this file is on main. "Run workflow" on the Actions tab checks at any time.
+name: Live site
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Previews get their own group, so they never hold up a release's check.
+  group: live-site-${{ github.event.deployment.environment || 'manual' }}
+  cancel-in-progress: false
+
+env:
+  SITE: https://behinddeskglobal.com
+
+jobs:
+  check:
+    name: Check the live site
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Check every page
+        env:
+          # Empty on a manual run: check whatever is live.
+          RELEASE: ${{ github.event.deployment.sha }}
+        run: pnpm seo:audit "$SITE" --live ${RELEASE:+"--release=$RELEASE"}
+
+  indexnow:
+    name: Tell IndexNow what changed
+    needs: check
+    if: github.event_name == 'deployment_status'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # to read the sitemap saved by an earlier run
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Get the sitemap from the last time pages were sent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          id=$(gh api "repos/$REPO/actions/artifacts?name=indexnow-state&per_page=100" \
+            --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          if [ -n "$id" ]; then
+            gh run download "$id" --repo "$REPO" --name indexnow-state --dir indexnow-state
+          else
+            echo "None saved: every page will be sent once."
+          fi
+
+      - name: Send changed pages
+        run: |
+          mkdir -p indexnow-state
+          node scripts/indexnow.mjs "$SITE" --state=indexnow-state/sitemap.json
+
+      - name: Save the sitemap for next time
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-state
+          path: indexnow-state/sitemap.json
+          if-no-files-found: ignore
+          retention-days: 90
