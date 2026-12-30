@@ -6,6 +6,7 @@ import { contactMeta } from "@/content/contact";
 import { eorMeta } from "@/content/eor";
 import { insightsSeo } from "@/content/insights";
 import { legalMeta } from "@/content/legal";
+import { missedCallsMeta } from "@/content/missed-calls";
 import { talentMeta } from "@/content/talent";
 
 /**
@@ -30,6 +31,11 @@ export const ogCards = {
     eyebrow: "AI & Automation",
     title: automationMeta.title,
     description: automationMeta.description,
+  },
+  missedCalls: {
+    eyebrow: "AI & Automation",
+    title: missedCallsMeta.title,
+    description: missedCallsMeta.description,
   },
   careers: { eyebrow: "Careers", title: careersMeta.title, description: careersMeta.description },
   insights: { eyebrow: "Insights", title: insightsSeo.title, description: insightsSeo.description },
