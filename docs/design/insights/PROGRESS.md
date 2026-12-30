@@ -144,11 +144,9 @@ review, see `content/insights/REVIEW.md`).
 - **No published articles in the topic:** a calm panel ("We haven't
   published in this topic yet.") with links to the other topics, and
   `robots: { index: false, follow: true }`.
-- **Instant navigation:** the topic is URL data, so the page reads `params`
-  inside Suspense. The dev overlay flagged the top-level read.
-  - Client navigations reuse one App Shell: the hero frame with breadcrumb
-    root, eyebrow and placeholders sized like the real hero.
-  - Each topic is prerendered, so first loads get the full HTML.
+- **Rendering:** `params` are read at the top of the page, not inside
+  Suspense (changed 2026-12-30, see Decisions). Each topic is prerendered,
+  and links to it use `prefetch` so navigation stays quick.
 
 ### I5: article pages `/insights/[slug]`
 
@@ -191,8 +189,8 @@ review, see `content/insights/REVIEW.md`).
 - **After the article:** "Keep reading" (`getRelatedInsights`, compact
   cards, staggered) → newsletter strip (only when enabled) → closing CTA.
 - **Static generation:** `generateStaticParams` returns visible slugs, or
-  the placeholder slug when there are none. `params` are read inside
-  Suspense with a header-sized shell, as on the topic pages.
+  the placeholder slug when there are none. `params` are read at the top
+  of the page, as on the topic pages.
 - **Real 404s** (`src/proxy.ts`):
   - With Cache Components, a request-time `notFound()` streams after the
     shell, so the status stays 200 (with noindex). The Next 16 docs
@@ -381,3 +379,19 @@ review, see `content/insights/REVIEW.md`).
   lawyer's review; `content/insights/REVIEW.md` records that, what was
   re-checked and two text corrections. All four topics now have articles,
   so every topic page is indexable and in the sitemap.
+- **Article text in the page itself (2026-12-30, SEO plan task 8).** The
+  Suspense shells on article and topic pages sent the text in a hidden block
+  after the footer, and JavaScript moved it into place. A crawler that does
+  not run JavaScript saw an empty `<main>` on all 11 pages. The shells are
+  gone. `instant = false` records that these routes have no shared shell, and
+  article cards and topic links use `prefetch` instead. `pnpm seo:audit` (CI)
+  now fails if any page has no `<h1>` or under 100 words in `<main>` without
+  JavaScript.
+- **Links between guides and services (2026-12-30, SEO plan task 10).** No
+  design covers this, so it reuses what exists: the "Keep reading" cards, the
+  topic page's title ("EOR & employment insights") and the "All insights →"
+  link, in a white band before each service page's closing section. The
+  guides per service are listed in `serviceGuides` (`src/content/insights.ts`).
+  In four articles, words already in the text became links to the matching
+  service page; no wording changed. A unit test checks that every listed guide
+  is published and links back.

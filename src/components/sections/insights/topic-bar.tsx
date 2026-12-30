@@ -51,6 +51,7 @@ export function TopicBar({ links, activeId, ariaLabel }: TopicBarProps) {
               <li key={link.id} className="shrink-0">
                 <Link
                   href={link.href}
+                  prefetch
                   scroll={false}
                   aria-current={link.id === activeId ? "page" : undefined}
                   onClick={() => setActive(link.id)}

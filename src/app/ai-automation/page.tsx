@@ -5,6 +5,7 @@ import { AutomationPackages } from "@/components/sections/automation/packages";
 import { AutomationRules } from "@/components/sections/automation/rules";
 import { AutomationIndustries } from "@/components/sections/automation/industries";
 import { AutomationServices } from "@/components/sections/automation/services";
+import { ServiceGuides } from "@/components/sections/insights/service-guides";
 import { siteConfig } from "@/config/site";
 import { automationMeta, automationServices } from "@/content/automation";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
@@ -50,6 +51,7 @@ export default function AiAutomationPage() {
       <AutomationIndustries />
       <AutomationPackages />
       <AutomationRules />
+      <ServiceGuides service="automation" />
       <AutomationConsult />
     </PageTransition>
   );

@@ -12,8 +12,9 @@
  * Checks per page: HTTP 200, one <title> (≤60 characters) and one meta
  * description (≤160), neither shared with another page, a canonical equal
  * to the page's sitemap URL, not noindex, exactly one <h1>, an alt
- * attribute on every <img>, valid JSON-LD with @context, and every internal
- * link resolving to a 200 page.
+ * attribute on every <img>, valid JSON-LD with @context, the page's text in
+ * <main> before any JavaScript runs, and every internal link resolving to a
+ * 200 page.
  */
 import process from "node:process";
 
@@ -25,6 +26,8 @@ const base = (process.argv[2] ?? process.env.SEO_AUDIT_BASE ?? "http://localhost
 );
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 160;
+/** Fewest words of <main> text a page must have without JavaScript. */
+const MAIN_WORDS_MIN = 100;
 
 const errors = [];
 const warnings = [];
@@ -62,6 +65,21 @@ async function sitemapUrls() {
   const urls = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
   if (urls.length === 0) fail("/sitemap.xml", "no URLs");
   return urls;
+}
+
+/**
+ * Search and AI crawlers often read the HTML without running it. Content behind
+ * <Suspense> arrives in a hidden block after <main>, so <main> has only a skeleton.
+ */
+function checkReadableWithoutJavaScript(path, html) {
+  const main = parse(html).querySelector("main");
+  if (!main) return fail(path, "no <main>");
+  for (const node of main.querySelectorAll("[hidden], script, style, template")) node.remove();
+  if (!main.querySelector("h1")) fail(path, "the <h1> is not in <main> without JavaScript");
+  const words = main.structuredText.split(/\s+/).filter(Boolean).length;
+  if (words < MAIN_WORDS_MIN) {
+    fail(path, `only ${words} words in <main> without JavaScript (min ${MAIN_WORDS_MIN})`);
+  }
 }
 
 /** One page's checks; returns its title, description and internal link paths. */
@@ -104,6 +122,8 @@ async function checkPage(url) {
 
   const h1s = root.querySelectorAll("h1");
   if (h1s.length !== 1) fail(path, `${h1s.length} <h1> elements`);
+
+  checkReadableWithoutJavaScript(path, text);
 
   for (const img of root.querySelectorAll("img")) {
     if (img.getAttribute("alt") === undefined) {

@@ -4,6 +4,7 @@ import { PhotoHero } from "@/components/patterns/photo-hero";
 import { SelectionSection } from "@/components/sections/shared/selection/selection-section";
 import { TalentFields } from "@/components/sections/talent/fields";
 import { TalentWorkingTogether } from "@/components/sections/talent/working-together";
+import { ServiceGuides } from "@/components/sections/insights/service-guides";
 import { siteConfig } from "@/config/site";
 import { talentFields } from "@/content/shared/talent-fields";
 import {
@@ -58,6 +59,7 @@ export default function TalentSolutionsPage() {
       <SelectionSection id="selection" />
       <TalentFields />
       <TalentWorkingTogether />
+      <ServiceGuides service="talent" />
       <ClosingBand id="talent-closing" {...talentClosing} />
     </PageTransition>
   );
