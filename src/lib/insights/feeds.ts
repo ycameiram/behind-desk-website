@@ -1,5 +1,5 @@
 import type { InsightCategory } from "./schema";
-import type { InsightMeta } from "./queries";
+import { type InsightMeta, isTopicSearchable } from "./queries";
 
 type FeedPost = Pick<
   InsightMeta,
@@ -16,9 +16,8 @@ export const lastChanged = (post: Pick<InsightMeta, "date" | "updated">) =>
 type SitemapEntry = { url: string; lastModified: Date };
 
 /**
- * Sitemap entries for published articles and for the topic pages that
- * have at least one published article. Drafts never appear, in any
- * environment.
+ * Sitemap entries for published articles and for the topic pages with
+ * enough of them (isTopicSearchable). Drafts never appear, in any environment.
  */
 export function insightSitemapEntries(
   siteUrl: string,
@@ -32,7 +31,7 @@ export function insightSitemapEntries(
   }));
   const topicPages = topics.flatMap((topic) => {
     const inTopic = published.filter((post) => post.category === topic.category);
-    if (!inTopic.length) return [];
+    if (!isTopicSearchable(inTopic.length)) return [];
     const newest = inTopic.map(lastChanged).reduce((a, b) => (b > a ? b : a));
     return [{ url: `${siteUrl}/insights/topic/${topic.slug}`, lastModified: newest }];
   });

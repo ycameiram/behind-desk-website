@@ -12,6 +12,7 @@ const updated = makeInsight({
   date: new Date("2026-11-01"),
   updated: new Date("2026-12-08"),
 });
+const onlyNews = makeInsight({ slug: "only-news", category: "company" });
 const draft = makeInsight({ slug: "draft-talent", category: "talent", draft: true });
 
 const topics = [
@@ -21,7 +22,7 @@ const topics = [
 ];
 
 describe("insightSitemapEntries", () => {
-  const entries = insightSitemapEntries(SITE, [live, updated, draft], topics);
+  const entries = insightSitemapEntries(SITE, [live, updated, onlyNews, draft], topics);
   const urls = entries.map((e) => e.url);
 
   it("includes published articles with updated || date", () => {
@@ -36,12 +37,13 @@ describe("insightSitemapEntries", () => {
     expect(urls).not.toContain(`${SITE}/insights/draft-talent`);
   });
 
-  it("includes only topics with a published article, dated by their newest change", () => {
+  it("includes only topics with enough published articles, dated by their newest change", () => {
     expect(entries).toContainEqual({
       url: `${SITE}/insights/topic/eor-and-employment`,
       lastModified: new Date("2026-12-08"),
     });
-    // talent has only a draft; company has nothing.
+    // talent has only a draft; company has one article, too few for its own page in search.
+    expect(urls).toContain(`${SITE}/insights/only-news`);
     expect(urls).not.toContain(`${SITE}/insights/topic/outsourcing-and-talent`);
     expect(urls).not.toContain(`${SITE}/insights/topic/company-news`);
   });

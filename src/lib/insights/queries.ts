@@ -79,6 +79,13 @@ export function topicCounts(list: readonly InsightMeta[]): Record<InsightCategor
   return counts;
 }
 
+/**
+ * Whether a topic page is offered to search engines. With one article the page
+ * only repeats that article's card, so it waits for a second one. Visitors can
+ * open every topic page either way.
+ */
+export const isTopicSearchable = (articleCount: number) => articleCount >= 2;
+
 /** The fields search matches, lowercased. */
 export function searchText(post: Pick<InsightMeta, "title" | "excerpt" | "tag">): string {
   return `${post.title} ${post.excerpt} ${post.tag}`.toLowerCase();

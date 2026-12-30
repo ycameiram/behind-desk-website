@@ -4,6 +4,7 @@ import { BuildingsIcon, StorefrontIcon, UserIcon } from "@phosphor-icons/react/d
 import { servedCountries } from "@/config/site";
 import { cta } from "@/content/shared/cta";
 import { photos } from "@/content/shared/photos";
+import { talentOrEor } from "@/content/shared/service-answers";
 
 /**
  * Employer of Record copy: docs/design/v2 (V2EOR). No prices: the cost
@@ -125,8 +126,7 @@ export const eorFaq = {
     },
     {
       question: "How is this different from Talent Solutions?",
-      answer:
-        "With Talent Solutions, we find and support the professional. With Employer of Record, you have usually chosen the person, and need a compliant way to employ them.",
+      answer: talentOrEor,
     },
   ],
 } as const;

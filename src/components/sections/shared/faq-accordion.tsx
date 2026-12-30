@@ -4,10 +4,12 @@ import { MinusIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { Accordion as AccordionPrimitive } from "radix-ui";
 
 /**
- * FAQ accordion (Radix, single + collapsible, first item open). Height
- * animates via tw-animate-css using --radix-accordion-content-height; the
- * plus icon rotates 45° into a cross when open. 2px navy top border on the
- * list, line-warm dividers.
+ * FAQ accordion (Radix, single + collapsible, first item open). Every answer
+ * stays in the HTML (forceMount), so crawlers that don't run JavaScript can read
+ * it; closed ones are hidden from sight, the keyboard and screen readers. The
+ * height moves on an inner grid because Radix switches off transitions on the
+ * panel itself. The plus icon turns into a minus when open. 2px navy top border
+ * on the list, line-warm dividers.
  */
 export function FaqAccordion({ items }: { items: { question: string; answer: string }[] }) {
   return (
@@ -41,8 +43,12 @@ export function FaqAccordion({ items }: { items: { question: string; answer: str
               </span>
             </AccordionPrimitive.Trigger>
           </AccordionPrimitive.Header>
-          <AccordionPrimitive.Content className="overflow-hidden data-open:animate-accordion-down motion-reduce:data-open:animate-none data-closed:animate-accordion-up motion-reduce:data-closed:animate-none">
-            <p className="m-0 max-w-[640px] pb-6 text-body">{item.answer}</p>
+          <AccordionPrimitive.Content forceMount className="group/answer data-closed:invisible">
+            <div className="visible grid grid-rows-[1fr] transition-[grid-template-rows,visibility] duration-200 ease-out group-data-closed/answer:invisible group-data-closed/answer:grid-rows-[0fr] motion-reduce:transition-none">
+              <div className="min-h-0 overflow-hidden">
+                <p className="m-0 max-w-[640px] pb-6 text-body">{item.answer}</p>
+              </div>
+            </div>
           </AccordionPrimitive.Content>
         </AccordionPrimitive.Item>
       ))}

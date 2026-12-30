@@ -21,7 +21,13 @@ import {
   moreTopics,
   topicEmpty,
 } from "@/content/insights";
-import { getInsights, getPublishedInsights, topicCounts, topicForSlug } from "@/lib/insights";
+import {
+  getInsights,
+  getPublishedInsights,
+  isTopicSearchable,
+  topicCounts,
+  topicForSlug,
+} from "@/lib/insights";
 import { INSIGHTS_FEED_PATH } from "@/lib/insights/feeds";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { collectionPageJsonLd } from "@/lib/seo/insights-jsonld";
@@ -48,8 +54,8 @@ export async function generateMetadata(
     title: `${topic.label} insights`,
     description: topic.seoDescription,
     path: `/insights/topic/${topic.slug}`,
-    // Nothing published in this topic yet: keep the empty page out of search.
-    robots: count === 0 ? { index: false, follow: true } : undefined,
+    // Too few articles yet: keep the page out of search, but follow its links.
+    robots: isTopicSearchable(count) ? undefined : { index: false, follow: true },
     alternateTypes: {
       "application/rss+xml": [{ url: INSIGHTS_FEED_PATH, title: insightsSeo.feedLinkTitle }],
     },
