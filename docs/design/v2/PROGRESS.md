@@ -95,7 +95,8 @@ and in-page motion.
   the team-discussion photo, because the v1 hero uses the team photo.
   - Follow-up (same day): phones show the same team photo as desktop
     (frame 7198, already on `main`) instead of the solo portrait; the unused
-    `home-hero-mobile.jpg` is removed. Talent Solutions and AI & Automation
+    `home-hero-mobile.jpg` is removed (restored 2026-12-30: an article
+    still uses it). Talent Solutions and AI & Automation
     now come first: "Explore Employer of Record" became "Explore Talent
     Solutions", the phone buttons "Explore EOR" / "Talent solutions" became
     "Talent Solutions" / "AI & Automation", and the quick links, both
