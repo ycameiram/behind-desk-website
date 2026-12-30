@@ -7,6 +7,7 @@ import { Section } from "@/components/patterns/section";
 import { SectionIntro } from "@/components/patterns/section-intro";
 import { EorCountry } from "@/components/sections/eor/country";
 import { EorParties } from "@/components/sections/eor/parties";
+import { ServiceGuides } from "@/components/sections/insights/service-guides";
 import { siteConfig } from "@/config/site";
 import { eorClosing, eorFaq, eorHero, eorMeta, eorResponsibilities } from "@/content/eor";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
@@ -55,6 +56,7 @@ export default function EmployerOfRecordPage() {
         <DataTable {...table} />
       </Section>
       <FaqSection id="eor-faq" {...eorFaq} tone="paper" />
+      <ServiceGuides service="eor" />
       <ClosingBand id="eor-closing" {...eorClosing} />
     </PageTransition>
   );

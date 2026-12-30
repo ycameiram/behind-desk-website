@@ -4,6 +4,7 @@ import { insightTopics } from "@/content/insights";
 
 import {
   featuredInsight,
+  insightsBySlugs,
   insightsByTopic,
   relatedInsights,
   searchInsights,
@@ -25,6 +26,15 @@ const list = [
     draft: true,
   }),
 ];
+
+describe("insightsBySlugs", () => {
+  it("keeps the given order and skips slugs that are not in the list", () => {
+    expect(insightsBySlugs(list, ["auto", "missing", "old-eor"]).map((p) => p.slug)).toEqual([
+      "auto",
+      "old-eor",
+    ]);
+  });
+});
 
 describe("visibility", () => {
   it("hides drafts in production mode and sorts newest first", () => {

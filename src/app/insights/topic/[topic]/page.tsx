@@ -1,13 +1,12 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { PageTransition } from "@/components/motion/page-transition";
 import { BrowseTopics } from "@/components/sections/insights/browse-topics";
 import { listingItems } from "@/components/sections/insights/cards";
 import { JournalCta } from "@/components/sections/insights/journal-cta";
 import { JournalEmpty } from "@/components/sections/insights/journal-empty";
-import { JournalHero, JournalHeroShell } from "@/components/sections/insights/journal-hero";
+import { JournalHero } from "@/components/sections/insights/journal-hero";
 import { JournalSearch } from "@/components/sections/insights/journal-search";
 import { JournalListing } from "@/components/sections/insights/listing-client";
 import { TopicNav } from "@/components/sections/insights/topic-nav";
@@ -28,6 +27,9 @@ import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { collectionPageJsonLd } from "@/lib/seo/insights-jsonld";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+
+/** Read outside Suspense so the text is in the first HTML; see insights/[slug]/page.tsx. */
+export const instant = false;
 
 /** The four topics. Any other slug 404s in the page (Cache Components has no dynamicParams). */
 export function generateStaticParams() {
@@ -79,32 +81,7 @@ async function TopicJsonLd({ topic }: { topic: InsightTopic }) {
   );
 }
 
-/**
- * The topic is URL data, so it is read inside Suspense: client navigations
- * reuse one shared App Shell (the hero frame) and stream the topic in.
- * Every topic is prerendered, so a first load gets the full HTML.
- */
-export default function TopicPage({ params }: PageProps<"/insights/topic/[topic]">) {
-  return (
-    <PageTransition>
-      <Suspense
-        fallback={
-          <JournalHeroShell
-            eyebrow={journalHero.eyebrow}
-            breadcrumb={[
-              { label: journalHero.breadcrumb.home, href: "/" },
-              { label: journalHero.breadcrumb.insights, href: "/insights" },
-            ]}
-          />
-        }
-      >
-        <TopicContent params={params} />
-      </Suspense>
-    </PageTransition>
-  );
-}
-
-async function TopicContent({ params }: Pick<PageProps<"/insights/topic/[topic]">, "params">) {
+export default async function TopicPage({ params }: PageProps<"/insights/topic/[topic]">) {
   const topic = topicForSlug((await params).topic);
   if (!topic) notFound();
 
@@ -127,7 +104,7 @@ async function TopicContent({ params }: Pick<PageProps<"/insights/topic/[topic]"
 
   if (posts.length === 0) {
     return (
-      <>
+      <PageTransition>
         <JournalHero {...hero} />
         <JournalEmpty
           heading={topicEmpty.heading}
@@ -138,12 +115,12 @@ async function TopicContent({ params }: Pick<PageProps<"/insights/topic/[topic]"
           }))}
         />
         <JournalCta />
-      </>
+      </PageTransition>
     );
   }
 
   return (
-    <>
+    <PageTransition>
       <TopicJsonLd topic={topic} />
       <JournalHero {...hero} aside={<JournalSearch {...journalSearch} />} />
       <JournalListing
@@ -156,6 +133,6 @@ async function TopicContent({ params }: Pick<PageProps<"/insights/topic/[topic]"
         topics={others.map((t) => ({ topic: t, count: counts[t.category] }))}
       />
       <JournalCta />
-    </>
+    </PageTransition>
   );
 }
