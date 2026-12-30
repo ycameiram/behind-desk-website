@@ -91,7 +91,9 @@ export const insightCardCopy = {
 export const articleBodyCopy = {
   keyTakeaway: "Key takeaway",
   newTab: "(opens in a new tab)",
-  tableLabel: "Scrollable table",
+  /** Names the rows, so two tables in one article sound different. */
+  tableLabel: (rows: readonly string[]) =>
+    ["Scrollable table", rows.join(", ")].filter(Boolean).join(": "),
   note: "Note:",
   warning: "Warning:",
 } as const;
