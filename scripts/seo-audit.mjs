@@ -18,7 +18,7 @@
  * description (≤160), neither shared with another page, a canonical equal
  * to the page's sitemap URL, not noindex (tag or header), exactly one <h1>, an alt
  * attribute on every <img>, valid JSON-LD with @context, the page's text in
- * <main> before any JavaScript runs, and every internal link resolving to a
+ * <main> before any JavaScript runs, every image file present, and every internal link resolving to a
  * 200 page.
  */
 import process from "node:process";
@@ -234,7 +234,34 @@ async function checkPage(url) {
     .map((href) => (href.startsWith(origin) ? href.slice(origin.length) || "/" : href))
     .map((href) => href.split("#")[0] || "/");
 
-  return { path, title, description, links };
+  const images = root
+    .querySelectorAll("img[src]")
+    .map((img) => imageFile(img.getAttribute("src")))
+    .filter((src) => src.startsWith("/") && !src.startsWith("//"));
+
+  return { path, title, description, links, images };
+}
+
+/** The original file behind a next/image address (/_next/image?url=…). */
+function imageFile(src) {
+  if (!src.startsWith("/_next/image?")) return src;
+  return new URL(src, base).searchParams.get("url") ?? src;
+}
+
+/** Every image on every page exists; each file is asked for once. */
+async function checkImages(pages) {
+  const sources = new Map();
+  for (const page of pages) {
+    for (const image of page.images) {
+      sources.set(image, [...(sources.get(image) ?? []), page.path]);
+    }
+  }
+  await eachOf([...sources], async ([image, paths]) => {
+    const { status } = await request(`${base}${image}`, { method: "HEAD" });
+    if (status !== 200) {
+      fail(image, `image answers ${status}, used on ${[...new Set(paths)].join(", ")}`);
+    }
+  });
 }
 
 async function checkLinks(pages) {
@@ -278,6 +305,7 @@ if (options.live) await checkSitemapAddresses(urls);
 const pages = (await eachOf(urls, checkPage)).filter(Boolean);
 checkDuplicates(pages, "title", "title");
 checkDuplicates(pages, "description", "description");
+await checkImages(pages);
 const linkCount = await checkLinks(pages);
 await checkNotFound();
 

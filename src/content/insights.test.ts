@@ -29,6 +29,13 @@ describe("content/insights/*.mdx", () => {
   const dir = path.join(process.cwd(), "content", "insights");
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".mdx") && !f.startsWith("_"));
 
+  it.each(files)("%s has a photo that exists", (file) => {
+    const source = fs.readFileSync(path.join(dir, file), "utf8");
+    const image = source.match(/^image:\s*"?([^"\r\n]+)"?/m)?.[1] ?? "";
+    expect(image).toMatch(/^\/images\//);
+    expect(fs.existsSync(path.join(process.cwd(), "public", image))).toBe(true);
+  });
+
   it("every article has valid frontmatter and resolvable related slugs", async () => {
     const entries = await Promise.all(
       files.map(async (file) => {
