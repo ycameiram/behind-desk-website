@@ -59,6 +59,23 @@ export type InsightTopicSlug = InsightTopic["slug"];
 /** The "All topics" chip. */
 export const allTopics = { label: "All topics", icon: FolderIcon } as const;
 
+/**
+ * Guides shown on each service page, in reading order. The heading is the
+ * topic page's own title. Slugs are checked against content/insights by
+ * service-guides.test.ts.
+ */
+export const serviceGuides = {
+  eor: [
+    "eor-outsourcing-or-contractor",
+    "13th-month-pay-philippines",
+    "pascua-v-doessel-offshore-contractors",
+  ],
+  talent: ["working-well-with-a-filipino-professional", "eor-outsourcing-or-contractor"],
+  automation: ["five-workflows-to-automate-first", "ai-assistants-human-in-the-loop"],
+} as const;
+
+export type ServiceWithGuides = keyof typeof serviceGuides;
+
 /** Card labels (Insights.dc.html grid and featured card). */
 export const insightCardCopy = {
   readMore: "Read →",

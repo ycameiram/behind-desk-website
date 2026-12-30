@@ -62,6 +62,16 @@ export function relatedInsights(list: readonly InsightMeta[], slug: string, n = 
   return picked;
 }
 
+/** The listed articles in the listed order; missing or hidden ones are skipped. */
+export function insightsBySlugs(
+  list: readonly InsightMeta[],
+  slugs: readonly string[],
+): InsightMeta[] {
+  return slugs
+    .map((slug) => list.find((post) => post.slug === slug))
+    .filter((post): post is InsightMeta => post !== undefined);
+}
+
 /** Article count per category (zero included). */
 export function topicCounts(list: readonly InsightMeta[]): Record<InsightCategory, number> {
   const counts = { eor: 0, talent: 0, automation: 0, company: 0 };

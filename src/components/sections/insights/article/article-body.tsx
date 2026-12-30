@@ -39,18 +39,3 @@ export function ArticleBody({ post, children }: { post: InsightMeta; children: R
     </Container>
   );
 }
-
-/** Suspense fallback while params resolve: header-sized skeleton, no layout jump. */
-export function ArticleShell() {
-  return (
-    <Container aria-busy="true" className="pt-10 pb-24 md:pt-12">
-      <div aria-hidden="true">
-        <div className="h-5 w-56 rounded-button bg-line-soft" />
-        <div className="mt-8 h-4 w-32 rounded-button bg-line-soft" />
-        <div className="mt-4 h-14 w-full max-w-[860px] rounded-tile bg-line-soft" />
-        <div className="mt-5 h-6 w-2/3 max-w-[600px] rounded-button bg-line-soft" />
-        <div className="mt-10 h-[clamp(15rem,48vw,32.5rem)] rounded-[20px] bg-paper" />
-      </div>
-    </Container>
-  );
-}

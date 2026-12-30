@@ -64,6 +64,7 @@ export function BrowseTopics({
                 {count > 0 ? (
                   <Link
                     href={`/insights/topic/${topic.slug}`}
+                    prefetch
                     className={cn(card, "group/arrow card-lift")}
                   >
                     {body}

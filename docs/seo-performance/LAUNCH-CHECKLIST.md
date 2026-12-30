@@ -118,8 +118,10 @@ Other open items are listed in `docs/design/PLACEHOLDERS.md`.
 - [ ] Every pull request runs the SEO audit and Lighthouse (mobile) in CI. If the
       "SEO audit and Lighthouse" job fails, its log names the page and the problem;
       the Lighthouse reports are attached to the run as an artifact.
+- [ ] After every release, look at the "Live site" run on the GitHub Actions tab. Red
+      means a live page has a fault, and its log names the page and the problem.
 - [ ] When a page's visible copy changes, update its date in `src/config/routes.ts`
-      (the sitemap's "last modified").
+      (the sitemap's "last modified"). Bing is only told about pages whose date changed.
 - [ ] New article: the sitemap, RSS feed, share card and structured data update
       themselves. Keep the excerpt to 160 characters and write real alt text for its
       image.

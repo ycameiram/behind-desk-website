@@ -194,6 +194,8 @@ and in-page motion.
   the bottom bar is a thin line with the service area, the © line and smaller
   legal links. The logo links to Home. "Our Team Behind It." is gold italic,
   as in the About hero. Same copy and links; nothing added.
+  2026-12-30: between 640 and 768px the email address ran past the edge and the
+  page scrolled sideways. Its column now fits the address, as on desktop.
 - Logo (2026-12-23): the latest logo file replaces the old one everywhere it
   appears: header, footer, article bylines, share images, search-engine logo,
   and the browser tab and home-screen icons. The supplied file was a flat

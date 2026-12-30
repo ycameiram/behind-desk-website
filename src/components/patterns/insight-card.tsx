@@ -49,7 +49,9 @@ const imageHeight = {
  * Journal card: the whole card is one link (card-lift hover, gentle image
  * zoom, arrow nudge). Image is decorative (alt="") because the title names
  * the link. Featured lays out side by side from md; default and compact
- * stack. Opening an article carries the image into the article's hero. All motion is off under reduced motion (utilities).
+ * stack. Opening an article carries the image into the article's hero. The
+ * article is prefetched (it is static), so it opens at once. All motion is
+ * off under reduced motion (utilities).
  */
 export function InsightCard({
   href,
@@ -80,6 +82,7 @@ export function InsightCard({
   return (
     <Link
       href={href}
+      prefetch
       transitionTypes={[NAV_FORWARD]}
       className={cn(
         "group group/arrow flex h-full card-lift overflow-hidden border border-line bg-white text-ink no-underline",

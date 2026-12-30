@@ -5,6 +5,7 @@ import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 import { PUBLISHED_SLUGS_ENV, publishedSlugs } from "./src/lib/insights/visibility";
+import { releaseHeaders } from "./src/lib/release-header";
 import { isIndexableDeployment, noindexHeaders } from "./src/lib/seo/indexing";
 import { securityHeaderRules } from "./src/lib/security-headers";
 
@@ -65,6 +66,8 @@ const nextConfig: NextConfig = {
       },
       // Previews and local builds: X-Robots-Tag noindex on every response.
       ...noindexHeaders(isIndexableDeployment()),
+      // The commit, so the check after a release tests the right version.
+      ...releaseHeaders(),
     ];
   },
   async redirects() {

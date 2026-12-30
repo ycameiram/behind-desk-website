@@ -1,9 +1,7 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { PageTransition } from "@/components/motion/page-transition";
-import { ArticleShell } from "@/components/sections/insights/article/article-body";
 import { ArticleView } from "@/components/sections/insights/article/article-view";
 import { siteConfig } from "@/config/site";
 import { journalHero } from "@/content/insights";
@@ -12,6 +10,15 @@ import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { insightArticleMetadata } from "@/lib/seo/insight-metadata";
 import { blogPostingJsonLd, insightUrl } from "@/lib/seo/insights-jsonld";
 import { JsonLd } from "@/lib/seo/json-ld";
+
+/**
+ * The slug is read outside Suspense on purpose. Every article is known at
+ * build time, so its text is part of the page's first HTML. Behind Suspense
+ * the text arrived hidden and JavaScript moved it into <main>, so crawlers
+ * that run no JavaScript saw a skeleton. The cost is no shared shell for
+ * this route: article cards prefetch their page instead (insight-card.tsx).
+ */
+export const instant = false;
 
 /** Returned while there are no visible posts: Cache Components rejects an empty list. */
 const PLACEHOLDER_SLUG = "__placeholder__";
@@ -32,8 +39,7 @@ export async function generateMetadata(
   return insightArticleMetadata({ post: post.meta, section }, parent);
 }
 
-/** Params are URL data: read inside Suspense (instant navigation shell). */
-async function Article({ params }: Pick<PageProps<"/insights/[slug]">, "params">) {
+export default async function InsightPage({ params }: PageProps<"/insights/[slug]">) {
   const { slug } = await params;
   const post = await getInsight(slug);
   if (!post) notFound();
@@ -41,7 +47,7 @@ async function Article({ params }: Pick<PageProps<"/insights/[slug]">, "params">
   const topic = topicForCategory(meta.category);
   const related = await getRelatedInsights(slug);
   return (
-    <>
+    <PageTransition>
       {/* Structured data for published articles only (drafts render in development). */}
       {!meta.draft && (
         <JsonLd
@@ -57,16 +63,6 @@ async function Article({ params }: Pick<PageProps<"/insights/[slug]">, "params">
         />
       )}
       <ArticleView meta={meta} Content={Content} related={related} />
-    </>
-  );
-}
-
-export default function InsightPage({ params }: PageProps<"/insights/[slug]">) {
-  return (
-    <PageTransition>
-      <Suspense fallback={<ArticleShell />}>
-        <Article params={params} />
-      </Suspense>
     </PageTransition>
   );
 }
