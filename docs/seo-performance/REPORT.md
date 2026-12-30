@@ -451,7 +451,7 @@ sees it. It reads `robots.txt` and the sitemap, then for every page in the sitem
 - the page answers 200, is not `noindex`, and its canonical equals its sitemap URL;
 - exactly one title (60 characters or fewer) and one description (160 or fewer; a
   warning under 120), and no two pages share either;
-- exactly one H1, and every image has an `alt` attribute;
+- exactly one H1, and every image has an `alt` attribute and a file that exists;
 - every JSON-LD block parses and has `@context` and `@type`;
 - every internal link on the page resolves to a 200 page (a warning if it redirects);
 - the page's text and H1 are in `<main>` before any JavaScript runs;
