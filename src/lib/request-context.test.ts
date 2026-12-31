@@ -4,8 +4,8 @@ import { cleanPageUrl, clientIp } from "@/lib/request-context";
 
 describe("cleanPageUrl", () => {
   it("keeps an http(s) URL without its fragment", () => {
-    expect(cleanPageUrl("https://behinddeskglobal.com/careers?utm_source=x#apply")).toBe(
-      "https://behinddeskglobal.com/careers?utm_source=x",
+    expect(cleanPageUrl("https://www.behinddeskglobal.com/careers?utm_source=x#apply")).toBe(
+      "https://www.behinddeskglobal.com/careers?utm_source=x",
     );
   });
 

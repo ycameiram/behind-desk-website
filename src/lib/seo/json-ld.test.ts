@@ -101,7 +101,7 @@ describe("aboutPageJsonLd", () => {
     const page = aboutPageJsonLd({
       name: "About BehindDesk Global",
       description: "About page",
-      url: "https://behinddeskglobal.com/about",
+      url: "https://www.behinddeskglobal.com/about",
     });
     expect(page).toMatchObject({ "@type": "AboutPage", name: "About BehindDesk Global" });
     const entity = page.mainEntity as Record<string, unknown>;
@@ -115,7 +115,7 @@ describe("serviceJsonLd", () => {
     name: "AI & business automation",
     serviceType: "Business process automation",
     description: "Automation",
-    url: "https://behinddeskglobal.com/ai-automation",
+    url: "https://www.behinddeskglobal.com/ai-automation",
   };
 
   it("lists catalog items as offered services without prices", () => {

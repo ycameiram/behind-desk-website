@@ -8,7 +8,7 @@ import { insightArticleMetadata } from "./insight-metadata";
 const parent = (): ResolvingMetadata =>
   Promise.resolve({
     title: { absolute: "BehindDesk Global", template: "%s | BehindDesk Global" },
-    openGraph: { images: [{ url: "https://behinddeskglobal.com/opengraph-image?abc" }] },
+    openGraph: { images: [{ url: "https://www.behinddeskglobal.com/opengraph-image?abc" }] },
   } as unknown as ResolvedMetadata);
 
 const post = makeInsight({

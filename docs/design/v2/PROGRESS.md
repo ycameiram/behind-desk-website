@@ -237,6 +237,13 @@ and in-page motion.
   Home, Employer of Record and the calculator. Every answer is now always in
   the HTML and hidden until opened. It looks and works as before.
   `pnpm seo:audit` fails if an answer goes missing again.
+- **The site's main address has `www` (2026-12-31, SEO plan tasks 1 and 7).**
+  The pages, sitemap and share data named the address without it, which
+  redirects to `www`. Google has no preference, the redirect already points to
+  `www`, and Vercel recommends it, so the pages changed and the domain settings
+  did not. The address is now in `src/config/site.ts` only:
+  `NEXT_PUBLIC_SITE_URL` is no longer read. Emails and the name printed on share
+  images are unchanged. The unused "Host" line is gone from `robots.txt`.
 
 ## Questions for the founders
 
