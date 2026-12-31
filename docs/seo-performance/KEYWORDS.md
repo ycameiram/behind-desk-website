@@ -33,15 +33,16 @@ was not changed for SEO.
 | Page | Primary keyword | Secondary keywords | Intent | H1 |
 | --- | --- | --- | --- | --- |
 | `/` | BehindDesk Global | Philippine EOR, Filipino talent, business automation, offshore team Philippines | Navigational, commercial | The people and systems behind growing businesses. |
-| `/employer-of-record` | employer of record Philippines | EOR Philippines, employ Filipino professionals, hire in the Philippines without an entity, EOR cost Philippines | Commercial | Employer of Record services (proposed 2026-12-31) |
-| `/talent-solutions` | Filipino talent outsourcing | outsourcing Philippines, dedicated remote team, Filipino virtual assistant, specialist talent Philippines | Commercial | Outsourced talent for your business (proposed 2026-12-31) |
-| `/ai-automation` | AI automation services | business automation, CRM automation, workflow automation for small business | Commercial | AI and automation for small business (proposed 2026-12-31) |
+| `/employer-of-record` | employer of record Philippines | EOR Philippines, employ Filipino professionals, hire in the Philippines without an entity, EOR cost Philippines | Commercial | Employer of Record services |
+| `/talent-solutions` | Filipino talent outsourcing | outsourcing Philippines, dedicated remote team, Filipino virtual assistant, specialist talent Philippines | Commercial | Outsourced talent for your business |
+| `/ai-automation` | AI automation services | business automation, CRM automation, workflow automation for small business | Commercial | AI and automation for small business |
 | `/about` | about BehindDesk Global | Philippines-based EOR and talent partner, company values | Navigational | About BehindDesk Global |
 | `/insights` | EOR and offshore team guides | employing in the Philippines, offshore team advice, automation guides | Informational | Insights for hiring, employing and automating in the Philippines. |
 | `/insights/topic/eor-and-employment` | EOR and employment guides | payroll, statutory contributions, Philippine employment basics | Informational | (topic page) |
 | `/insights/topic/company-news` | BehindDesk Global news | company updates | Navigational | (topic page) |
 | `/insights/pascua-v-doessel-offshore-contractors` | Pascua v Doessel | offshore contractor employee status, sham contracting offshore, Fair Work Commission offshore worker | Informational | When an offshore “contractor” relationship is tested. |
 | `/insights/introducing-behinddesk-global` | introducing BehindDesk Global | who we are, Philippines-based partner | Navigational | Introducing BehindDesk Global |
+| `/insights/job-board-or-managed-hiring` (draft) | OnlineJobs.ph alternatives | job board vs managed hiring, OnlineJobs.ph vs agency, how to hire in the Philippines | Informational, commercial | Job board or managed hiring? OnlineJobs.ph compared |
 | `/contact` | contact BehindDesk Global | book a discovery call, EOR enquiry | Navigational | Let's talk about what you need. |
 | `/privacy`, `/terms`, `/security` | (none: legal pages) | | Navigational | Page names |
 
