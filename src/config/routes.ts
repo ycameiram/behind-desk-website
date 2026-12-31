@@ -11,7 +11,7 @@
  * src/config/routes.test.ts fails if a static page is missing from it.
  */
 export const PUBLIC_ROUTES = [
-  { path: "/", lastModified: "2026-12-17" },
+  { path: "/", lastModified: "2026-12-31" },
   { path: "/employer-of-record", lastModified: "2026-12-31" },
   { path: "/talent-solutions", lastModified: "2026-12-31" },
   { path: "/ai-automation", lastModified: "2026-12-31" },

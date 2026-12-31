@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { serviceGuides } from "@/content/insights";
+import { homeGuides, serviceGuides } from "@/content/insights";
 import { publishedSlugs } from "@/lib/insights/visibility";
 
 const dir = path.join(process.cwd(), "content", "insights");
@@ -28,4 +28,12 @@ describe.each(Object.entries(serviceGuides))("%s guides", (service, slugs) => {
     const href = servicePaths[service as keyof typeof servicePaths];
     expect(source.includes(`](${href})`) || source.includes(`href="${href}"`)).toBe(true);
   });
+});
+
+it("Home shows one guide for each service", () => {
+  const services = homeGuides.map((slug) => {
+    const source = files.find((file) => file.name === `${slug}.mdx`)?.source ?? "";
+    return source.match(/^category: "(\w+)"/m)?.[1];
+  });
+  expect(services).toEqual(["talent", "automation", "eor"]);
 });

@@ -76,6 +76,13 @@ export const serviceGuides = {
 
 export type ServiceWithGuides = keyof typeof serviceGuides;
 
+/** Home shows each service's first guide, in the order Home lists the services. */
+export const homeGuides = [
+  serviceGuides.talent[0],
+  serviceGuides.automation[0],
+  serviceGuides.eor[0],
+] as const;
+
 /** Card labels (Insights.dc.html grid and featured card). */
 export const insightCardCopy = {
   readMore: "Read →",
