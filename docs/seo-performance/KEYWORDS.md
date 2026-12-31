@@ -30,12 +30,12 @@ was not changed for SEO.
 
 ## Keyword map
 
-| Page | Primary keyword | Secondary keywords | Intent | H1 (unchanged) |
+| Page | Primary keyword | Secondary keywords | Intent | H1 |
 | --- | --- | --- | --- | --- |
 | `/` | BehindDesk Global | Philippine EOR, Filipino talent, business automation, offshore team Philippines | Navigational, commercial | The people and systems behind growing businesses. |
-| `/employer-of-record` | employer of record Philippines | EOR Philippines, employ Filipino professionals, hire in the Philippines without an entity, EOR cost Philippines | Commercial | Employer of Record in the Philippines. |
-| `/talent-solutions` | Filipino talent outsourcing | outsourcing Philippines, dedicated remote team, Filipino virtual assistant, specialist talent Philippines | Commercial | Specialist talent, carefully selected. |
-| `/ai-automation` | AI automation services | business automation, CRM automation, workflow automation for small business | Commercial | Put your busywork on autopilot. |
+| `/employer-of-record` | employer of record Philippines | EOR Philippines, employ Filipino professionals, hire in the Philippines without an entity, EOR cost Philippines | Commercial | Employer of Record services (proposed 2026-12-31) |
+| `/talent-solutions` | Filipino talent outsourcing | outsourcing Philippines, dedicated remote team, Filipino virtual assistant, specialist talent Philippines | Commercial | Outsourced talent for your business (proposed 2026-12-31) |
+| `/ai-automation` | AI automation services | business automation, CRM automation, workflow automation for small business | Commercial | AI and automation for small business (proposed 2026-12-31) |
 | `/about` | about BehindDesk Global | Philippines-based EOR and talent partner, company values | Navigational | About BehindDesk Global |
 | `/insights` | EOR and offshore team guides | employing in the Philippines, offshore team advice, automation guides | Informational | Insights for hiring, employing and automating in the Philippines. |
 | `/insights/topic/eor-and-employment` | EOR and employment guides | payroll, statutory contributions, Philippine employment basics | Informational | (topic page) |

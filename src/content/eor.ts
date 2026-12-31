@@ -19,7 +19,8 @@ export const eorMeta = {
 } as const;
 
 export const eorHero = {
-  heading: "You found the right person. We handle the employment.",
+  heading: "Employer of Record services",
+  tagline: "You found the right person. We handle the employment.",
   lead: "Employer of Record lets you work with a professional in another country while the local contract, payroll and records are taken care of.",
   primary: cta.eor,
   secondary: { label: "Check a country", href: "#country" },

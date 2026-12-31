@@ -12,7 +12,8 @@ export const talentMeta = {
 } as const;
 
 export const talentHero = {
-  heading: "The right person, chosen with care.",
+  heading: "Outsourced talent for your business",
+  tagline: "The right person, chosen with care.",
   lead: "Skilled professionals for your business, selected through seven stages that combine AI-powered interviews, role-specific tests and the judgment of experienced people.",
   primary: cta.talent,
   secondary: { label: "See how we select", href: "#selection" },

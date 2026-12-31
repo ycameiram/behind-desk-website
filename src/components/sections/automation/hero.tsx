@@ -6,11 +6,12 @@ import { automationDesk, automationHero } from "@/content/automation";
 
 /** The promise beside a person at work, then the demo playing by itself. */
 export function AutomationHero() {
-  const { heading, lead, action, photo } = automationHero;
+  const { heading, tagline, lead, action, photo } = automationHero;
   return (
     <>
       <PhotoHero
         heading={heading}
+        tagline={tagline}
         lead={lead}
         primary={action}
         photo={photo}
