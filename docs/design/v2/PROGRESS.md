@@ -247,7 +247,7 @@ and in-page motion.
 - **Service page headings name the service (2026-12-31, SEO plan task 17).** The
   approved slogans didn't say what each page sells. The heading now does, and the
   slogan follows on its own line, word for word, in the desk card's text style.
-  Option A was chosen for all three pages on 2026-12-31 (question 20).
+  These headings were chosen for all three pages on 2026-12-31 (question 20).
 
 ## Questions for the founders
 
