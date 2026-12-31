@@ -51,11 +51,14 @@ This is not legal advice. Each item says what the site does and what to decide.
 
 ## 4. Analytics events
 
-- **What happens**: anonymous events are counted: a contact-form submission (with the
-  chosen topic only), a completed careers application, the "Was this helpful?" answer on
+- **What happens**: anonymous events are counted: a contact-form submission
+  (`contact_submit`, with the chosen topic and the page the visitor came from), a click on
+  "book a call" or our email address (`contact_click`, with which one and the page), a completed careers application, the "Was this helpful?" answer on
   articles (article name and yes/no), and that someone got an answer from the missed-call
   calculator (`missed_calls_answer`, once per visit, without any of their numbers). No
-  names, emails or message text are sent.
+  names, emails or message text are sent. The page is an address on this site, such as
+  `/employer-of-record`. It is remembered only while the tab is open, nothing is stored on
+  the device, and it isn't added to the enquiry in the CRM.
 - **To decide**: nothing required; listed so the lawyer has the full picture.
 
 ## 5. No cookie banner
