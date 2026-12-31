@@ -31,7 +31,8 @@ export const automationMeta = {
 } as const;
 
 export const automationHero = {
-  heading: "Less Manual Work. Faster Responses. Smarter Business Operations.",
+  heading: "AI and automation for small business",
+  tagline: "Less Manual Work. Faster Responses. Smarter Business Operations.",
   lead: "For small and growing businesses that want to reply sooner, miss less and stop retyping. We build it around the tools you use, with your team in control.",
   action: { label: "Request an Automation Consultation", href: "#consult" },
   photo: photos.automationHero,

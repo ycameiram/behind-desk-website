@@ -244,6 +244,10 @@ and in-page motion.
   did not. The address is now in `src/config/site.ts` only:
   `NEXT_PUBLIC_SITE_URL` is no longer read. Emails and the name printed on share
   images are unchanged. The unused "Host" line is gone from `robots.txt`.
+- **Service page headings name the service (2026-12-31, SEO plan task 17).** The
+  approved slogans didn't say what each page sells. The heading now does, and the
+  slogan follows on its own line, word for word, in the desk card's text style.
+  These headings were chosen for all three pages on 2026-12-31 (question 20).
 
 ## Questions for the founders
 
@@ -299,3 +303,6 @@ and in-page motion.
     answers are still true, including that we "handle the employment side".
 19. How long does matching usually take, from an agreed brief to a shortlist? The
     page says it depends on the role. A real range would answer it better.
+20. Done 2026-12-31: the service page headings stay as built, "Employer of Record
+    services", "Outsourced talent for your business" and "AI and automation for
+    small business".
