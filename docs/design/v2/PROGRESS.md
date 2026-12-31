@@ -248,6 +248,13 @@ and in-page motion.
   approved slogans didn't say what each page sells. The heading now does, and the
   slogan follows on its own line, word for word, in the desk card's text style.
   These headings were chosen for all three pages on 2026-12-31 (question 20).
+- **Enquiries are counted with the page they came from (2026-12-31, SEO plan, page
+  audit).** The form already sent its own address, which is `/contact` for most
+  visitors. The anonymous count now names the page before it, and clicks on
+  "book a call" and our email address are counted too. Nothing visible changed.
+  The page is not added to the enquiry in GoHighLevel, because that would tie
+  someone's visit to their name (question 21). Counts are in Vercel, under
+  Analytics, Events: `contact_submit` and `contact_click`.
 
 ## Questions for the founders
 
@@ -306,3 +313,7 @@ and in-page motion.
 20. Done 2026-12-31: the service page headings stay as built, "Employer of Record
     services", "Outsourced talent for your business" and "AI and automation for
     small business".
+21. Should each enquiry in GoHighLevel also show the page it came from? It would
+    link pages to actual clients, but ties a visit to a name, so the privacy
+    policy should say so first. Also confirm the Vercel plan: custom events need
+    Pro or Enterprise.

@@ -13,6 +13,7 @@ import {
 } from "@/components/sections/shared/inquiry/types";
 import type { ContactTopicId } from "@/content/contact";
 import { contactSchema, type ContactSubmission } from "@/lib/contact/schema";
+import { enquiryPage } from "@/lib/enquiry-source";
 
 const resolver = zodResolver(contactSchema) as unknown as Resolver<
   InquiryValues,
@@ -85,7 +86,7 @@ export function useInquiryForm(initialTopic: ContactTopicId) {
     }
     sendingRef.current = false;
     if (result.status === "success") {
-      track("contact_submit", { topic: form.getValues("topic") });
+      track("contact_submit", { topic: form.getValues("topic"), page: enquiryPage() });
       setStatus("success");
     } else if (result.status === "invalid") {
       setStatus("idle");
