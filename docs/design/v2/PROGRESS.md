@@ -261,6 +261,11 @@ and in-page motion.
   pages, on the paper band used by "Keep reading", under the Insights heading
   "Start with what you need to know." It sits between the questions and the
   closing band, and shows the first guide in each `serviceGuides` list.
+- **Employer of Record answers two more questions (2026-12-31, part of SEO plan
+  task 15).** "What do employers pay on top of salary in the Philippines?" and
+  "What is 13th-month pay?" repeat facts already live in the 13th-month pay
+  guide. No contribution rates, fee or start time: those still wait for payroll
+  and the founders (question 23).
 
 ## Questions for the founders
 
@@ -325,3 +330,6 @@ and in-page motion.
     Pro or Enterprise.
 22. Approve the row of three guides near the end of Home. It isn't in the
     approved design; removing it is one line in `src/app/page.tsx`.
+23. Approve the two new Employer of Record answers, on employer contributions and
+    13th-month pay. Payroll or a Philippine lawyer should check them, as well as
+    the guide they come from.
