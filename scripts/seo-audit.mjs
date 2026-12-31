@@ -7,7 +7,7 @@
  *   pnpm seo:audit [baseUrl]                            (default http://localhost:3000)
  *
  * On the live site, after a release (.github/workflows/live-site.yml):
- *   pnpm seo:audit https://behinddeskglobal.com --live [--release=<commit>]
+ *   pnpm seo:audit https://www.behinddeskglobal.com --live [--release=<commit>]
  * --live also checks that the addresses in the sitemap answer without a
  * redirect. --release first waits until the site serves that commit.
  *
@@ -98,8 +98,8 @@ async function waitForRelease(commit) {
 
 /**
  * Search engines are given the sitemap's addresses, so each should be the page
- * itself. A warning, not an error, until the founders choose the address with
- * or without www (SEO plan tasks 1 and 7); then make it `fail`.
+ * itself. If they redirect, `siteConfig.url` and the domain settings in Vercel
+ * disagree about www.
  */
 async function checkSitemapAddresses(urls) {
   const redirects = [];
@@ -112,7 +112,7 @@ async function checkSitemapAddresses(urls) {
   });
   if (redirects.length > 0) {
     const [from, to] = redirects[0];
-    warn(
+    fail(
       "/sitemap.xml",
       `${redirects.length} of ${urls.length} addresses redirect, e.g. ${from} to ${to}`,
     );

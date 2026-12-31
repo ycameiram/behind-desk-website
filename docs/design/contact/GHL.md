@@ -45,7 +45,7 @@ The payload is flat, so each key maps straight to a GHL contact field:
 | `professionalCountry` | `Philippines` | Employer of Record only; optional. |
 | `profileUrl` | `https://www.linkedin.com/in/alex` | Careers only (required there); empty otherwise. |
 | `message` | … | 10–2000 characters. |
-| `pageUrl` | `https://behinddeskglobal.com/contact?topic=eor` | The page the form was sent from, without `#…`. |
+| `pageUrl` | `https://www.behinddeskglobal.com/contact?topic=eor` | The page the form was sent from, without `#…`. |
 | `submittedAt` | `2026-12-11T08:00:00.000Z` | ISO 8601, UTC. |
 | `utm_source` | `google` | From the page URL; empty if absent. |
 | `utm_medium` | `cpc` | As above. |

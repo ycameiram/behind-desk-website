@@ -160,14 +160,14 @@ the legal pages, both built from the approved boards.
 
 ### One URL per page
 
-- Canonical URLs use the apex domain `https://behinddeskglobal.com`, no trailing slash
-  (`siteConfig.url`). Every page sets a self-referencing canonical through
+- Canonical URLs use `https://www.behinddeskglobal.com`, no trailing slash
+  (`siteConfig.url`; without `www` until 2026-12-31). Every page sets a self-referencing canonical through
   `pageMetadata`; the home page uses the root layout's.
 - A trailing slash redirects to the clean URL (`/about/` → `/about`, 308, the Next.js
   default).
 - Query strings don't create new pages for search engines: `/about?utm_source=x`
-  still declares `https://behinddeskglobal.com/about` as its canonical.
-- `www.behinddeskglobal.com` → apex is a domain setting in Vercel, not code. It is in
+  still declares `https://www.behinddeskglobal.com/about` as its canonical.
+- `behinddeskglobal.com` → `www` is a domain setting in Vercel, not code. It is in
   `LAUNCH-CHECKLIST.md`.
 - The 404 page and `/styleguide` no longer inherit the home page's canonical
   (a canonical pointing a "not found" page at the home page sends mixed signals).
@@ -281,7 +281,7 @@ and, for some types, to show richer results (breadcrumb trails, a logo, a site n
 - **Organization**, on every page from the root layout. Now built by one function
   (`organizationJsonLd` in `src/lib/seo/json-ld.tsx`) instead of a hand-written object in
   the layout. Adds:
-  - an `@id` (`https://behinddeskglobal.com/#organization`), so the Organization on
+  - an `@id` (`https://www.behinddeskglobal.com/#organization`), so the Organization on
     every page, and the provider of each Service, the publisher of each article and the
     main entity of About and Contact, are recognised as one company;
   - a **PNG logo** (`public/brand/behinddesk-logo-512.png`, 512×512, white background).
@@ -491,10 +491,9 @@ release. It works once the file is on `main`.
 
 1. **Check the live site.** Every response names its commit in an `X-Release` header
    (`src/lib/release-header.ts`). The job waits up to three minutes for the released
-   commit, then runs the SEO audit on the live pages. It also warns if the addresses in
-   the sitemap redirect. They do today: the sitemap has no `www` and the site adds it.
-   When the founders have chosen the address (SEO plan tasks 1 and 7), turn that
-   warning into an error in `checkSitemapAddresses`.
+   commit, then runs the SEO audit on the live pages. It also fails if the
+   addresses in the sitemap redirect. They did until the site's address was changed to
+   `www` (SEO plan tasks 1 and 7, 2026-12-31).
 2. **Tell IndexNow what changed.** *IndexNow* is a free way to tell Bing and some other
    search engines about changed pages; Google doesn't take part.
    `scripts/indexnow.mjs` compares the live sitemap with the one saved by the last run
@@ -502,7 +501,7 @@ release. It works once the file is on `main`.
    while the sitemap's addresses redirect, and says so in the log. The key in
    `public/` is meant to be public.
 
-To check the live site at any time: `pnpm seo:audit https://behinddeskglobal.com --live`,
+To check the live site at any time: `pnpm seo:audit https://www.behinddeskglobal.com --live`,
 or **Run workflow** on the Actions tab.
 
 ### Fixed along the way

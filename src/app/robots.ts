@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
   const indexable = isIndexableDeployment();
   return {
     rules: robotsRules(indexable),
-    ...(indexable ? { sitemap: `${siteConfig.url}/sitemap.xml`, host: siteConfig.url } : {}),
+    ...(indexable ? { sitemap: `${siteConfig.url}/sitemap.xml` } : {}),
   };
 }
