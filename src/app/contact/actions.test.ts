@@ -34,14 +34,14 @@ describe("submitContact", () => {
   it("delivers re-validated data with the client IP and a clean page URL", async () => {
     deliverContact.mockResolvedValue({ ok: true });
     const result = await submitContact(values, {
-      pageUrl: "https://behinddeskglobal.com/contact?utm_source=x#message",
+      pageUrl: "https://www.behinddeskglobal.com/contact?utm_source=x#message",
     });
     expect(result).toEqual({ status: "success" });
     const [data, context] = deliverContact.mock.calls[0]!;
     expect(data).toMatchObject({ topic: "talent", email: "alex@example.com" });
     expect(context).toMatchObject({
       ip: "198.51.100.7",
-      pageUrl: "https://behinddeskglobal.com/contact?utm_source=x",
+      pageUrl: "https://www.behinddeskglobal.com/contact?utm_source=x",
     });
   });
 

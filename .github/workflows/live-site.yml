@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE: https://behinddeskglobal.com
+  SITE: https://www.behinddeskglobal.com
 
 jobs:
   check:

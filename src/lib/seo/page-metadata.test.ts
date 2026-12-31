@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { pageMetadata } from "./page-metadata";
 
-const hashed = { url: "https://behinddeskglobal.com/opengraph-image?3e5df45f2bd5b912" };
+const hashed = { url: "https://www.behinddeskglobal.com/opengraph-image?3e5df45f2bd5b912" };
 
 const parent = (): ResolvingMetadata =>
   Promise.resolve({

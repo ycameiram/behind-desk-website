@@ -4,6 +4,7 @@ import {
   type ComponentProps,
   isValidElement,
   type ReactElement,
+  type ReactNode,
 } from "react";
 
 import { ScrollFadeRow } from "@/components/ui/scroll-fade-row";
@@ -15,10 +16,35 @@ import { articleBodyCopy } from "@/content/insights";
  * are column headers; the first cell of each body row becomes a row header.
  */
 
+type Parent = ReactElement<{ children?: ReactNode }>;
+
+/** The elements directly inside a node, without the line breaks MDX leaves. */
+const elementsIn = (node: ReactNode) =>
+  Children.toArray(node).filter((child): child is Parent => isValidElement(child));
+
+const textOf = (node: ReactNode): string =>
+  Children.toArray(node)
+    .map((child) =>
+      isValidElement(child) ? textOf((child as Parent).props.children) : String(child),
+    )
+    .join("");
+
+/** The first cell of each body row: what names this table among others. */
+const rowNames = (table: ReactNode) =>
+  elementsIn(table)
+    .filter((part) => part.type === "tbody")
+    .flatMap((body) => elementsIn(body.props.children))
+    .map((row) => textOf(elementsIn(row.props.children)[0]).trim())
+    .filter(Boolean);
+
 export function MdxTable(props: ComponentProps<"table">) {
   return (
     <div className="mb-7 overflow-hidden rounded-card-sm border border-line">
-      <ScrollFadeRow role="region" aria-label={articleBodyCopy.tableLabel} tabIndex={0}>
+      <ScrollFadeRow
+        role="region"
+        aria-label={articleBodyCopy.tableLabel(rowNames(props.children))}
+        tabIndex={0}
+      >
         <table
           className="w-full min-w-[560px] border-collapse text-left text-sm leading-[1.5]"
           {...props}

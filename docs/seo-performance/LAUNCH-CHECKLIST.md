@@ -6,12 +6,12 @@ go. Terms are explained where they first appear.
 ## 1. Domain (before launch)
 
 - [ ] In Vercel → Project → Settings → Domains, add both `behinddeskglobal.com` and
-      `www.behinddeskglobal.com`, and set `www` to **redirect** (308) to the apex
-      (the bare domain without `www`) `behinddeskglobal.com`. The site's canonical URLs
-      all use the apex, so search engines see one version of each page.
-- [ ] In Vercel → Settings → Environment Variables, check that `NEXT_PUBLIC_SITE_URL`
-      is `https://behinddeskglobal.com` for Production (no trailing slash), and that
+      `www.behinddeskglobal.com`, and set the one without `www` to **redirect** (308) to
+      `www.behinddeskglobal.com`. The site's canonical URLs all use `www`, so search
+      engines see one version of each page. (Already set up this way on 2026-12-31.)
+- [ ] In Vercel → Settings → Environment Variables, check that
       `GHL_WEBHOOK_URL` is set (contact form; see `docs/design/contact/GHL.md`).
+      `NEXT_PUBLIC_SITE_URL` is no longer used and can be deleted if it is there.
 - [ ] If the old static site is hosted elsewhere, point the domain's DNS at Vercel and
       retire the old host. The old page addresses (`/index.html`, `/privacy.html`,
       `/terms.html`, `/security.html`, `/onboarding.html`) already redirect permanently
@@ -22,15 +22,15 @@ go. Terms are explained where they first appear.
 
 ## 2. First production deploy (day one)
 
-- [ ] `https://behinddeskglobal.com/robots.txt` says `Allow: /` and lists the sitemap.
+- [ ] `https://www.behinddeskglobal.com/robots.txt` says `Allow: /` and lists the sitemap.
       Any preview URL's robots.txt says `Disallow: /` (previews must never be indexed).
-- [ ] `https://behinddeskglobal.com/sitemap.xml` lists the 10 main pages, the published
+- [ ] `https://www.behinddeskglobal.com/sitemap.xml` lists the 10 main pages, the published
       articles and the topic pages that have articles.
-- [ ] `https://www.behinddeskglobal.com/about` redirects to
-      `https://behinddeskglobal.com/about`.
-- [ ] `https://behinddeskglobal.com/privacy.html` redirects to `/privacy`.
+- [ ] `https://behinddeskglobal.com/about` redirects to
+      `https://www.behinddeskglobal.com/about`.
+- [ ] `https://www.behinddeskglobal.com/privacy.html` redirects to `/privacy`.
 - [ ] An unknown address, e.g. `/not-a-page`, shows "We couldn't find that page".
-- [ ] Run `curl -I https://behinddeskglobal.com/` (or securityheaders.com) and check the
+- [ ] Run `curl -I https://www.behinddeskglobal.com/` (or securityheaders.com) and check the
       security headers listed in `REPORT.md`, phase 6.
 - [ ] Share the home page and one article in a private LinkedIn or Slack message: the
       preview card should show the navy BehindDesk card with the page's title.
@@ -53,7 +53,7 @@ indexing problems, and Core Web Vitals (speed measured on real visitors' devices
       `behinddeskglobal.com` and verify it with the DNS TXT record Google gives you (add
       it at the domain registrar). A Domain property covers `www`, the apex and
       `http`/`https` in one place.
-- [ ] Sitemaps → submit `https://behinddeskglobal.com/sitemap.xml`.
+- [ ] Sitemaps → submit `https://www.behinddeskglobal.com/sitemap.xml`.
 - [ ] URL Inspection → inspect `/` and `/employer-of-record` → **Request indexing**.
 - [ ] Add both founders as owners (Settings → Users and permissions), so access doesn't
       depend on one person.

@@ -401,3 +401,11 @@ review, see `content/insights/REVIEW.md`).
   open them as before, and the articles themselves stay in search. Each page
   comes back by itself when its topic has a second article
   (`isTopicSearchable` in `src/lib/insights/queries.ts`).
+- **Comparison guide, saved as a draft (2026-12-31, SEO plan task 24).**
+  `zapier-make-or-n8n.mdx` is an ordinary article, so it needs no new design.
+  It quotes no prices: they change, and Make's pricing page could not be
+  checked. Instead it counts one workflow by each tool's own billing rules.
+  It stays a draft until a founder approves it; what to check and how to
+  publish it are in `content/insights/REVIEW.md`. The other pages in that part
+  of the SEO plan wait on founder answers and buyer calls (tasks 22, 23 and
+  26) or real openings (27).

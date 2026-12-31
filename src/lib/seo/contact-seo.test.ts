@@ -73,7 +73,7 @@ describe("/contact metadata", () => {
   const parent = (): ResolvingMetadata =>
     Promise.resolve({
       title: { absolute: "BehindDesk Global", template: "%s | BehindDesk Global" },
-      openGraph: { images: [{ url: "https://behinddeskglobal.com/opengraph-image?x" }] },
+      openGraph: { images: [{ url: "https://www.behinddeskglobal.com/opengraph-image?x" }] },
     } as unknown as ResolvedMetadata);
 
   it("uses the contact search title, canonical /contact, with OG and Twitter from the helpers", async () => {

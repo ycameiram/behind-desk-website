@@ -53,7 +53,7 @@ async function blocker(urls) {
   const { host } = new URL(urls[0]);
   const page = await fetch(urls[0], { redirect: "manual" });
   if (page.status !== 200) {
-    return `${urls[0]} answers ${page.status}, so ${host} is not the address search engines see (SEO plan task 7)`;
+    return `${urls[0]} answers ${page.status}, so ${host} is not the address search engines see`;
   }
   const keyFile = await fetch(`https://${host}/${INDEXNOW_KEY}.txt`, { redirect: "manual" });
   if (keyFile.status !== 200 || (await keyFile.text()).trim() !== INDEXNOW_KEY) {

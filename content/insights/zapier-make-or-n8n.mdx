@@ -1,0 +1,126 @@
+---
+title: "Zapier, Make or n8n: which suits a small business?"
+tag: "Automation"
+category: "automation"
+excerpt: "What each tool charges for, one workflow counted three ways, and how to choose."
+seoTitle: "Zapier vs Make vs n8n for small business"
+seoDescription: "Zapier, Make and n8n compared for a small business: what each one charges for, the same workflow counted three ways, and five questions to help you choose."
+date: "2026-12-31"
+image: "/images/interim/v2-about-discussion.jpg"
+imageAlt: "Four BehindDesk professionals laughing together over a laptop"
+disclaimer: "general"
+sources:
+  - title: "Zapier: How is task usage measured in Zapier?"
+    url: "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier"
+  - title: "Zapier: Loop your Classic Zap actions"
+    url: "https://help.zapier.com/hc/en-us/articles/8496106701453-Loop-your-Classic-Zap-actions"
+  - title: "Zapier: Plans and pricing"
+    url: "https://zapier.com/pricing"
+  - title: "Make: How features use credits"
+    url: "https://help.make.com/how-features-use-credits"
+  - title: "Make: Operations"
+    url: "https://help.make.com/operations"
+  - title: "n8n: Plans and pricing"
+    url: "https://n8n.io/pricing/"
+  - title: "n8n: Choose how to use n8n"
+    url: "https://docs.n8n.io/choose-how-to-use-n8n"
+  - title: "n8n: Community license"
+    url: "https://docs.n8n.io/n8n-community-license"
+  - title: "n8n: n8n vs Make (hosting comparison, written by n8n)"
+    url: "https://n8n.io/vs/make/"
+  - title: "n8n: n8n vs Zapier (hosting comparison, written by n8n)"
+    url: "https://n8n.io/vs/zapier/"
+related:
+  - "five-workflows-to-automate-first"
+  - "ai-assistants-human-in-the-loop"
+draft: true
+---
+
+Zapier, Make and n8n do the same basic job. Something happens in one app, such as a new enquiry, and the tool carries out the next steps in your other apps. For a small business, the differences that matter are what each one charges for, where it runs, and who will look after it.
+
+## The short answer
+
+- **Zapier** suits a few simple workflows, looked after by someone who isn't technical.
+- **Make** suits workflows that split into several paths, looked after by someone happy to learn how it counts usage.
+- **n8n** suits workflows with many steps, or a business that wants to run the tool on its own server and has the technical help to do it.
+
+This is our reading of how the three work. All three are on our list of [tools we can work with](/ai-automation).
+
+<Callout tone="note">
+We checked each company's own pages on 31 December 2026. We don't quote prices, because they change and depend on your currency and plan. The pricing pages for [Zapier](https://zapier.com/pricing), [Make](https://www.make.com/en/pricing) and [n8n](https://n8n.io/pricing/) have the current figures.
+</Callout>
+
+## What each one charges for
+
+This is the biggest difference, and the easiest to miss.
+
+- **Zapier counts tasks.** A task is an action that succeeds, such as adding a contact or sending an email. The trigger that starts the workflow is free, and so are filters and paths.
+- **Make counts credits.** For most apps, each step uses one credit each time it runs. The trigger uses one when it finds something new, and none when it doesn't. Filters and routers are free.
+- **n8n counts executions.** One execution is one run of the whole workflow, however many steps it has.
+
+## One workflow, counted three ways
+
+Say a new enquiry arrives through your website form. A filter removes spam, then the workflow:
+
+1. adds the person to your CRM
+2. sends them an acknowledgement
+3. alerts your team in chat
+4. creates a follow-up task
+
+|                         | Zapier    | Make               | n8n            |
+| ----------------------- | --------- | ------------------ | -------------- |
+| One enquiry             | 4 tasks   | 5 credits          | 1 execution    |
+| 200 enquiries a month   | 800 tasks | Up to 1,000 credits | 200 executions |
+
+Make's figure is one higher because its trigger counts. It can come out lower: if one check finds several enquiries, the trigger still uses only one credit.
+
+These numbers can't be compared directly, because a task, a credit and an execution don't cost the same. Work out your own monthly count for each tool, then look up that amount on its pricing page.
+
+<KeyTakeaway>
+Count your busiest workflow before you compare prices. The number of steps matters most on Zapier and Make. The number of runs matters most on n8n.
+</KeyTakeaway>
+
+### Three things that change the count
+
+- **Workflows on a timer.** An n8n workflow set to run every five minutes runs 288 times a day, or 8,640 times in 30 days, even when there is nothing to do. Zapier doesn't charge for checking, and Make doesn't when a check finds nothing.
+- **Lists.** On Zapier and Make, a step that handles 50 rows one at a time counts 50 times. On n8n it is still one execution.
+- **AI steps.** Zapier's rate depends on the AI model you choose. Make adds credits for the amount of text processed when you use its own AI provider.
+
+## Side by side
+
+|                              | Zapier                              | Make                                  | n8n                                         |
+| ---------------------------- | ----------------------------------- | ------------------------------------- | ------------------------------------------- |
+| Counts                       | Successful actions                  | Steps that run                        | Whole runs                                  |
+| Free option                  | Free plan, with one action per workflow | Free plan                         | Free if you host it yourself; free trial on n8n's cloud |
+| Where it runs                | Zapier's cloud                      | Make's cloud                          | n8n's cloud or your own server              |
+| Who keeps it running         | Zapier                              | Make                                  | n8n on its cloud; you on your own server    |
+
+The enquiry example has four actions, so it needs a paid Zapier plan.
+
+## Is n8n really free?
+
+The software can be. n8n's Community edition costs nothing to run on your own server for your own internal business use. You still pay for the server, and someone has to install it, update it and keep it secure. n8n's own advice is to choose its cloud version if you don't have technical expertise.
+
+If nobody in your business would notice a failed update, treat self-hosting as a cost, not a saving.
+
+## How to choose
+
+1. **Do your apps connect?** Check each tool's app list for the exact apps you use, and for the exact action you need in them.
+2. **How many steps, and how often?** Many steps in each run favours n8n. A few steps favours Zapier or Make.
+3. **Does the workflow branch?** All three can send work down different paths. Build your most complicated one in a trial and see which you can still follow a week later.
+4. **Must it run on your own server?** Of the three, only n8n can.
+5. **Who will look after it?** Choose the tool that person can open, understand and fix.
+
+Moving between tools usually means building each workflow again, so test one real workflow before you commit.
+
+## What matters more than the tool
+
+A clear process works in any of the three. An unclear one fails in all of them. Write the steps down first, give the workflow an owner, and make sure someone is told when it breaks. If you haven't picked a workflow yet, start with [five workflows a small team can automate first](/insights/five-workflows-to-automate-first).
+
+Some steps should wait for a person whichever tool you choose. Our guide to [AI assistants with a human in the loop](/insights/ai-assistants-human-in-the-loop) covers which ones.
+
+<InlineCta
+  href="/ai-automation"
+  label="See how we work"
+  text="Not sure which tool fits? We'll review a process with you and recommend one workflow to automate first."
+/>

@@ -1,6 +1,6 @@
 # Insights: review checklist before publishing
 
-All seven articles are published (see the two founder decisions below). The unticked items are still open: work through them and correct the live articles if anything is wrong. Facts were checked against the sources listed in each file's frontmatter on 11 December 2026. Laws and advisories change, so re-check anything dated before you publish.
+Seven of the eight articles are published (see the two founder decisions below); `zapier-make-or-n8n.mdx` is a draft waiting for approval. The unticked items are still open: work through them and correct the live articles if anything is wrong. Facts were checked against the sources listed in each file's frontmatter on 11 December 2026. Laws and advisories change, so re-check anything dated before you publish.
 
 `legal` = needs a lawyer's review before `draft: false`.
 
@@ -63,6 +63,20 @@ The founder approved publishing two articles on 2026-12-12.
 ## five-workflows-to-automate-first.mdx (`none`)
 
 - [ ] Check the examples match the tools and services you offer
+
+## zapier-make-or-n8n.mdx (`general`, draft)
+
+Facts checked on 31 December 2026 against the pages in its `sources`. Make's pricing page blocks automated visits, so Make's facts come from its help centre. That n8n is the only one you can host yourself comes from n8n's own comparison pages.
+
+- [ ] A founder approves the text, above all "The short answer", which is our own judgement
+- [ ] Founders confirm we work with all three tools
+- [ ] Founders say whether we have a partner or affiliate deal with any of them. If so, the guide must say it
+- [ ] Re-check the counting rules and the "checked on" date if it is published after January 2027
+
+To publish it:
+
+1. Set `draft: false` and `date` to the day it goes live.
+2. Add `"zapier-make-or-n8n"` to `serviceGuides.automation` in `src/content/insights.ts`, so AI & Automation links to it.
 
 ## working-well-with-a-filipino-professional.mdx (`general`)
 

@@ -14,7 +14,6 @@ export const servedCountries = [
 
 export type ServedCountryCode = (typeof servedCountries)[number]["code"];
 
-const DEFAULT_SITE_URL = "https://behinddeskglobal.com";
 const DEFAULT_CALENDLY_URL = "https://calendly.com/hello-behinddeskglobal/30min";
 
 export const siteConfig = {
@@ -22,7 +21,12 @@ export const siteConfig = {
   shortName: "BehindDesk",
   description:
     "Skilled professionals, AI and automation, and Employer of Record support for growing businesses in Australia, the US, Canada, the UK, the Philippines and worldwide.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, ""),
+  /**
+   * The one address search engines are given: the one the domain settings in
+   * Vercel serve, which the address without www redirects to. Kept in code only,
+   * so a saved setting can't disagree with it.
+   */
+  url: "https://www.behinddeskglobal.com",
   email: "hello@behinddeskglobal.com",
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || DEFAULT_CALENDLY_URL,
   servedCountries,

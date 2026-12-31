@@ -33,7 +33,8 @@ const submission: ContactSubmission = {
   startedAt: NOW - 60_000,
 };
 
-const pageUrl = "https://behinddeskglobal.com/contact?topic=eor&utm_source=google&utm_medium=cpc";
+const pageUrl =
+  "https://www.behinddeskglobal.com/contact?topic=eor&utm_source=google&utm_medium=cpc";
 
 /** Each test uses its own IP so the shared limiter never interferes. */
 let ipCounter = 0;

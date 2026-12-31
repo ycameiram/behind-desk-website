@@ -9,7 +9,7 @@ import type { ApplicationSubmission } from "@/lib/careers/schema";
 
 const NOW = Date.parse("2026-12-23T08:00:00.000Z");
 const SHEET = "https://script.google.example/macros/s/abc/exec";
-const pageUrl = "https://behinddeskglobal.com/careers";
+const pageUrl = "https://www.behinddeskglobal.com/careers";
 
 const submission: ApplicationSubmission = {
   name: "Maria Santos",

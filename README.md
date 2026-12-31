@@ -1,6 +1,6 @@
 # BehindDesk Global website
 
-Next.js (App Router) site for [behinddeskglobal.com](https://behinddeskglobal.com), deployed on Vercel.
+Next.js (App Router) site for [www.behinddeskglobal.com](https://www.behinddeskglobal.com), deployed on Vercel.
 
 > The repository is **public**. Never commit secrets. Use `.env.local` (git-ignored) and Vercel environment variables.
 
@@ -36,7 +36,6 @@ First e2e run: `pnpm exec playwright install chromium`.
 
 | Name                       | Exposure    | Purpose                                                                    |
 | -------------------------- | ----------- | -------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`     | public      | Canonical URL, `metadataBase`, sitemap                                     |
 | `NEXT_PUBLIC_CALENDLY_URL` | public      | Booking link                                                               |
 | `GHL_WEBHOOK_URL`          | server only | Lead webhook. Never prefix with `NEXT_PUBLIC_`, only read from server code |
 

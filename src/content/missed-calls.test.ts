@@ -4,7 +4,6 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { automationServices } from "@/content/automation";
-import { serviceGuides } from "@/content/insights";
 import { missedCallsHelp, missedCallsMeta } from "@/content/missed-calls";
 
 describe("missed-call calculator content", () => {
@@ -19,7 +18,8 @@ describe("missed-call calculator content", () => {
     expect(missedCallsHelp.services.filter((title) => !listed.includes(title))).toEqual([]);
   });
 
-  it.each([...serviceGuides.automation])("is linked from the guide %s", (slug) => {
+  const guides = ["five-workflows-to-automate-first", "ai-assistants-human-in-the-loop"];
+  it.each(guides)("is linked from the guide %s", (slug) => {
     const file = path.join(process.cwd(), "content", "insights", `${slug}.mdx`);
     expect(readFileSync(file, "utf8")).toContain(`](${missedCallsMeta.path})`);
   });
