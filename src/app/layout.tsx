@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
+import { EnquirySource } from "@/components/layout/enquiry-source";
 import { Header } from "@/components/layout/Header";
 import { HeaderScrollProvider } from "@/components/layout/header-scroll";
 import { MotionProvider } from "@/components/motion/motion-provider";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </HeaderScrollProvider>
         </MotionProvider>
+        <EnquirySource callUrl={siteConfig.calendlyUrl} email={siteConfig.email} />
         {/* These scripts only exist on Vercel; skip them elsewhere so the
             console stays clean on other hosts and local production runs. */}
         {process.env.VERCEL ? (
