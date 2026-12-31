@@ -56,6 +56,9 @@ The founder approved publishing two articles on 2026-12-12.
 
 ## introducing-behinddesk-global.mdx (`none`, published 2026-12-12)
 
+Corrected on 2026-12-31: it said "Our EOR fee is published on our website", which isn't true. It now says "We confirm our EOR fee in writing", as the Employer of Record page does. If the founders decide to show the fee, change it back.
+
+- [ ] Founders confirm that "salary and employment costs are billed at cost" is right
 - [ ] Founders approve the story, which is taken from the About page
 - [ ] Decide whether to add the founding year once `siteConfig.founded` is set
 - [ ] Decide whether to mention the faith statement (currently left out)
