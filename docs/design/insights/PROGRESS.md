@@ -409,3 +409,9 @@ review, see `content/insights/REVIEW.md`).
   publish it are in `content/insights/REVIEW.md`. The other pages in that part
   of the SEO plan wait on founder answers and buyer calls (tasks 22, 23 and
   26) or real openings (27).
+- **Hiring guide, saved as a draft (2026-12-31, SEO plan task 26).**
+  `job-board-or-managed-hiring.mdx` compares OnlineJobs.ph with a managed
+  provider. It needed only public facts, so it was written before the buyer
+  calls that the rest of the task waits for; it stays a draft either way.
+  It says we sell managed hiring, and quotes OnlineJobs.ph's prices with the
+  date they were read. What to check is in `content/insights/REVIEW.md`.

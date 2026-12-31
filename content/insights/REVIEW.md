@@ -1,6 +1,6 @@
 # Insights: review checklist before publishing
 
-Seven of the eight articles are published (see the two founder decisions below); `zapier-make-or-n8n.mdx` is a draft waiting for approval. The unticked items are still open: work through them and correct the live articles if anything is wrong. Facts were checked against the sources listed in each file's frontmatter on 11 December 2026. Laws and advisories change, so re-check anything dated before you publish.
+Seven of the nine articles are published (see the two founder decisions below); `zapier-make-or-n8n.mdx` and `job-board-or-managed-hiring.mdx` are drafts waiting for approval. The unticked items are still open: work through them and correct the live articles if anything is wrong. Facts were checked against the sources listed in each file's frontmatter on 11 December 2026. Laws and advisories change, so re-check anything dated before you publish.
 
 `legal` = needs a lawyer's review before `draft: false`.
 
@@ -77,6 +77,22 @@ To publish it:
 
 1. Set `draft: false` and `date` to the day it goes live.
 2. Add `"zapier-make-or-n8n"` to `serviceGuides.automation` in `src/content/insights.ts`, so AI & Automation links to it.
+
+## job-board-or-managed-hiring.mdx (`legal`, draft)
+
+Facts about OnlineJobs.ph were read on its own pages on 31 December 2026, including the answers that open when you choose a question. The hours in "Count your own hours" are our own example, not a measurement.
+
+- [ ] A founder approves the text, and is happy to name OnlineJobs.ph
+- [ ] Founders check we can answer the six questions under "If you use a provider" ourselves, above all who employs the person and how much of the fee reaches them. Readers will ask us
+- [ ] A lawyer checks "The question both routes leave you with"
+- [ ] Re-check OnlineJobs.ph's prices, limits and terms on the day it is published, and update "read on 31 December 2026"
+
+To publish it:
+
+1. Set `draft: false` and `date` to the day it goes live.
+2. Add `"job-board-or-managed-hiring"` to `serviceGuides.talent` in `src/content/insights.ts`, so Talent Solutions links to it.
+
+The "Outsourcing & talent" topic page then returns to search by itself, because it will have two articles.
 
 ## working-well-with-a-filipino-professional.mdx (`general`)
 
