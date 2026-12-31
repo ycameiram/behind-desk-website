@@ -30,6 +30,8 @@ type PhotoHeroProps = {
   /** Small line above the heading. */
   label?: ReactNode;
   heading: ReactNode;
+  /** The slogan, when the heading names the service instead. */
+  tagline?: string;
   lead?: string;
   primary?: Action;
   secondary?: Action;
@@ -52,13 +54,14 @@ const tones = {
 } as const;
 
 /**
- * Page opening: headline, one sentence and up to two actions beside a tall photo
+ * Page opening: headline, optional slogan, one sentence and up to two actions beside a tall photo
  * that stands on the gold desk line (a cutout stands on it whole). Text first
  * on phones.
  */
 export function PhotoHero({
   label,
   heading,
+  tagline,
   lead,
   primary,
   secondary,
@@ -79,6 +82,16 @@ export function PhotoHero({
             <Rise index={0}>
               {label}
               <h1 className={cn(!navy && "text-navy", headingClassName)}>{heading}</h1>
+              {tagline && (
+                <p
+                  className={cn(
+                    "mt-4 max-w-[620px] font-serif text-[clamp(1.375rem,2vw,1.75rem)] leading-[1.22]",
+                    !navy && "text-navy",
+                  )}
+                >
+                  {tagline}
+                </p>
+              )}
             </Rise>
             {lead && (
               <Rise index={1}>
