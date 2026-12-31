@@ -1,43 +1,50 @@
 # Performance budget
 
-A *performance budget* is a ceiling on how heavy a page may get. Each limit below is
+A _performance budget_ is a ceiling on how heavy a page may get. Each limit below is
 the final measurement of this work (December 2026) **plus 10%**. Going over a limit
 doesn't break anything, but it means a change made the site heavier, and someone should
 decide on purpose whether that's worth it.
 
 ## Speed targets (every page, mobile)
 
-| Measure | Target | What it means |
-| --- | --- | --- |
-| Lighthouse Performance | 90 or more | Overall speed score on a mid-range phone on slow 4G |
-| LCP (Largest Contentful Paint) | 2.5 s or less | When the main photo or heading appears |
-| CLS (Cumulative Layout Shift) | 0.1 or less | How much the page jumps while loading |
-| TBT (Total Blocking Time) | 200 ms or less | How long the phone is too busy to react to a tap |
+| Measure                        | Target         | What it means                                       |
+| ------------------------------ | -------------- | --------------------------------------------------- |
+| Lighthouse Performance         | 90 or more     | Overall speed score on a mid-range phone on slow 4G |
+| LCP (Largest Contentful Paint) | 2.5 s or less  | When the main photo or heading appears              |
+| CLS (Cumulative Layout Shift)  | 0.1 or less    | How much the page jumps while loading               |
+| TBT (Total Blocking Time)      | 200 ms or less | How long the phone is too busy to react to a tap    |
 
 Desktop: 95 or more in every Lighthouse category.
 
 ## JavaScript per page
 
-*First-load JS* is the program code a visitor downloads before the page responds,
+_First-load JS_ is the program code a visitor downloads before the page responds,
 compressed. Measured with Next.js's bundle analyzer, the same way as in
 `BASELINE.md`. About 290 KB of it is shared by every page (mostly the Next.js and
 React framework, about 210 KB); the rest is the page's own interactive parts.
 
-| Page | Measured (KB) | Budget (KB) | Main page-specific code |
-| --- | --- | --- | --- |
-| Every page (shared part) | 289.6 | 319 | framework, animation library, mobile menu |
-| `/` | 342.6 | 377 | roadmap |
-| `/employer-of-record` | 392.6 | 432 | calculator, comparison, roadmap |
-| `/talent-solutions` | 375.7 | 413 | expertise filter |
-| `/ai-automation` | 400.4 | 440 | finder, process, use cases, live workflow |
-| `/about` | 293.4 | 323 | |
-| `/insights` | 301.6 | 332 | search and filters |
-| `/insights/topic/*` | 299.0 | 329 | |
-| `/insights/*` (article) | 309.5 | 340 | table of contents |
-| `/contact` | 370.9 | 408 | form and validation |
-| `/privacy`, `/terms`, `/security` | 293.0 | 322 | table of contents, print button |
-| 404 page | 289.6 | 319 | |
-| Animation features loaded after the page is ready | 52.1 | 57 | |
+| Page                                              | Measured (KB) | Budget (KB) | Main page-specific code                   |
+| ------------------------------------------------- | ------------- | ----------- | ----------------------------------------- |
+| Every page (shared part)                          | 289.6         | 319         | framework, animation library, mobile menu |
+| `/`                                               | 342.6         | 377         | roadmap                                   |
+| `/employer-of-record`                             | 392.6         | 432         | calculator, comparison, roadmap           |
+| `/talent-solutions`                               | 375.7         | 413         | expertise filter                          |
+| `/ai-automation`                                  | 400.4         | 440         | finder, process, use cases, live workflow |
+| `/about`                                          | 293.4         | 323         |                                           |
+| `/careers` (added 2026-12-31)                     | 351.0         | 386         | application form                          |
+| `/insights`                                       | 301.6         | 332         | search and filters                        |
+| `/insights/topic/*`                               | 299.0         | 329         |                                           |
+| `/insights/*` (article)                           | 309.5         | 340         | table of contents                         |
+| `/contact`                                        | 370.9         | 408         | form and validation                       |
+| `/privacy`, `/terms`, `/security`                 | 293.0         | 322         | table of contents, print button           |
+| 404 page                                          | 289.6         | 319         |                                           |
+| Animation features loaded after the page is ready | 52.1          | 57          |                                           |
+
+`/careers` was 521.9 KB until its dropdowns (react-aria, about 100 KB), phone rules
+and form checks (libphonenumber-js and zod, about 69 KB) were moved to load near the
+form. To keep it that way, page code imports the dropdown from `ui/search-select`,
+never `ui/search-select-control`, and the country list from `lib/phone-country`,
+never `lib/phone`.
 
 How to check:
 
@@ -58,27 +65,28 @@ Lighthouse's JavaScript number is higher than the table above for some pages bec
 it also counts code the browser fetches in the background for pages the visitor is
 likely to open next (Next.js prefetches visible links).
 
-| Page | JavaScript (KB) | Fonts (KB) | Images (KB) |
-| --- | --- | --- | --- |
-| `/` | 390 | 296 | 30 |
-| `/employer-of-record` | 368 | 380 | 21 |
-| `/talent-solutions` | 353 | 296 | 23 |
-| `/ai-automation` | 371 | 296 | 2 |
-| `/about` | 303 | 296 | 38 |
-| `/insights` | 333 | 296 | 32 |
-| `/contact` | 361 | 296 | 3 |
-| `/privacy` | 303 | 296 | 2 |
+| Page                          | JavaScript (KB) | Fonts (KB) | Images (KB) |
+| ----------------------------- | --------------- | ---------- | ----------- |
+| `/`                           | 390             | 296        | 30          |
+| `/employer-of-record`         | 368             | 380        | 21          |
+| `/talent-solutions`           | 353             | 296        | 23          |
+| `/ai-automation`              | 371             | 296        | 2           |
+| `/about`                      | 303             | 296        | 38          |
+| `/careers` (added 2026-12-31) | 333             | 296        | 50          |
+| `/insights`                   | 333             | 296        | 32          |
+| `/contact`                    | 361             | 296        | 3           |
+| `/privacy`                    | 303             | 296        | 2           |
 
 `/employer-of-record` downloads one extra font file (83 KB) because the calculator
 shows the peso sign (₱).
 
 Budgets, checked automatically by Lighthouse CI as warnings (`lighthouserc.json`):
 
-| Resource | Largest measured | Budget |
-| --- | --- | --- |
-| JavaScript | 390 KB | 429 KB |
-| Fonts | 380 KB | 418 KB |
-| Images | 38 KB | 300 KB (one hero photo; photos are not meant to grow, but 42 KB would be too tight to be useful) |
+| Resource   | Largest measured | Budget                                                                                           |
+| ---------- | ---------------- | ------------------------------------------------------------------------------------------------ |
+| JavaScript | 390 KB           | 429 KB                                                                                           |
+| Fonts      | 380 KB           | 418 KB                                                                                           |
+| Images     | 38 KB            | 300 KB (one hero photo; photos are not meant to grow, but 42 KB would be too tight to be useful) |
 
 ## Rules that keep the budget
 

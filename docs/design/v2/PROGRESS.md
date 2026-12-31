@@ -261,6 +261,12 @@ and in-page motion.
   pages, on the paper band used by "Keep reading", under the Insights heading
   "Start with what you need to know." It sits between the questions and the
   closing band, and shows the first guide in each `serviceGuides` list.
+- **Careers downloads a third less code up front (2026-12-31).** It was the
+  heaviest page, and the only one over the JavaScript limit in `BUDGET.md`. The
+  dropdowns, the phone rules and the form checks now download when a visitor
+  comes within about a screen of the form. Nothing looks different. A dropdown
+  pressed early opens as soon as it is ready. If the checks can't download,
+  the applicant can still go on, and the server checks everything as before.
 
 ## Questions for the founders
 

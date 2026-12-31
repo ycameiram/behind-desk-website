@@ -22,15 +22,3 @@ export function AriaError({ message }: { message?: string }) {
 /** The floating panel under a picker button. */
 export const popoverClass =
   "rounded-button border border-control bg-white shadow-float outline-none data-entering:animate-in data-entering:fade-in";
-
-/** Focuses a field by id, or the first control inside it (for pickers). */
-export function focusField(id: string): void {
-  const element = document.getElementById(id);
-  if (!element) return;
-  const target = element.matches("input, textarea, button")
-    ? element
-    : element.querySelector<HTMLElement>(
-        "input:not([type=hidden]):not([tabindex='-1']), textarea, button, [role=spinbutton]",
-      );
-  target?.focus();
-}

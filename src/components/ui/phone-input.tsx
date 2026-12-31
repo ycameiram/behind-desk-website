@@ -5,7 +5,7 @@ import { useMemo, type Ref } from "react";
 import { controlClass, Field } from "@/components/ui/field";
 import { Flag } from "@/components/ui/flag";
 import { SearchSelect, type SearchSelectSection } from "@/components/ui/search-select";
-import { isPhoneCountry, phoneCountries } from "@/lib/phone";
+import { isPhoneCountry, phoneCountries } from "@/lib/phone-country";
 
 export type PhoneValue = { country: string; number: string };
 
@@ -26,11 +26,10 @@ type PhoneInputProps = {
 /** A country-code picker with flags beside the phone number. */
 export function PhoneInput(props: PhoneInputProps) {
   const { id, label, hint, error, value, onChange, onBlur, inputRef, copy, className } = props;
-  const countries = phoneCountries();
   const sections = useMemo<SearchSelectSection[]>(
     () => [
       {
-        items: countries.map((c) => ({
+        items: phoneCountries.map((c) => ({
           key: c.code,
           textValue: `${c.name} +${c.callingCode}`,
           content: (
@@ -43,7 +42,7 @@ export function PhoneInput(props: PhoneInputProps) {
         })),
       },
     ],
-    [countries],
+    [],
   );
 
   return (
@@ -63,7 +62,7 @@ export function PhoneInput(props: PhoneInputProps) {
               if (country) onChange({ ...value, country });
             }}
             renderValue={(key) => {
-              const country = countries.find((c) => c.code === key);
+              const country = phoneCountries.find((c) => c.code === key);
               if (!country || !isPhoneCountry(key)) return key;
               return (
                 <span className="flex items-center gap-2 tabular-nums">
