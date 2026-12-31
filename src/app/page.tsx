@@ -3,6 +3,7 @@ import { ClosingBand } from "@/components/patterns/closing-band";
 import { FaqSection } from "@/components/patterns/faq-section";
 import { HomeDesk } from "@/components/sections/home/desk";
 import { HomeDivisions } from "@/components/sections/home/divisions";
+import { HomeGuides } from "@/components/sections/home/guides";
 import { HomeHero } from "@/components/sections/home/hero";
 import { HomeNetwork } from "@/components/sections/home/network";
 import { HomeWorld } from "@/components/sections/home/world";
@@ -33,6 +34,7 @@ export default function HomePage() {
       <HomeWorld />
       <HomeNetwork />
       <FaqSection id="home-faq" {...homeFaq} />
+      <HomeGuides />
       <ClosingBand id="home-closing" {...homeClosing} />
     </PageTransition>
   );

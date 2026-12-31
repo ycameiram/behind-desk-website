@@ -255,6 +255,12 @@ and in-page motion.
   The page is not added to the enquiry in GoHighLevel, because that would tie
   someone's visit to their name (question 21). Counts are in Vercel, under
   Analytics, Events: `contact_submit` and `contact_click`.
+- **Home links to one guide per service (2026-12-31, SEO plan, page audit).** Home
+  linked to the Insights page but to no guide. The approved Home design has no
+  such section, so this reuses what exists: the guide cards from the service
+  pages, on the paper band used by "Keep reading", under the Insights heading
+  "Start with what you need to know." It sits between the questions and the
+  closing band, and shows the first guide in each `serviceGuides` list.
 
 ## Questions for the founders
 
@@ -317,3 +323,5 @@ and in-page motion.
     link pages to actual clients, but ties a visit to a name, so the privacy
     policy should say so first. Also confirm the Vercel plan: custom events need
     Pro or Enterprise.
+22. Approve the row of three guides near the end of Home. It isn't in the
+    approved design; removing it is one line in `src/app/page.tsx`.
