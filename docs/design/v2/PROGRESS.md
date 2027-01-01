@@ -320,6 +320,21 @@ and in-page motion.
     The "Updated" dates stay as they were, because no facts were rechecked.
   - **A test** fails if a service page isn't linked from at least one live guide.
 
+- **SEO phase 15: search listings (2027-01-01).** The v2 rebuild had replaced the titles
+  tuned for search, so Employer of Record and Talent Solutions no longer named the
+  Philippines. Only what search results and share cards show has changed; nothing visible
+  on a page has. A test keeps the wording.
+
+  | Page | Title before | Title now |
+  | --- | --- | --- |
+  | Home | BehindDesk Global: Talent, AI & Automation, EOR | BehindDesk Global: Filipino Talent, AI & Automation, EOR |
+  | Employer of Record | Employer of Record Services | Employer of Record in the Philippines |
+  | Talent Solutions | Outsourced Talent, Carefully Selected | Outsourced Talent from the Philippines |
+  | AI receptionist | AI Receptionist Setup | AI Receptionist Setup for Small Business |
+
+  The first three descriptions name the Philippines or Filipino professionals too. Page
+  dates stay as they were, because they record changes to visible copy.
+
 ## Questions for the founders
 
 1. Photo permissions: confirmed on file on 2026-12-18 for the nine `v2-*.jpg`
@@ -397,3 +412,7 @@ and in-page motion.
     before you commit to anything".
 28. Read the linking notes added to six guides, and the one-line descriptions on the
     virtual assistants, paraplanning and GoHighLevel pages. They only point to other pages.
+29. Approve the four new search titles and three descriptions (phase 15). Is every
+    Talent Solutions candidate Filipino? The listing now says "Filipino professionals".
+    The Employer of Record title makes question 10, counsel's view of the Philippine
+    model, more pressing.

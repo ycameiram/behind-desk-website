@@ -56,8 +56,10 @@ was not changed for SEO.
 ### Who owns what
 
 - "Employer of record Philippines" belongs to `/employer-of-record` only. The home page
-  title deliberately uses "Philippine EOR, Talent and Automation" instead of repeating
+  title says "Filipino Talent, AI & Automation, EOR" instead of repeating
   "Employer of Record in the Philippines", so the two pages don't compete.
+- The v2 rebuild dropped "Philippines" and "Filipino" from the main titles. They came
+  back on 2027-01-01, and `src/content/search-listings.test.ts` keeps them there.
 - "Outsourcing" and "Filipino talent" belong to `/talent-solutions`. "Filipino virtual assistant"
   moved to its own page below it on 2027-01-01.
 - "AI receptionist" on its own belongs to `/ai-automation/ai-receptionist`. The salon and
