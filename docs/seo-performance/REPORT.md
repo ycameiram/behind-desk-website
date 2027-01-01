@@ -496,8 +496,10 @@ release. It works once the file is on `main`.
    `www` (SEO plan tasks 1 and 7, 2026-12-31).
 2. **Tell IndexNow what changed.** *IndexNow* is a free way to tell Bing and some other
    search engines about changed pages; Google doesn't take part.
-   `scripts/indexnow.mjs` compares the live sitemap with the one saved by the last run
-   and sends only the pages that are new, have a new date or are gone. It sends nothing
+   `scripts/indexnow.mjs` compares each live page's date, title, description and main
+   text with what the last run saved, and sends only the pages that are new, changed or
+   gone. Until 2027-01-01 it compared dates only, so most changes in SEO phases 14 and
+   15 were not sent. It sends nothing
    while the sitemap's addresses redirect, and says so in the log. The key in
    `public/` is meant to be public.
 
