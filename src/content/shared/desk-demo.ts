@@ -205,6 +205,7 @@ const hire: DeskScenario = {
 export const deskScenarios = {
   home: [restaurant, hire, lead],
   automation: [restaurant, salon, lead],
+  receptionist: [salon, restaurant],
 } as const satisfies Record<string, readonly DeskScenario[]>;
 
 export const deskDemoCopy = {

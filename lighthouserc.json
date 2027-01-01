@@ -6,6 +6,7 @@
         "http://localhost:3000/employer-of-record",
         "http://localhost:3000/talent-solutions",
         "http://localhost:3000/ai-automation",
+        "http://localhost:3000/ai-automation/ai-receptionist",
         "http://localhost:3000/missed-call-calculator",
         "http://localhost:3000/about",
         "http://localhost:3000/careers",
