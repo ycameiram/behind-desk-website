@@ -267,6 +267,11 @@ and in-page motion.
   comes within about a screen of the form. Nothing looks different. A dropdown
   pressed early opens as soon as it is ready. If the checks can't download,
   the applicant can still go on, and the server checks everything as before.
+- **Employer of Record answers two more questions (2026-12-31, part of SEO plan
+  task 15).** "What do employers pay on top of salary in the Philippines?" and
+  "What is 13th-month pay?" repeat facts already live in the 13th-month pay
+  guide. No contribution rates, fee or start time: those still wait for payroll
+  and the founders (question 23).
 
 ## Questions for the founders
 
@@ -331,3 +336,6 @@ and in-page motion.
     Pro or Enterprise.
 22. Approve the row of three guides near the end of Home. It isn't in the
     approved design; removing it is one line in `src/app/page.tsx`.
+23. Approve the two new Employer of Record answers, on employer contributions and
+    13th-month pay. Payroll or a Philippine lawyer should check them, as well as
+    the guide they come from.
