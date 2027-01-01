@@ -8,6 +8,8 @@ import { insightsSeo } from "@/content/insights";
 import { legalMeta } from "@/content/legal";
 import { missedCallsMeta } from "@/content/missed-calls";
 import { aiReceptionistPage } from "@/content/services/ai-receptionist";
+import { restaurantReceptionistPage } from "@/content/services/ai-receptionist-restaurants";
+import { salonReceptionistPage } from "@/content/services/ai-receptionist-salons";
 import { goHighLevelPage } from "@/content/services/gohighlevel";
 import { paraplanningPage } from "@/content/services/paraplanning";
 import type { ServicePage } from "@/content/services/types";
@@ -51,6 +53,8 @@ export const ogCards = {
   paraplanning: serviceCard(paraplanningPage),
   virtualAssistants: serviceCard(virtualAssistantsPage),
   aiReceptionist: serviceCard(aiReceptionistPage),
+  salonReceptionist: serviceCard(salonReceptionistPage),
+  restaurantReceptionist: serviceCard(restaurantReceptionistPage),
   goHighLevel: serviceCard(goHighLevelPage),
   careers: { eyebrow: "Careers", title: careersMeta.title, description: careersMeta.description },
   insights: { eyebrow: "Insights", title: insightsSeo.title, description: insightsSeo.description },

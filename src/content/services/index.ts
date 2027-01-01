@@ -1,4 +1,6 @@
 import { aiReceptionistPage } from "@/content/services/ai-receptionist";
+import { restaurantReceptionistPage } from "@/content/services/ai-receptionist-restaurants";
+import { salonReceptionistPage } from "@/content/services/ai-receptionist-salons";
 import { goHighLevelPage } from "@/content/services/gohighlevel";
 import { paraplanningPage } from "@/content/services/paraplanning";
 import type { ServicePage } from "@/content/services/types";
@@ -9,6 +11,12 @@ export const servicePages = {
   talent: [virtualAssistantsPage, paraplanningPage],
   automation: [aiReceptionistPage, goHighLevelPage],
 } as const satisfies Record<string, readonly ServicePage[]>;
+
+/** AI receptionist pages for one kind of business, linked from the general page. */
+export const receptionistPages = [
+  salonReceptionistPage,
+  restaurantReceptionistPage,
+] as const satisfies readonly ServicePage[];
 
 /** The row that leads to them from Talent Solutions and AI & Automation. */
 export const servicePagesIntro = {

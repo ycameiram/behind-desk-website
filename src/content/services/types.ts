@@ -14,6 +14,8 @@ export type ServicePage = {
   name: string;
   serviceType: string;
   parent: { label: string; href: "/talent-solutions" | "/ai-automation" };
+  /** The page between its service and this one, if it has one. */
+  hub?: { label: string; href: "/ai-automation/ai-receptionist" };
   hero: {
     heading: string;
     tagline: string;

@@ -34,11 +34,13 @@ was not changed for SEO.
 | --- | --- | --- | --- | --- |
 | `/` | BehindDesk Global | Philippine EOR, Filipino talent, business automation, offshore team Philippines | Navigational, commercial | The people and systems behind growing businesses. |
 | `/employer-of-record` | employer of record Philippines | EOR Philippines, employ Filipino professionals, hire in the Philippines without an entity, EOR cost Philippines | Commercial | Employer of Record services |
-| `/talent-solutions` | Filipino talent outsourcing | outsourcing Philippines, dedicated remote team, Filipino virtual assistant, specialist talent Philippines | Commercial | Outsourced talent for your business |
+| `/talent-solutions` | Filipino talent outsourcing | outsourcing Philippines, dedicated remote team, specialist talent Philippines | Commercial | Outsourced talent for your business |
 | `/ai-automation` | AI automation services | business automation, CRM automation, workflow automation for small business | Commercial | AI and automation for small business |
 | `/talent-solutions/virtual-assistants` | Filipino virtual assistants | virtual assistant Philippines, virtual assistant cost, hire a virtual assistant | Commercial | Virtual assistants from the Philippines |
 | `/talent-solutions/paraplanning` | outsourced paraplanning | offshore paraplanner, paraplanning support Australia, XPLAN support | Commercial | Paraplanning support for Australian advice firms |
-| `/ai-automation/ai-receptionist` | AI receptionist for small business | missed-call text back, AI phone answering, AI receptionist for salons and restaurants | Commercial | AI receptionist setup for small businesses |
+| `/ai-automation/ai-receptionist` | AI receptionist for small business | missed-call text back, AI phone answering | Commercial | AI receptionist setup for small businesses |
+| `/ai-automation/ai-receptionist/salons` | AI receptionist for salons | AI receptionist for spas, salon missed calls, Fresha or Square AI receptionist | Commercial | AI receptionist for salons and spas |
+| `/ai-automation/ai-receptionist/restaurants` | AI receptionist for restaurants | AI reservations assistant, restaurant missed calls, OpenTable AI phone assistant | Commercial | AI receptionist for restaurants and cafés |
 | `/ai-automation/gohighlevel` | GoHighLevel setup | GoHighLevel support, GoHighLevel virtual assistant, GoHighLevel specialist | Commercial | GoHighLevel setup and support |
 | `/about` | about BehindDesk Global | Philippines-based EOR and talent partner, company values | Navigational | About BehindDesk Global |
 | `/insights` | EOR and offshore team guides | employing in the Philippines, offshore team advice, automation guides | Informational | Insights for hiring, employing and automating in the Philippines. |
@@ -58,6 +60,9 @@ was not changed for SEO.
   "Employer of Record in the Philippines", so the two pages don't compete.
 - "Outsourcing" and "Filipino talent" belong to `/talent-solutions`. "Filipino virtual assistant"
   moved to its own page below it on 2027-01-01.
+- "AI receptionist" on its own belongs to `/ai-automation/ai-receptionist`. The salon and
+  restaurant pages own only the phrases that name their business, and share no answers
+  with it (a unit test checks this).
 - Articles target questions (informational searches) and link to the service page that
   answers the commercial need, never the other way round.
 

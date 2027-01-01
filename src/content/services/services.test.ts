@@ -4,12 +4,13 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { PUBLIC_ROUTES } from "@/config/routes";
-import { servicePages } from "@/content/services";
+import { receptionistPages, servicePages } from "@/content/services";
+import { aiReceptionistPage } from "@/content/services/ai-receptionist";
 import type { ServicePage } from "@/content/services/types";
 import { publishedSlugs } from "@/lib/insights/visibility";
 import { servicePageJsonLd } from "@/lib/seo/service-page-jsonld";
 
-const pages: readonly ServicePage[] = Object.values(servicePages).flat();
+const pages: readonly ServicePage[] = [...Object.values(servicePages).flat(), ...receptionistPages];
 const insights = path.join(process.cwd(), "content", "insights");
 const published = publishedSlugs(
   readdirSync(insights)
@@ -20,7 +21,7 @@ const routes = PUBLIC_ROUTES.map((route) => route.path as string);
 
 describe.each(pages.map((page) => [page.name, page] as const))("%s page", (_name, page) => {
   it("sits below its service and is listed for search", () => {
-    expect(page.meta.path.startsWith(`${page.parent.href}/`)).toBe(true);
+    expect(page.meta.path.startsWith(`${page.hub?.href ?? page.parent.href}/`)).toBe(true);
     expect(routes).toContain(page.meta.path);
     expect(existsSync(path.join(process.cwd(), "src/app", page.meta.path, "page.tsx"))).toBe(true);
   });
@@ -55,7 +56,38 @@ describe.each(pages.map((page) => [page.name, page] as const))("%s page", (_name
   it("describes itself as a service without an offer price", () => {
     const service = servicePageJsonLd(page)[1];
     expect(service["@type"]).toBe("Service");
-    expect(JSON.stringify(service)).not.toContain("price");
+    expect(JSON.stringify(service)).not.toMatch(/"price\w*":/i);
+  });
+});
+
+describe("receptionist pages for one kind of business", () => {
+  it("are linked from the general page", () => {
+    const links = aiReceptionistPage.related.items.map((item) => item.href);
+    for (const page of receptionistPages) expect(links).toContain(page.meta.path);
+  });
+
+  it("name the general page in their breadcrumb data", () => {
+    for (const page of receptionistPages) {
+      const trail = JSON.stringify(servicePageJsonLd(page)[0]);
+      expect(trail).toContain(`${aiReceptionistPage.meta.path}"`);
+    }
+  });
+
+  it("share no question, row or task text, so each page says something of its own", () => {
+    const own = (page: ServicePage) => [
+      ...page.faq.items.flatMap((item) => [item.question, item.answer]),
+      ...page.table.rows.map((row) => row.join()),
+      ...page.tasks.items.map((item) => item.text),
+      ...(page.checklist?.items ?? []),
+    ];
+    const all = [aiReceptionistPage, ...receptionistPages].flatMap(own);
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  it("never let the assistant answer an allergy question", () => {
+    const page = receptionistPages.find((item) => item.id === "restaurant-receptionist");
+    const row = page?.table.rows.find((cells) => cells[0] === "About an allergy");
+    expect(row?.[1]).toContain("gives no answer");
   });
 });
 
