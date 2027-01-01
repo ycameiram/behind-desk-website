@@ -18,6 +18,13 @@ export const receptionistPages = [
   restaurantReceptionistPage,
 ] as const satisfies readonly ServicePage[];
 
+/** A page as a link row: its heading, its one-line promise and its address. */
+export const servicePageLink = ({ hero, meta }: ServicePage) => ({
+  title: hero.heading,
+  text: hero.tagline,
+  href: meta.path,
+});
+
 /** The row that leads to them from Talent Solutions and AI & Automation. */
 export const servicePagesIntro = {
   talent: "Two roles in more detail.",

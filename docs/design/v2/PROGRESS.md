@@ -308,6 +308,18 @@ and in-page motion.
   different: all 30 pages were compared pixel by pixel at two widths. Figures are in
   `docs/seo-performance/BUDGET.md`.
 
+- **SEO phase 14: links between our own pages (2027-01-01).** No new pages. The newest
+  service pages were linked from only one or two others, and the missed-call calculator
+  never mentioned the page about answering missed calls.
+  - **Calculator:** three links to the AI receptionist pages, using each page's own
+    heading and tagline.
+  - **AI & Automation:** the restaurant and salon examples link to their pages.
+  - **Service pages:** virtual assistants, paraplanning and GoHighLevel link to each
+    other where it helps the reader.
+  - **Guides:** seven short linking notes in six guides. Existing sentences are unchanged.
+    The "Updated" dates stay as they were, because no facts were rechecked.
+  - **A test** fails if a service page isn't linked from at least one live guide.
+
 ## Questions for the founders
 
 1. Photo permissions: confirmed on file on 2026-12-18 for the nine `v2-*.jpg`
@@ -383,3 +395,5 @@ and in-page motion.
 27. Read the salon and restaurant pages, and the two new desk examples. Above all: the
     assistant never answers allergy questions, and "we will tell you what it allows
     before you commit to anything".
+28. Read the linking notes added to six guides, and the one-line descriptions on the
+    virtual assistants, paraplanning and GoHighLevel pages. They only point to other pages.

@@ -174,6 +174,11 @@ export const paraplanningPage: ServicePage = {
         text: "How to start well with a Filipino professional.",
         href: "/insights/working-well-with-a-filipino-professional",
       },
+      {
+        title: "Virtual assistants",
+        text: "For everyday office work that isn’t part of an advice file.",
+        href: "/talent-solutions/virtual-assistants",
+      },
     ],
   },
   closing: {
