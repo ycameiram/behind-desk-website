@@ -22,6 +22,7 @@ export function ServicePageView({ page }: { page: ServicePage }) {
   const trail = [
     { label: "Home", href: "/" as const },
     { label: page.parent.label, href: page.parent.href },
+    ...(page.hub ? [page.hub] : []),
     { label: page.name },
   ];
   return (

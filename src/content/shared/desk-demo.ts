@@ -1,6 +1,8 @@
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import {
+  ArrowsClockwiseIcon,
   ForkKnifeIcon,
+  HandPalmIcon,
   ScissorsIcon,
   TrayIcon,
   UserPlusIcon,
@@ -114,6 +116,96 @@ const salon: DeskScenario = {
   result: "Booked while you were closed, with no back-and-forth.",
 };
 
+/** The client's message is the one on /ai-automation. Replies written 2027-01-01. */
+const salonChange: DeskScenario = {
+  label: "A late change",
+  icon: ArrowsClockwiseIcon,
+  front: "Tuesday, 12:15 pm. Every chair is full when a client texts.",
+  messages: [
+    {
+      from: "customer",
+      text: "I’m stuck at work and can’t make my 2 pm cut. Could I come Thursday instead?",
+    },
+    {
+      from: "business",
+      text: "Thanks for telling us. Thursday has 12:30 pm or 5:15 pm. Which suits you?",
+      by: "AI, checking your calendar",
+    },
+    { from: "customer", text: "5:15, please." },
+    {
+      from: "business",
+      text: "Done: your cut is now Thursday at 5:15 pm. See you then!",
+      by: "Automation, with your team told about the gap",
+    },
+  ],
+  steps: [
+    {
+      who: "Your rules",
+      title: "Checks what is allowed",
+      text: "A change outside your policy goes to a person.",
+    },
+    {
+      who: "Your calendar",
+      title: "Finds open times",
+      text: "Long enough for the service, with the right stylist.",
+    },
+    {
+      who: "Automation",
+      title: "Moves the appointment",
+      text: "Holds the new time and frees the old one.",
+    },
+    {
+      who: "A person",
+      title: "Fills the gap",
+      text: "Your team sees the free slot and decides who to offer it to.",
+    },
+  ],
+  result: "Moved without a phone call, and your team knows about the gap.",
+};
+
+/** The guest's message is the one on /ai-automation. Replies written 2027-01-01. */
+const restaurantAllergy: DeskScenario = {
+  label: "An allergy",
+  icon: HandPalmIcon,
+  front: "Friday, 7:20 pm. Everyone is serving when a guest messages.",
+  messages: [
+    {
+      from: "customer",
+      text: "Are you open Saturday? We’d like a table for six, and one of us has a nut allergy.",
+    },
+    {
+      from: "business",
+      text: "Yes, we’re open from 5 pm on Saturday. What time would you like?",
+      by: "AI, from your opening hours",
+    },
+    { from: "customer", text: "7:30, please." },
+    {
+      from: "business",
+      text: "Thank you. Because of the allergy, someone from our team will message you tonight to talk it through and confirm.",
+      by: "AI, handing over to your team",
+    },
+  ],
+  steps: [
+    { who: "AI", title: "Reads the request", text: "Six people, Saturday, and a nut allergy." },
+    {
+      who: "AI",
+      title: "Answers the simple part",
+      text: "Opening hours come from information you approved.",
+    },
+    {
+      who: "Your booking system",
+      title: "Checks for a table",
+      text: "So your team knows what is free before they reply.",
+    },
+    {
+      who: "A person",
+      title: "Takes over",
+      text: "Your team talks to the guest about the allergy, then confirms.",
+    },
+  ],
+  result: "The easy question answered at once, and the important one left to a person.",
+};
+
 const lead: DeskScenario = {
   label: "New sales lead",
   icon: TrayIcon,
@@ -206,6 +298,8 @@ export const deskScenarios = {
   home: [restaurant, hire, lead],
   automation: [restaurant, salon, lead],
   receptionist: [salon, restaurant],
+  salon: [salonChange, salon],
+  restaurant: [restaurantAllergy, restaurant],
 } as const satisfies Record<string, readonly DeskScenario[]>;
 
 export const deskDemoCopy = {

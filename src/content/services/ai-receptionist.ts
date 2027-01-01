@@ -138,8 +138,18 @@ export const aiReceptionistPage: ServicePage = {
     ],
   },
   related: {
-    heading: "Check whether it’s worth it.",
+    heading: "See it for your business, and check it’s worth it.",
     items: [
+      {
+        title: "AI receptionist for salons and spas",
+        text: "Late changes, service times and what your booking system allows.",
+        href: "/ai-automation/ai-receptionist/salons",
+      },
+      {
+        title: "AI receptionist for restaurants and cafés",
+        text: "Reservations during service, with allergies left to your team.",
+        href: "/ai-automation/ai-receptionist/restaurants",
+      },
       {
         title: missedCallsMeta.title,
         text: "See what unanswered calls are worth in a year, using your own numbers.",
