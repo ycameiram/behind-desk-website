@@ -290,6 +290,17 @@ and in-page motion.
     user chose to keep the Employer of Record fee hidden.
   - **Company profiles** to paste are in `docs/seo-performance/PROFILES.md`.
 
+- **SEO phase 12: AI receptionist for salons and for restaurants (2027-01-01).** The
+  second half of SEO plan task 23, and the only listed page that waits for no answer.
+  - **Two pages** below `/ai-automation/ai-receptionist`, on the template from phase 11,
+    with one more breadcrumb level. Linked from the general page.
+  - **What each booking system allows** is quoted from Square, Fresha, Vagaro, SevenRooms
+    and PolyAI (for OpenTable), and the allergy advice from the UK's Food Standards
+    Agency, all read on 2027-01-01. Re-check once a year.
+  - **Two new desk examples** ("A late change", "An allergy"). The customer's message is
+    the approved one from AI & Automation; the replies and steps are new.
+  - **Photos** are reused. We have none taken in a salon or a restaurant.
+
 ## Questions for the founders
 
 1. Photo permissions: confirmed on file on 2026-12-18 for the nine `v2-*.jpg`
@@ -362,3 +373,6 @@ and in-page motion.
     share? Rival paraplanning providers show one. The page claims none.
 26. Do we have a partner or affiliate deal with GoHighLevel, Zapier, Make or n8n?
     If so, the pages that discuss them must say it.
+27. Read the salon and restaurant pages, and the two new desk examples. Above all: the
+    assistant never answers allergy questions, and "we will tell you what it allows
+    before you commit to anything".

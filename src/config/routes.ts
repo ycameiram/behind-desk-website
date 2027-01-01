@@ -18,6 +18,8 @@ export const PUBLIC_ROUTES = [
   { path: "/talent-solutions/paraplanning", lastModified: "2027-01-01" },
   { path: "/ai-automation", lastModified: "2027-01-01" },
   { path: "/ai-automation/ai-receptionist", lastModified: "2027-01-01" },
+  { path: "/ai-automation/ai-receptionist/salons", lastModified: "2027-01-01" },
+  { path: "/ai-automation/ai-receptionist/restaurants", lastModified: "2027-01-01" },
   { path: "/ai-automation/gohighlevel", lastModified: "2027-01-01" },
   { path: "/missed-call-calculator", lastModified: "2026-12-30" },
   { path: "/about", lastModified: "2026-12-17" },

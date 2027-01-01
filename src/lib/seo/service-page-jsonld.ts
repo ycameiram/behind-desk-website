@@ -11,6 +11,7 @@ export function servicePageJsonLd(page: ServicePage): JsonLdObject[] {
     breadcrumbJsonLd([
       { name: "Home", url: siteConfig.url },
       { name: page.parent.label, url: `${siteConfig.url}${page.parent.href}` },
+      ...(page.hub ? [{ name: page.hub.label, url: `${siteConfig.url}${page.hub.href}` }] : []),
       { name: page.name, url },
     ]),
     serviceJsonLd({
