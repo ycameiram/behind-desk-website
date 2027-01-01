@@ -1,24 +1,33 @@
 "use client";
 
 import { m } from "motion/react";
+import { useCallback, useRef, useState } from "react";
 
 import { worldSection } from "@/content/home";
+import { useNearViewport } from "@/lib/hooks/use-near-viewport";
 import { useNow } from "@/lib/hooks/use-now";
 import { tween } from "@/lib/motion";
 import { BASE_ZONE, dayPosition, localTime, workingBlocks } from "@/lib/working-hours";
 
 /**
  * Business hours in the places we serve, on one Manila day, with a gold mark
- * at this moment. The clock starts in the browser; until then the rows keep
- * their size, so nothing jumps.
+ * at this moment. The clock starts in the browser, once the chart is about a
+ * screen away: reading six time zones is slow on a phone and would hold up the
+ * page while it loads. Until then the rows keep their size, so nothing jumps.
  */
 export function WorkingHours() {
-  const now = useNow();
+  const ref = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
+  useNearViewport(
+    ref,
+    useCallback(() => setNear(true), []),
+  );
+  const now = useNow(near);
   const here = now === null ? BASE_ZONE : Intl.DateTimeFormat().resolvedOptions().timeZone;
   const rows = [{ name: worldSection.here, zone: here || BASE_ZONE }, ...worldSection.places];
 
   return (
-    <figure>
+    <figure ref={ref}>
       <div role="img" aria-label={worldSection.chartLabel}>
         {rows.map(({ name, zone }, row) => (
           <div key={name} className="flex items-center gap-4 border-b border-line-warm py-3">
