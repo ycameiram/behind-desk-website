@@ -53,7 +53,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      actions: read # to read the sitemap saved by an earlier run
+      actions: read # to read the page record saved by an earlier run
     steps:
       - uses: actions/checkout@v4
 
@@ -61,7 +61,7 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - name: Get the sitemap from the last time pages were sent
+      - name: Get the page record from the last time pages were sent
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -79,7 +79,7 @@ jobs:
           mkdir -p indexnow-state
           node scripts/indexnow.mjs "$SITE" --state=indexnow-state/sitemap.json
 
-      - name: Save the sitemap for next time
+      - name: Save the page record for next time
         uses: actions/upload-artifact@v4
         with:
           name: indexnow-state
