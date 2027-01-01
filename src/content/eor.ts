@@ -1,8 +1,10 @@
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import { BuildingsIcon, StorefrontIcon, UserIcon } from "@phosphor-icons/react/dist/ssr";
 
+import { companyFacts } from "@/config/company";
 import { servedCountries } from "@/config/site";
 import { cta } from "@/content/shared/cta";
+import { eorCostAnswer, eorStartFaq } from "@/content/shared/fact-answers";
 import { photos } from "@/content/shared/photos";
 import { talentOrEor } from "@/content/shared/service-answers";
 
@@ -126,9 +128,9 @@ export const eorFaq = {
     },
     {
       question: "How much does it cost?",
-      answer:
-        "The cost depends on the country, the salary and local requirements. We send a written breakdown for your situation.",
+      answer: eorCostAnswer(),
     },
+    ...eorStartFaq(companyFacts),
     {
       question: "What do employers pay on top of salary in the Philippines?",
       answer:

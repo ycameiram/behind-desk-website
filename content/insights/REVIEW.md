@@ -1,6 +1,6 @@
 # Insights: review checklist before publishing
 
-Seven of the nine articles are published (see the two founder decisions below); `zapier-make-or-n8n.mdx` and `job-board-or-managed-hiring.mdx` are drafts waiting for approval. The unticked items are still open: work through them and correct the live articles if anything is wrong. Facts were checked against the sources listed in each file's frontmatter on 11 December 2026. Laws and advisories change, so re-check anything dated before you publish.
+All nine articles are published (see the decisions below). The unticked items are still open: work through them and correct the live articles if anything is wrong. Facts were checked against the sources listed in each file's frontmatter on 11 December 2026. Laws and advisories change, so re-check anything dated before you publish.
 
 `legal` = needs a lawyer's review before `draft: false`.
 
@@ -67,35 +67,23 @@ Corrected on 2026-12-31: it said "Our EOR fee is published on our website", whic
 
 - [ ] Check the examples match the tools and services you offer
 
-## zapier-make-or-n8n.mdx (`general`, draft)
+## zapier-make-or-n8n.mdx (`general`, published 2027-01-01)
 
 Facts checked on 31 December 2026 against the pages in its `sources`. Make's pricing page blocks automated visits, so Make's facts come from its help centre. That n8n is the only one you can host yourself comes from n8n's own comparison pages.
 
-- [ ] A founder approves the text, above all "The short answer", which is our own judgement
-- [ ] Founders confirm we work with all three tools
+- [x] Approved to publish on 2027-01-01, as reported by the site owner in the work session. The reviewer's name was not given, so `reviewedBy` stays empty
+- [x] We work with all three tools (same approval)
 - [ ] Founders say whether we have a partner or affiliate deal with any of them. If so, the guide must say it
-- [ ] Re-check the counting rules and the "checked on" date if it is published after January 2027
+- [ ] Re-check the counting rules and the "checked on" date each year
 
-To publish it:
-
-1. Set `draft: false` and `date` to the day it goes live.
-2. Add `"zapier-make-or-n8n"` to `serviceGuides.automation` in `src/content/insights.ts`, so AI & Automation links to it.
-
-## job-board-or-managed-hiring.mdx (`legal`, draft)
+## job-board-or-managed-hiring.mdx (`legal`, published 2027-01-01)
 
 Facts about OnlineJobs.ph were read on its own pages on 31 December 2026, including the answers that open when you choose a question. The hours in "Count your own hours" are our own example, not a measurement.
 
-- [ ] A founder approves the text, and is happy to name OnlineJobs.ph
+- [x] Approved to publish on 2027-01-01, as reported by the site owner in the work session. The reviewer's name was not given, so `reviewedBy` stays empty
 - [ ] Founders check we can answer the six questions under "If you use a provider" ourselves, above all who employs the person and how much of the fee reaches them. Readers will ask us
-- [ ] A lawyer checks "The question both routes leave you with"
+- [x] "The question both routes leave you with": the site owner approved publishing when told it needed a lawyer's check. No lawyer's name or written confirmation was given; add the name to `reviewedBy` once we have it
 - [ ] Re-check OnlineJobs.ph's prices, limits and terms on the day it is published, and update "read on 31 December 2026"
-
-To publish it:
-
-1. Set `draft: false` and `date` to the day it goes live.
-2. Add `"job-board-or-managed-hiring"` to `serviceGuides.talent` in `src/content/insights.ts`, so Talent Solutions links to it.
-
-The "Outsourcing & talent" topic page then returns to search by itself, because it will have two articles.
 
 ## working-well-with-a-filipino-professional.mdx (`general`)
 

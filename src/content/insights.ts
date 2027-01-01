@@ -70,8 +70,16 @@ export const serviceGuides = {
     "13th-month-pay-philippines",
     "pascua-v-doessel-offshore-contractors",
   ],
-  talent: ["working-well-with-a-filipino-professional", "eor-outsourcing-or-contractor"],
-  automation: ["five-workflows-to-automate-first", "ai-assistants-human-in-the-loop"],
+  talent: [
+    "working-well-with-a-filipino-professional",
+    "job-board-or-managed-hiring",
+    "eor-outsourcing-or-contractor",
+  ],
+  automation: [
+    "five-workflows-to-automate-first",
+    "zapier-make-or-n8n",
+    "ai-assistants-human-in-the-loop",
+  ],
 } as const;
 
 export type ServiceWithGuides = keyof typeof serviceGuides;

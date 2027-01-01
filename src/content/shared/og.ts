@@ -7,7 +7,18 @@ import { eorMeta } from "@/content/eor";
 import { insightsSeo } from "@/content/insights";
 import { legalMeta } from "@/content/legal";
 import { missedCallsMeta } from "@/content/missed-calls";
+import { aiReceptionistPage } from "@/content/services/ai-receptionist";
+import { goHighLevelPage } from "@/content/services/gohighlevel";
+import { paraplanningPage } from "@/content/services/paraplanning";
+import type { ServicePage } from "@/content/services/types";
+import { virtualAssistantsPage } from "@/content/services/virtual-assistants";
 import { talentMeta } from "@/content/talent";
+
+const serviceCard = ({ parent, meta }: ServicePage) => ({
+  eyebrow: parent.label,
+  title: meta.title,
+  description: meta.description,
+});
 
 /**
  * Share-card (Open Graph image) copy per route, rendered by the one
@@ -37,6 +48,10 @@ export const ogCards = {
     title: missedCallsMeta.title,
     description: missedCallsMeta.description,
   },
+  paraplanning: serviceCard(paraplanningPage),
+  virtualAssistants: serviceCard(virtualAssistantsPage),
+  aiReceptionist: serviceCard(aiReceptionistPage),
+  goHighLevel: serviceCard(goHighLevelPage),
   careers: { eyebrow: "Careers", title: careersMeta.title, description: careersMeta.description },
   insights: { eyebrow: "Insights", title: insightsSeo.title, description: insightsSeo.description },
   contact: {
