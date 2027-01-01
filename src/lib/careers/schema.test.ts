@@ -2,13 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { careersApplication } from "@/content/careers";
 import { OTHER_POSITION, positionGroups } from "@/lib/careers/positions";
-import {
-  APPLICATION_FIELD_ORDER,
-  APPLICATION_STEPS,
-  applicationSchema,
-  stepOf,
-  type ApplicationFormValues,
-} from "@/lib/careers/schema";
+import { applicationSchema, type ApplicationFormValues } from "@/lib/careers/schema";
+import { APPLICATION_FIELD_ORDER, APPLICATION_STEPS, stepOf } from "@/lib/careers/steps";
 
 const { errors } = careersApplication;
 const NOW = Date.parse("2026-12-23T10:00:00Z");

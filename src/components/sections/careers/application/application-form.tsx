@@ -2,7 +2,7 @@
 
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { AboutStep } from "@/components/sections/careers/application/about-step";
 import { ExperienceStep } from "@/components/sections/careers/application/experience-step";
@@ -10,17 +10,21 @@ import { StepNav } from "@/components/sections/careers/application/step-nav";
 import { StepProgress } from "@/components/sections/careers/application/step-progress";
 import {
   LAST_STEP,
+  loadApplicationChecks,
   useApplicationForm,
 } from "@/components/sections/careers/application/use-application-form";
 import { ConsentField } from "@/components/sections/shared/inquiry/consent-field";
 import { InquirySuccess } from "@/components/sections/shared/inquiry/inquiry-success";
 import { careersApplication as text } from "@/content/careers";
+import { useNearViewport } from "@/lib/hooks/use-near-viewport";
 import { tween } from "@/lib/motion";
 
 const loadAvailabilityStep = () =>
   import("@/components/sections/careers/application/availability-step").then(
     (module) => module.AvailabilityStep,
   );
+const preloadChecks = () => void loadApplicationChecks().catch(() => undefined);
+
 /** Step 3 holds the date picker: its code loads once the applicant reaches step 2. */
 const AvailabilityStep = dynamic(loadAvailabilityStep, { ssr: false });
 
@@ -37,13 +41,18 @@ export function ApplicationForm() {
   const fade = reduced ? { duration: 0 } : tween(0.3);
   const fields = { idPrefix, register: form.register, control: form.control, errors };
   const shift = reduced ? 0 : 16;
+  const cardRef = useRef<HTMLDivElement>(null);
+  useNearViewport(cardRef, preloadChecks);
 
   useEffect(() => {
     if (step >= 1) void loadAvailabilityStep();
   }, [step]);
 
   return (
-    <div className="border border-t-6 border-line-warm border-t-gold bg-white p-5.5 sm:p-10">
+    <div
+      ref={cardRef}
+      className="border border-t-6 border-line-warm border-t-gold bg-white p-5.5 sm:p-10"
+    >
       <AnimatePresence mode="wait" initial={false}>
         {status === "success" ? (
           <m.div

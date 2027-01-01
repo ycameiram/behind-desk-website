@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { flagSrc, type CountryCode } from "@/lib/phone";
+import { flagSrc, type CountryCode } from "@/lib/phone-country";
 import { cn } from "@/lib/utils";
 
 /** A small 3:2 country flag, decorative (the country name is always beside it). */

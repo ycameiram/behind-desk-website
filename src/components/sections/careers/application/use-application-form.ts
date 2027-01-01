@@ -1,6 +1,5 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { track } from "@vercel/analytics";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useForm, type FieldPath, type Resolver } from "react-hook-form";
@@ -10,23 +9,27 @@ import type {
   ApplicationStatus,
   ApplicationValues,
 } from "@/components/sections/careers/application/types";
-import { focusField } from "@/components/ui/aria-field-error";
 import { onFieldRequest } from "@/lib/careers/field-request";
-import {
-  APPLICATION_FIELD_ORDER,
-  APPLICATION_STEPS,
-  applicationSchema,
-  stepOf,
-  type ApplicationField,
-  type ApplicationSubmission,
-} from "@/lib/careers/schema";
-import { DEFAULT_PHONE_COUNTRY } from "@/lib/phone";
+import type { ApplicationField, ApplicationSubmission } from "@/lib/careers/schema";
+import { APPLICATION_FIELD_ORDER, APPLICATION_STEPS, stepOf } from "@/lib/careers/steps";
+import { focusField } from "@/lib/focus-field";
+import { DEFAULT_PHONE_COUNTRY } from "@/lib/phone-country";
 
-const resolver = zodResolver(applicationSchema) as unknown as Resolver<
-  ApplicationValues,
-  unknown,
-  ApplicationSubmission
->;
+type ApplicationResolver = Resolver<ApplicationValues, unknown, ApplicationSubmission>;
+
+/** The checks (zod and the phone rules) load when the form comes near the screen. */
+export const loadApplicationChecks = () =>
+  import("@/components/sections/careers/application/resolver");
+
+/**
+ * If the checks cannot be downloaded, the applicant can still go on: the
+ * server checks every application again and sends back the same messages.
+ */
+const resolver: ApplicationResolver = async (values, context, options) => {
+  const checks = await loadApplicationChecks().catch(() => null);
+  if (!checks) return { values: values as unknown as ApplicationSubmission, errors: {} };
+  return checks.applicationResolver(values, context, options);
+};
 
 const emptyValues: ApplicationValues = {
   name: "",
