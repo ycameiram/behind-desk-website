@@ -5,6 +5,7 @@ import { AutomationPackages } from "@/components/sections/automation/packages";
 import { AutomationRules } from "@/components/sections/automation/rules";
 import { AutomationIndustries } from "@/components/sections/automation/industries";
 import { AutomationServices } from "@/components/sections/automation/services";
+import { MoreServicePages } from "@/components/sections/service-page/more-pages";
 import { ServiceGuides } from "@/components/sections/insights/service-guides";
 import { siteConfig } from "@/config/site";
 import { automationMeta, automationServices } from "@/content/automation";
@@ -49,6 +50,7 @@ export default function AiAutomationPage() {
       <AutomationHero />
       <AutomationServices />
       <AutomationIndustries />
+      <MoreServicePages service="automation" />
       <AutomationPackages />
       <AutomationRules />
       <ServiceGuides service="automation" />

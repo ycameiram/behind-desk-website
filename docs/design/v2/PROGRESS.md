@@ -267,6 +267,28 @@ and in-page motion.
   comes within about a screen of the form. Nothing looks different. A dropdown
   pressed early opens as soon as it is ready. If the checks can't download,
   the applicant can still go on, and the server checks everything as before.
+- **Employer of Record answers two more questions (2026-12-31, part of SEO plan
+  task 15).** "What do employers pay on top of salary in the Philippines?" and
+  "What is 13th-month pay?" repeat facts already live in the 13th-month pay
+  guide. No contribution rates, fee or start time: those still wait for payroll
+  and the founders (question 23).
+
+- **SEO phase 11: what was left, in one branch (2027-01-01, at the user's
+  request).** The user confirmed that the two Employer of Record answers and both
+  draft guides are approved, and that we sell paraplanning support, AI
+  receptionist setup, virtual assistants and GoHighLevel setup today.
+  - **Four new pages**, below the service each belongs to. The approved design has
+    no such page, so they reuse its sections: photo hero, feature list, table,
+    ticks, steps, questions and closing band. New wording comes from the service
+    pages where it exists. The plan's own rule was to wait for buyer interviews
+    before writing the paraplanning and AI receptionist pages; the user chose not
+    to wait.
+  - **Links** to them from Talent Solutions and AI & Automation ("Two roles in more
+    detail.", "Two setups in more detail.").
+  - **Facts still missing** have a place in `src/config/company.ts` and
+    `src/config/pricing.ts`. Nothing about them shows until they are filled in. The
+    user chose to keep the Employer of Record fee hidden.
+  - **Company profiles** to paste are in `docs/seo-performance/PROFILES.md`.
 
 ## Questions for the founders
 
@@ -331,3 +353,12 @@ and in-page motion.
     Pro or Enterprise.
 22. Approve the row of three guides near the end of Home. It isn't in the
     approved design; removing it is one line in `src/app/page.tsx`.
+23. Done 2027-01-01: the two Employer of Record answers are approved. The guide
+    they come from still needs its own payroll or legal check.
+24. Read the four new pages, above all: who does what in paraplanning, the advice
+    that customers should be told they are talking to AI, and "Can you fix a setup
+    someone else built?" (the page says yes).
+25. Do we hold a security certificate, or have a written security policy we can
+    share? Rival paraplanning providers show one. The page claims none.
+26. Do we have a partner or affiliate deal with GoHighLevel, Zapier, Make or n8n?
+    If so, the pages that discuss them must say it.

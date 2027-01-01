@@ -1,8 +1,10 @@
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import { BuildingsIcon, StorefrontIcon, UserIcon } from "@phosphor-icons/react/dist/ssr";
 
+import { companyFacts } from "@/config/company";
 import { servedCountries } from "@/config/site";
 import { cta } from "@/content/shared/cta";
+import { eorCostAnswer, eorStartFaq } from "@/content/shared/fact-answers";
 import { photos } from "@/content/shared/photos";
 import { talentOrEor } from "@/content/shared/service-answers";
 
@@ -102,6 +104,10 @@ export const eorResponsibilities = {
   ],
 } as const;
 
+/**
+ * The two Philippine answers repeat what our 13th-month pay guide already says
+ * (SEO plan task 15). No contribution rates: payroll has not confirmed them.
+ */
 export const eorFaq = {
   heading: "Before you decide.",
   items: [
@@ -122,8 +128,18 @@ export const eorFaq = {
     },
     {
       question: "How much does it cost?",
+      answer: eorCostAnswer(),
+    },
+    ...eorStartFaq(companyFacts),
+    {
+      question: "What do employers pay on top of salary in the Philippines?",
       answer:
-        "The cost depends on the country, the salary and local requirements. We send a written breakdown for your situation.",
+        "The employer's share of SSS (social security), PhilHealth (health insurance) and Pag-IBIG (housing fund) contributions, and 13th-month pay. The amounts depend on the salary, so they are part of your written breakdown.",
+    },
+    {
+      question: "What is 13th-month pay?",
+      answer:
+        "A payment that Philippine law requires for rank-and-file employees. It is at least one-twelfth of the basic salary earned in the calendar year, and it is due on or before 24 December. Someone who leaves earlier in the year is still entitled to a pro-rated amount.",
     },
     {
       question: "How is this different from Talent Solutions?",

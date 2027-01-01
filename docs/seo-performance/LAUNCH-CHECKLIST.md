@@ -81,9 +81,8 @@ Bing's index also feeds Yahoo and DuckDuckGo results.
 
 ## 6. Profiles (when they exist)
 
-- [ ] Create or claim the **LinkedIn company page** and, if you want one, a **Google
-      Business Profile** (only if the business has a public address or service area you
-      are happy to show).
+- [ ] Create or claim the **LinkedIn company page**. Text to paste is in `PROFILES.md`,
+      which also says why a Google Business Profile doesn't fit us for now.
 - [ ] Add each profile's full `https://` URL to `siteConfig.social` in
       `src/config/site.ts`. They then appear as `sameAs` in the Organization structured
       data on every page, which helps search engines connect the profiles to the site.

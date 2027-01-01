@@ -1,3 +1,4 @@
+import { companyFacts } from "@/config/company";
 import { siteConfig } from "@/config/site";
 import { isPlaceholder } from "@/lib/placeholders";
 
@@ -114,16 +115,20 @@ type OrganizationJsonLdInput = {
 /**
  * The Organization entity, without `@context`, for embedding (e.g. as an
  * AboutPage mainEntity). Placeholder foundingDate/address are left out so
- * structured data never carries bracketed values. `sameAs` lists the
+ * structured data never carries bracketed values, and facts the founders have
+ * not confirmed (config/company.ts) are left out too. `sameAs` lists the
  * official profiles in siteConfig.social, and is left out while that is empty.
  */
 export function organizationEntity(input: OrganizationJsonLdInput = {}): JsonLdObject {
-  const { foundingDate, address } = input;
+  const { registeredName } = companyFacts;
+  const foundingDate = input.foundingDate ?? companyFacts.foundingYear;
+  const address = input.address ?? companyFacts.address;
   return {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: siteConfig.name,
     alternateName: siteConfig.shortName,
+    ...(registeredName ? { legalName: registeredName } : {}),
     url: siteConfig.url,
     logo: organizationLogo(),
     description: siteConfig.description,

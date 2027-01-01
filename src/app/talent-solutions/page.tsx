@@ -2,6 +2,7 @@ import { PageTransition } from "@/components/motion/page-transition";
 import { ClosingBand } from "@/components/patterns/closing-band";
 import { FaqSection } from "@/components/patterns/faq-section";
 import { PhotoHero } from "@/components/patterns/photo-hero";
+import { MoreServicePages } from "@/components/sections/service-page/more-pages";
 import { SelectionSection } from "@/components/sections/shared/selection/selection-section";
 import { TalentFields } from "@/components/sections/talent/fields";
 import { TalentWorkingTogether } from "@/components/sections/talent/working-together";
@@ -62,6 +63,7 @@ export default function TalentSolutionsPage() {
       />
       <SelectionSection id="selection" />
       <TalentFields />
+      <MoreServicePages service="talent" />
       <TalentWorkingTogether />
       <FaqSection id="talent-faq" {...talentFaq} tone="paper" />
       <ServiceGuides service="talent" />

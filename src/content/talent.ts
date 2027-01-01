@@ -1,4 +1,6 @@
+import { companyFacts } from "@/config/company";
 import { cta } from "@/content/shared/cta";
+import { matchingAnswer } from "@/content/shared/fact-answers";
 import { photos } from "@/content/shared/photos";
 import { talentOrEor } from "@/content/shared/service-answers";
 import { talentFields } from "@/content/shared/talent-fields";
@@ -111,8 +113,7 @@ export const talentFaq = {
     },
     {
       question: "How long does it take to find someone?",
-      answer:
-        "It depends on the role and how specialised it is. We give you an expected timeline when we agree the brief, and keep you updated as candidates come through.",
+      answer: matchingAnswer(companyFacts),
     },
     {
       question: "Do I get to interview candidates?",
