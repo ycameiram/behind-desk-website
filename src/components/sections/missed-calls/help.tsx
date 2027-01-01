@@ -1,15 +1,20 @@
 import { RevealItem, Stagger } from "@/components/motion/reveal";
+import { LinkRows } from "@/components/patterns/link-rows";
 import { Section } from "@/components/patterns/section";
 import { SectionIntro } from "@/components/patterns/section-intro";
 import { CtaLink } from "@/components/ui/cta-link";
 import { automationServices } from "@/content/automation";
 import { missedCallsHelp } from "@/content/missed-calls";
+import { receptionistPages, servicePageLink } from "@/content/services";
+import { aiReceptionistPage } from "@/content/services/ai-receptionist";
 
 const services = missedCallsHelp.services.flatMap((name) =>
   automationServices.items.filter(({ title }) => title === name),
 );
 
-/** Three services as AI & Automation describes them, and one way to ask. */
+const pages = [aiReceptionistPage, ...receptionistPages].map(servicePageLink);
+
+/** Three services as AI & Automation describes them, the pages about answering calls, and one way to ask. */
 export function MissedCallsHelp() {
   return (
     <Section tone="paper" labelledBy="missed-calls-help-heading">
@@ -32,6 +37,9 @@ export function MissedCallsHelp() {
           </RevealItem>
         ))}
       </Stagger>
+      <div className="mt-9">
+        <LinkRows items={pages} columns={3} />
+      </div>
       <div className="mt-7 flex">
         <CtaLink {...missedCallsHelp.action} />
       </div>

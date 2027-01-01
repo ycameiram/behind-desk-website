@@ -99,6 +99,8 @@ export type IndustryDesk = {
   text: string;
   message: string;
   steps: readonly { who: string; title: string }[];
+  /** Our page about this kind of business, when there is one. */
+  page?: { label: string; href: string };
 };
 
 const AI = "AI";
@@ -131,6 +133,10 @@ export const automationIndustries: {
         { who: "Your booking system", title: "Checks real table availability" },
         { who: PERSON, title: "Passes allergies and large groups to staff" },
       ],
+      page: {
+        label: "AI receptionist for restaurants and cafés →",
+        href: "/ai-automation/ai-receptionist/restaurants",
+      },
     },
     {
       title: "Salons and spas",
@@ -142,6 +148,10 @@ export const automationIndustries: {
         { who: AUTOMATION, title: "Confirms and reminds" },
         { who: AUTOMATION, title: "Offers open times after a cancellation" },
       ],
+      page: {
+        label: "AI receptionist for salons and spas →",
+        href: "/ai-automation/ai-receptionist/salons",
+      },
     },
     {
       title: "Healthcare practices",

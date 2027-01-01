@@ -164,6 +164,11 @@ export const goHighLevelPage: ServicePage = {
         text: "Practical places for a small team to start.",
         href: "/insights/five-workflows-to-automate-first",
       },
+      {
+        title: "Virtual assistants",
+        text: "For someone to keep your contacts and calendar tidy each week.",
+        href: "/talent-solutions/virtual-assistants",
+      },
     ],
   },
   closing: {
