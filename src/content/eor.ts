@@ -15,9 +15,9 @@ import { talentOrEor } from "@/content/shared/service-answers";
  */
 
 export const eorMeta = {
-  title: "Employer of Record Services",
+  title: "Employer of Record in the Philippines",
   description:
-    "Found the right person in another country? We handle the contract, payroll and records while you direct the work. Availability confirmed country by country.",
+    "Found the right person in the Philippines? We handle the contract, payroll and records while you direct the work. Elsewhere, we confirm country by country.",
 } as const;
 
 export const eorHero = {

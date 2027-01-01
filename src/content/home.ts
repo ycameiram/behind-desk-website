@@ -8,9 +8,9 @@ import { photos, type Photo } from "@/content/shared/photos";
 /** Home page copy: docs/design/v2 (V2Home). */
 
 export const homeMeta = {
-  title: "BehindDesk Global: Talent, AI & Automation, EOR",
+  title: "BehindDesk Global: Filipino Talent, AI & Automation, EOR",
   description:
-    "Skilled professionals selected with care, AI and automation that removes repetitive work, and Employer of Record support. For growing businesses worldwide.",
+    "Filipino professionals selected with care, AI and automation that removes repetitive work, and Employer of Record support. For growing businesses worldwide.",
 } as const;
 
 /**
