@@ -8,9 +8,9 @@ import { talentFields } from "@/content/shared/talent-fields";
 /** Talent Solutions copy: docs/design/v2 (V2Talent). */
 
 export const talentMeta = {
-  title: "Outsourced Talent, Carefully Selected",
+  title: "Outsourced Talent from the Philippines",
   description:
-    "Skilled professionals in eight fields, selected through seven stages that combine AI-powered interviews, role-specific tests and experienced people.",
+    "Filipino professionals in eight fields, selected through seven stages that combine AI-powered interviews, role-specific tests and experienced people.",
 } as const;
 
 export const talentHero = {

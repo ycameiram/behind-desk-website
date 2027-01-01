@@ -16,7 +16,7 @@ import { photos } from "@/content/shared/photos";
 export const aiReceptionistPage: ServicePage = {
   id: "ai-receptionist",
   meta: {
-    title: "AI Receptionist Setup",
+    title: "AI Receptionist Setup for Small Business",
     description:
       "An AI receptionist set up for your small business: it answers common questions, offers real booking times and texts missed callers. Your team stays in control.",
     path: "/ai-automation/ai-receptionist",
