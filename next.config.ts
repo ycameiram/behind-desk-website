@@ -32,11 +32,8 @@ const legacyRedirects: [source: string, destination: string][] = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  experimental: {
-    // Tailwind keeps the whole stylesheet ~13 KB, so inlining it removes the
-    // render-blocking CSS round trip (FCP/LCP on slow networks).
-    inlineCss: true,
-  },
+  // `experimental.inlineCss` stays off: it put the stylesheet (103 KB) into every
+  // page four times. Measurements are in docs/seo-performance/BUDGET.md.
   env: { [PUBLISHED_SLUGS_ENV]: readPublishedInsightSlugs() },
   images: {
     // AVIF first (about 20% smaller than WebP for photos), WebP as fallback.

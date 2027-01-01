@@ -301,6 +301,13 @@ and in-page motion.
     the approved one from AI & Automation; the replies and steps are new.
   - **Photos** are reused. We have none taken in a salon or a restaurant.
 
+- **SEO phase 13: lighter pages (2027-01-01).** Chosen from measurements: Home and AI &
+  Automation were at or over the blocking-time target, and eight new pages in one day
+  is already above the plan's pace. The stylesheet is no longer repeated inside every
+  page, and the Home clock chart starts only when a visitor gets near it. Nothing looks
+  different: all 30 pages were compared pixel by pixel at two widths. Figures are in
+  `docs/seo-performance/BUDGET.md`.
+
 ## Questions for the founders
 
 1. Photo permissions: confirmed on file on 2026-12-18 for the nine `v2-*.jpg`
