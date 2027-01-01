@@ -5,15 +5,16 @@
  * Usage:
  *   node scripts/indexnow.mjs <siteUrl> [--state=<file>] [--dry-run]
  *
- * Compares the live sitemap with the one in --state, sends only the pages that
- * are new, have a new date or are gone, then saves the sitemap to --state for
- * next time. With no saved sitemap, every page is sent once. Pages count as
- * changed when their date does: src/config/routes.ts and each article's
- * `updated`.
+ * Reads every page in the live sitemap and compares its fingerprint with the one
+ * in --state. Sends only the pages that are new, changed or gone, then saves the
+ * fingerprints to --state for next time. With nothing saved, every page is sent
+ * once. A fingerprint covers the sitemap date, title, description and main text,
+ * so a change counts even when the date readers see stays as it was.
  *
  * The key is public by design: it proves ownership by also being served from
  * public/<key>.txt. Protocol: https://www.indexnow.org/documentation
  */
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
@@ -31,7 +32,41 @@ export function parseSitemap(xml) {
   return Object.fromEntries(entries.filter(([url]) => url));
 }
 
-/** Addresses that are new, have a new date, or are gone. */
+/**
+ * A short code for what a page says to search engines. Leaves out scripts,
+ * styles and attributes, because those change with every build.
+ */
+export function fingerprint(html, date) {
+  const main = html.match(/<main[\s>][\s\S]*<\/main>/)?.[0];
+  if (!main) throw new Error("the page has no <main>");
+  const text = main
+    .replace(/<(script|style)[\s>][\s\S]*?<\/\1>/g, " ")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<[^>]*>/g, " ");
+  const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "";
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+  const parts = [date, title, description, text].map((part) => part.replace(/\s+/g, " ").trim());
+  return createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 16);
+}
+
+/** Every page in the sitemap as { address: fingerprint }, a few at a time. */
+async function readPages(sitemap) {
+  const queue = Object.entries(sitemap);
+  const pages = {};
+  const worker = async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      const [url, date] = next;
+      const response = await fetch(url, { redirect: "manual" });
+      // Stop here: nothing is saved, so the next run looks at every page again.
+      if (response.status !== 200) throw new Error(`${url}: status ${response.status}`);
+      pages[url] = fingerprint(await response.text(), date);
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  return pages;
+}
+
+/** Addresses that are new, have a new fingerprint, or are gone. */
 export function changedUrls(previous, current) {
   const changed = Object.keys(current).filter((url) => previous[url] !== current[url]);
   const removed = Object.keys(previous).filter((url) => !(url in current));
@@ -73,13 +108,9 @@ async function main() {
 
   const response = await fetch(`${site}/sitemap.xml`);
   if (!response.ok) throw new Error(`${site}/sitemap.xml: status ${response.status}`);
-  const current = parseSitemap(await response.text());
-  const pages = Object.keys(current);
+  const sitemap = parseSitemap(await response.text());
+  const pages = Object.keys(sitemap);
   if (pages.length === 0) throw new Error("The sitemap has no addresses");
-
-  const urlList = changedUrls(await readState(options.state), current);
-  if (urlList.length === 0) return console.log("IndexNow: nothing changed.");
-  console.log(`IndexNow: ${urlList.length} changed\n  ${urlList.join("\n  ")}`);
 
   const reason = await blocker(pages);
   if (reason) {
@@ -87,6 +118,12 @@ async function main() {
     const annotate = process.env.GITHUB_ACTIONS ? "::warning title=IndexNow::" : "";
     return console.log(`${annotate}Not sent: ${reason}.`);
   }
+
+  const current = await readPages(sitemap);
+  const urlList = changedUrls(await readState(options.state), current);
+  if (urlList.length === 0) return console.log("IndexNow: nothing changed.");
+  console.log(`IndexNow: ${urlList.length} changed\n  ${urlList.join("\n  ")}`);
+
   if (options["dry-run"]) return console.log("Dry run: not sent.");
 
   const result = await fetch(ENDPOINT, {

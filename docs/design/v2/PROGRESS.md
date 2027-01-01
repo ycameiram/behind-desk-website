@@ -335,6 +335,11 @@ and in-page motion.
   The first three descriptions name the Philippines or Filipino professionals too. Page
   dates stay as they were, because they record changes to visible copy.
 
+- **Fix: the notice to Bing (2027-01-01).** It only spotted pages with a new date, so most
+  changes in phases 14 and 15 were never sent. It now compares each page's date, title,
+  description and main text. Dates keep their meaning for readers. The first release with
+  this fix sends all 30 pages once, because the old record holds only dates.
+
 ## Questions for the founders
 
 1. Photo permissions: confirmed on file on 2026-12-18 for the nine `v2-*.jpg`
