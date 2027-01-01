@@ -2,13 +2,21 @@ import Link from "next/link";
 
 import { RevealItem, Stagger } from "@/components/motion/reveal";
 import { ArrowLabel } from "@/components/ui/arrow-label";
+import { cn } from "@/lib/utils";
 
-type LinkRowsProps = { items: readonly { title: string; text: string; href: string }[] };
+type LinkRowsProps = {
+  items: readonly { title: string; text: string; href: string }[];
+  /** How many sit side by side from md. */
+  columns?: 2 | 3;
+};
 
 /** Pages to read next: each a ruled row with its name and one line about it. */
-export function LinkRows({ items }: LinkRowsProps) {
+export function LinkRows({ items, columns = 2 }: LinkRowsProps) {
   return (
-    <Stagger as="ul" className="grid gap-x-12 md:grid-cols-2">
+    <Stagger
+      as="ul"
+      className={cn("grid", columns === 3 ? "gap-x-10 md:grid-cols-3" : "gap-x-12 md:grid-cols-2")}
+    >
       {items.map(({ title, text, href }) => (
         <RevealItem as="li" key={href} className="border-t border-line-warm">
           <Link href={href} className="group/arrow block py-5.5 no-underline">

@@ -140,6 +140,16 @@ export const virtualAssistantsPage: ServicePage = {
         text: "How to start well with a Filipino professional.",
         href: "/insights/working-well-with-a-filipino-professional",
       },
+      {
+        title: "Paraplanning support",
+        text: "For Australian financial advice firms: research, records and draft documents.",
+        href: "/talent-solutions/paraplanning",
+      },
+      {
+        title: "GoHighLevel setup and support",
+        text: "If the CRM your assistant will work in needs sorting out first.",
+        href: "/ai-automation/gohighlevel",
+      },
     ],
   },
   closing: {
