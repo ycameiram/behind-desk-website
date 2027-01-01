@@ -16,6 +16,31 @@ decide on purpose whether that's worth it.
 
 Desktop: 95 or more in every Lighthouse category.
 
+## Page file (HTML)
+
+**80 KB or less, compressed**, on every page. GitHub's speed check warns above it.
+
+Until 2027-01-01 the setting `experimental.inlineCss` wrote the stylesheet into each
+page instead of a file of its own. That saved a request when the stylesheet was 13 KB.
+At 103 KB it was repeated four times per page, too far apart for compression to help.
+It is now one file that the browser keeps between pages. Lighthouse medians of four
+runs, the two versions measured in turn on one computer:
+
+| Measure                | Home, before | Home, after | About, before | About, after |
+| ---------------------- | ------------ | ----------- | ------------- | ------------ |
+| Score                  | 95           | 100         | 98            | 100          |
+| Total Blocking Time    | 241 ms       | 51 ms       | 192 ms        | 28 ms        |
+| LCP                    | 1741 ms      | 1585 ms     | 2040 ms       | 1734 ms      |
+| First Contentful Paint | 1262 ms      | 1360 ms     | 1223 ms       | 1209 ms      |
+| Page file, compressed  | 128 KB       | 51 KB       | 109 KB        | 32 KB        |
+| Stylesheet, compressed | in the page  | 21 KB       | in the page   | 21 KB        |
+
+On Home, the working hours chart also waits until it is about a screen away before it
+reads the time zones, which took about 50 ms at phone speed.
+
+Tried and rejected: a React `Suspense` boundary around each section, to split up the
+work at load. React then hid the sections until JavaScript ran.
+
 ## JavaScript per page
 
 _First-load JS_ is the program code a visitor downloads before the page responds,
