@@ -1,10 +1,12 @@
+import { getCountries, getCountryCallingCode } from "libphonenumber-js/min";
 import { describe, expect, it } from "vitest";
 
-import { flagSrc, formatPhone, isPhoneCountry, phoneCountries } from "@/lib/phone";
+import { formatPhone } from "@/lib/phone";
+import { flagSrc, isPhoneCountry, phoneCountries } from "@/lib/phone-country";
 
 describe("phoneCountries", () => {
   it("lists every country once, sorted by name, with its calling code", () => {
-    const list = phoneCountries();
+    const list = phoneCountries;
     expect(list.length).toBeGreaterThan(200);
     expect(new Set(list.map((c) => c.code)).size).toBe(list.length);
     expect(list.find((c) => c.code === "PH")).toEqual({
@@ -14,6 +16,13 @@ describe("phoneCountries", () => {
     });
     const names = list.map((c) => c.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
+  });
+
+  it("matches the phone library (if not, run scripts/generate-phone-countries.mjs)", () => {
+    const list = Object.fromEntries(phoneCountries.map((c) => [c.code, c.callingCode]));
+    expect(list).toEqual(
+      Object.fromEntries(getCountries().map((code) => [code, getCountryCallingCode(code)])),
+    );
   });
 });
 
